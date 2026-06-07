@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Autonomous_Global_Workforce_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Autonomous Global Workforce \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Workforce_sys_identity.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Autonomous Global Workforce \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Workforce_sys_instruction.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Autonomous Global Workforce \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Workforce_sys_constraint.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Autonomous Global Workforce \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Workforce_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_route_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Global_Workforce_route_agent \u2014 Agent Profile for Autonomous Global Workforce",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_route_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Workforce_route_agent.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_route_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Global_Workforce_route_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_route_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-route_agent_instruction.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_traffic_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Global_Workforce_traffic_agent \u2014 Agent Profile for Autonomous Global Workforce",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_traffic_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Workforce_traffic_agent.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_traffic_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Global_Workforce_traffic_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_traffic_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-traffic_agent_instruction.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_fleet_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Global_Workforce_fleet_agent \u2014 Agent Profile for Autonomous Global Workforce",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_fleet_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Workforce_fleet_agent.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_agt_Autonomous_Global_Workforce_fleet_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Global_Workforce_fleet_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "agent",
+        "Autonomous_Global_Workforce_fleet_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-fleet_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Autonomous_Global_Workforce_task_route",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Global Workforce \u2014 Computes optimal routes considering traffic, constraints, and priorities",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "task",
+        "route"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Workforce_task_route.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_task_traffic",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Global Workforce \u2014 Predicts traffic patterns using historical and real-time data",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "task",
+        "traffic"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Workforce_task_traffic.md"
+    },
+    {
+      "id": "Autonomous_Global_Workforce_task_fleet",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Global Workforce \u2014 Manages vehicle fleet allocation, scheduling, and maintenance",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "task",
+        "fleet"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Workforce_task_fleet.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Autonomous_Global_Workforce_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Autonomous Global Workforce \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Workforce_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Autonomous_Global_Workforce_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Autonomous Global Workforce \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Workforce_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Autonomous_Global_Workforce_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Autonomous Global Workforce \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Workforce_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Autonomous_Global_Workforce_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Autonomous Global Workforce \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Workforce_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Autonomous_Global_Workforce_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Autonomous Global Workforce \u2014 Autonomous Systems Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Workforce_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Autonomous_Global_Workforce_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Autonomous Global Workforce \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Workforce_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Autonomous_Global_Workforce_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Autonomous Global Workforce \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Autonomous_Global_Workforce",
+        "autonomous",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Workforce_eval_scoring.md"
+    }
+  ]
+}

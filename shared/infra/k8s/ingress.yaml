@@ -1,0 +1,44 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-stack-ingress
+  namespace: ai-stack
+  labels:
+    app.kubernetes.io/name: ai-stack
+    app.kubernetes.io/component: ingress
+    app.kubernetes.io/part-of: ai-stack
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - api.ai-stack.example.com
+        - app.ai-stack.example.com
+      secretName: ai-stack-tls
+  rules:
+    - host: api.ai-stack.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ai-stack-api
+                port:
+                  name: http-api
+    - host: app.ai-stack.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ai-stack-frontend
+                port:
+                  name: http-frontend

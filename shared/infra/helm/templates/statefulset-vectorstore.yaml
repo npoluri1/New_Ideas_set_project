@@ -1,0 +1,212 @@
+{{- if .Values.vectorstore.chroma.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-chroma
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+spec:
+  serviceName: {{ include "ai-stack.fullname" . }}-chroma
+  replicas: {{ .Values.vectorstore.chroma.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "ai-stack.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: vectorstore
+  template:
+    metadata:
+      labels:
+        {{- include "ai-stack.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: vectorstore
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: chroma
+          image: "{{ .Values.images.chroma.repository }}:{{ .Values.images.chroma.tag }}"
+          imagePullPolicy: {{ .Values.images.chroma.pullPolicy }}
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          env:
+            - name: IS_PERSISTENT
+              value: "TRUE"
+            - name: PERSIST_DIRECTORY
+              value: /chroma/chroma-data
+            - name: ANONYMIZED_TELEMETRY
+              value: "False"
+          resources:
+            {{- toYaml .Values.infraResources.chroma | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.vectorstore.chroma.probes.liveness.path }}
+              port: {{ .Values.vectorstore.chroma.probes.liveness.port }}
+            initialDelaySeconds: {{ .Values.vectorstore.chroma.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.vectorstore.chroma.probes.liveness.periodSeconds }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.vectorstore.chroma.probes.readiness.path }}
+              port: {{ .Values.vectorstore.chroma.probes.readiness.port }}
+            initialDelaySeconds: {{ .Values.vectorstore.chroma.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.vectorstore.chroma.probes.readiness.periodSeconds }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          volumeMounts:
+            - name: data
+              mountPath: /chroma/chroma-data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ .Values.vectorstore.chroma.persistence.size }}
+        storageClassName: {{ .Values.vectorstore.chroma.persistence.storageClass }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-chroma
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
+      name: chroma
+  selector:
+    {{- include "ai-stack.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+---
+{{- end }}
+{{- if .Values.vectorstore.qdrant.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-qdrant
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+spec:
+  serviceName: {{ include "ai-stack.fullname" . }}-qdrant
+  replicas: {{ .Values.vectorstore.qdrant.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "ai-stack.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: vectorstore
+  template:
+    metadata:
+      labels:
+        {{- include "ai-stack.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: vectorstore
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: qdrant
+          image: "{{ .Values.images.qdrant.repository }}:{{ .Values.images.qdrant.tag }}"
+          imagePullPolicy: {{ .Values.images.qdrant.pullPolicy }}
+          ports:
+            - containerPort: 6333
+              protocol: TCP
+              name: grpc
+            - containerPort: 6334
+              protocol: TCP
+              name: http
+          env:
+            - name: QDRANT__SERVICE__API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "ai-stack.fullname" . }}-secrets
+                  key: QDRANT_API_KEY
+            - name: QDRANT__SERVICE__GRPC_PORT
+              value: "6334"
+          resources:
+            {{- toYaml .Values.infraResources.qdrant | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.vectorstore.qdrant.probes.liveness.path }}
+              port: {{ .Values.vectorstore.qdrant.probes.liveness.port }}
+            initialDelaySeconds: {{ .Values.vectorstore.qdrant.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.vectorstore.qdrant.probes.liveness.periodSeconds }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.vectorstore.qdrant.probes.readiness.path }}
+              port: {{ .Values.vectorstore.qdrant.probes.readiness.port }}
+            initialDelaySeconds: {{ .Values.vectorstore.qdrant.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.vectorstore.qdrant.probes.readiness.periodSeconds }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+          volumeMounts:
+            - name: data
+              mountPath: /qdrant/storage
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ .Values.vectorstore.qdrant.persistence.size }}
+        storageClassName: {{ .Values.vectorstore.qdrant.persistence.storageClass }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-qdrant
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+spec:
+  type: ClusterIP
+  ports:
+    - port: 6333
+      targetPort: 6333
+      protocol: TCP
+      name: grpc
+    - port: 6334
+      targetPort: 6334
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "ai-stack.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: vectorstore
+{{- end }}

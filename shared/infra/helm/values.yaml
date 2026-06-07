@@ -1,0 +1,487 @@
+# Default values for ai-stack Helm chart.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Global settings
+global:
+  nameOverride: ""
+  fullnameOverride: ""
+  namespace: ai-stack
+  environment: production
+  labels: {}
+
+# Image configuration
+images:
+  api:
+    repository: ai-stack-api
+    tag: latest
+    pullPolicy: Always
+  frontend:
+    repository: ai-stack-frontend
+    tag: latest
+    pullPolicy: Always
+  chroma:
+    repository: chromadb/chroma
+    tag: latest
+    pullPolicy: IfNotPresent
+  qdrant:
+    repository: qdrant/qdrant
+    tag: latest
+    pullPolicy: IfNotPresent
+  milvus:
+    repository: milvusdb/milvus
+    tag: v2.4-latest
+    pullPolicy: IfNotPresent
+  etcd:
+    repository: quay.io/coreos/etcd
+    tag: v3.5.15
+    pullPolicy: IfNotPresent
+  minio:
+    repository: minio/minio
+    tag: latest
+    pullPolicy: IfNotPresent
+  weaviate:
+    repository: semitechnologies/weaviate
+    tag: latest
+    pullPolicy: IfNotPresent
+  postgres:
+    repository: pgvector/pgvector
+    tag: pg16
+    pullPolicy: IfNotPresent
+  kafka:
+    repository: confluentinc/cp-kafka
+    tag: latest
+    pullPolicy: IfNotPresent
+  spark:
+    repository: bitnami/spark
+    tag: latest
+    pullPolicy: IfNotPresent
+  mlflow:
+    repository: ghcr.io/mlflow/mlflow
+    tag: v2.15.0
+    pullPolicy: IfNotPresent
+  redis:
+    repository: redis
+    tag: 7-alpine
+    pullPolicy: IfNotPresent
+  ollama:
+    repository: ollama/ollama
+    tag: latest
+    pullPolicy: IfNotPresent
+  phoenix:
+    repository: arizephoenix/phoenix
+    tag: latest
+    pullPolicy: IfNotPresent
+
+# API backend configuration
+api:
+  name: ai-stack-api
+  replicaCount: 3
+  image:
+    repository: "{{ .Values.images.api.repository }}"
+    tag: "{{ .Values.images.api.tag }}"
+    pullPolicy: "{{ .Values.images.api.pullPolicy }}"
+  service:
+    type: ClusterIP
+    port: 8000
+    targetPort: 8000
+    name: http-api
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "4"
+      memory: 8Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 20
+    targetCPUUtilization: 70
+    targetMemoryUtilization: 80
+    scaleUpStabilization: 60
+    scaleDownStabilization: 300
+  probes:
+    liveness:
+      path: /health
+      port: 8000
+      initialDelaySeconds: 60
+      periodSeconds: 30
+      timeoutSeconds: 10
+      failureThreshold: 3
+    readiness:
+      path: /health
+      port: 8000
+      initialDelaySeconds: 30
+      periodSeconds: 15
+      timeoutSeconds: 5
+      failureThreshold: 2
+    startup:
+      path: /health
+      port: 8000
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      failureThreshold: 30
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+  serviceAccount:
+    create: true
+    name: ai-stack-sa
+    annotations: {}
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+
+# Frontend configuration
+frontend:
+  name: ai-stack-frontend
+  replicaCount: 2
+  image:
+    repository: "{{ .Values.images.frontend.repository }}"
+    tag: "{{ .Values.images.frontend.tag }}"
+    pullPolicy: "{{ .Values.images.frontend.pullPolicy }}"
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 3000
+    name: http-frontend
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilization: 70
+    targetMemoryUtilization: 80
+  probes:
+    liveness:
+      path: /
+      port: 3000
+      initialDelaySeconds: 30
+      periodSeconds: 30
+      timeoutSeconds: 5
+      failureThreshold: 3
+    readiness:
+      path: /
+      port: 3000
+      initialDelaySeconds: 15
+      periodSeconds: 15
+      timeoutSeconds: 3
+      failureThreshold: 2
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 1000
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop: ["ALL"]
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  tls:
+    - hosts:
+        - api.ai-stack.example.com
+        - app.ai-stack.example.com
+      secretName: ai-stack-tls
+  rules:
+    api:
+      host: api.ai-stack.example.com
+      path: /
+      pathType: Prefix
+      serviceName: ai-stack-api
+      servicePort: http-api
+    frontend:
+      host: app.ai-stack.example.com
+      path: /
+      pathType: Prefix
+      serviceName: ai-stack-frontend
+      servicePort: http-frontend
+
+# ConfigMap settings
+config:
+  environment: production
+  logLevel: info
+  pythonPath: /app/shared
+  chromaHost: chroma-db
+  chromaPort: "8000"
+  qdrantHost: qdrant
+  qdrantPort: "6333"
+  milvusHost: milvus
+  milvusPort: "19530"
+  weaviateHost: weaviate
+  weaviatePort: "8080"
+  postgresHost: postgres-pgvector
+  postgresPort: "5432"
+  postgresDb: ai_stack
+  postgresUser: ai_stack
+  kafkaBootstrapServers: kafka:9092
+  mlflowTrackingUri: http://mlflow:5000
+  redisHost: redis
+  redisPort: "6379"
+  ollamaBaseUrl: http://ollama:11434
+  phoenixHost: phoenix
+  phoenixPort: "6006"
+  reactAppApiUrl: https://api.ai-stack.example.com
+
+# Secrets (set via --set or external secrets)
+secrets:
+  postgresPassword: "CHANGEME_POSTGRES_PASSWORD"
+  qdrantApiKey: "CHANGEME_QDRANT_API_KEY"
+  minioRootPassword: "CHANGEME_MINIO_PASSWORD"
+  openaiApiKey: "CHANGEME_OPENAI_API_KEY"
+  anthropicApiKey: "CHANGEME_ANTHROPIC_API_KEY"
+  wandbApiKey: "CHANGEME_WANDB_API_KEY"
+  mlflowUsername: "CHANGEME_MLFLOW_USER"
+  mlflowPassword: "CHANGEME_MLFLOW_PASS"
+  snowflakeUser: "CHANGEME_SNOWFLAKE_USER"
+  snowflakePassword: "CHANGEME_SNOWFLAKE_PASS"
+  snowflakeAccount: "CHANGEME_SNOWFLAKE_ACCOUNT"
+
+# Vector Store (StatefulSet) configuration
+vectorstore:
+  chroma:
+    enabled: true
+    name: chroma-db
+    replicaCount: 1
+    persistence:
+      size: 50Gi
+      storageClass: standard
+    resources:
+      requests:
+        cpu: "1"
+        memory: 2Gi
+      limits:
+        cpu: "2"
+        memory: 4Gi
+    probes:
+      liveness:
+        path: /api/v1/heartbeat
+        port: 8000
+        initialDelaySeconds: 30
+        periodSeconds: 30
+      readiness:
+        path: /api/v1/heartbeat
+        port: 8000
+        initialDelaySeconds: 15
+        periodSeconds: 15
+  qdrant:
+    enabled: true
+    name: qdrant
+    replicaCount: 1
+    persistence:
+      size: 50Gi
+      storageClass: standard
+    resources:
+      requests:
+        cpu: "1"
+        memory: 2Gi
+      limits:
+        cpu: "2"
+        memory: 4Gi
+    probes:
+      liveness:
+        path: /health
+        port: 6333
+        initialDelaySeconds: 20
+        periodSeconds: 30
+      readiness:
+        path: /health
+        port: 6333
+        initialDelaySeconds: 10
+        periodSeconds: 15
+
+# Kafka (StatefulSet) configuration
+kafka:
+  enabled: true
+  name: kafka
+  replicaCount: 1
+  persistence:
+    size: 50Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  config:
+    nodeId: 1
+    processRoles: broker,controller
+    controllerQuorumVoters: "1@localhost:9093"
+    listeners: "PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093"
+    advertisedListeners: "PLAINTEXT://kafka:9092"
+    securityProtocolMap: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT"
+    interBrokerListenerName: PLAINTEXT
+    controllerListenerNames: CONTROLLER
+    offsetsTopicReplicationFactor: 1
+    transactionStateLogMinIsr: 1
+    transactionStateLogReplicationFactor: 1
+    clusterId: ai-stack-kafka-cluster-001
+
+# PostgreSQL (StatefulSet) configuration
+postgres:
+  enabled: true
+  name: postgres-pgvector
+  replicaCount: 1
+  persistence:
+    size: 100Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+# MLflow configuration
+mlflow:
+  enabled: true
+  name: mlflow
+  replicaCount: 1
+  persistence:
+    size: 20Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+
+# Ollama configuration
+ollama:
+  enabled: true
+  name: ollama
+  replicaCount: 1
+  persistence:
+    size: 100Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: "4"
+      memory: 8Gi
+    limits:
+      cpu: "8"
+      memory: 16Gi
+  gpu:
+    enabled: false
+    nvidiaGpuCount: 0
+
+# Redis configuration
+redis:
+  enabled: true
+  name: redis
+  replicaCount: 1
+  persistence:
+    size: 10Gi
+    storageClass: standard
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+# Persistent Volume Claims
+persistence:
+  enabled: true
+  storageClass: standard
+  accessModes:
+    - ReadWriteOnce
+  sizes:
+    chroma: 50Gi
+    qdrant: 50Gi
+    postgres: 100Gi
+    kafka: 50Gi
+    mlflow: 20Gi
+    ollama: 100Gi
+    redis: 10Gi
+
+# Network policies
+networkPolicies:
+  enabled: true
+  defaultDeny: true
+
+# Service account
+serviceAccount:
+  create: true
+  name: ai-stack-sa
+  annotations: {}
+
+# Resource limits for infrastructure components
+infraResources:
+  chroma:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  qdrant:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  postgres:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  kafka:
+    requests:
+      cpu: "1"
+      memory: 2Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  mlflow:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  redis:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  ollama:
+    requests:
+      cpu: "4"
+      memory: 8Gi
+    limits:
+      cpu: "8"
+      memory: 16Gi

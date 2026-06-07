@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Autonomous_Enterprise_Factory_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Autonomous Enterprise Factory \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Factory_sys_identity.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Autonomous Enterprise Factory \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Factory_sys_instruction.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Autonomous Enterprise Factory \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Factory_sys_constraint.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Autonomous Enterprise Factory \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Factory_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_route_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Enterprise_Factory_route_agent \u2014 Agent Profile for Autonomous Enterprise Factory",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_route_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Factory_route_agent.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_route_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Enterprise_Factory_route_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_route_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-route_agent_instruction.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_traffic_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Enterprise_Factory_traffic_agent \u2014 Agent Profile for Autonomous Enterprise Factory",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_traffic_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Factory_traffic_agent.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_traffic_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Enterprise_Factory_traffic_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_traffic_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-traffic_agent_instruction.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_fleet_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Autonomous_Enterprise_Factory_fleet_agent \u2014 Agent Profile for Autonomous Enterprise Factory",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_fleet_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Factory_fleet_agent.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_agt_Autonomous_Enterprise_Factory_fleet_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Autonomous_Enterprise_Factory_fleet_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "agent",
+        "Autonomous_Enterprise_Factory_fleet_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-fleet_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Autonomous_Enterprise_Factory_task_route",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Enterprise Factory \u2014 Computes optimal routes considering traffic, constraints, and priorities",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "task",
+        "route"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Factory_task_route.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_task_traffic",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Enterprise Factory \u2014 Predicts traffic patterns using historical and real-time data",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "task",
+        "traffic"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Factory_task_traffic.md"
+    },
+    {
+      "id": "Autonomous_Enterprise_Factory_task_fleet",
+      "category": "task",
+      "type": "template",
+      "description": "Autonomous Enterprise Factory \u2014 Manages vehicle fleet allocation, scheduling, and maintenance",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "task",
+        "fleet"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Factory_task_fleet.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Autonomous_Enterprise_Factory_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Autonomous Enterprise Factory \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Factory_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Autonomous_Enterprise_Factory_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Autonomous Enterprise Factory \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Factory_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Autonomous_Enterprise_Factory_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Autonomous Enterprise Factory \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Factory_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Autonomous_Enterprise_Factory_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Autonomous Enterprise Factory \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Factory_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Autonomous_Enterprise_Factory_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Autonomous Enterprise Factory \u2014 Manufacturing Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Factory_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Autonomous_Enterprise_Factory_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Autonomous Enterprise Factory \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Factory_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Autonomous_Enterprise_Factory_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Autonomous Enterprise Factory \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Autonomous_Enterprise_Factory",
+        "manufacturing",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Factory_eval_scoring.md"
+    }
+  ]
+}

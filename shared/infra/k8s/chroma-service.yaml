@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chroma-db
+  namespace: ai-stack
+  labels:
+    app.kubernetes.io/name: chroma-db
+    app.kubernetes.io/component: vectorstore
+    app.kubernetes.io/part-of: ai-stack
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
+      name: chroma
+  selector:
+    app.kubernetes.io/name: chroma-db

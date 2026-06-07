@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Security_Operations_Center_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Security Operations Center \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Center_sys_identity.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Security Operations Center \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Center_sys_instruction.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Security Operations Center \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Center_sys_constraint.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Security Operations Center \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Center_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_threat_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Security_Operations_Center_threat_agent \u2014 Agent Profile for Ai Security Operations Center",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_threat_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Center_threat_agent.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_threat_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Security_Operations_Center_threat_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_threat_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-threat_agent_instruction.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_malware_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Security_Operations_Center_malware_agent \u2014 Agent Profile for Ai Security Operations Center",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_malware_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Center_malware_agent.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_malware_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Security_Operations_Center_malware_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_malware_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-malware_agent_instruction.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_network_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Security_Operations_Center_network_agent \u2014 Agent Profile for Ai Security Operations Center",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_network_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Center_network_agent.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_agt_AI_Security_Operations_Center_network_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Security_Operations_Center_network_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "agent",
+        "AI_Security_Operations_Center_network_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-network_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Security_Operations_Center_task_threat",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Security Operations Center \u2014 Detects security threats using ML-based anomaly detection",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "task",
+        "threat"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Center_task_threat.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_task_malware",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Security Operations Center \u2014 Analyzes files and binaries for malware classification",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "task",
+        "malware"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Center_task_malware.md"
+    },
+    {
+      "id": "AI_Security_Operations_Center_task_network",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Security Operations Center \u2014 Monitors network traffic for suspicious patterns and intrusions",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "task",
+        "network"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Center_task_network.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Security_Operations_Center_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Security Operations Center \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Center_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Security_Operations_Center_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Security Operations Center \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Center_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Security_Operations_Center_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Security Operations Center \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Center_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Security_Operations_Center_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Security Operations Center \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Center_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Security_Operations_Center_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Security Operations Center \u2014 Cybersecurity Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Center_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Security_Operations_Center_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Security Operations Center \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Center_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Security_Operations_Center_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Security Operations Center \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Security_Operations_Center",
+        "cybersecurity",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Center_eval_scoring.md"
+    }
+  ]
+}

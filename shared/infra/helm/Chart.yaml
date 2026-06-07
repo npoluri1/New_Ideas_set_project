@@ -1,0 +1,31 @@
+apiVersion: v2
+name: ai-stack
+description: A Helm chart for deploying the AI Stack infrastructure with vector stores, LLM serving, MLOps, and messaging
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+icon: https://raw.githubusercontent.com/ai-stack/artwork/main/icon.png
+
+keywords:
+  - ai
+  - machine-learning
+  - vector-database
+  - llm
+  - mlops
+  - kafka
+  - mlflow
+  - chroma
+  - qdrant
+  - ollama
+
+home: https://github.com/your-org/ai-stack
+
+sources:
+  - https://github.com/your-org/ai-stack
+
+maintainers:
+  - name: AI Stack Team
+    email: team@ai-stack.example.com
+    url: https://ai-stack.example.com
+
+dependencies: []

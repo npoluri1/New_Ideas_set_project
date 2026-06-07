@@ -1,0 +1,168 @@
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-surface: #1a1a2e;
+  --bg-elevated: #16213e;
+  --accent: #e94560;
+  --accent-hover: #d63851;
+  --text-primary: #eaeaea;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6c6c8a;
+  --border: #2a2a4a;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #ef4444;
+  --info: #60a5fa;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 64px;
+  --header-height: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.mantine-Card-root {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.mantine-Table-root {
+  background: var(--bg-surface) !important;
+}
+
+.mantine-Table-th, .mantine-Table-td {
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.mantine-Input-input {
+  background: var(--bg-elevated) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.mantine-Input-input:focus {
+  border-color: var(--accent) !important;
+}
+
+.mantine-Select-dropdown, .mantine-Menu-dropdown {
+  background: var(--bg-surface) !important;
+  border-color: var(--border) !important;
+}
+
+.mantine-Select-item {
+  color: var(--text-primary) !important;
+}
+
+.mantine-Select-item[data-hovered] {
+  background: var(--bg-elevated) !important;
+}
+
+.mantine-TextInput-label, .mantine-NumberInput-label, .mantine-Select-label {
+  color: var(--text-secondary) !important;
+}
+
+.mantine-Notification-root {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.mantine-Tabs-tab {
+  color: var(--text-secondary) !important;
+}
+
+.mantine-Tabs-tab[data-active] {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.mantine-Tabs-tab:hover {
+  background: var(--bg-elevated) !important;
+}
+
+.mantine-Badge-root {
+  text-transform: none !important;
+}
+
+.mantine-Progress-root {
+  background: var(--bg-elevated) !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border) !important;
+}
+
+.recharts-text {
+  fill: var(--text-secondary) !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+}

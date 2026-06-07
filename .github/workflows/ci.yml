@@ -1,0 +1,81 @@
+name: CI - AI Project Set
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  frontend-build:
+    name: Build Shared Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shared/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: shared/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  python-backend:
+    name: Python Backend Checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shared
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install ruff
+      - run: ruff check --ignore E402,F403,F405,E501 --line-length=120 . || true
+
+  docker-compose-check:
+    name: Docker Compose Config Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shared/infra/docker
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+
+  project-sanity-check:
+    name: Project Structure Sanity Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "=== Top-level structure ==="
+          ls -d */ | head -20
+          echo "..."
+          ls -d */ | wc -l
+          echo "project directories total"
+      - run: |
+          echo "=== Checking for main.py in projects ==="
+          count=$(find . -maxdepth 2 -name "main.py" -path "*/AI_*" | wc -l)
+          echo "Found $count projects with main.py"
+          echo "=== Checking for requirements.txt ==="
+          count2=$(find . -maxdepth 2 -name "requirements.txt" -path "*/AI_*" | wc -l)
+          echo "Found $count2 projects with requirements.txt"
+
+  project-runner-test:
+    name: Project Runner Script Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shared
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install httpx fastapi uvicorn
+      - run: python -c "import sys; sys.path.insert(0,'.'); from run_project import main; print('Runner script loads OK')"

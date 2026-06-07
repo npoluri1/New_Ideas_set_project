@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Legacy_System_Modernizer_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Legacy System Modernizer \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Modernizer_sys_identity.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Legacy System Modernizer \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Modernizer_sys_instruction.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Legacy System Modernizer \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Modernizer_sys_constraint.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Legacy System Modernizer \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Modernizer_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_code_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Legacy_System_Modernizer_code_agent \u2014 Agent Profile for Ai Legacy System Modernizer",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_code_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Modernizer_code_agent.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_code_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Legacy_System_Modernizer_code_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_code_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-code_agent_instruction.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_performance_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Legacy_System_Modernizer_performance_agent \u2014 Agent Profile for Ai Legacy System Modernizer",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_performance_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Modernizer_performance_agent.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_performance_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Legacy_System_Modernizer_performance_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_performance_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-performance_agent_instruction.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_bugs_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Legacy_System_Modernizer_bugs_agent \u2014 Agent Profile for Ai Legacy System Modernizer",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_bugs_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Modernizer_bugs_agent.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_agt_AI_Legacy_System_Modernizer_bugs_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Legacy_System_Modernizer_bugs_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "agent",
+        "AI_Legacy_System_Modernizer_bugs_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-bugs_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Legacy_System_Modernizer_task_code",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Legacy System Modernizer \u2014 Generates code from natural language descriptions using LLMs",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "task",
+        "code"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Modernizer_task_code.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_task_performance",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Legacy System Modernizer \u2014 Analyzes code for performance bottlenecks and optimization opportunities",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "task",
+        "performance"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Modernizer_task_performance.md"
+    },
+    {
+      "id": "AI_Legacy_System_Modernizer_task_bugs",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Legacy System Modernizer \u2014 Detects bugs and identifies root causes in source code",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "task",
+        "bugs"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Modernizer_task_bugs.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Legacy_System_Modernizer_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Legacy System Modernizer \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Modernizer_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Legacy_System_Modernizer_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Legacy System Modernizer \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Modernizer_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Legacy_System_Modernizer_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Legacy System Modernizer \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Modernizer_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Legacy_System_Modernizer_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Legacy System Modernizer \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Modernizer_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Legacy_System_Modernizer_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Legacy System Modernizer \u2014 Infrastructure Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Modernizer_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Legacy_System_Modernizer_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Legacy System Modernizer \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Modernizer_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Legacy_System_Modernizer_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Legacy System Modernizer \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Legacy_System_Modernizer",
+        "infrastructure",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Modernizer_eval_scoring.md"
+    }
+  ]
+}

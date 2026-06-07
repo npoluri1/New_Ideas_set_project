@@ -1,0 +1,22 @@
+"""AI_Business_Simulation_Engine - FastAPI application powered by AI Stack Core."""
+
+import sys
+from pathlib import Path
+
+_shared_dir = Path(__file__).resolve().parent.parent / "shared"
+if str(_shared_dir) not in sys.path:
+    sys.path.insert(0, str(_shared_dir.parent))
+
+from shared.ai_stack_core.api.main_router import create_base_app, register_common_health, run_app
+from domain_routes import router as domain_router
+
+project_name = "AI_Business_Simulation_Engine"
+api_prefix = "/api/v1/ai-business-simulation-engine"
+
+app = create_base_app(project_name, version="1.0.0")
+register_common_health(app, project_name)
+app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
+
+
+if __name__ == "__main__":
+    run_app(app, host="0.0.0.0", port=8018)

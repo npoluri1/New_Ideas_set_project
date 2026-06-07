@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-stack-api
+  namespace: ai-stack
+  labels:
+    app.kubernetes.io/name: ai-stack-api
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: ai-stack
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
+      name: http-api
+  selector:
+    app.kubernetes.io/name: ai-stack-api

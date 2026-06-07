@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Intelligence_Marketplace_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Intelligence Marketplace \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Marketplace_sys_identity.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Intelligence Marketplace \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Marketplace_sys_instruction.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Intelligence Marketplace \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Marketplace_sys_constraint.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Intelligence Marketplace \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Marketplace_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_risk_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Intelligence_Marketplace_risk_agent \u2014 Agent Profile for Intelligence Marketplace",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_risk_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Marketplace_risk_agent.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_risk_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Intelligence_Marketplace_risk_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_risk_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-risk_agent_instruction.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_market_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Intelligence_Marketplace_market_agent \u2014 Agent Profile for Intelligence Marketplace",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_market_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Marketplace_market_agent.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_market_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Intelligence_Marketplace_market_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_market_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-market_agent_instruction.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_portfolio_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Intelligence_Marketplace_portfolio_agent \u2014 Agent Profile for Intelligence Marketplace",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_portfolio_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Marketplace_portfolio_agent.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_agt_Intelligence_Marketplace_portfolio_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Intelligence_Marketplace_portfolio_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "agent",
+        "Intelligence_Marketplace_portfolio_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-portfolio_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Intelligence_Marketplace_task_risk",
+      "category": "task",
+      "type": "template",
+      "description": "Intelligence Marketplace \u2014 Evaluates financial risk using ML models and historical patterns",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "task",
+        "risk"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Marketplace_task_risk.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_task_market",
+      "category": "task",
+      "type": "template",
+      "description": "Intelligence Marketplace \u2014 Analyzes market data for trends, sentiment, and predictive signals",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "task",
+        "market"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Marketplace_task_market.md"
+    },
+    {
+      "id": "Intelligence_Marketplace_task_portfolio",
+      "category": "task",
+      "type": "template",
+      "description": "Intelligence Marketplace \u2014 Optimizes portfolio allocation using modern portfolio theory and ML",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "task",
+        "portfolio"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Marketplace_task_portfolio.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Intelligence_Marketplace_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Intelligence Marketplace \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Marketplace_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Intelligence_Marketplace_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Intelligence Marketplace \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Marketplace_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Intelligence_Marketplace_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Intelligence Marketplace \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Marketplace_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Intelligence_Marketplace_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Intelligence Marketplace \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Marketplace_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Intelligence_Marketplace_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Intelligence Marketplace \u2014 Finance Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Marketplace_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Intelligence_Marketplace_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Intelligence Marketplace \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Marketplace_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Intelligence_Marketplace_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Intelligence Marketplace \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Intelligence_Marketplace",
+        "finance",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Marketplace_eval_scoring.md"
+    }
+  ]
+}

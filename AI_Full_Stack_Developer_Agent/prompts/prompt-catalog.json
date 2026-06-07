@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Full Stack Developer Agent \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Agent_sys_identity.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Full Stack Developer Agent \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Agent_sys_instruction.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Full Stack Developer Agent \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Agent_sys_constraint.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Full Stack Developer Agent \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Agent_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_code_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Full_Stack_Developer_Agent_code_agent \u2014 Agent Profile for Ai Full Stack Developer Agent",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_code_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Agent_code_agent.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_code_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Full_Stack_Developer_Agent_code_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_code_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-code_agent_instruction.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_performance_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Full_Stack_Developer_Agent_performance_agent \u2014 Agent Profile for Ai Full Stack Developer Agent",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_performance_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Agent_performance_agent.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_performance_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Full_Stack_Developer_Agent_performance_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_performance_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-performance_agent_instruction.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_bugs_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Full_Stack_Developer_Agent_bugs_agent \u2014 Agent Profile for Ai Full Stack Developer Agent",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_bugs_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Agent_bugs_agent.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_agt_AI_Full_Stack_Developer_Agent_bugs_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Full_Stack_Developer_Agent_bugs_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "agent",
+        "AI_Full_Stack_Developer_Agent_bugs_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-bugs_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_task_code",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Full Stack Developer Agent \u2014 Generates code from natural language descriptions using LLMs",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "task",
+        "code"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Agent_task_code.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_task_performance",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Full Stack Developer Agent \u2014 Analyzes code for performance bottlenecks and optimization opportunities",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "task",
+        "performance"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Agent_task_performance.md"
+    },
+    {
+      "id": "AI_Full_Stack_Developer_Agent_task_bugs",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Full Stack Developer Agent \u2014 Detects bugs and identifies root causes in source code",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "task",
+        "bugs"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Agent_task_bugs.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Full Stack Developer Agent \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Agent_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Full Stack Developer Agent \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Agent_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Full Stack Developer Agent \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Agent_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Full Stack Developer Agent \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Agent_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Full Stack Developer Agent \u2014 Infrastructure Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Agent_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Full Stack Developer Agent \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Agent_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Full_Stack_Developer_Agent_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Full Stack Developer Agent \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Full_Stack_Developer_Agent",
+        "infrastructure",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Agent_eval_scoring.md"
+    }
+  ]
+}

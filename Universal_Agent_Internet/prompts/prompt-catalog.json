@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Universal_Agent_Internet_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Universal Agent Internet \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Internet_sys_identity.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Universal Agent Internet \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Internet_sys_instruction.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Universal Agent Internet \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Internet_sys_constraint.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Universal Agent Internet \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Internet_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_process_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Universal_Agent_Internet_process_agent \u2014 Agent Profile for Universal Agent Internet",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_process_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Internet_process_agent.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_process_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Universal_Agent_Internet_process_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_process_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-process_agent_instruction.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_analyze_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Universal_Agent_Internet_analyze_agent \u2014 Agent Profile for Universal Agent Internet",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_analyze_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Internet_analyze_agent.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_analyze_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Universal_Agent_Internet_analyze_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_analyze_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-analyze_agent_instruction.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_predict_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Universal_Agent_Internet_predict_agent \u2014 Agent Profile for Universal Agent Internet",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_predict_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Internet_predict_agent.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_agt_Universal_Agent_Internet_predict_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Universal_Agent_Internet_predict_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "agent",
+        "Universal_Agent_Internet_predict_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-predict_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Universal_Agent_Internet_task_process",
+      "category": "task",
+      "type": "template",
+      "description": "Universal Agent Internet \u2014 Processes input data using AI stack core technologies",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "task",
+        "process"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Internet_task_process.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_task_analyze",
+      "category": "task",
+      "type": "template",
+      "description": "Universal Agent Internet \u2014 Analyzes data to generate actionable insights and patterns",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "task",
+        "analyze"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Internet_task_analyze.md"
+    },
+    {
+      "id": "Universal_Agent_Internet_task_predict",
+      "category": "task",
+      "type": "template",
+      "description": "Universal Agent Internet \u2014 Generates predictions using trained ML models",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "task",
+        "predict"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Internet_task_predict.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Universal_Agent_Internet_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Universal Agent Internet \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Internet_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Universal_Agent_Internet_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Universal Agent Internet \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Internet_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Universal_Agent_Internet_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Universal Agent Internet \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Internet_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Universal_Agent_Internet_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Universal Agent Internet \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Internet_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Universal_Agent_Internet_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Universal Agent Internet \u2014 Artificial General Intelligence Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Internet_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Universal_Agent_Internet_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Universal Agent Internet \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Internet_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Universal_Agent_Internet_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Universal Agent Internet \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Universal_Agent_Internet",
+        "agi",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Internet_eval_scoring.md"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Patterns to ignore when building packages.
+# This file controls the behavior of `helm package` and `helm create`.
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI
+.ci/
+.circleci/
+.github/
+.gitlab-ci.yml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Helm
+*.tgz
+charts/
+
+# Documentation
+README.md
+
+# Tests
+test/
+tests/
+*.test.yaml
+*.test.yml
+__snapshots__/
+
+# Build
+build/
+dist/
+tmp/
+
+# Local values
+values.dev.yaml
+values.staging.yaml
+values.local.yaml

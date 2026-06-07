@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-pgvector
+  namespace: ai-stack
+  labels:
+    app.kubernetes.io/name: postgres-pgvector
+    app.kubernetes.io/component: database
+    app.kubernetes.io/part-of: ai-stack
+spec:
+  type: ClusterIP
+  ports:
+    - port: 5432
+      targetPort: 5432
+      protocol: TCP
+      name: postgres
+  selector:
+    app.kubernetes.io/name: postgres-pgvector

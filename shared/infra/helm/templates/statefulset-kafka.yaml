@@ -1,0 +1,131 @@
+{{- if .Values.kafka.enabled }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-kafka
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: messaging
+spec:
+  serviceName: {{ include "ai-stack.fullname" . }}-kafka
+  replicas: {{ .Values.kafka.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "ai-stack.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: messaging
+  template:
+    metadata:
+      labels:
+        {{- include "ai-stack.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: messaging
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: kafka
+          image: "{{ .Values.images.kafka.repository }}:{{ .Values.images.kafka.tag }}"
+          imagePullPolicy: {{ .Values.images.kafka.pullPolicy }}
+          ports:
+            - containerPort: 9092
+              protocol: TCP
+              name: client
+            - containerPort: 9093
+              protocol: TCP
+              name: controller
+          env:
+            - name: KAFKA_NODE_ID
+              value: {{ .Values.kafka.config.nodeId | quote }}
+            - name: KAFKA_PROCESS_ROLES
+              value: {{ .Values.kafka.config.processRoles | quote }}
+            - name: KAFKA_CONTROLLER_QUORUM_VOTERS
+              value: {{ .Values.kafka.config.controllerQuorumVoters | quote }}
+            - name: KAFKA_LISTENERS
+              value: {{ .Values.kafka.config.listeners | quote }}
+            - name: KAFKA_ADVERTISED_LISTENERS
+              value: {{ .Values.kafka.config.advertisedListeners | quote }}
+            - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+              value: {{ .Values.kafka.config.securityProtocolMap | quote }}
+            - name: KAFKA_INTER_BROKER_LISTENER_NAME
+              value: {{ .Values.kafka.config.interBrokerListenerName | quote }}
+            - name: KAFKA_CONTROLLER_LISTENER_NAMES
+              value: {{ .Values.kafka.config.controllerListenerNames | quote }}
+            - name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+              value: {{ .Values.kafka.config.offsetsTopicReplicationFactor | quote }}
+            - name: KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS
+              value: "0"
+            - name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR
+              value: {{ .Values.kafka.config.transactionStateLogMinIsr | quote }}
+            - name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR
+              value: {{ .Values.kafka.config.transactionStateLogReplicationFactor | quote }}
+            - name: CLUSTER_ID
+              value: {{ .Values.kafka.config.clusterId | quote }}
+            - name: KAFKA_LOG_DIRS
+              value: /var/lib/kafka/data
+          resources:
+            {{- toYaml .Values.infraResources.kafka | nindent 12 }}
+          livenessProbe:
+            exec:
+              command:
+                - kafka-broker-api-versions
+                - --bootstrap-server
+                - localhost:9092
+            initialDelaySeconds: 45
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command:
+                - kafka-broker-api-versions
+                - --bootstrap-server
+                - localhost:9092
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            runAsNonRoot: true
+            runAsUser: 1000
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/kafka/data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          {{- toYaml .Values.persistence.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ .Values.kafka.persistence.size }}
+        storageClassName: {{ .Values.kafka.persistence.storageClass }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ai-stack.fullname" . }}-kafka
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "ai-stack.labels" . | nindent 4 }}
+    app.kubernetes.io/component: messaging
+spec:
+  type: ClusterIP
+  ports:
+    - port: 9092
+      targetPort: 9092
+      protocol: TCP
+      name: client
+    - port: 9093
+      targetPort: 9093
+      protocol: TCP
+      name: controller
+  selector:
+    {{- include "ai-stack.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: messaging
+{{- end }}

@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Release_Automation_Platform_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Release Automation Platform \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Platform_sys_identity.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Release Automation Platform \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Platform_sys_instruction.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Release Automation Platform \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Platform_sys_constraint.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Release Automation Platform \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Platform_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_code_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Release_Automation_Platform_code_agent \u2014 Agent Profile for Ai Release Automation Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_code_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_code_agent.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_code_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Release_Automation_Platform_code_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_code_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-code_agent_instruction.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_performance_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Release_Automation_Platform_performance_agent \u2014 Agent Profile for Ai Release Automation Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_performance_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_performance_agent.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_performance_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Release_Automation_Platform_performance_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_performance_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-performance_agent_instruction.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_bugs_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Release_Automation_Platform_bugs_agent \u2014 Agent Profile for Ai Release Automation Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_bugs_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_bugs_agent.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_agt_AI_Release_Automation_Platform_bugs_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Release_Automation_Platform_bugs_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "agent",
+        "AI_Release_Automation_Platform_bugs_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-bugs_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Release_Automation_Platform_task_code",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Release Automation Platform \u2014 Generates code from natural language descriptions using LLMs",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "task",
+        "code"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_code.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_task_performance",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Release Automation Platform \u2014 Analyzes code for performance bottlenecks and optimization opportunities",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "task",
+        "performance"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_performance.md"
+    },
+    {
+      "id": "AI_Release_Automation_Platform_task_bugs",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Release Automation Platform \u2014 Detects bugs and identifies root causes in source code",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "task",
+        "bugs"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_bugs.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Release_Automation_Platform_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Release Automation Platform \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Platform_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Release_Automation_Platform_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Release Automation Platform \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Platform_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Release_Automation_Platform_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Release Automation Platform \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Platform_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Release_Automation_Platform_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Release Automation Platform \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Platform_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Release_Automation_Platform_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Release Automation Platform \u2014 Infrastructure Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Platform_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Release_Automation_Platform_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Release Automation Platform \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Platform_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Release_Automation_Platform_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Release Automation Platform \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Release_Automation_Platform",
+        "infrastructure",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Platform_eval_scoring.md"
+    }
+  ]
+}

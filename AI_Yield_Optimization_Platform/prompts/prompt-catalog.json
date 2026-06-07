@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Yield_Optimization_Platform_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Yield Optimization Platform \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Platform_sys_identity.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Yield Optimization Platform \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Platform_sys_instruction.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Yield Optimization Platform \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Platform_sys_constraint.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Yield Optimization Platform \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Platform_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_crops_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Yield_Optimization_Platform_crops_agent \u2014 Agent Profile for Ai Yield Optimization Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_crops_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_crops_agent.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_crops_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Yield_Optimization_Platform_crops_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_crops_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-crops_agent_instruction.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_yield_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Yield_Optimization_Platform_yield_agent \u2014 Agent Profile for Ai Yield Optimization Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_yield_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_yield_agent.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_yield_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Yield_Optimization_Platform_yield_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_yield_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-yield_agent_instruction.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_irrigation_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Yield_Optimization_Platform_irrigation_agent \u2014 Agent Profile for Ai Yield Optimization Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_irrigation_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_irrigation_agent.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_agt_AI_Yield_Optimization_Platform_irrigation_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Yield_Optimization_Platform_irrigation_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "agent",
+        "AI_Yield_Optimization_Platform_irrigation_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-irrigation_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Yield_Optimization_Platform_task_crops",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Yield Optimization Platform \u2014 Analyzes satellite/drone imagery to assess crop health",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "task",
+        "crops"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_crops.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_task_yield",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Yield Optimization Platform \u2014 Predicts crop yields using weather, soil, and historical data",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "task",
+        "yield"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_yield.md"
+    },
+    {
+      "id": "AI_Yield_Optimization_Platform_task_irrigation",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Yield Optimization Platform \u2014 Optimizes irrigation schedules based on soil and weather data",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "task",
+        "irrigation"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_irrigation.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Yield_Optimization_Platform_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Yield Optimization Platform \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Platform_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Yield_Optimization_Platform_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Yield Optimization Platform \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Platform_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Yield_Optimization_Platform_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Yield Optimization Platform \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Platform_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Yield_Optimization_Platform_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Yield Optimization Platform \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Platform_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Yield_Optimization_Platform_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Yield Optimization Platform \u2014 Industrial Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Platform_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Yield_Optimization_Platform_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Yield Optimization Platform \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Platform_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Yield_Optimization_Platform_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Yield Optimization Platform \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Yield_Optimization_Platform",
+        "industry",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Platform_eval_scoring.md"
+    }
+  ]
+}

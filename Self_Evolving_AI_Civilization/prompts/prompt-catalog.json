@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Self_Evolving_AI_Civilization_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Self Evolving Ai Civilization \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Civilization_sys_identity.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Self Evolving Ai Civilization \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Civilization_sys_instruction.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Self Evolving Ai Civilization \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Civilization_sys_constraint.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Self Evolving Ai Civilization \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Civilization_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_process_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Self_Evolving_AI_Civilization_process_agent \u2014 Agent Profile for Self Evolving Ai Civilization",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_process_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Civilization_process_agent.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_process_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Self_Evolving_AI_Civilization_process_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_process_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-process_agent_instruction.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_analyze_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Self_Evolving_AI_Civilization_analyze_agent \u2014 Agent Profile for Self Evolving Ai Civilization",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_analyze_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Civilization_analyze_agent.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_analyze_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Self_Evolving_AI_Civilization_analyze_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_analyze_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-analyze_agent_instruction.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_predict_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Self_Evolving_AI_Civilization_predict_agent \u2014 Agent Profile for Self Evolving Ai Civilization",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_predict_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Civilization_predict_agent.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_agt_Self_Evolving_AI_Civilization_predict_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Self_Evolving_AI_Civilization_predict_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "agent",
+        "Self_Evolving_AI_Civilization_predict_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-predict_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Self_Evolving_AI_Civilization_task_process",
+      "category": "task",
+      "type": "template",
+      "description": "Self Evolving Ai Civilization \u2014 Processes input data using AI stack core technologies",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "task",
+        "process"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Civilization_task_process.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_task_analyze",
+      "category": "task",
+      "type": "template",
+      "description": "Self Evolving Ai Civilization \u2014 Analyzes data to generate actionable insights and patterns",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "task",
+        "analyze"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Civilization_task_analyze.md"
+    },
+    {
+      "id": "Self_Evolving_AI_Civilization_task_predict",
+      "category": "task",
+      "type": "template",
+      "description": "Self Evolving Ai Civilization \u2014 Generates predictions using trained ML models",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "task",
+        "predict"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Civilization_task_predict.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Self_Evolving_AI_Civilization_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Self Evolving Ai Civilization \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Civilization_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Self_Evolving_AI_Civilization_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Self Evolving Ai Civilization \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Civilization_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Self_Evolving_AI_Civilization_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Self Evolving Ai Civilization \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Civilization_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Self_Evolving_AI_Civilization_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Self Evolving Ai Civilization \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Civilization_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Self_Evolving_AI_Civilization_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Self Evolving Ai Civilization \u2014 Artificial General Intelligence Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Civilization_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Self_Evolving_AI_Civilization_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Self Evolving Ai Civilization \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Civilization_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Self_Evolving_AI_Civilization_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Self Evolving Ai Civilization \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Self_Evolving_AI_Civilization",
+        "agi",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Civilization_eval_scoring.md"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Medical_Imaging_Platform_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Medical Imaging Platform \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Platform_sys_identity.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Medical Imaging Platform \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Platform_sys_instruction.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Medical Imaging Platform \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Platform_sys_constraint.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Medical Imaging Platform \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Platform_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_diagnosis_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Medical_Imaging_Platform_diagnosis_agent \u2014 Agent Profile for Ai Medical Imaging Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_diagnosis_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_diagnosis_agent.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_diagnosis_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Medical_Imaging_Platform_diagnosis_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_diagnosis_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-diagnosis_agent_instruction.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_imaging_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Medical_Imaging_Platform_imaging_agent \u2014 Agent Profile for Ai Medical Imaging Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_imaging_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_imaging_agent.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_imaging_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Medical_Imaging_Platform_imaging_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_imaging_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-imaging_agent_instruction.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_treatment_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Medical_Imaging_Platform_treatment_agent \u2014 Agent Profile for Ai Medical Imaging Platform",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_treatment_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Platform_treatment_agent.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_agt_AI_Medical_Imaging_Platform_treatment_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Medical_Imaging_Platform_treatment_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "agent",
+        "AI_Medical_Imaging_Platform_treatment_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-treatment_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Medical_Imaging_Platform_task_diagnosis",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Medical Imaging Platform \u2014 Analyzes patient symptoms and medical history to predict likely diagnosis",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "task",
+        "diagnosis"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_diagnosis.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_task_imaging",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Medical Imaging Platform \u2014 Processes medical images using computer vision to detect abnormalities",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "task",
+        "imaging"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_imaging.md"
+    },
+    {
+      "id": "AI_Medical_Imaging_Platform_task_treatment",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Medical Imaging Platform \u2014 Generates personalized treatment plans based on patient profile and evidence",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "task",
+        "treatment"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Platform_task_treatment.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Medical_Imaging_Platform_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Medical Imaging Platform \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Platform_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Medical_Imaging_Platform_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Medical Imaging Platform \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Platform_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Medical_Imaging_Platform_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Medical Imaging Platform \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Platform_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Medical_Imaging_Platform_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Medical Imaging Platform \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Platform_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Medical_Imaging_Platform_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Medical Imaging Platform \u2014 Healthcare Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Platform_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Medical_Imaging_Platform_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Medical Imaging Platform \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Platform_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Medical_Imaging_Platform_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Medical Imaging Platform \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Medical_Imaging_Platform",
+        "healthcare",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Platform_eval_scoring.md"
+    }
+  ]
+}

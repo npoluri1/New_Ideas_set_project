@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Ai Enterprise Strategy Engine \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-Engine_sys_identity.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Ai Enterprise Strategy Engine \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-Engine_sys_instruction.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Ai Enterprise Strategy Engine \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-Engine_sys_constraint.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Ai Enterprise Strategy Engine \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-Engine_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_process_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Enterprise_Strategy_Engine_process_agent \u2014 Agent Profile for Ai Enterprise Strategy Engine",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_process_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Engine_process_agent.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_process_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Enterprise_Strategy_Engine_process_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_process_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-process_agent_instruction.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_analyze_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Enterprise_Strategy_Engine_analyze_agent \u2014 Agent Profile for Ai Enterprise Strategy Engine",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_analyze_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Engine_analyze_agent.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_analyze_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Enterprise_Strategy_Engine_analyze_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_analyze_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-analyze_agent_instruction.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_predict_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "AI_Enterprise_Strategy_Engine_predict_agent \u2014 Agent Profile for Ai Enterprise Strategy Engine",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_predict_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-Engine_predict_agent.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_agt_AI_Enterprise_Strategy_Engine_predict_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "AI_Enterprise_Strategy_Engine_predict_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "agent",
+        "AI_Enterprise_Strategy_Engine_predict_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-predict_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_task_process",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Enterprise Strategy Engine \u2014 Processes input data using AI stack core technologies",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "task",
+        "process"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Engine_task_process.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_task_analyze",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Enterprise Strategy Engine \u2014 Analyzes data to generate actionable insights and patterns",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "task",
+        "analyze"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Engine_task_analyze.md"
+    },
+    {
+      "id": "AI_Enterprise_Strategy_Engine_task_predict",
+      "category": "task",
+      "type": "template",
+      "description": "Ai Enterprise Strategy Engine \u2014 Generates predictions using trained ML models",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "task",
+        "predict"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-Engine_task_predict.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Ai Enterprise Strategy Engine \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-Engine_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Ai Enterprise Strategy Engine \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-Engine_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Ai Enterprise Strategy Engine \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-Engine_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Ai Enterprise Strategy Engine \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-Engine_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Ai Enterprise Strategy Engine \u2014 Artificial Intelligence Domain Expertise",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-Engine_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Ai Enterprise Strategy Engine \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-Engine_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "AI_Enterprise_Strategy_Engine_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Ai Enterprise Strategy Engine \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "AI_Enterprise_Strategy_Engine",
+        "ai",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-Engine_eval_scoring.md"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "system": [
+    {
+      "id": "Quantum_Materials_Discovery_System_sys_identity",
+      "category": "system",
+      "type": "identity",
+      "description": "Quantum Materials Discovery System \u2014 Core System Identity",
+      "variables": [
+        "project_name",
+        "project_description",
+        "domain"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "system",
+        "identity"
+      ],
+      "version": "1.0",
+      "priority": -10,
+      "file": "system-identity-System_sys_identity.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_sys_instruction",
+      "category": "system",
+      "type": "instruction",
+      "description": "Quantum Materials Discovery System \u2014 Operating Instructions",
+      "variables": [
+        "project_name",
+        "domain",
+        "capabilities"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "system",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "system-instruction-System_sys_instruction.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_sys_constraint",
+      "category": "system",
+      "type": "constraint",
+      "description": "Quantum Materials Discovery System \u2014 Safety & Domain Constraints",
+      "variables": [
+        "project_name",
+        "domain"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "system",
+        "constraint",
+        "safety"
+      ],
+      "version": "1.0",
+      "priority": 5,
+      "file": "system-constraint-System_sys_constraint.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_sys_format",
+      "category": "system",
+      "type": "format",
+      "description": "Quantum Materials Discovery System \u2014 Output Format Standards",
+      "variables": [
+        "project_name"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "system",
+        "format"
+      ],
+      "version": "1.0",
+      "priority": 3,
+      "file": "system-format-System_sys_format.md"
+    }
+  ],
+  "agent": [
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_circuit_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Quantum_Materials_Discovery_System_circuit_agent \u2014 Agent Profile for Quantum Materials Discovery System",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_circuit_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-System_circuit_agent.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_circuit_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Quantum_Materials_Discovery_System_circuit_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_circuit_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-circuit_agent_instruction.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_quantum_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Quantum_Materials_Discovery_System_quantum_agent \u2014 Agent Profile for Quantum Materials Discovery System",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_quantum_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-System_quantum_agent.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_quantum_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Quantum_Materials_Discovery_System_quantum_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_quantum_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-quantum_agent_instruction.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_chip_agent",
+      "category": "agent",
+      "type": "identity",
+      "description": "Quantum_Materials_Discovery_System_chip_agent \u2014 Agent Profile for Quantum Materials Discovery System",
+      "variables": [
+        "agent_name",
+        "project_name",
+        "agent_description",
+        "agent_role"
+      ],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_chip_agent"
+      ],
+      "version": "1.0",
+      "priority": -8,
+      "file": "agent-identity-System_chip_agent.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_agt_Quantum_Materials_Discovery_System_chip_agent_instruction",
+      "category": "agent",
+      "type": "instruction",
+      "description": "Quantum_Materials_Discovery_System_chip_agent \u2014 Task Execution",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "agent",
+        "Quantum_Materials_Discovery_System_chip_agent",
+        "instruction"
+      ],
+      "version": "1.0",
+      "priority": -2,
+      "file": "agent-instruction-chip_agent_instruction.md"
+    }
+  ],
+  "task": [
+    {
+      "id": "Quantum_Materials_Discovery_System_task_circuit",
+      "category": "task",
+      "type": "template",
+      "description": "Quantum Materials Discovery System \u2014 Simulates quantum circuits with configurable qubit counts",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "task",
+        "circuit"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-System_task_circuit.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_task_quantum",
+      "category": "task",
+      "type": "template",
+      "description": "Quantum Materials Discovery System \u2014 Solves optimization problems using quantum algorithms",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "task",
+        "quantum"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-System_task_quantum.md"
+    },
+    {
+      "id": "Quantum_Materials_Discovery_System_task_chip",
+      "category": "task",
+      "type": "template",
+      "description": "Quantum Materials Discovery System \u2014 Optimizes quantum processor chip layout and connectivity",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "task",
+        "chip"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "task-template-System_task_chip.md"
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "Quantum_Materials_Discovery_System_rsn_chain",
+      "category": "reasoning",
+      "type": "chain",
+      "description": "Quantum Materials Discovery System \u2014 Chain-of-Thought Reasoning",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "reasoning",
+        "chain"
+      ],
+      "version": "1.0",
+      "priority": -5,
+      "file": "reasoning-chain-System_rsn_chain.md"
+    }
+  ],
+  "tool_use": [
+    {
+      "id": "Quantum_Materials_Discovery_System_tool_use",
+      "category": "tool_use",
+      "type": "instruction",
+      "description": "Quantum Materials Discovery System \u2014 MCP Tool Usage",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "tool_use",
+        "mcp"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "tool_use-instruction-System_tool_use.md"
+    }
+  ],
+  "rag": [
+    {
+      "id": "Quantum_Materials_Discovery_System_rag_query",
+      "category": "rag",
+      "type": "instruction",
+      "description": "Quantum Materials Discovery System \u2014 RAG Knowledge Retrieval",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "rag",
+        "knowledge"
+      ],
+      "version": "1.0",
+      "priority": -3,
+      "file": "rag-instruction-System_rag_query.md"
+    }
+  ],
+  "safety": [
+    {
+      "id": "Quantum_Materials_Discovery_System_safe_guardrail",
+      "category": "safety",
+      "type": "guardrail",
+      "description": "Quantum Materials Discovery System \u2014 Mandatory Safety Guardrails",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "safety",
+        "guardrail"
+      ],
+      "version": "1.0",
+      "priority": 10,
+      "file": "safety-guardrail-System_safe_guardrail.md"
+    }
+  ],
+  "domain": [
+    {
+      "id": "Quantum_Materials_Discovery_System_dom_expertise",
+      "category": "domain",
+      "type": "expertise",
+      "description": "Quantum Materials Discovery System \u2014 Quantum Computing Domain Expertise",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "domain",
+        "expertise"
+      ],
+      "version": "1.0",
+      "priority": -6,
+      "file": "domain-expertise-System_dom_expertise.md"
+    }
+  ],
+  "refinement": [
+    {
+      "id": "Quantum_Materials_Discovery_System_ref_quality",
+      "category": "refinement",
+      "type": "instruction",
+      "description": "Quantum Materials Discovery System \u2014 Quality Refinement",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "refinement",
+        "quality"
+      ],
+      "version": "1.0",
+      "priority": 2,
+      "file": "refinement-instruction-System_ref_quality.md"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "Quantum_Materials_Discovery_System_eval_scoring",
+      "category": "evaluation",
+      "type": "template",
+      "description": "Quantum Materials Discovery System \u2014 Response Self-Evaluation",
+      "variables": [],
+      "tags": [
+        "Quantum_Materials_Discovery_System",
+        "quantum",
+        "evaluation",
+        "scoring"
+      ],
+      "version": "1.0",
+      "priority": 0,
+      "file": "evaluation-template-System_eval_scoring.md"
+    }
+  ]
+}
