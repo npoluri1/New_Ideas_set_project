@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/17_MLOps.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>17 - MLOps | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #00897b;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #00897b;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-mlops{background:#00897b}.b-track{background:#2196f3}.b-deploy{background:#ff5722}.b-monitor{background:#f44336}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">17 - MLOPS</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Experiment Tracking | Model Registry | Pipeline Orchestration | Drift Detection | Deployment</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#795548;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#795548" stroke-width="2"/>
+        <text x="95" y="40" fill="#795548" font-size="12" text-anchor="middle" font-weight="bold">Data &amp; Experiments</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">DVC | MLflow | W&amp;B</text>
+        <path d="M180 70 L230 70" stroke="#795548" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#795548" stroke-width="2"/>
+        <text x="315" y="40" fill="#795548" font-size="12" text-anchor="middle" font-weight="bold">Training &amp; Eval</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">PyTorch | RAGAS | HuggingFace</text>
+        <path d="M400 70 L450 70" stroke="#795548" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#795548" stroke-width="2"/>
+        <text x="535" y="40" fill="#795548" font-size="12" text-anchor="middle" font-weight="bold">Deploy &amp; Monitor</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Argo | Prometheus | Evidently</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Lifecycle Phases</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Tools Tracked</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Drift Types</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">CI/CD Stages</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. MLOps LIFECYCLE</h2>
+<div class="tech-tags"><span class="tech-tag">DVC</span><span class="tech-tag">Great Expectations</span><span class="tech-tag">Feast</span><span class="tech-tag">MLflow</span><span class="tech-tag">Argo Rollouts</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Evidently</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:5%">#</th><th style="width:16%">Phase</th><th style="width:22%">Activities</th><th style="width:22%">Tools</th><th style="width:18%">Key Metrics</th><th style="width:17%">Automation</th></tr>
+<tr><td>1</td><td class="cat">Data Management</td><td>Data collection, validation, versioning, feature engineering</td><td>DVC, Great Expectations, Feast</td><td>Data quality score, feature coverage</td><td>Automated validation on ingestion</td></tr>
+<tr><td>2</td><td class="cat">Experiment Tracking</td><td>Log params, metrics, artifacts for each run</td><td>MLflow, W&B, Neptune</td><td>Run count, best metrics, experiment duration</td><td>Auto-log on every training run</td></tr>
+<tr><td>3</td><td class="cat">Model Training</td><td>Fine-tuning, LoRA, full training</td><td>HuggingFace, PyTorch, JAX</td><td>Training loss, val loss, GPU util</td><td>Auto-stop on convergence</td></tr>
+<tr><td>4</td><td class="cat">Model Evaluation</td><td>Benchmark, quality gate, regression check</td><td>RAGAS, DeepEval, custom eval</td><td>Quality scores, latency, cost</td><td>Automated eval pipeline</td></tr>
+<tr><td>5</td><td class="cat">Model Registry</td><td>Version control, approval workflow, lineage</td><td>MLflow Registry, W&B Registry</td><td>Version count, promotion rate</td><td>Auto-register on quality gate pass</td></tr>
+<tr><td>6</td><td class="cat">Deployment</td><td>Canary, A/B, blue-green deployment</td><td>Argo Rollouts, K8s, Ray Serve</td><td>Deploy frequency, rollback rate</td><td>Automated canary with monitoring</td></tr>
+<tr><td>7</td><td class="cat">Monitoring</td><td>Drift detection, performance tracking, alerts</td><td>Prometheus, Evidently, custom</td><td>Drift score, latency, error rate</td><td>Automated drift alerts + retraining trigger</td></tr>
+<tr><td>8</td><td class="cat">Feedback Loop</td><td>User feedback, retraining triggers, continuous improvement</td><td>Feedback API, retraining pipeline</td><td>Feedback volume, retraining frequency</td><td>Auto-retrain on drift threshold</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. EXPERIMENT TRACKING (MLflow / W&B)</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow</span><span class="tech-tag">Weights &amp; Biases</span><span class="tech-tag">Neptune</span><span class="tech-tag">Python SDK</span><span class="tech-tag">REST API</span></div>
+<table>
+<tr><th style="width:16%">Component</th><th style="width:24%">MLflow</th><th style="width:24%">Weights & Biases</th><th style="width:18%">Key Data Logged</th><th style="width:18%">Best Practice</th></tr>
+<tr><td><strong>Experiment</strong></td><td>mlflow.set_experiment("name")</td><td>wandb.init(project="name")</td><td>Experiment name, description</td><td>Descriptive naming convention</td></tr>
+<tr><td><strong>Run</strong></td><td>mlflow.start_run()</td><td>wandb.init()</td><td>Run name, tags, notes</td><td>Tag runs with purpose, dataset</td></tr>
+<tr><td><strong>Parameters</strong></td><td>mlflow.log_params({})</td><td>wandb.config.update({})</td><td>LR, epochs, batch size, model config</td><td>Log ALL hyperparameters</td></tr>
+<tr><td><strong>Metrics</strong></td><td>mlflow.log_metric("k", v)</td><td>wandb.log({"k": v})</td><td>Loss, accuracy, F1, perplexity</td><td>Log at every step for curves</td></tr>
+<tr><td><strong>Artifacts</strong></td><td>mlflow.log_artifact("path")</td><td>wandb.save("path")</td><td>Model weights, tokenizer, config</td><td>Log model + tokenizer + config</td></tr>
+<tr><td><strong>Model</strong></td><td>mlflow.pyfunc.log_model()</td><td>wandb.log_model()</td><td>Model card, metrics, params</td><td>Register model on quality pass</td></tr>
+<tr><td><strong>Comparison</strong></td><td>MLflow UI, comparison view</td><td>W&B dashboard, parallel coords</td><td>Side-by-side run comparison</td><td>Use comparison for model selection</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. MODEL REGISTRY</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow Registry</span><span class="tech-tag">W&amp;B Registry</span><span class="tech-tag">Version Control</span><span class="tech-tag">Approval Workflow</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:16%">Stage</th><th style="width:22%">Description</th><th style="width:22%">Criteria to Advance</th><th style="width:18%">Gatekeeper</th><th style="width:22%">Monitoring</th></tr>
+<tr><td><strong>Development</strong></td><td>Active experimentation, not production-ready</td><td>None (developer decides)</td><td>Developer</td><td>Experiment count, best metrics</td></tr>
+<tr><td><strong>Staging</strong></td><td>Passed eval, ready for review</td><td>Quality gate passed, eval metrics above threshold</td><td>Automated pipeline</td><td>Eval scores, test results</td></tr>
+<tr><td><strong>Production</strong></td><td>Serving live traffic</td><td>Human approval + canary passed</td><td>Tech lead / AI lead</td><td>Live metrics, drift, user feedback</td></tr>
+<tr><td><strong>Archived</strong></td><td>Superseded by newer version</td><td>Replaced by better model</td><td>Automatic on new prod</td><td>Archived model performance for reference</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. DRIFT DETECTION</h2>
+<div class="tech-tags"><span class="tech-tag">Evidently</span><span class="tech-tag">KS Test</span><span class="tech-tag">PSI</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Embedding Drift</span></div>
+<table>
+<tr><th style="width:16%">Drift Type</th><th style="width:22%">What Changes</th><th style="width:18%">Detection Method</th><th style="width:18%">Impact</th><th style="width:26%">Response</th></tr>
+<tr class="row-info"><td><strong>Data Drift</strong></td><td>Input data distribution changes</td><td>KS test, PSI, distribution comparison</td><td>Model may underperform</td><td>Alert, investigate, potentially retrain</td></tr>
+<tr class="row-critical"><td><strong>Concept Drift</strong></td><td>Relationship between input/output changes</td><td>Prediction distribution shift, performance drop</td><td>Model becomes inaccurate</td><td>Retrain with new data</td></tr>
+<tr class="row-high"><td><strong>Model Drift</strong></td><td>Model performance degrades over time</td><td>Monitor accuracy/F1 on streaming data</td><td>Output quality degrades</td><td>Alert, investigate root cause</td></tr>
+<tr class="row-info"><td><strong>Prompt Drift</strong></td><td>User query patterns change</td><td>Query embedding distribution shift</td><td>RAG retrieval less relevant</td><td>Update knowledge base, re-index</td></tr>
+<tr class="row-info"><td><strong>Embedding Drift</strong></td><td>Embedding model produces different vectors</td><td>Similarity score distribution shift</td><td>Retrieval quality drops</td><td>Re-embed documents, update model</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. CI/CD FOR ML</h2>
+<div class="tech-tags"><span class="tech-tag">Kubeflow</span><span class="tech-tag">Airflow</span><span class="tech-tag">Argo Rollouts</span><span class="tech-tag">Great Expectations</span><span class="tech-tag">RAGAS</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:16%">Pipeline Stage</th><th style="width:22%">Automation</th><th style="width:22%">Tools</th><th style="width:18%">Quality Gate</th><th style="width:22%">Rollback Trigger</th></tr>
+<tr><td><strong>Data Validation</strong></td><td>Auto-validate on data change</td><td>Great Expectations, custom</td><td>Schema valid, quality score > threshold</td><td>Data quality below minimum</td></tr>
+<tr><td><strong>Training</strong></td><td>Triggered by data change or schedule</td><td>Kubeflow, Airflow</td><td>Training completes, loss converges</td><td>Training failure, loss divergence</td></tr>
+<tr><td><strong>Evaluation</strong></td><td>Auto-evaluate on golden set</td><td>RAGAS, DeepEval</td><td>All metrics above regression threshold</td><td>Any metric regression</td></tr>
+<tr><td><strong>Registration</strong></td><td>Auto-register on eval pass</td><td>MLflow Registry</td><td>-</td><td>-</td></tr>
+<tr><td><strong>Deployment</strong></td><td>Canary with auto-promotion/rollback</td><td>Argo Rollouts, K8s</td><td>Canary metrics stable for N min</td><td>Error rate spike, latency spike</td></tr>
+<tr><td><strong>Post-Deploy</strong></td><td>Monitor after rollout</td><td>Prometheus, Grafana</td><td>Production metrics match canary</td><td>Production drift from baseline</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. MLOps TOOLS MATRIX</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow</span><span class="tech-tag">W&amp;B</span><span class="tech-tag">Kubeflow</span><span class="tech-tag">Airflow</span><span class="tech-tag">DVC</span><span class="tech-tag">Evidently</span><span class="tech-tag">Feast</span></div>
+<table>
+<tr><th style="width:14%">Tool</th><th style="width:18%">Category</th><th style="width:22%">Key Features</th><th style="width:14%">Cost</th><th style="width:16%">Best For</th><th style="width:16%">Integration</th></tr>
+<tr><td><strong>MLflow</strong></td><td>Experiment + Registry</td><td>Open-source, model registry, deployment</td><td>Free (self-hosted)</td><td>Experiment tracking, model versioning</td><td>Python SDK, REST API</td></tr>
+<tr><td><strong>W&B</strong></td><td>Experiment Tracking</td><td>Beautiful dashboards, sweeps, reports</td><td>Free tier + paid</td><td>Advanced visualization, hyperparam tuning</td><td>Python SDK, integrations</td></tr>
+<tr><td><strong>Kubeflow</strong></td><td>Pipeline Orchestration</td><td>K8s-native ML pipelines</td><td>Free (self-hosted)</td><td>Complex ML pipelines on K8s</td><td>K8s, pipeline DSL</td></tr>
+<tr><td><strong>Airflow</strong></td><td>Workflow Orchestration</td><td>DAG-based workflows, scheduling</td><td>Free (self-hosted)</td><td>Data pipelines, scheduled retraining</td><td>Python operators, hooks</td></tr>
+<tr><td><strong>DVC</strong></td><td>Data Versioning</td><td>Git-like data versioning</td><td>Free</td><td>Data and model artifact versioning</td><td>Git integration</td></tr>
+<tr><td><strong>Evidently</strong></td><td>Drift Detection</td><td>Data/model drift reports</td><td>Free (self-hosted)</td><td>Production drift monitoring</td><td>Prometheus, Grafana</td></tr>
+<tr><td><strong>Feast</strong></td><td>Feature Store</td><td>Feature serving, point-in-time correctness</td><td>Free</td><td>Feature management for ML</td><td>Python SDK, Spark</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags">
+<span class="tech-tag">MLflow</span>
+<span class="tech-tag">W&amp;B</span>
+<span class="tech-tag">Kubeflow</span>
+<span class="tech-tag">Drift Detection</span>
+<span class="tech-tag">CI/CD for ML</span>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var particlesContainer = document.getElementById('heroParticles');
+  if (particlesContainer) {
+    for (var i = 0; i < 50; i++) {
+      var particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  var statValues = document.querySelectorAll('.stat-value');
+  statValues.forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-target'));
+    var current = 0;
+    var increment = target / 50;
+    var timer = setInterval(function() {
+      current += increment;
+      if (current >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current);
+      }
+    }, 30);
+  });
+});
+</script>
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

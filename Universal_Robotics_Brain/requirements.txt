@@ -3,8 +3,6 @@
 # Core dependencies live in shared/ai_stack_core/
 # This project is a thin wrapper around the shared AI stack.
 
--e shared
-
 # --- Framework ---
 fastapi>=0.104.0
 uvicorn[standard]>=0.24.0

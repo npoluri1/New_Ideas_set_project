@@ -1,0 +1,120 @@
+# AUTO-DOCUMENTATION: logical comments: Jenkinsfile
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+// Jenkinsfile — AI Trading Intelligence System
+// Multi-stage: checkout → test → build → deploy-staging → deploy-prod
+
+pipeline {
+    agent any
+
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        ansiColor('xterm')
+        timestamps()
+    }
+
+    environment {
+        DOCKER_IMAGE = "ai-trading:${env.BUILD_NUMBER}"
+        REGISTRY     = "ghcr.io/your-org"
+        K8S_CONTEXT  = "production"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'git log -1 --pretty=format:"%h %s"'
+            }
+        }
+
+        stage('Test') {
+            parallel {
+                stage('Lint') {
+                    steps {
+                        sh '''
+                            python -m venv .venv
+                            source .venv/bin/activate
+                            pip install -q ruff mypy
+                            ruff check src/ main.py tests/
+                            mypy --ignore-missing-imports src/ main.py
+                        '''
+                    }
+                }
+                stage('Unit Tests') {
+                    steps {
+                        sh '''
+                            source .venv/bin/activate
+                            pip install -q -r requirements.txt pytest pytest-cov
+                            pytest tests/ -v --cov=src --cov-report=xml --cov-report=term --junitxml=report.xml
+                        '''
+                    }
+                    post {
+                        always {
+                            junit 'report.xml'
+                            cobertura coberturaReport: 'coverage.xml'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Build Docker') {
+            steps {
+                sh '''
+                    docker build -f docker/Dockerfile.prod -t ${DOCKER_IMAGE} -t ${REGISTRY}/${DOCKER_IMAGE} .
+                '''
+            }
+        }
+
+        stage('Push Docker') {
+            when { branch 'main' }
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'ghcr-creds',
+                                  usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                    sh '''
+                        echo "$PASS" | docker login ghcr.io -u "$USER" --password-stdin
+                        docker push ${REGISTRY}/${DOCKER_IMAGE}
+                        docker tag ${REGISTRY}/${DOCKER_IMAGE} ${REGISTRY}/ai-trading:latest
+                        docker push ${REGISTRY}/ai-trading:latest
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy Staging') {
+            when { branch 'develop' }
+            steps {
+                withKubeConfig([credentialsId: 'kubeconfig-staging', contextName: 'staging']) {
+                    sh '''
+                        kubectl set image deployment/ai-trading-api api=${REGISTRY}/${DOCKER_IMAGE} -n ai-trading-staging
+                        kubectl rollout status deployment/ai-trading-api -n ai-trading-staging --timeout=300s
+                        sleep 30
+                        curl -fsS https://staging.trading.example.com/health
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy Production') {
+            when { branch 'main' }
+            steps {
+                input message: 'Deploy to production?', ok: 'Deploy'
+                withKubeConfig([credentialsId: 'kubeconfig-prod', contextName: 'production']) {
+                    sh '''
+                        kubectl set image deployment/ai-trading-api api=${REGISTRY}/${DOCKER_IMAGE} -n ai-trading
+                        kubectl rollout status deployment/ai-trading-api -n ai-trading --timeout=600s
+                        sleep 30
+                        curl -fsS https://api.trading.example.com/health
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success { echo '✅ Build + Deploy complete' }
+        failure { echo '❌ Pipeline failed' }
+    }
+}

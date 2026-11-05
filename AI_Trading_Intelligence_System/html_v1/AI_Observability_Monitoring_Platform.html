@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/AI_Observability_Monitoring_Platform.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Observability & Monitoring Platform - Complete TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+  h1 { text-align: center; color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 10px; }
+  h2 { color: #16213e; background: #e2e8f0; padding: 8px 15px; border-left: 5px solid #0f3460; margin-top: 30px; }
+  h3 { color: #0f3460; margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  th { background: #16213e; color: white; padding: 12px 10px; text-align: left; font-size: 13px; border: 2px solid #0f3460; }
+  td { padding: 10px; border: 1px solid #ccc; font-size: 12px; vertical-align: top; }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr:hover { background: #e8f4f8; }
+  .category { background: #e2e8f0; font-weight: bold; color: #16213e; }
+  .highlight { background: #fff3cd; }
+  .success { background: #d4edda; }
+  .info { background: #d1ecf1; }
+  .warning { background: #fff3cd; }
+  .danger { background: #f8d7da; }
+  code { background: #e9ecef; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+  .section-box { border: 2px solid #16213e; padding: 15px; margin: 10px 0; background: white; border-radius: 5px; }
+  ul { margin: 5px 0; padding-left: 20px; }
+  li { margin: 3px 0; font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; color: white; }
+  .badge-core { background: #0f3460; }
+  .badge-infra { background: #28a745; }
+  .badge-tool { background: #fd7e14; }
+  .badge-monitor { background: #dc3545; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">AI OBSERVABILITY &amp; MONITORING PLATFORM</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Complete End-to-End AI TechStack Reference | Interview Preparation Guide</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#673ab7;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#673ab7" stroke-width="2"/>
+        <text x="95" y="40" fill="#673ab7" font-size="12" text-anchor="middle" font-weight="bold">Instrument</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">OTEL | SDK | Tracing</text>
+        <path d="M180 70 L230 70" stroke="#673ab7" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#673ab7" stroke-width="2"/>
+        <text x="315" y="40" fill="#673ab7" font-size="12" text-anchor="middle" font-weight="bold">Analyze</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Prometheus | Grafana | ELK</text>
+        <path d="M400 70 L450 70" stroke="#673ab7" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#673ab7" stroke-width="2"/>
+        <text x="535" y="40" fill="#673ab7" font-size="12" text-anchor="middle" font-weight="bold">Alert &amp; Act</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">AlertManager | PagerDuty</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="12">0</span><span class="stat-label">Layers</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="34">0</span><span class="stat-label">Components</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Architecture Tiers</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="3">0</span><span class="stat-label">Observability Pillars</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. HIGH-LEVEL ARCHITECTURE</h2>
+<div class="tech-tags"><span class="tech-tag">React</span><span class="tech-tag">FastAPI</span><span class="tech-tag">LangChain</span><span class="tech-tag">LangGraph</span><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Pinecone</span><span class="tech-tag">MLflow</span></div>
+<!-- ============================================================ -->
+
+<div class="layer-stack">
+<table>
+<tr>
+  <th style="width:5%;">#</th>
+  <th style="width:18%;">Layer</th>
+  <th style="width:22%;">Components</th>
+  <th style="width:25%;">Technology Stack</th>
+  <th style="width:15%;">Purpose</th>
+  <th style="width:15%;">Observability Touchpoint</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td class="category">Client / UI Layer</td>
+  <td>ReactJS, NextJS Frontend, Dashboards</td>
+  <td>React 18, Next.js 14, TailwindCSS, D3.js, Recharts, Grafana Embed</td>
+  <td>User interface for monitoring dashboards, real-time alerts, analytics views</td>
+  <td>Page load time, user interactions, WebSocket latency, UI error tracking</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td class="category">API Gateway Layer</td>
+  <td>Agent Gateway, Rate Limiter, Auth</td>
+  <td>FastAPI, Spring Cloud Gateway, Kong, AWS API Gateway, NGINX</td>
+  <td>Request routing, authentication, rate limiting, load balancing</td>
+  <td>Request/response logging, latency per endpoint, error rates, throughput</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td class="category">AI Service Layer</td>
+  <td>LLM Services, RAG Pipeline, Embeddings</td>
+  <td>LangChain, LlamaIndex, Spring AI, FastAPI, Flask</td>
+  <td>Core AI inference, retrieval, embedding generation, prompt assembly</td>
+  <td>Token usage, model latency, cost per request, hallucination detection</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td class="category">Agent Orchestration Layer</td>
+  <td>Multi-Agents, Agent Loops, Tool Calling</td>
+  <td>LangGraph, CrewAI, AutoGen, LangChain Agents</td>
+  <td>Agent coordination, tool/function calling, memory, planning</td>
+  <td>Agent traces, tool call success/failure, loop detection, agent handoffs</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td class="category">Observability Layer</td>
+  <td>Tracing, Metrics, Logging, Dashboards</td>
+  <td>OpenTelemetry, Prometheus, Grafana, LangSmith, LangFuse, Helicone</td>
+  <td>End-to-end telemetry collection, storage, visualization</td>
+  <td>The core layer itself - collects all signals</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td class="category">Data / Vector Layer</td>
+  <td>VectorDB, Embeddings Store, Knowledge Base</td>
+  <td>Pinecone, Weaviate, ChromaDB, Qdrant, FAISS, Milvus</td>
+  <td>Vector storage for RAG, semantic search, embedding retrieval</td>
+  <td>Query latency, index size, retrieval accuracy, chunk relevance scores</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td class="category">MLOps / Fine-Tuning Layer</td>
+  <td>Model Training, LoRA/QLoRA, Deployment</td>
+  <td>MLflow, Kubeflow, Weights & Biases, HuggingFace, Ray Serve</td>
+  <td>Model versioning, fine-tuning, A/B testing, rollback</td>
+  <td>Model drift, training metrics, inference performance, version comparison</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td class="category">Governance & Guardrails Layer</td>
+  <td>Content filtering, PII detection, Compliance</td>
+  <td>Guardrails AI, NeMo Guardrails, AWS Bedrock Guardrails, Custom Rules</td>
+  <td>Output validation, PII masking, toxicity filtering, compliance</td>
+  <td>Blocked requests, guardrail trigger rates, false positive/negative ratios</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. COMPLETE AI TECHSTACK COMPONENTS MATRIX</h2>
+<div class="tech-tags"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">React</span><span class="tech-tag">Next.js</span><span class="tech-tag">LangChain</span><span class="tech-tag">LangGraph</span><span class="tech-tag">CrewAI</span><span class="tech-tag">RAGAS</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:4%;">#</th>
+  <th style="width:15%;">Technology / Concept</th>
+  <th style="width:12%;">Category</th>
+  <th style="width:22%;">Description</th>
+  <th style="width:20%;">Role in Observability Platform</th>
+  <th style="width:14%;">Key Metrics to Monitor</th>
+  <th style="width:13%;">Tools / Libraries</th>
+</tr>
+<tr class="row-high">
+  <td>1</td>
+  <td><strong>Python</strong></td>
+  <td><span class="badge badge-core">Language</span></td>
+  <td>Primary language for AI/ML services, backend APIs, data pipelines</td>
+  <td>Build all backend services, data collection agents, ETL pipelines for telemetry</td>
+  <td>Memory usage, CPU, async loop latency</td>
+  <td>Python 3.11+, asyncio, uvloop</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><strong>FastAPI</strong></td>
+  <td><span class="badge badge-core">Framework</span></td>
+  <td>High-performance async Python web framework for APIs</td>
+  <td>Serve AI inference endpoints, observability API, webhook receivers</td>
+  <td>Request latency (p50/p95/p99), throughput, error rate</td>
+  <td>FastAPI, Uvicorn, Pydantic</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><strong>ReactJS</strong></td>
+  <td><span class="badge badge-core">Frontend</span></td>
+  <td>Component-based UI library for building interactive dashboards</td>
+  <td>Build monitoring dashboards, real-time alert panels, analytics UI</td>
+  <td>Component render time, API call latency, bundle size</td>
+  <td>React 18, TanStack Query, Zustand</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><strong>NextJS</strong></td>
+  <td><span class="badge badge-core">Framework</span></td>
+  <td>Full-stack React framework with SSR, API routes, middleware</td>
+  <td>Server-rendered dashboards, API middleware for auth/logging, edge functions</td>
+  <td>SSR time, ISR revalidation, API route latency</td>
+  <td>Next.js 14 App Router, Server Actions</td>
+</tr>
+<tr class="row-high">
+  <td>5</td>
+  <td><strong>AI / Artificial Intelligence</strong></td>
+  <td><span class="badge badge-core">Domain</span></td>
+  <td>Broader discipline encompassing all intelligent systems</td>
+  <td>The entire system being monitored - every component feeds into observability</td>
+  <td>Overall system health, SLA compliance, cost efficiency</td>
+  <td>All AI stack components</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><strong>ML / Machine Learning</strong></td>
+  <td><span class="badge badge-core">Domain</span></td>
+  <td>Algorithms that learn from data - models, training, inference</td>
+  <td>Monitor model performance, data drift, prediction quality over time</td>
+  <td>Accuracy, precision, recall, F1, AUC-ROC, drift scores</td>
+  <td>scikit-learn, XGBoost, PyTorch</td>
+</tr>
+<tr class="row-high">
+  <td>7</td>
+  <td><strong>LLMs (Large Language Models)</strong></td>
+  <td><span class="badge badge-core">Model</span></td>
+  <td>Foundation models (GPT-4, Claude, Llama, Mistral) for text generation</td>
+  <td>Track token usage, latency, cost, hallucination rate, output quality</td>
+  <td>Tokens/sec, TTFT, cost/token, hallucination %, perplexity</td>
+  <td>OpenAI, Anthropic, HuggingFace TGI, vLLM</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><strong>Prompting (All Types)</strong></td>
+  <td><span class="badge badge-tool">Technique</span></td>
+  <td>Zero-shot, few-shot, CoT, ToT, self-consistency, ReAct, prompt chaining</td>
+  <td>Log prompt templates, track version changes, A/B test prompt variants</td>
+  <td>Prompt version performance, token efficiency, success rate per template</td>
+  <td>LangSmith, PromptLayer, Humanloop</td>
+</tr>
+<tr class="row-high">
+  <td>9</td>
+  <td><strong>AI Agents</strong></td>
+  <td><span class="badge badge-core">Architecture</span></td>
+  <td>Autonomous entities that plan, reason, use tools, and act on goals</td>
+  <td>Trace agent reasoning chains, tool calls, decision quality, completion rates</td>
+  <td>Steps to completion, tool success rate, goal achievement, cost per task</td>
+  <td>LangChain Agents, CrewAI, AutoGen</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><strong>Multi-Agents</strong></td>
+  <td><span class="badge badge-core">Architecture</span></td>
+  <td>Systems with multiple collaborating/competing agents solving complex tasks</td>
+  <td>Monitor inter-agent communication, task delegation, consensus, bottlenecks</td>
+  <td>Agent utilization, message throughput, collaboration efficiency, deadlocks</td>
+  <td>CrewAI, AutoGen, LangGraph</td>
+</tr>
+<tr class="row-high">
+  <td>11</td>
+  <td><strong>RAG (Retrieval-Augmented Generation)</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Combining retrieval from knowledge base with LLM generation</td>
+  <td>Monitor retrieval relevance, chunk quality, context utilization, answer faithfulness</td>
+  <td>Retrieval precision@k, answer relevance, context recall, faithfulness score</td>
+  <td>LlamaIndex, LangChain, RAGAS</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><strong>LangChain</strong></td>
+  <td><span class="badge badge-tool">Library</span></td>
+  <td>Framework for building LLM-powered applications with chains, agents, tools</td>
+  <td>Instrument chains for tracing, monitor each chain step's latency and cost</td>
+  <td>Chain execution time, step-level latency, token consumption per step</td>
+  <td>LangChain, LangSmith, LangFuse</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><strong>LangGraph</strong></td>
+  <td><span class="badge badge-tool">Library</span></td>
+  <td>State-machine framework for building cyclic agent workflows as graphs</td>
+  <td>Visualize agent graphs, track state transitions, detect infinite loops</td>
+  <td>Graph execution time, state transition counts, loop detection, node failures</td>
+  <td>LangGraph, LangSmith tracing</td>
+</tr>
+<tr class="row-high">
+  <td>14</td>
+  <td><strong>AI Graphs</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Graph-based representations of agent workflows, knowledge, reasoning</td>
+  <td>Monitor graph traversal patterns, node execution, edge weights, convergence</td>
+  <td>Graph depth, branching factor, convergence time, dead-end detection</td>
+  <td>LangGraph, Neo4j, NetworkX</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><strong>CrewAI</strong></td>
+  <td><span class="badge badge-tool">Framework</span></td>
+  <td>Multi-agent orchestration framework with roles, tasks, and collaboration</td>
+  <td>Track crew performance, role efficiency, task completion, inter-agent messages</td>
+  <td>Crew execution time, per-agent metrics, task success rate, cost per crew</td>
+  <td>CrewAI, custom instrumentation</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><strong>AutoGen</strong></td>
+  <td><span class="badge badge-tool">Framework</span></td>
+  <td>Microsoft's multi-agent conversation framework for complex workflows</td>
+  <td>Monitor conversation flows, agent turns, termination conditions, quality</td>
+  <td>Conversation length, agent turn distribution, termination reasons</td>
+  <td>AutoGen, custom logging</td>
+</tr>
+<tr class="row-high">
+  <td>17</td>
+  <td><strong>Tool / Function Calling</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>LLM selecting and invoking external tools/functions to complete tasks</td>
+  <td>Monitor tool selection accuracy, execution success, latency, error handling</td>
+  <td>Tool selection rate, execution success %, avg latency per tool, error rate</td>
+  <td>LangChain tools, OpenAI function calling</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><strong>Memory Management</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Short-term, long-term, episodic, and semantic memory for agents</td>
+  <td>Monitor memory hit rates, context window utilization, memory freshness</td>
+  <td>Memory hit/miss ratio, context utilization %, memory size, staleness</td>
+  <td>LangChain Memory, Redis, custom stores</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><strong>Agent Loops</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Iterative reasoning-action cycles where agents observe, decide, and act</td>
+  <td>Detect infinite loops, measure convergence, monitor loop efficiency</td>
+  <td>Iterations per task, convergence rate, stuck detection, loop depth</td>
+  <td>LangGraph, custom instrumentation</td>
+</tr>
+<tr class="row-high">
+  <td>20</td>
+  <td><strong>REAct Pattern</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Reasoning + Acting: LLM alternates between thought, action, observation</td>
+  <td>Trace each thought-action-observation cycle, measure reasoning quality</td>
+  <td>Thought quality score, action accuracy, observation relevance, cycle count</td>
+  <td>LangChain REAct, custom agents</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><strong>AI Design Patterns</strong></td>
+  <td><span class="badge badge-infra">Pattern</span></td>
+  <td>Proven patterns: chain-of-thought, tree-of-thought, self-reflection, routing</td>
+  <td>Tag traces by pattern type, compare pattern effectiveness, optimize selection</td>
+  <td>Pattern usage distribution, success rate per pattern, cost efficiency</td>
+  <td>Custom taxonomy, LangSmith tags</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><strong>MCP (Model Context Protocol)</strong></td>
+  <td><span class="badge badge-core">Protocol</span></td>
+  <td>Standardized protocol for connecting LLMs to external data/tools</td>
+  <td>Monitor MCP server health, tool availability, request/response patterns</td>
+  <td>MCP server uptime, tool call latency, data freshness, error rates</td>
+  <td>MCP SDK, custom MCP servers</td>
+</tr>
+<tr class="row-high">
+  <td>23</td>
+  <td><strong>VectorDB</strong></td>
+  <td><span class="badge badge-infra">Infrastructure</span></td>
+  <td>Specialized databases for storing and querying high-dimensional vectors</td>
+  <td>Monitor index health, query latency, embedding drift, storage costs</td>
+  <td>Query p95 latency, index size, QPS, embedding dimension consistency</td>
+  <td>Pinecone, Weaviate, ChromaDB, Qdrant, Milvus</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><strong>Embeddings</strong></td>
+  <td><span class="badge badge-core">Model</span></td>
+  <td>Numeric vector representations of text/images for semantic understanding</td>
+  <td>Monitor embedding quality, model versioning, drift in embedding space</td>
+  <td>Embedding generation latency, model version, dimension consistency</td>
+  <td>OpenAI Embeddings, sentence-transformers, Cohere</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><strong>LlamaIndex</strong></td>
+  <td><span class="badge badge-tool">Library</span></td>
+  <td>Data framework for building RAG applications over private data</td>
+  <td>Monitor index builds, retrieval quality, query performance, chunk strategies</td>
+  <td>Index build time, retrieval precision, query latency, chunk hit rate</td>
+  <td>LlamaIndex, LlamaCloud</td>
+</tr>
+<tr class="row-high">
+  <td>26</td>
+  <td><strong>Spring AI</strong></td>
+  <td><span class="badge badge-tool">Framework</span></td>
+  <td>Spring ecosystem's AI module for Java/Kotlin AI applications</td>
+  <td>Monitor Java-based AI services, Spring Boot actuator metrics integration</td>
+  <td>JVM metrics, Spring actuator health, AI model response times</td>
+  <td>Spring AI, Spring Boot Actuator, Micrometer</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><strong>Fine-Tuning</strong></td>
+  <td><span class="badge badge-infra">MLOps</span></td>
+  <td>Adapting pre-trained models to specific tasks with domain-specific data</td>
+  <td>Track training runs, compare fine-tuned vs base model, monitor overfitting</td>
+  <td>Training loss, validation metrics, inference delta, cost per epoch</td>
+  <td>HuggingFace Trainer, Axolotl, MLflow</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><strong>LoRA / QLoRA</strong></td>
+  <td><span class="badge badge-infra">Technique</span></td>
+  <td>Parameter-efficient fine-tuning using low-rank adapters (4-bit quantization)</td>
+  <td>Monitor adapter performance, memory savings, quality vs full fine-tuning</td>
+  <td>VRAM usage, adapter size, quality delta, training speed improvement</td>
+  <td>PEFT, bitsandbytes, Unsloth</td>
+</tr>
+<tr class="row-high">
+  <td>29</td>
+  <td><strong>Evaluations</strong></td>
+  <td><span class="badge badge-monitor">Quality</span></td>
+  <td>Systematic assessment of AI outputs: accuracy, relevance, safety, coherence</td>
+  <td>Automated eval pipelines, golden dataset testing, regression detection</td>
+  <td>Eval scores (faithfulness, relevance, toxicity), pass/fail rates, trends</td>
+  <td>RAGAS, DeepEval, LangSmith Evals, custom evals</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><strong>Observability</strong></td>
+  <td><span class="badge badge-monitor">Core</span></td>
+  <td>Three pillars: Logs, Metrics, Traces - understanding system internal state</td>
+  <td>THE CORE CONCEPT - unified telemetry collection, correlation, analysis</td>
+  <td>All signals: traces, metrics, logs, alerts, dashboards</td>
+  <td>OpenTelemetry, Prometheus, Grafana, Jaeger</td>
+</tr>
+<tr>
+  <td>31</td>
+  <td><strong>Agent Awareness</strong></td>
+  <td><span class="badge badge-core">Pattern</span></td>
+  <td>Agent's ability to understand its own state, capabilities, and context</td>
+  <td>Monitor self-assessment accuracy, capability utilization, context awareness</td>
+  <td>Self-evaluation accuracy, capability match rate, context relevance</td>
+  <td>Custom metrics, agent introspection hooks</td>
+</tr>
+<tr class="row-high">
+  <td>32</td>
+  <td><strong>GuardRails</strong></td>
+  <td><span class="badge badge-monitor">Safety</span></td>
+  <td>Output validation, content filtering, safety checks, input sanitization</td>
+  <td>Track guardrail triggers, false positives, blocked content categories</td>
+  <td>Block rate, false positive %, category distribution, latency overhead</td>
+  <td>Guardrails AI, NeMo, AWS Bedrock</td>
+</tr>
+<tr>
+  <td>33</td>
+  <td><strong>MLOps</strong></td>
+  <td><span class="badge badge-infra">Practice</span></td>
+  <td>End-to-end ML lifecycle: data prep, training, deployment, monitoring</td>
+  <td>Pipeline monitoring, model registry tracking, deployment health, rollback</td>
+  <td>Pipeline success rate, model version drift, deployment frequency</td>
+  <td>MLflow, Kubeflow, Weights & Biases, DVC</td>
+</tr>
+<tr>
+  <td>34</td>
+  <td><strong>Governance</strong></td>
+  <td><span class="badge badge-monitor">Compliance</span></td>
+  <td>Model cards, audit trails, compliance, responsible AI policies</td>
+  <td>Automated compliance checks, audit log generation, policy enforcement</td>
+  <td>Compliance score, audit completion %, policy violation count</td>
+  <td>Custom governance layer, MLflow Model Registry</td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. OBSERVABILITY PILLARS - DETAILED BREAKDOWN</h2>
+<div class="tech-tags"><span class="tech-tag">Logs</span><span class="tech-tag">Metrics</span><span class="tech-tag">Traces</span><span class="tech-tag">ELK Stack</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Jaeger</span></div>
+<!-- ============================================================ -->
+
+<div class="metric-grid">
+<table>
+<tr>
+  <th style="width:12%;">Pillar</th>
+  <th style="width:18%;">What It Captures</th>
+  <th style="width:22%;">AI-Specific Metrics</th>
+  <th style="width:20%;">Tools</th>
+  <th style="width:14%;">Storage</th>
+  <th style="width:14%;">Alert Examples</th>
+</tr>
+<tr class="row-info">
+  <td><strong>LOGS</strong></td>
+  <td>Discrete events: requests, errors, state changes</td>
+  <td>
+    - Prompt/response pairs<br>
+    - Tool call inputs/outputs<br>
+    - Guardrail decisions<br>
+    - Model version per request<br>
+    - User feedback events
+  </td>
+  <td>
+    - ELK Stack (Elasticsearch, Logstash, Kibana)<br>
+    - Fluentd / FluentBit<br>
+    - Python logging + structlog<br>
+    - OpenTelemetry Logs
+  </td>
+  <td>
+    - Elasticsearch<br>
+    - Loki<br>
+    - CloudWatch Logs<br>
+    - ClickHouse
+  </td>
+  <td>
+    - Error rate spike<br>
+    - Guardrail block surge<br>
+    - Unusual prompt patterns
+  </td>
+</tr>
+<tr class="row-info">
+  <td><strong>METRICS</strong></td>
+  <td>Numerical time-series data for aggregation</td>
+  <td>
+    - Token usage (input/output)<br>
+    - Cost per request / per user<br>
+    - Model latency (TTFT, TPS)<br>
+    - Hallucination rate<br>
+    - RAG retrieval precision<br>
+    - Agent success rate<br>
+    - Embedding similarity scores
+  </td>
+  <td>
+    - Prometheus<br>
+    - StatsD<br>
+    - Datadog<br>
+    - CloudWatch Metrics<br>
+    - OpenTelemetry Metrics
+  </td>
+  <td>
+    - Prometheus TSDB<br>
+    - InfluxDB<br>
+    - Amazon Timestream<br>
+    - Grafana Mimir
+  </td>
+  <td>
+    - p99 latency > threshold<br>
+    - Cost exceeds budget<br>
+    - Hallucination rate > 5%<br>
+    - Agent loop > max iterations
+  </td>
+</tr>
+<tr class="row-high">
+  <td><strong>TRACES</strong></td>
+  <td>End-to-end request flow across services</td>
+  <td>
+    - Full agent reasoning chain<br>
+    - Tool call sequences<br>
+    - RAG retrieval → generation pipeline<br>
+    - Multi-agent communication paths<br>
+    - Sub-component latency breakdown
+  </td>
+  <td>
+    - Jaeger<br>
+    - Zipkin<br>
+    - Grafana Tempo<br>
+    - LangSmith Traces<br>
+    - OpenTelemetry Tracing
+  </td>
+  <td>
+    - Jaeger storage<br>
+    - Tempo<br>
+    - Zipkin<br>
+    - Cloud X-Ray
+  </td>
+  <td>
+    - Trace timeout<br>
+    - Excessive span depth<br>
+    - Circular agent calls<br>
+    - Unusual trace patterns
+  </td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. MONITORING PIPELINE - STEP BY STEP</h2>
+<div class="tech-tags"><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Grafana</span><span class="tech-tag">AlertManager</span><span class="tech-tag">Jaeger</span></div>
+<!-- ============================================================ -->
+
+<div class="flow-container">
+<table>
+<tr>
+  <th style="width:5%;">Step</th>
+  <th style="width:15%;">Phase</th>
+  <th style="width:25%;">Actions</th>
+  <th style="width:25%;">Technologies</th>
+  <th style="width:15%;">Output</th>
+  <th style="width:15%;">Feedback Loop</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td class="category">Instrumentation</td>
+  <td>
+    - Add OpenTelemetry SDK to all services<br>
+    - Auto-instrument LangChain/LlamaIndex<br>
+    - Custom spans for agent reasoning<br>
+    - Propagate trace context across services
+  </td>
+  <td>
+    - OpenTelemetry Python/JS SDK<br>
+    - LangChain callbacks<br>
+    - FastAPI middleware<br>
+    - Next.js middleware
+  </td>
+  <td>Raw telemetry signals (spans, metrics, logs)</td>
+  <td>N/A - data collection phase</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td class="category">Collection</td>
+  <td>
+    - OTEL Collector as central hub<br>
+    - Batch and export telemetry<br>
+    - Apply sampling strategies<br>
+    - Enrich with metadata (model version, user, tenant)
+  </td>
+  <td>
+    - OpenTelemetry Collector<br>
+    - Fluentd / Vector<br>
+    - Custom telemetry proxy
+  </td>
+  <td>Normalized, enriched telemetry data</td>
+  <td>Adjust sampling rates based on traffic</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td class="category">Storage</td>
+  <td>
+    - Store traces in Jaeger/Tempo<br>
+    - Store metrics in Prometheus/Mimir<br>
+    - Store logs in Elasticsearch/Loki<br>
+    - Store AI-specific data in LangSmith/LangFuse
+  </td>
+  <td>
+    - Prometheus + Mimir<br>
+    - Elasticsearch + Kibana<br>
+    - Jaeger / Tempo<br>
+    - LangSmith / LangFuse
+  </td>
+  <td>Queryable data stores</td>
+  <td>Retention policies based on usage</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td class="category">Visualization</td>
+  <td>
+    - Build Grafana dashboards<br>
+    - React-based custom dashboards<br>
+    - Real-time WebSocket updates<br>
+    - Correlation views (trace → log → metric)
+  </td>
+  <td>
+    - Grafana<br>
+    - React + D3.js/Recharts<br>
+    - Next.js dashboard pages<br>
+    - Custom widgets
+  </td>
+  <td>Interactive dashboards & reports</td>
+  <td>Iterate on dashboard UX based on user feedback</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td class="category">Alerting</td>
+  <td>
+    - Define SLI/SLO thresholds<br>
+    - Multi-channel alerts (Slack, PagerDuty, Email)<br>
+    - Anomaly detection with ML<br>
+    - Escalation policies
+  </td>
+  <td>
+    - Prometheus AlertManager<br>
+    - Grafana Alerting<br>
+    - PagerDuty / OpsGenie<br>
+    - Custom ML anomaly detector
+  </td>
+  <td>Real-time alerts & notifications</td>
+  <td>Tune thresholds based on false positive rate</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td class="category">Analysis</td>
+  <td>
+    - Root cause analysis workflows<br>
+    - Cost attribution per model/feature<br>
+    - Performance regression detection<br>
+    - A/B test result analysis
+  </td>
+  <td>
+    - Jupyter Notebooks<br>
+    - Custom Python analytics<br>
+    - Pandas + Plotly<br>
+    - LangSmith analytics
+  </td>
+  <td>Insights, reports, recommendations</td>
+  <td>Feed findings back into optimization</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td class="category">Continuous Improvement</td>
+  <td>
+    - Prompt optimization from traces<br>
+    - Model selection based on cost/perf<br>
+    - Agent workflow refinement<br>
+    - Guardrail rule tuning
+  </td>
+  <td>
+    - A/B testing framework<br>
+    - Prompt versioning<br>
+    - Automated eval pipelines<br>
+    - Feedback loops
+  </td>
+  <td>Optimized system configuration</td>
+  <td>Closed loop - improvements measured by observability</td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. AGENT-SPECIFIC OBSERVABILITY</h2>
+<div class="tech-tags"><span class="tech-tag">LangGraph</span><span class="tech-tag">CrewAI</span><span class="tech-tag">AutoGen</span><span class="tech-tag">LangSmith</span><span class="tech-tag">RAGAS</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:15%;">Agent Component</th>
+  <th style="width:20%;">What to Monitor</th>
+  <th style="width:20%;">Key Metrics</th>
+  <th style="width:20%;">Detection Methods</th>
+  <th style="width:25%;">Remediation Actions</th>
+</tr>
+<tr class="row-high">
+  <td><strong>Agent Reasoning Loop</strong></td>
+  <td>Thought quality, decision accuracy, convergence</td>
+  <td>
+    - Iterations per task<br>
+    - Reasoning chain length<br>
+    - Convergence rate<br>
+    - Decision confidence scores
+  </td>
+  <td>
+    - Trace analysis for loop patterns<br>
+    - Max iteration threshold alerts<br>
+    - Similarity detection for repeated states
+  </td>
+  <td>
+    - Auto-terminate after N iterations<br>
+    - Inject different prompts<br>
+    - Switch to different agent model<br>
+    - Add explicit termination conditions
+  </td>
+</tr>
+<tr>
+  <td><strong>Tool/Function Calling</strong></td>
+  <td>Tool selection, parameter quality, execution success</td>
+  <td>
+    - Tool selection accuracy<br>
+    - Parameter validity rate<br>
+    - Execution success/failure<br>
+    - Latency per tool type
+  </td>
+  <td>
+    - Validate output schema<br>
+    - Compare expected vs actual tool<br>
+    - Track error patterns by tool type<br>
+    - Time-based anomaly detection
+  </td>
+  <td>
+    - Update tool descriptions<br>
+    - Add parameter validation<br>
+    - Implement retry with backoff<br>
+    - Provide fallback tools
+  </td>
+</tr>
+<tr class="row-info">
+  <td><strong>Multi-Agent Coordination</strong></td>
+  <td>Message passing, task delegation, consensus</td>
+  <td>
+    - Message latency between agents<br>
+    - Task completion per agent<br>
+    - Delegation efficiency<br>
+    - Deadlock detection count
+  </td>
+  <td>
+    - Communication graph analysis<br>
+    - Timeout detection<br>
+    - Message queue depth monitoring<br>
+    - Round-trip time tracking
+  </td>
+  <td>
+    - Implement timeout + fallback<br>
+    - Redistribute load across agents<br>
+    - Add supervisor agent for conflicts<br>
+    - Optimize message protocols
+  </td>
+</tr>
+<tr>
+  <td><strong>Memory Systems</strong></td>
+  <td>Hit rates, context utilization, freshness</td>
+  <td>
+    - Memory hit/miss ratio<br>
+    - Context window utilization %<br>
+    - Memory staleness (TTL)<br>
+    - Retrieval relevance from memory
+  </td>
+  <td>
+    - Track cache hit rates<br>
+    - Monitor context overflow events<br>
+    - Age-based freshness checks<br>
+    - Relevance scoring on retrieval
+  </td>
+  <td>
+    - Refresh stale memories<br>
+    - Expand context window strategy<br>
+    - Implement memory consolidation<br>
+    - Add importance-based eviction
+  </td>
+</tr>
+<tr class="row-high">
+  <td><strong>RAG Pipeline</strong></td>
+  <td>Retrieval quality, chunk relevance, faithfulness</td>
+  <td>
+    - Retrieval Precision@K<br>
+    - Answer Faithfulness Score<br>
+    - Context Relevance<br>
+    - Chunk hit rate vs ground truth
+  </td>
+  <td>
+    - RAGAS automated evaluation<br>
+    - Human evaluation on golden set<br>
+    - A/B test retrieval strategies<br>
+    - Drift detection on retrieval quality
+  </td>
+  <td>
+    - Re-tune chunk size/overlap<br>
+    - Update embedding model<br>
+    - Improve reranking strategy<br>
+    - Refresh knowledge base
+  </td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. GUARDRAILS & GOVERNANCE MONITORING</h2>
+<div class="tech-tags"><span class="tech-tag">Guardrails AI</span><span class="tech-tag">NeMo</span><span class="tech-tag">AWS Bedrock</span><span class="tech-tag">PII Detection</span><span class="tech-tag">PDPA</span><span class="tech-tag">IM8</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:15%;">Guardrail Type</th>
+  <th style="width:20%;">What It Filters</th>
+  <th style="width:18%;">Implementation</th>
+  <th style="width:18%;">Metrics</th>
+  <th style="width:14%;">Alert Threshold</th>
+  <th style="width:15%;">Tools</th>
+</tr>
+<tr class="row-critical">
+  <td><strong>Input Validation</strong></td>
+  <td>Prompt injection, malicious inputs, PII</td>
+  <td>
+    - Regex + ML classifiers<br>
+    - Input length limits<br>
+    - Language detection<br>
+    - PII detection (NRIC, email, phone)
+  </td>
+  <td>
+    - Block rate by category<br>
+    - False positive rate<br>
+    - Input length distribution<br>
+    - PII detection accuracy
+  </td>
+  <td>
+    - Block rate > 10%: investigate<br>
+    - PII leak: CRITICAL<br>
+    - Injection attempt spike: WARNING
+  </td>
+  <td>
+    - Guardrails AI<br>
+    - AWS Bedrock Guardrails<br>
+    - NeMo Guardrails<br>
+    - Custom classifiers
+  </td>
+</tr>
+<tr class="row-critical">
+  <td><strong>Output Validation</strong></td>
+  <td>Hallucination, toxicity, off-topic, harmful content</td>
+  <td>
+    - Faithfulness checking<br>
+    - Toxicity classifiers<br>
+    - Topic coherence scoring<br>
+    - Citation verification
+  </td>
+  <td>
+    - Hallucination rate %<br>
+    - Toxicity score distribution<br>
+    - Off-topic response rate<br>
+    - Citation accuracy
+  </td>
+  <td>
+    - Hallucination > 5%: WARNING<br>
+    - Toxicity > 0: CRITICAL<br>
+    - Off-topic > 15%: investigate
+  </td>
+  <td>
+    - Guardrails AI validators<br>
+    - Custom LLM judges<br>
+    - Perspective API<br>
+    - OpenAI moderation
+  </td>
+</tr>
+<tr class="row-high">
+  <td><strong>Cost Governance</strong></td>
+  <td>Budget overruns, abuse, inefficient token usage</td>
+  <td>
+    - Per-user/per-tenant budgets<br>
+    - Token usage tracking<br>
+    - Cost allocation tags<br>
+    - Usage quotas
+  </td>
+  <td>
+    - Cost per request trend<br>
+    - Daily/weekly spend<br>
+    - Cost by user/tenant<br>
+    - Token efficiency ratio
+  </td>
+  <td>
+    - Daily budget > 80%<br>
+    - Cost spike > 2x baseline<br>
+    - Single user > quota
+  </td>
+  <td>
+    - Custom billing service<br>
+    - Cloud billing alerts<br>
+    - Rate limiting per user<br>
+    - Cost dashboards
+  </td>
+</tr>
+<tr class="row-info">
+  <td><strong>Audit & Compliance</strong></td>
+  <td>Regulatory compliance, data governance, model cards</td>
+  <td>
+    - Immutable audit logs<br>
+    - Data lineage tracking<br>
+    - Model documentation<br>
+    - PDPA / IM8 compliance
+  </td>
+  <td>
+    - Audit log completeness<br>
+    - Data retention compliance<br>
+    - Model card currency<br>
+    - Policy violation count
+  </td>
+  <td>
+    - Missing audit trail: CRITICAL<br>
+    - Retention breach: WARNING<br>
+    - Policy violation: INVESTIGATE
+  </td>
+  <td>
+    - Custom audit service<br>
+    - MLflow Model Registry<br>
+    - CloudTrail / audit APIs<br>
+    - Compliance dashboards
+  </td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>7. MLOps & FINE-TUNING OBSERVABILITY</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow</span><span class="tech-tag">W&amp;B</span><span class="tech-tag">PEFT</span><span class="tech-tag">bitsandbytes</span><span class="tech-tag">Ray Serve</span><span class="tech-tag">vLLM</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:15%;">MLOps Component</th>
+  <th style="width:20%;">What to Monitor</th>
+  <th style="width:18%;">Key Metrics</th>
+  <th style="width:18%;">Tools</th>
+  <th style="width:14%;">Alert Triggers</th>
+  <th style="width:15%;">Automation</th>
+</tr>
+<tr>
+  <td><strong>Model Training</strong></td>
+  <td>Loss curves, GPU utilization, training speed</td>
+  <td>
+    - Training/validation loss<br>
+    - GPU/CPU utilization<br>
+    - Epoch time<br>
+    - Gradient norms
+  </td>
+  <td>
+    - Weights & Biases<br>
+    - MLflow Tracking<br>
+    - TensorBoard<br>
+    - Custom logging
+  </td>
+  <td>
+    - Loss divergence<br>
+    - GPU OOM<br>
+    - Training stall > N min<br>
+    - Gradient explosion
+  </td>
+  <td>
+    - Auto-checkpointing<br>
+    - Early stopping<br>
+    - Hyperparameter tuning
+  </td>
+</tr>
+<tr class="row-high">
+  <td><strong>LoRA/QLoRA Fine-Tuning</strong></td>
+  <td>Adapter weights, memory efficiency, quality delta</td>
+  <td>
+    - VRAM usage reduction<br>
+    - Adapter file size<br>
+    - Quality vs base model<br>
+    - Training speed improvement
+  </td>
+  <td>
+    - PEFT library<br>
+    - bitsandbytes<br>
+    - W&B logging<br>
+    - Custom benchmarks
+  </td>
+  <td>
+    - Quality degradation<br>
+    - Adapter merge failure<br>
+    - Memory leak<br>
+    - Overfitting detected
+  </td>
+  <td>
+    - Auto adapter selection<br>
+    - Quality gate checks<br>
+    - Automated A/B tests
+  </td>
+</tr>
+<tr>
+  <td><strong>Model Deployment</strong></td>
+  <td>Inference latency, throughput, resource usage</td>
+  <td>
+    - Inference p50/p95/p99<br>
+    - Throughput (req/sec)<br>
+    - GPU memory usage<br>
+    - Cold start time
+  </td>
+  <td>
+    - Prometheus + Grafana<br>
+    - Ray Serve metrics<br>
+    - vLLM metrics<br>
+    - Kubernetes HPA metrics
+  </td>
+  <td>
+    - p99 > SLA<br>
+    - GPU util > 90%<br>
+    - Error rate > 1%<br>
+    - Cold start > 5s
+  </td>
+  <td>
+    - Auto-scaling (HPA)<br>
+    - Canary deployments<br>
+    - Automated rollback
+  </td>
+</tr>
+<tr class="row-info">
+  <td><strong>Model Registry</strong></td>
+  <td>Version tracking, lineage, approval workflows</td>
+  <td>
+    - Model versions in prod<br>
+    - A/B test allocation<br>
+    - Promotion/rejection rates<br>
+    - Drift since last version
+  </td>
+  <td>
+    - MLflow Model Registry<br>
+    - W&B Model Registry<br>
+    - Custom registry<br>
+    - Spring AI model management
+  </td>
+  <td>
+    - Drift detected for prod model<br>
+    - Version regression found<br>
+    - Approval workflow stale<br>
+    - Rollback triggered
+  </td>
+  <td>
+    - Auto-drift detection<br>
+    - Scheduled retraining<br>
+    - Automated rollback triggers
+  </td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>8. ARCHITECTURE DIAGRAM - TEXT REPRESENTATION</h2>
+<div class="tech-tags"><span class="tech-tag">Client</span><span class="tech-tag">Gateway</span><span class="tech-tag">AI Service</span><span class="tech-tag">Agent</span><span class="tech-tag">Observability</span><span class="tech-tag">Guardrails</span><span class="tech-tag">MLOps</span></div>
+<!-- ============================================================ -->
+
+<div class="section-box" style="font-family: monospace; font-size: 12px; line-height: 1.6; background: #1a1a2e; color: #e0e0e0; padding: 20px; overflow-x: auto;">
+<pre>
++-----------------------------------------------------------------------+
+|                        CLIENT LAYER                                    |
+|   [ReactJS Dashboard] [NextJS Portal] [Mobile App] [API Clients]     |
+|         |                      |              |              |         |
++---------|----------------------|--------------|--------------|---------+
+          |  WebSocket/SSE       |  REST/gRPC   |              |
++---------v----------------------v--------------v--------------v---------+
+|                     API GATEWAY LAYER                                  |
+|   [FastAPI / Spring AI Gateway / Kong / NGINX]                        |
+|   - Auth (JWT/Singpass OAuth)    - Rate Limiting   - Load Balancing   |
+|   - Request Logging              - RBAC            - Circuit Breaker  |
++----------------------------------+-------------------------------------+
+                                   |
++----------------------------------v-------------------------------------+
+|                   AI SERVICE LAYER (Core)                               |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  | LangChain Chains |  | LlamaIndex RAG   |  | Spring AI Services  |  |
+|  | - Prompt Assembly|  | - Query Engine   |  | - Java/Kotlin AI    |  |
+|  | - Output Parsing |  | - Retriever      |  | - Actuator Metrics  |  |
+|  +--------+---------+  +--------+---------+  +----------+----------+  |
+|           |                     |                      |              |
+|  +--------v---------+  +-------v----------+  +---------v-----------+  |
+|  |   LLM Providers  |  |   Embeddings     |  |   VectorDB          |  |
+|  | OpenAI/Claude/   |  | OpenAI/Cohere/   |  | Pinecone/Weaviate/  |  |
+|  | Llama/Mistral    |  | sentence-trans.  |  | ChromaDB/Qdrant     |  |
+|  +------------------+  +------------------+  +---------------------+  |
+|                                                                       |
++----------------------------------+-------------------------------------+
+                                   |
++----------------------------------v-------------------------------------+
+|               AGENT ORCHESTRATION LAYER                                |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  |   LangGraph      |  |   CrewAI         |  |   AutoGen           |  |
+|  | - State Machine  |  | - Role-based     |  | - Conversation      |  |
+|  | - Graph Workflow |  | - Task Delegation|  | - Multi-turn        |  |
+|  | - Agent Loops    |  | - Collaboration  |  | - Group Chat        |  |
+|  +--------+---------+  +--------+---------+  +----------+----------+  |
+|           |                     |                      |              |
+|  +--------v---------------------v----------------------v-----------+  |
+|  |              Tool/Function Calling  |  Memory Management        |  |
+|  | - API calls  - DB queries           |  - Short-term (Buffer)    |  |
+|  - Web search  - Code execution        |  - Long-term (Vector)     |  |
+|  - File ops    - Custom tools          |  - Episodic  - Semantic   |  |
+|  +---------------------------------------------------------------+  |
+|                                                                       |
++----------------------------------+-------------------------------------+
+                                   |
++----------------------------------v-------------------------------------+
+|                    OBSERVABILITY LAYER                                  |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  | OpenTelemetry    |  |   Prometheus     |  |   Grafana           |  |
+|  | - Traces         |  | - Metrics        |  | - Dashboards        |  |
+|  | - Logs           |  | - AlertManager   |  | - Alerting          |  |
+|  | - Metrics        |  | - ServiceMonitor |  | - Explore           |  |
+|  +--------+---------+  +--------+---------+  +----------+----------+  |
+|           |                     |                      |              |
+|  +--------v---------+  +-------v----------+  +---------v-----------+  |
+|  | LangSmith/       |  |   ELK Stack      |  |   Jaeger/Tempo      |  |
+|  | LangFuse         |  | - Elasticsearch  |  | - Distributed       |  |
+|  | - LLM Traces     |  | - Logstash       |  |   Tracing           |  |
+|  | - Evaluations    |  | - Kibana         |  | - Span Analysis     |  |
+|  | - Prompt Hub     |  | - Centralized    |  | - Service Map       |  |
+|  +------------------+  +------------------+  +---------------------+  |
+|                                                                       |
++----------------------------------+-------------------------------------+
+                                   |
++----------------------------------v-------------------------------------+
+|              GUARDRAILS & GOVERNANCE LAYER                             |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  | Guardrails AI    |  | NeMo Guardrails  |  | Custom Rules Engine |  |
+|  | - Input filters  |  | - Topic flows    |  | - PII Detection     |  |
+|  | - Output valid.  |  | - Safety rails   |  | - Compliance (IM8)  |  |
+|  | - Content check  |  | - Colang rules   |  | - Audit Trails      |  |
+|  +------------------+  +------------------+  +---------------------+  |
+|                                                                       |
++----------------------------------+-------------------------------------+
+                                   |
++----------------------------------v-------------------------------------+
+|                    MLOps LAYER                                         |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  | MLflow           |  | Weights & Biases |  | Kubeflow            |  |
+|  | - Experiment     |  | - Training Mon.  |  | - Pipeline          |  |
+|  | - Model Registry |  - Hyperparameter   |  | - Scheduling        |  |
+|  | - Deployment     |  |   Tracking       |  | - Orchestration     |  |
+|  +------------------+  +------------------+  +---------------------+  |
+|                                                                       |
+|  +------------------+  +------------------+  +---------------------+  |
+|  | LoRA/QLoRA       |  | Fine-Tuning      |  | Model Evaluation    |  |
+|  | - PEFT           |  | - HuggingFace    |  | - RAGAS / DeepEval  |  |
+|  | - bitsandbytes   |  | - Custom Datasets|  | - Golden Datasets   |  |
+|  | - Adapter Mgmt   |  | - Distributed    |  | - A/B Testing       |  |
+|  +------------------+  +------------------+  +---------------------+  |
+|                                                                       |
++-----------------------------------------------------------------------+
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>9. TECH STACK SELECTION GUIDE</h2>
+<div class="tech-tags"><span class="tech-tag">FastAPI</span><span class="tech-tag">Next.js</span><span class="tech-tag">LangGraph</span><span class="tech-tag">Pinecone</span><span class="tech-tag">Spring AI</span><span class="tech-tag">Kubeflow</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:15%;">Use Case</th>
+  <th style="width:20%;">Recommended Stack</th>
+  <th style="width:25%;">Why This Stack</th>
+  <th style="width:20%;">Alternatives</th>
+  <th style="width:20%;">When to Switch</th>
+</tr>
+<tr>
+  <td class="category">Python-First AI Backend</td>
+  <td>FastAPI + LangChain + LangSmith</td>
+  <td>Async performance, rich AI ecosystem, built-in tracing</td>
+  <td>Flask + LlamaIndex, Django + Spring AI</td>
+  <td>Need Java ecosystem - switch to Spring AI</td>
+</tr>
+<tr>
+  <td class="category">Full-Stack Dashboard</td>
+  <td>Next.js + Grafana + React Widgets</td>
+  <td>SSR for dashboards, Grafana for metrics, React for custom UI</td>
+  <td>React SPA + Grafana, Streamlit, Gradio</td>
+  <td>Enterprise Java - switch to Spring Boot + Vaadin</td>
+</tr>
+<tr>
+  <td class="category">Multi-Agent System</td>
+  <td>LangGraph + CrewAI + AutoGen</td>
+  <td>LangGraph for complex workflows, CrewAI for role-based, AutoGen for conversations</td>
+  <td>Custom agent framework, Semantic Kernel</td>
+  <td>Simpler needs - use LangChain agents directly</td>
+</tr>
+<tr>
+  <td class="category">RAG Pipeline</td>
+  <td>LlamaIndex + Pinecone + LangSmith</td>
+  <td>LlamaIndex for retrieval, Pinecone for vector DB, LangSmith for tracing</td>
+  <td>LangChain RAG + ChromaDB + LangFuse</td>
+  <td>Budget constraints - switch to open-source ChromaDB</td>
+</tr>
+<tr>
+  <td class="category">Enterprise (GovTech)</td>
+  <td>Spring AI + OpenTelemetry + Grafana</td>
+  <td>Java ecosystem, IM8 compliance, mature monitoring stack</td>
+  <td>FastAPI + ELK Stack, .NET + Azure Monitor</td>
+  <td>AI-heavy - switch to Python stack with Spring gateway</td>
+</tr>
+<tr>
+  <td class="category">MLOps at Scale</td>
+  <td>Kubeflow + MLflow + W&B + Prometheus</td>
+  <td>End-to-end pipeline management, experiment tracking, monitoring</td>
+  <td>SageMaker + CloudWatch, Vertex AI + TensorBoard</td>
+  <td>Cloud-native - use managed services (SageMaker/Vertex)</td>
+</tr>
+<tr>
+  <td class="category">Guardrails & Safety</td>
+  <td>Guardrails AI + NeMo + Custom Rules</td>
+  <td>Pre-built validators, customizable flows, enterprise-grade</td>
+  <td>LangChain output parsers, custom classifiers</td>
+  <td>Highly regulated - add custom compliance layer</td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>10. INTERVIEW Q&A - QUICK REFERENCE</h2>
+<div class="tech-tags"><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Grafana</span><span class="tech-tag">LangSmith</span><span class="tech-tag">RAGAS</span><span class="tech-tag">DeepEval</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:5%;">#</th>
+  <th style="width:30%;">Interview Question</th>
+  <th style="width:40%;">Key Points to Cover</th>
+  <th style="width:25%;">Technologies to Mention</th>
+</tr>
+<tr class="row-high">
+  <td>1</td>
+  <td>How would you design an AI Observability platform?</td>
+  <td>
+    1. Three pillars: Logs, Metrics, Traces<br>
+    2. AI-specific: token usage, cost, hallucination, latency<br>
+    3. OpenTelemetry for instrumentation<br>
+    4. Dashboards + Alerting<br>
+    5. Continuous feedback loop
+  </td>
+  <td>OpenTelemetry, Prometheus, Grafana, LangSmith, Jaeger</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>How do you monitor multi-agent systems?</td>
+  <td>
+    1. Trace each agent's reasoning chain<br>
+    2. Monitor inter-agent communication<br>
+    3. Detect deadlocks and infinite loops<br>
+    4. Track task delegation and completion<br>
+    5. Agent utilization metrics
+  </td>
+  <td>LangGraph, CrewAI, AutoGen, custom tracing</td>
+</tr>
+<tr class="row-info">
+  <td>3</td>
+  <td>How do you detect hallucinations in production?</td>
+  <td>
+    1. Faithfulness scoring with LLM judges<br>
+    2. RAGAS automated evaluation<br>
+    3. Citation verification<br>
+    4. Ground truth comparison on golden set<br>
+    5. Human feedback loops
+  </td>
+  <td>RAGAS, DeepEval, LangSmith Evals, custom judges</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>How do you manage AI costs in production?</td>
+  <td>
+    1. Per-request token tracking<br>
+    2. Cost attribution per user/tenant/feature<br>
+    3. Budget alerts and quotas<br>
+    4. Model selection optimization (smaller models where possible)<br>
+    5. Caching frequent queries
+  </td>
+  <td>Custom billing, Prometheus metrics, rate limiting, Redis cache</td>
+</tr>
+<tr class="row-high">
+  <td>5</td>
+  <td>How do you implement guardrails for LLM outputs?</td>
+  <td>
+    1. Input validation (injection, PII)<br>
+    2. Output validation (toxicity, hallucination)<br>
+    3. Content filtering pipelines<br>
+    4. Rate limiting per user<br>
+    5. Audit trails for compliance
+  </td>
+  <td>Guardrails AI, NeMo Guardrails, AWS Bedrock, custom validators</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>How would you set up a RAG monitoring pipeline?</td>
+  <td>
+    1. Monitor retrieval precision@k<br>
+    2. Track chunk relevance scores<br>
+    3. Measure answer faithfulness<br>
+    4. A/B test retrieval strategies<br>
+    5. Drift detection on embedding quality
+  </td>
+  <td>LlamaIndex, RAGAS, VectorDB metrics, LangSmith</td>
+</tr>
+<tr class="row-info">
+  <td>7</td>
+  <td>How do you handle model drift detection?</td>
+  <td>
+    1. Statistical tests on prediction distribution<br>
+    2. Feature drift monitoring<br>
+    3. Automated retraining triggers<br>
+    4. A/B test old vs new model<br>
+    5. Canary deployments with rollback
+  </td>
+  <td>MLflow, W&B, Evidently AI, custom drift detectors</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>How do you instrument LangChain/LangGraph for observability?</td>
+  <td>
+    1. Use LangChain callbacks for tracing<br>
+    2. LangSmith for centralized trace viewing<br>
+    3. Custom spans for business logic<br>
+    4. Tag traces by user, model, feature<br>
+    5. Export to OpenTelemetry Collector
+  </td>
+  <td>LangChain callbacks, LangSmith, LangFuse, OpenTelemetry</td>
+</tr>
+<tr class="row-high">
+  <td>9</td>
+  <td>How do you ensure AI governance in production?</td>
+  <td>
+    1. Model cards for every deployed model<br>
+    2. Immutable audit logs<br>
+    3. Data lineage tracking<br>
+    4. PDPA/IM8 compliance checks<br>
+    5. Responsible AI review boards
+  </td>
+  <td>MLflow Registry, custom governance, CloudTrail, compliance dashboards</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>How would you implement fine-tuning monitoring?</td>
+  <td>
+    1. Track training vs validation loss curves<br>
+    2. Monitor GPU utilization and VRAM<br>
+    3. Compare fine-tuned vs base model<br>
+    4. LoRA adapter size and merge success<br>
+    5. Automated quality gates before promotion
+  </td>
+  <td>W&B, MLflow, PEFT, bitsandbytes, custom eval pipelines</td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>11. PRODUCTION DEPLOYMENT CHECKLIST</h2>
+<div class="tech-tags"><span class="tech-tag">OTEL</span><span class="tech-tag">LangSmith</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Grafana</span><span class="tech-tag">Vault</span><span class="tech-tag">RBAC</span></div>
+<!-- ============================================================ -->
+
+<table>
+<tr>
+  <th style="width:5%;">#</th>
+  <th style="width:18%;">Category</th>
+  <th style="width:30%;">Checklist Item</th>
+  <th style="width:22%;">Implementation</th>
+  <th style="width:12%;">Priority</th>
+  <th style="width:13%;">Status</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td class="category">Instrumentation</td>
+  <td>OpenTelemetry SDK integrated in all services</td>
+  <td>Python SDK + JS SDK + auto-instrumentation</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td class="category">Tracing</td>
+  <td>Distributed tracing for all AI requests</td>
+  <td>LangSmith + Jaeger + custom spans</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td class="category">Metrics</td>
+  <td>Prometheus metrics for all AI components</td>
+  <td>Custom metrics: tokens, latency, cost, errors</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td class="category">Dashboards</td>
+  <td>Grafana dashboards for each service</td>
+  <td>Overview, AI service, Agent, RAG, Cost views</td>
+  <td class="highlight">HIGH</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td class="category">Alerting</td>
+  <td>Alert rules for SLA violations</td>
+  <td>AlertManager + PagerDuty + Slack integration</td>
+  <td class="highlight">HIGH</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td class="category">Guardrails</td>
+  <td>Input/output validation pipeline</td>
+  <td>Guardrails AI + custom validators + PII detection</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td class="category">Evaluations</td>
+  <td>Automated eval pipeline running daily</td>
+  <td>RAGAS + DeepEval + golden dataset</td>
+  <td class="highlight">HIGH</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td class="category">Cost Tracking</td>
+  <td>Per-request cost attribution</td>
+  <td>Token counting + pricing API + billing service</td>
+  <td class="highlight">HIGH</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td class="category">Governance</td>
+  <td>Audit trails and compliance logging</td>
+  <td>Immutable logs + model cards + PDPA compliance</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td class="category">MLOps</td>
+  <td>Model registry and deployment pipeline</td>
+  <td>MLflow Registry + canary deployments + rollback</td>
+  <td class="info">MEDIUM</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td class="category">Auto-Scaling</td>
+  <td>HPA and cost-based auto-scaling</td>
+  <td>K8s HPA + custom metrics + budget limits</td>
+  <td class="info">MEDIUM</td>
+  <td>[ ] Pending</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td class="category">Security</td>
+  <td>RBAC, encryption, secret management</td>
+  <td>Vault + RBAC + TLS + Singpass OAuth</td>
+  <td class="danger">CRITICAL</td>
+  <td>[ ] Pending</td>
+</tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ============================================================ -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>12. COST & PERFORMANCE OPTIMIZATION</h2>
+<div class="tech-tags"><span class="tech-tag">Model Routing</span><span class="tech-tag">Redis Cache</span><span class="tech-tag">Prompt Compression</span><span class="tech-tag">Batch Processing</span><span class="tech-tag">HPA</span></div>
+<!-- ============================================================ -->
+
+<div class="metric-grid">
+<table>
+<tr>
+  <th style="width:18%;">Optimization Strategy</th>
+  <th style="width:25%;">Implementation</th>
+  <th style="width:20%;">Expected Savings</th>
+  <th style="width:17%;">Trade-offs</th>
+  <th style="width:20%;">Monitoring Metrics</th>
+</tr>
+<tr>
+  <td><strong>Model Routing</strong></td>
+  <td>Route simple queries to smaller models (GPT-3.5/Gemini Flash), complex to larger (GPT-4/Claude)</td>
+  <td>40-60% cost reduction</td>
+  <td>Quality variance, routing accuracy</td>
+  <td>Routing accuracy, per-model cost, quality delta</td>
+</tr>
+<tr>
+  <td><strong>Response Caching</strong></td>
+  <td>Redis/semantic cache for repeated queries, embedding-based similarity matching</td>
+  <td>20-50% for repeated patterns</td>
+  <td>Staleness risk, cache invalidation complexity</td>
+  <td>Cache hit rate, staleness detection, latency reduction</td>
+</tr>
+<tr class="row-high">
+  <td><strong>Prompt Optimization</strong></td>
+  <td>Reduce token count via prompt compression, few-shot optimization, dynamic context</td>
+  <td>15-30% token savings</td>
+  <td>Prompt engineering effort, quality maintenance</td>
+  <td>Tokens per request, quality score per prompt version</td>
+</tr>
+<tr>
+  <td><strong>Batch Processing</strong></td>
+  <td>Batch non-real-time requests, use async queues for processing</td>
+  <td>30-40% for non-interactive workloads</td>
+  <td>Increased latency for batched requests</td>
+  <td>Queue depth, batch utilization, latency impact</td>
+</tr>
+<tr>
+  <td><strong>Right-sizing Embeddings</strong></td>
+  <td>Use smaller embedding models where 768d suffices vs 1536d, quantize vectors</td>
+  <td>50% storage, 30% compute savings</td>
+  <td>Potential quality loss for complex semantic tasks</td>
+  <td>Retrieval accuracy, storage cost, query latency</td>
+</tr>
+<tr class="row-info">
+  <td><strong>Auto-Scaling</strong></td>
+  <td>K8s HPA based on queue depth, GPU utilization, and request latency</td>
+  <td>Cost-performance balance</td>
+  <td>Cold start latency, scaling delays</td>
+  <td>Scale-up/down frequency, utilization efficiency</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags">
+<span class="tech-tag">OpenTelemetry</span>
+<span class="tech-tag">Prometheus</span>
+<span class="tech-tag">Grafana</span>
+<span class="tech-tag">LangSmith</span>
+<span class="tech-tag">Jaeger</span>
+<span class="tech-tag">RAGAS</span>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var particlesContainer = document.getElementById('heroParticles');
+  if (particlesContainer) {
+    for (var i = 0; i < 50; i++) {
+      var particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  var statValues = document.querySelectorAll('.stat-value');
+  statValues.forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-target'));
+    var current = 0;
+    var increment = target / 50;
+    var timer = setInterval(function() {
+      current += increment;
+      if (current >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current);
+      }
+    }, 30);
+  });
+});
+</script>
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

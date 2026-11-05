@@ -1,0 +1,42 @@
+[
+  {
+    "workflow_id": "wf_39e7ed6e",
+    "objective": "APAC equities outlook",
+    "pattern": "sequential",
+    "result": "OUTPUT: published brief for 'ANALYSIS: trend positive, risk medium'",
+    "latency_ms": 0.0,
+    "finished_at": "2026-08-09T19:21:20.721403"
+  },
+  {
+    "workflow_id": "wf_3c43a90a",
+    "objective": "APAC equities outlook",
+    "pattern": "parallel",
+    "result": "RESEARCH: 3 sources found on 'APAC equities outlook' | ANALYSIS: trend positive, risk medium",
+    "latency_ms": 2.06,
+    "finished_at": "2026-08-09T19:21:20.723460"
+  },
+  {
+    "workflow_id": "wf_1a73ebf6",
+    "objective": "APAC equities outlook",
+    "pattern": "hierarchical",
+    "result": "PLAN for 'APAC equities outlook': (1) gather data (2) analyse (3) publish\nCRITIQUE: coverage good; add scenario stress-test\nRESEARCH: 3 sources found on 'PLAN for 'APAC equities outlook': (1) gather data (2) analyse (3) publish' | ANALYSIS: trend positive, risk medium",
+    "latency_ms": 0.0,
+    "finished_at": "2026-08-09T19:21:20.723975"
+  },
+  {
+    "workflow_id": "wf_66494074",
+    "objective": "APAC equities outlook",
+    "pattern": "reflect",
+    "result": "RESEARCH: 3 sources found on 'APAC equities outlook' revised by feedback: CRITIQUE: coverage good; add scenario stress-test | ANALYSIS: trend positive, risk medium revised by feedback: CRITIQUE: coverage good; add scenario stress-test | CRITIQUE: coverage good; add scenario stress-test",
+    "latency_ms": 0.0,
+    "finished_at": "2026-08-09T19:21:20.724530"
+  },
+  {
+    "workflow_id": "wf_c8a25570",
+    "objective": "APAC equities outlook",
+    "pattern": "tool-call",
+    "result": "ROUTED to researcher: RESEARCH: 3 sources found on 'APAC equities outlook'",
+    "latency_ms": 0.0,
+    "finished_at": "2026-08-09T19:21:20.725047"
+  }
+]

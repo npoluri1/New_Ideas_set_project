@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/18_Governance.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>18 - Governance | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #455a64;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #455a64;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-gov{background:#455a64}.b-comply{background:#f44336}.b-audit{background:#795548}.b-policy{background:#3f51b5}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">18 - GOVERNANCE</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Model Cards | Audit Trails | Compliance | PDPA | IM8 | Responsible AI | Policy Enforcement</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#009688;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#009688" stroke-width="2"/>
+        <text x="95" y="40" fill="#009688" font-size="12" text-anchor="middle" font-weight="bold">Model Governance</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Cards | Registry | Lineage</text>
+        <path d="M180 70 L230 70" stroke="#009688" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#009688" stroke-width="2"/>
+        <text x="315" y="40" fill="#009688" font-size="12" text-anchor="middle" font-weight="bold">Audit &amp; Compliance</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">IM8 | PDPA | ISO 27001</text>
+        <path d="M400 70 L450 70" stroke="#009688" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#g1)" stroke="#009688" stroke-width="2"/>
+        <text x="535" y="40" fill="#009688" font-size="12" text-anchor="middle" font-weight="bold">Responsible AI</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Bias | Fairness | Transparency</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Governance Pillars</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="12">0</span><span class="stat-label">Model Card Fields</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Compliance Standards</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="12">0</span><span class="stat-label">Checklist Items</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. AI GOVERNANCE FRAMEWORK</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow</span><span class="tech-tag">DVC</span><span class="tech-tag">Great Expectations</span><span class="tech-tag">PDPA</span><span class="tech-tag">IM8</span><span class="tech-tag">RBAC</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:16%">Pillar</th><th style="width:22%">Activities</th><th style="width:22%">Implementation</th><th style="width:18%">Compliance</th><th style="width:22%">Monitoring</th></tr>
+<tr><td class="cat"><strong>Model Governance</strong></td><td>Model cards, versioning, lineage, approval</td><td>MLflow Registry, custom model cards</td><td>IM8, internal policies</td><td>Card completeness, approval workflow</td></tr>
+<tr><td class="cat"><strong>Data Governance</strong></td><td>Data lineage, quality, privacy, retention</td><td>DVC, Great Expectations, PDPA compliance</td><td>PDPA, data retention policies</td><td>Data quality scores, retention compliance</td></tr>
+<tr class="row-high"><td class="cat"><strong>Operational Governance</strong></td><td>Change management, rollback, SLA</td><td>CI/CD gates, change approval boards</td><td>IM8 change management</td><td>Change success rate, rollback frequency</td></tr>
+<tr class="row-critical"><td class="cat"><strong>Security Governance</strong></td><td>Access control, encryption, secrets</td><td>RBAC, Vault, TLS, Singpass OAuth</td><td>IM8 security, cybersecurity Act</td><td>Access violations, secret rotation</td></tr>
+<tr class="row-info"><td class="cat"><strong>Ethical Governance</strong></td><td>Bias detection, fairness, transparency</td><td>Fairness metrics, bias audits, explainability</td><td>Responsible AI guidelines</td><td>Fairness scores, bias incidents</td></tr>
+<tr><td class="cat"><strong>Financial Governance</strong></td><td>Cost tracking, budgets, chargeback</td><td>Cost dashboards, per-tenant billing</td><td>Budget compliance</td><td>Daily spend, budget utilization</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. MODEL CARDS</h2>
+<div class="tech-tags"><span class="tech-tag">MLflow Registry</span><span class="tech-tag">Semantic Versioning</span><span class="tech-tag">Model Lineage</span><span class="tech-tag">Approval Workflow</span></div>
+<table>
+<tr><th style="width:18%">Field</th><th style="width:30%">Content</th><th style="width:26%">Example</th><th style="width:26%">Required?</th></tr>
+<tr><td><strong>Model Name</strong></td><td>Unique identifier</td><td><code>gpt-4o-rag-v2.1</code></td><td>Yes</td></tr>
+<tr><td><strong>Version</strong></td><td>Semantic version</td><td><code>2.1.0</code></td><td>Yes</td></tr>
+<tr><td><strong>Purpose</strong></td><td>What the model does</td><td><code>RAG Q&A for LTA traffic data</code></td><td>Yes</td></tr>
+<tr><td><strong>Base Model</strong></td><td>Underlying foundation model</td><td><code>GPT-4o (OpenAI)</code></td><td>Yes</td></tr>
+<tr><td><strong>Training Data</strong></td><td>Dataset description, size, date range</td><td><code>LTA traffic data 2020-2024, 50K docs</code></td><td>Yes</td></tr>
+<tr><td><strong>Performance Metrics</strong></td><td>Evaluation results</td><td><code>Accuracy: 0.92, F1: 0.89, Latency: 1.2s</code></td><td>Yes</td></tr>
+<tr><td><strong>Known Limitations</strong></td><td>Where the model fails</td><td><code>Struggles with Malay text, limited to 2024 data</code></td><td>Yes</td></tr>
+<tr><td><strong>Ethical Considerations</strong></td><td>Bias, fairness, safety concerns</td><td><code>Tested for gender/race bias, guardrails enabled</code></td><td>Yes</td></tr>
+<tr><td><strong>Approval</strong></td><td>Who approved and when</td><td><code>AI Lead: 2024-01-15, Security: 2024-01-16</code></td><td>Yes</td></tr>
+<tr><td><strong>Owner</strong></td><td>Responsible team/person</td><td><code>AI Platform Team, John Doe</code></td><td>Yes</td></tr>
+<tr><td><strong>Retraining Schedule</strong></td><td>When to retrain</td><td><code>Quarterly or on drift detection</code></td><td>Recommended</td></tr>
+<tr><td><strong>Rollback Plan</strong></td><td>How to revert if issues</td><td><code>Roll back to v2.0.0 via MLflow registry</code></td><td>Yes</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. COMPLIANCE MATRIX (GovTech)</h2>
+<div class="tech-tags"><span class="tech-tag">IM8</span><span class="tech-tag">PDPA</span><span class="tech-tag">ISO 27001</span><span class="tech-tag">SOC 2</span><span class="tech-tag">SG GovTech AI</span></div>
+<table>
+<tr><th style="width:16%">Standard</th><th style="width:22%">Requirement</th><th style="width:22%">AI Implementation</th><th style="width:18%">Evidence</th><th style="width:22%">Audit Check</th></tr>
+<tr class="row-critical"><td><strong>IM8</strong></td><td>Information security management</td><td>Encryption, access control, audit logging</td><td>Security policies, access logs</td><td>Annual security audit</td></tr>
+<tr class="row-critical"><td><strong>PDPA</strong></td><td>Personal data protection</td><td>PII detection, masking, consent, retention</td><td>PII scan reports, consent records</td><td>Data protection assessment</td></tr>
+<tr class="row-high"><td><strong>SG GovTech AI</strong></td><td>Responsible AI guidelines</td><td>Bias testing, fairness metrics, transparency</td><td>Model cards, bias audit reports</td><td>AI ethics review</td></tr>
+<tr class="row-high"><td><strong>ISO 27001</strong></td><td>Information security management</td><td>Security controls, risk assessment</td><td>ISMS documentation, audit reports</td><td>Annual certification audit</td></tr>
+<tr class="row-info"><td><strong>SOC 2</strong></td><td>Service organization controls</td><td>Access controls, monitoring, incident response</td><td>SOC 2 report, controls evidence</td><td>Annual SOC 2 audit</td></tr>
+<tr><td><strong>Internal</strong></td><td>Change management policy</td><td>CI/CD gates, approval workflows</td><td>Change logs, approval records</td><td>Change management review</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. AUDIT TRAIL</h2>
+<div class="tech-tags"><span class="tech-tag">PostgreSQL</span><span class="tech-tag">S3</span><span class="tech-tag">ELK Stack</span><span class="tech-tag">LangSmith</span><span class="tech-tag">Immutable Logs</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:16%">Event Type</th><th style="width:24%">What to Log</th><th style="width:22%">Storage</th><th style="width:18%">Retention</th><th style="width:20%">Compliance</th></tr>
+<tr><td><strong>Model Deploy</strong></td><td>Model version, deployer, timestamp, approvals</td><td>Immutable audit log (PG/S3)</td><td>7 years</td><td>IM8, change management</td></tr>
+<tr><td><strong>Config Change</strong></td><td>What changed, who changed, before/after</td><td>Audit log + Git history</td><td>7 years</td><td>IM8, SOC 2</td></tr>
+<tr><td><strong>Data Access</strong></td><td>Who accessed what data, when, purpose</td><td>Access log (PG/ELK)</td><td>3 years</td><td>PDPA</td></tr>
+<tr><td><strong>Prompt/Response</strong></td><td>Hash of prompt + response, user, model, tokens</td><td>Encrypted audit store</td><td>1 year</td><td>Internal policy</td></tr>
+<tr><td><strong>Guardrail Decision</strong></td><td>Blocked/allowed, category, confidence, context</td><td>Security audit log</td><td>3 years</td><td>Security governance</td></tr>
+<tr><td><strong>User Action</strong></td><td>Login, logout, permission changes</td><td>Auth audit log</td><td>3 years</td><td>IM8, SOC 2</td></tr>
+<tr class="row-high"><td><strong>AI Decision</strong></td><td>Agent reasoning, tool calls, final decision</td><td>Trace storage (LangSmith)</td><td>1 year</td><td>Explainability requirements</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. RESPONSIBLE AI CHECKLIST</h2>
+<div class="tech-tags"><span class="tech-tag">Bias Testing</span><span class="tech-tag">Fairness Metrics</span><span class="tech-tag">Guardrails</span><span class="tech-tag">PII Detection</span><span class="tech-tag">IM8 Controls</span></div>
+<table>
+<tr><th style="width:5%">#</th><th style="width:22%">Check</th><th style="width:30%">Implementation</th><th style="width:14%">Priority</th><th style="width:14%">Status</th><th style="width:15%">Owner</th></tr>
+<tr><td>1</td><td>Model card exists</td><td>MLflow Registry with complete model card</td><td class="err">CRITICAL</td><td>[ ]</td><td>AI Team</td></tr>
+<tr><td>2</td><td>Bias testing done</td><td>Fairness metrics computed, bias audit passed</td><td class="err">CRITICAL</td><td>[ ]</td><td>AI Ethics</td></tr>
+<tr><td>3</td><td>Guardrails enabled</td><td>Input/output validation, PII detection active</td><td class="err">CRITICAL</td><td>[ ]</td><td>Security</td></tr>
+<tr><td>4</td><td>PII handling compliant</td><td>PDPA-compliant PII detection and masking</td><td class="err">CRITICAL</td><td>[ ]</td><td>DPO</td></tr>
+<tr><td>5</td><td>Audit logging active</td><td>All AI decisions logged with trace context</td><td class="err">CRITICAL</td><td>[ ]</td><td>Platform</td></tr>
+<tr><td>6</td><td>Security review passed</td><td>IM8 security controls implemented</td><td class="err">CRITICAL</td><td>[ ]</td><td>Security</td></tr>
+<tr><td>7</td><td>Rollback plan documented</td><td>Clear steps to revert to previous version</td><td class="warn">HIGH</td><td>[ ]</td><td>DevOps</td></tr>
+<tr><td>8</td><td>Monitoring configured</td><td>Dashboards, alerts, SLO tracking active</td><td class="warn">HIGH</td><td>[ ]</td><td>Platform</td></tr>
+<tr><td>9</td><td>Cost tracking active</td><td>Per-request cost attribution, budget alerts</td><td class="warn">HIGH</td><td>[ ]</td><td>Platform</td></tr>
+<tr><td>10</td><td>Evaluation pipeline</td><td>Automated evals running on schedule</td><td class="warn">HIGH</td><td>[ ]</td><td>AI Team</td></tr>
+<tr><td>11</td><td>Incident response plan</td><td>IR plan for AI-specific incidents</td><td class="inf">MEDIUM</td><td>[ ]</td><td>Security</td></tr>
+<tr><td>12</td><td>Retraining schedule</td><td>Quarterly retraining or drift-triggered</td><td class="inf">MEDIUM</td><td>[ ]</td><td>AI Team</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. GOVERNANCE DASHBOARD</h2>
+<div class="tech-tags"><span class="tech-tag">Real-time Monitoring</span><span class="tech-tag">Alerts</span><span class="tech-tag">Compliance Scoring</span><span class="tech-tag">PII Detection</span><span class="tech-tag">Budget Tracking</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:18%">Widget</th><th style="width:22%">Metrics</th><th style="width:18%">Refresh</th><th style="width:20%">Alert</th><th style="width:22%">Action</th></tr>
+<tr><td><strong>Compliance Score</strong></td><td>% of governance checks passing</td><td>Daily</td><td>Score < 95%</td><td>Investigate failing checks</td></tr>
+<tr><td><strong>Model Inventory</strong></td><td>All deployed models with status</td><td>Real-time</td><td>Model without model card</td><td>Require model card before deploy</td></tr>
+<tr><td><strong>Audit Log Health</strong></td><td>Log completeness, retention status</td><td>Daily</td><td>Missing audit entries</td><td>Fix logging pipeline</td></tr>
+<tr><td><strong>PII Incidents</strong></td><td>PII detections, leaks, masking success</td><td>Real-time</td><td>Any PII leak</td><td>Immediate investigation, DPO notification</td></tr>
+<tr><td><strong>Budget Compliance</strong></td><td>AI spend vs allocated budget</td><td>Weekly</td><td>Spend > 80% budget</td><td>Optimize costs, request more budget</td></tr>
+<tr><td><strong>Security Incidents</strong></td><td>Injection attempts, unauthorized access</td><td>Real-time</td><td>Any security incident</td><td>Incident response procedure</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags">
+<span class="tech-tag">Model Cards</span>
+<span class="tech-tag">Audit Trails</span>
+<span class="tech-tag">PDPA</span>
+<span class="tech-tag">IM8</span>
+<span class="tech-tag">Responsible AI</span>
+<span class="tech-tag">Compliance</span>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var particlesContainer = document.getElementById('heroParticles');
+  if (particlesContainer) {
+    for (var i = 0; i < 50; i++) {
+      var particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  var statValues = document.querySelectorAll('.stat-value');
+  statValues.forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-target'));
+    var current = 0;
+    var increment = target / 50;
+    var timer = setInterval(function() {
+      current += increment;
+      if (current >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current);
+      }
+    }, 30);
+  });
+});
+</script>
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

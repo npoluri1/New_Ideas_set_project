@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/02_Frontend_TypeScript.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>02 - Frontend / TypeScript | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #61dafb;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #61dafb;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-core{background:#0f3460}.b-react{background:#61dafb}.b-next{background:#000}.b-tool{background:#fd7e14}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+ul{margin:4px 0;padding-left:18px}li{margin:2px 0;font-size:11px}
+</style>
+</head>
+<body>
+
+<h1>02 - FRONTEND / TYPESCRIPT LAYER</h1>
+<p style="text-align:center;color:#555">React 18 | Next.js 14 | TypeScript | TailwindCSS | AI Dashboard Architecture</p>
+
+<h2>1. FRONTEND ARCHITECTURE OVERVIEW</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:16%">Component</th><th style="width:14%">Tech</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:10%">Key Files</th><th style="width:11%">Monitoring</th></tr>
+<tr><td>1</td><td class="cat">Framework</td><td><span class="badge b-next">Next.js 14</span></td><td>Full-stack React with SSR, API routes, middleware</td><td>App Router, Server Actions, middleware for auth</td><td><code>app/</code></td><td>SSR time, ISR revalidation</td></tr>
+<tr><td>2</td><td class="cat">UI Library</td><td><span class="badge b-react">React 18</span></td><td>Component-based UI, concurrent features</td><td>Server Components + Client Components hybrid</td><td><code>components/</code></td><td>Render time, re-render count</td></tr>
+<tr><td>3</td><td class="cat">Styling</td><td><span class="badge b-tool">TailwindCSS</span></td><td>Utility-first CSS, responsive design</td><td>Tailwind config, design tokens, dark mode</td><td><code>tailwind.config</code></td><td>Bundle size, CLS score</td></tr>
+<tr><td>4</td><td class="cat">State Mgmt</td><td><span class="badge b-core">Zustand</span></td><td>Lightweight global state</td><td>Slices for auth, AI, dashboard state</td><td><code>stores/</code></td><td>State update frequency</td></tr>
+<tr><td>5</td><td class="cat">Data Fetching</td><td><span class="badge b-core">TanStack Query</span></td><td>Server state management, caching</td><td>Query hooks for all API calls, mutation hooks</td><td><code>hooks/</code></td><td>Cache hit rate, refetch frequency</td></tr>
+<tr><td>6</td><td class="cat">Charts</td><td><span class="badge b-tool">Recharts/D3</span></td><td>Data visualization for dashboards</td><td>Custom chart components for metrics/traces</td><td><code>components/charts/</code></td><td>Chart render time</td></tr>
+<tr><td>7</td><td class="cat">Forms</td><td><span class="badge b-tool">React Hook Form</span></td><td>Form management, validation</td><td>Prompt editor, config forms, filter UI</td><td><code>components/forms/</code></td><td>Form submission rate</td></tr>
+<tr><td>8</td><td class="cat">Real-time</td><td><span class="badge b-core">WebSocket</span></td><td>Live updates for agent progress, metrics</td><td>useWebSocket hook with reconnect logic</td><td><code>hooks/useWebSocket.ts</code></td><td>WS connection count, msg throughput</td></tr>
+</table>
+
+<h2>2. NEXT.JS 14 APP ROUTER ARCHITECTURE</h2>
+<table>
+<tr><th style="width:18%">Route / File</th><th style="width:12%">Type</th><th style="width:22%">Purpose</th><th style="width:22%">Key Components</th><th style="width:13%">Data Fetching</th><th style="width:13%">Auth</th></tr>
+<tr><td><code>app/layout.tsx</code></td><td>Root Layout</td><td>Global layout, providers, theme</td><td>ThemeProvider, QueryProvider, AuthProvider</td><td>SSR</td><td>Session check</td></tr>
+<tr><td><code>app/page.tsx</code></td><td>Home</td><td>Dashboard overview</td><td>StatsCards, RecentActivity, AlertBanner</td><td>RSC + streaming</td><td>Required</td></tr>
+<tr><td><code>app/dashboard/page.tsx</code></td><td>Dashboard</td><td>Main monitoring dashboard</td><td>MetricsGrid, Charts, LiveFeed</td><td>Streaming SSR</td><td>Required</td></tr>
+<tr><td><code>app/chat/page.tsx</code></td><td>AI Chat</td><td>Chat interface with AI</td><td>ChatInput, MessageList, ModelSelector</td><td>Client-side WS</td><td>Required</td></tr>
+<tr><td><code>app/agents/page.tsx</code></td><td>Agents</td><td>Agent monitoring</td><td>AgentList, AgentGraph, AgentDetail</td><td>Server Components</td><td>Admin</td></tr>
+<tr><td><code>app/traces/page.tsx</code></td><td>Traces</td><td>Trace explorer</td><td>TraceTable, SpanViewer, TimelineView</td><td>Streaming SSR</td><td>Required</td></tr>
+<tr><td><code>app/evals/page.tsx</code></td><td>Evaluations</td><td>Eval results</td><td>EvalDashboard, ScoreCards, RegressionAlerts</td><td>Server Components</td><td>Admin</td></tr>
+<tr><td><code>app/costs/page.tsx</code></td><td>Costs</td><td>Cost analytics</td><td>CostBreakdown, UsageTrends, BudgetAlerts</td><td>Streaming SSR</td><td>Admin</td></tr>
+<tr><td><code>app/api/[...]/route.ts</code></td><td>API Route</td><td>Backend-for-frontend</td><td>Proxy to Python backend, auth middleware</td><td>Edge runtime</td><td>API key</td></tr>
+</table>
+
+<h2>3. REACT COMPONENT PATTERNS FOR AI DASHBOARDS</h2>
+<table>
+<tr><th style="width:18%">Component Pattern</th><th style="width:22%">Implementation</th><th style="width:22%">AI Dashboard Use Case</th><th style="width:18%">Performance Tips</th><th style="width:20%">Monitoring Hooks</th></tr>
+<tr class="ok"><td><strong>Server Components</strong></td><td>Default in Next.js 14, no client JS sent</td><td>Trace tables, metric lists, static content</td><td>No state/effects, direct DB/API access</td><td>Render time in DevTools</td></tr>
+<tr class="ok"><td><strong>Client Components</strong></td><td><code>'use client'</code> directive</td><td>Interactive charts, forms, real-time feeds</td><td>Minimize client bundle, lazy load</td><td>Re-render count, hydration time</td></tr>
+<tr class="ok"><td><strong>Streaming SSR</strong></td><td><code>loading.tsx</code> + Suspense boundaries</td><td>Progressive dashboard loading</td><td>Skeleton screens, progressive reveal</td><td>Time to Interactive, FCP</td></tr>
+<tr class="inf"><td><strong>Compound Components</strong></td><td>Shared context pattern</td><td>Chat widget, Agent graph viewer</td><td>Flexible API, good DX</td><td>Context update frequency</td></tr>
+<tr class="inf"><td><strong>Render Props</strong></td><td>Function as children</td><td>Dynamic chart rendering based on data</td><td>Avoid when possible, use hooks</td><td>Render frequency</td></tr>
+<tr class="hi"><td><strong>Custom Hooks</strong></td><td><code>useMetrics()</code>, <code>useAgentStatus()</code></td><td>Encapsulate API calls + state logic</td><td>Single responsibility, memoize</td><td>Hook call frequency</td></tr>
+</table>
+
+<h2>4. AI DASHBOARD COMPONENTS MATRIX</h2>
+<table>
+<tr><th style="width:16%">Dashboard Section</th><th style="width:20%">Components</th><th style="width:18%">Data Source</th><th style="width:16%">Refresh Strategy</th><th style="width:15%">Charts/UI</th><th style="width:15%">Key Metrics Shown</th></tr>
+<tr class="hi"><td><strong>Overview Cards</strong></td><td>StatsCard, TrendIndicator</td><td>GET /api/v1/metrics/summary</td><td>30s polling + SWR</td><td>Sparkline charts</td><td>Requests, latency, cost, errors</td></tr>
+<tr class="hi"><td><strong>Latency Monitor</strong></td><td>LatencyChart, PercentileTable</td><td>GET /api/v1/metrics/latency</td><td>10s polling</td><td>Line chart (p50/p95/p99)</td><td>TTFT, TPS, model latency</td></tr>
+<tr class="ok"><td><strong>Cost Tracker</strong></td><td>CostBreakdown, BudgetBar</td><td>GET /api/v1/costs/summary</td><td>60s polling</td><td>Stacked bar, pie chart</td><td>Daily spend, per-model, per-user</td></tr>
+<tr class="ok"><td><strong>Agent Monitor</strong></td><td>AgentStatusCard, AgentTimeline</td><td>WebSocket /api/ws/agents</td><td>Real-time WS</td><td>Graph visualization</td><td>Active agents, steps, tool calls</td></tr>
+<tr class="inf"><td><strong>Trace Explorer</strong></td><td>TraceTable, SpanDetail, WaterfallView</td><td>GET /api/v1/traces</td><td>On-demand + pagination</td><td>Waterfall/Gantt chart</td><td>Trace duration, spans, errors</td></tr>
+<tr class="inf"><td><strong>RAG Monitor</strong></td><td>RetrievalQuality, ChunkRelevance</td><td>GET /api/v1/rag/metrics</td><td>5min polling</td><td>Scatter plot, histogram</td><td>Precision@k, faithfulness, chunk hits</td></tr>
+<tr class="warn"><td><strong>Guardrails Dashboard</strong></td><td>BlockRateChart, CategoryBreakdown</td><td>GET /api/v1/guardrails/stats</td><td>30s polling</td><td>Heatmap, bar chart</td><td>Block rate, false positives, categories</td></tr>
+<tr class="err"><td><strong>Alert Feed</strong></td><td>AlertList, AlertDetail</td><td>GET /api/v1/alerts</td><td>WebSocket push</td><td>Notification list</td><td>Alert count, severity, time</td></tr>
+</table>
+
+<h2>5. STATE MANAGEMENT PATTERNS</h2>
+<table>
+<tr><th style="width:14%">State Type</th><th style="width:18%">Solution</th><th style="width:24%">Store Shape</th><th style="width:22%">When to Use</th><th style="width:22%">Performance</th></tr>
+<tr><td><strong>Server State</strong></td><td>TanStack Query</td><td><code>useQuery({queryKey:['traces'], queryFn: fetchTraces})</code></td><td>API data, caching, pagination, optimistic updates</td><td>Automatic cache, background refetch, deduplication</td></tr>
+<tr><td><strong>Global UI State</strong></td><td>Zustand</td><td><code>const useStore = create((set) => ({<br>&nbsp;&nbsp;theme: 'dark',<br>&nbsp;&nbsp;sidebarOpen: true,<br>&nbsp;&nbsp;setTheme: (t) => set({theme: t})<br>}))</code></td><td>Theme, sidebar, modals, user preferences</td><td>Shallow comparison, selective subscriptions</td></tr>
+<tr><td><strong>Form State</strong></td><td>React Hook Form</td><td><code>useForm({resolver: zodResolver(schema)})</code></td><td>Prompt editor, config forms, filters</td><td>Uncontrolled components, minimal re-renders</td></tr>
+<tr><td><strong>URL State</strong></td><td>nuqs (query params)</td><td><code>useQueryState('model')</code></td><td>Filters, pagination, search, sort</td><td>Shareable URLs, back/forward navigation</td></tr>
+<tr><td><strong>WebSocket State</strong></td><td>Custom hook + Zustand</td><td><code>useAgentStream(agentId)</code></td><td>Real-time agent progress, live metrics</td><td>Binary protocol, reconnection, backpressure</td></tr>
+<tr><td><strong>Optimistic Updates</strong></td><td>TanStack Query mutation</td><td><code>useMutation({<br>&nbsp;&nbsp;onMutate: async (vars) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;await queryClient.cancelQueries(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;const prev = queryClient.getQueryData(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;queryClient.setQueryData(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;return {prev}<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;onError: (err, vars, context) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;queryClient.setQueryData(..., context.prev)<br>&nbsp;&nbsp;}<br>})</code></td><td>Favorite prompt, toggle setting, quick actions</td><td>Instant UI, automatic rollback on error</td></tr>
+</table>
+
+<h2>6. PERFORMANCE OPTIMIZATION</h2>
+<table>
+<tr><th style="width:18%">Technique</th><th style="width:24%">Implementation</th><th style="width:20%">Impact</th><th style="width:18%">When to Apply</th><th style="width:20%">Measurement</th></tr>
+<tr class="ok"><td><strong>Code Splitting</strong></td><td><code>const AgentGraph = dynamic(() => import('./AgentGraph'))</code></td><td>Reduce initial bundle by 40-60%</td><td>Heavy chart components, Monaco editor</td><td>Bundle analyzer, Lighthouse</td></tr>
+<tr class="ok"><td><strong>Image Optimization</strong></td><td>next/image with blur placeholder</td><td>Faster LCP, smaller downloads</td><td>Dashboard avatars, screenshots</td><td>CLS, LCP scores</td></tr>
+<tr class="ok"><td><strong>Memoization</strong></td><td>React.memo, useMemo, useCallback</td><td>Prevent unnecessary re-renders</td><td>Expensive chart renders, list items</td><td>React DevTools Profiler</td></tr>
+<tr class="inf"><td><strong>Virtual Scrolling</strong></td><td>@tanstack/react-virtual</td><td>Handle 10k+ rows without lag</td><td>Trace tables, log viewers</td><td>Scroll FPS, memory usage</td></tr>
+<tr class="inf"><td><strong>Streaming</strong></td><td>React Suspense + streaming SSR</td><td>Faster perceived load time</td><td>Dashboard initial load</td><td>FCP, TTI, LCP</td></tr>
+<tr class="warn"><td><strong>Prefetching</strong></td><td><code>queryClient.prefetchQuery()</code></td><td>Instant navigation feel</td><td>Tab switches, route transitions</td><td>Navigation time</td></tr>
+<tr class="warn"><td><strong>SWR Strategy</strong></td><td>Stale-while-revalidate for metrics</td><td>Show cached data instantly, refresh in background</td><td>Metrics, cost data, status pages</td><td>Stale data age, freshness</td></tr>
+</table>
+
+<h2>7. REAL-TIME DATA PATTERNS</h2>
+<table>
+<tr><th style="width:18%">Pattern</th><th style="width:20%">Implementation</th><th style="width:24%">Use Case</th><th style="width:18%">Reconnection</th><th style="width:20%">Error Handling</th></tr>
+<tr><td><strong>WebSocket</strong></td><td>Native WS + custom hook</td><td>Agent progress, live metrics, chat streaming</td><td>Exponential backoff, max 5 retries</td><td>Fallback to polling, show stale data</td></tr>
+<tr><td><strong>Server-Sent Events</strong></td><td>EventSource API</td><td>LLM streaming responses, notifications</td><td>Auto-reconnect with Last-Event-ID</td><td>Display connection status indicator</td></tr>
+<tr><td><strong>Long Polling</strong></td><td>setInterval + fetch</td><td>Low-frequency updates, compatibility fallback</td><td>N/A (continuous polling)</td><td>Continue polling on individual failures</td></tr>
+<tr><td><strong>SignalR</strong></td><td>@microsoft/signalr</td><td>.NET backend integration, Spring AI apps</td><td>Auto-reconnect, heartbeat</td><td>Reconnection UI indicator</td></tr>
+</table>
+
+<h2>8. TYPESCRIPT TYPES FOR AI STACK</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+// ===== AI Core Types =====
+interface PromptRequest {
+  query: string;
+  model: 'gpt-4' | 'gpt-3.5-turbo' | 'claude-3' | 'llama-3';
+  temperature?: number;   // 0-2
+  maxTokens?: number;     // 1-4096
+  stream?: boolean;
+  systemPrompt?: string;
+}
+
+interface AIResponse {
+  answer: string;
+  model: string;
+  tokensUsed: { input: number; output: number };
+  latencyMs: number;
+  confidence: number;
+  traceId: string;
+}
+
+// ===== Agent Types =====
+interface AgentState {
+  agentId: string;
+  status: 'idle' | 'planning' | 'executing' | 'observing' | 'done' | 'error';
+  steps: AgentStep[];
+  toolsUsed: string[];
+  totalTokens: number;
+  totalCost: number;
+}
+
+interface AgentStep {
+  stepId: string;
+  type: 'thought' | 'action' | 'observation';
+  content: string;
+  tool?: string;
+  toolInput?: Record&lt;string, any&gt;;
+  toolOutput?: string;
+  durationMs: number;
+}
+
+// ===== Trace Types =====
+interface TraceSpan {
+  traceId: string;
+  spanId: string;
+  parentSpanId?: string;
+  operation: string;
+  startTime: string;
+  endTime: string;
+  durationMs: number;
+  attributes: Record&lt;string, any&gt;;
+  status: 'ok' | 'error';
+}
+
+// ===== Metrics Types =====
+interface MetricsSummary {
+  totalRequests: number;
+  avgLatencyMs: number;
+  p95LatencyMs: number;
+  p99LatencyMs: number;
+  errorRate: number;
+  totalCost: number;
+  tokensUsed: number;
+  activeAgents: number;
+}
+
+// ===== Cost Types =====
+interface CostBreakdown {
+  date: string;
+  model: string;
+  requests: number;
+  inputTokens: number;
+  outputTokens: number;
+  cost: number;
+  userId?: string;
+}
+
+// ===== RAG Types =====
+interface RAGMetrics {
+  queriesPerHour: number;
+  avgRetrievalLatencyMs: number;
+  avgPrecisionAtK: number;
+  avgFaithfulnessScore: number;
+  chunkHitRate: number;
+  topQueriedDocuments: string[];
+}
+</pre>
+</div>
+
+<h2>9. DEPLOYMENT & BUILD CONFIG</h2>
+<table>
+<tr><th style="width:18%">Config</th><th style="width:30%">Details</th><th style="width:26%">Next.js Config</th><th style="width:26%">Production Notes</th></tr>
+<tr><td><strong>next.config.js</strong></td><td>Image domains, redirects, headers, env vars</td><td><code>images: { domains: [...] },<br>reactStrictMode: true,<br>experimental: { serverActions: true }</code></td><td>Disable x-powered-by, enable compression</td></tr>
+<tr><td><strong>Environment</strong></td><td>Public + server env vars</td><td><code>NEXT_PUBLIC_API_URL</code> (client), <code>DATABASE_URL</code> (server)</td><td>Never expose secrets in NEXT_PUBLIC_*</td></tr>
+<tr><td><strong>Vercel / Docker</strong></td><td>Deployment targets</td><td>Output: standalone for Docker, static for CDN</td><td>Use standalone output for k8s, set node runtime</td></tr>
+<tr><td><strong>Middleware</strong></td><td>Edge-compatible auth, redirects</td><td><code>middleware.ts</code> in root, runs at edge</td><td>Keep middleware lightweight, no DB calls</td></tr>
+<tr><td><strong>Caching</strong></td><td>ISR, route segment caching</td><td><code>export const revalidate = 60</code></td><td>Balance freshness vs performance per route</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>02 - Frontend / TypeScript Layer</strong> | React 18 | Next.js 14 | Zustand | TanStack Query | WebSocket
+</p>
+
+</body>
+</html>

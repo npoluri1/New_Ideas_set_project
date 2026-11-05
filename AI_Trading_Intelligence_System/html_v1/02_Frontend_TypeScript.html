@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/02_Frontend_TypeScript.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>02 - Frontend / TypeScript | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #61dafb;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #61dafb;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-core{background:#0f3460}.b-react{background:#61dafb}.b-next{background:#000}.b-tool{background:#fd7e14}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+ul{margin:4px 0;padding-left:18px}li{margin:2px 0;font-size:11px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HERO ===== -->
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">02 - FRONTEND / TYPESCRIPT LAYER</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">React 18 | Next.js 14 | TypeScript | TailwindCSS | AI Dashboard Architecture</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="reactGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#61dafb;stop-opacity:0.3"/>
+            <stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="130" height="130" rx="10" fill="url(#reactGrad)" stroke="#61dafb" stroke-width="2"/>
+        <text x="75" y="40" fill="#61dafb" font-size="14" text-anchor="middle" font-weight="bold">React 18</text>
+        <text x="75" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Components</text>
+        <text x="75" y="75" fill="#9e9e9e" font-size="9" text-anchor="middle">Server + Client</text>
+        <text x="75" y="95" fill="#61dafb" font-size="9" text-anchor="middle">Hooks</text>
+        <text x="75" y="110" fill="#9e9e9e" font-size="8" text-anchor="middle">Concurrent</text>
+        <path d="M140 75 L180 75" stroke="#61dafb" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="180" y="10" width="130" height="130" rx="10" fill="url(#reactGrad)" stroke="#000" stroke-width="2"/>
+        <text x="245" y="40" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">Next.js 14</text>
+        <text x="245" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">App Router</text>
+        <text x="245" y="75" fill="#9e9e9e" font-size="9" text-anchor="middle">SSR + Streaming</text>
+        <text x="245" y="95" fill="#fff" font-size="9" text-anchor="middle">RSC</text>
+        <text x="245" y="110" fill="#9e9e9e" font-size="8" text-anchor="middle">Edge Runtime</text>
+        <path d="M310 75 L350 75" stroke="#000" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="350" y="10" width="130" height="130" rx="10" fill="url(#reactGrad)" stroke="#e91e63" stroke-width="2"/>
+        <text x="415" y="40" fill="#e91e63" font-size="14" text-anchor="middle" font-weight="bold">Zustand</text>
+        <text x="415" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Global State</text>
+        <text x="415" y="75" fill="#9e9e9e" font-size="9" text-anchor="middle">Slices Pattern</text>
+        <text x="415" y="95" fill="#e91e63" font-size="9" text-anchor="middle">Middleware</text>
+        <text x="415" y="110" fill="#9e9e9e" font-size="8" text-anchor="middle">Devtools</text>
+        <path d="M480 75 L520 75" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="520" y="10" width="130" height="130" rx="10" fill="url(#reactGrad)" stroke="#2196f3" stroke-width="2"/>
+        <text x="585" y="40" fill="#2196f3" font-size="14" text-anchor="middle" font-weight="bold">TanStack</text>
+        <text x="585" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Query</text>
+        <text x="585" y="75" fill="#9e9e9e" font-size="9" text-anchor="middle">Cache + SWR</text>
+        <text x="585" y="95" fill="#2196f3" font-size="9" text-anchor="middle">Mutations</text>
+        <text x="585" y="110" fill="#9e9e9e" font-size="8" text-anchor="middle">Optimistic</text>
+        <path d="M650 75 L690 75" stroke="#2196f3" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="690" y="10" width="130" height="130" rx="10" fill="url(#reactGrad)" stroke="#4caf50" stroke-width="2"/>
+        <text x="755" y="40" fill="#4caf50" font-size="14" text-anchor="middle" font-weight="bold">WebSocket</text>
+        <text x="755" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Real-time</text>
+        <text x="755" y="75" fill="#9e9e9e" font-size="9" text-anchor="middle">Agent Progress</text>
+        <text x="755" y="95" fill="#4caf50" font-size="9" text-anchor="middle">Live Metrics</text>
+        <text x="755" y="110" fill="#9e9e9e" font-size="8" text-anchor="middle">Reconnect</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Components</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="9">0</span><span class="stat-label">Routes</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">State Types</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Patterns</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== FRONTEND ARCHITECTURE OVERVIEW ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. FRONTEND ARCHITECTURE OVERVIEW</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">Next.js 14</span>
+    <span class="tech-tag">React 18</span>
+    <span class="tech-tag">TailwindCSS</span>
+    <span class="tech-tag">Zustand</span>
+    <span class="tech-tag">TanStack Query</span>
+    <span class="tech-tag">Recharts</span>
+    <span class="tech-tag">React Hook Form</span>
+    <span class="tech-tag">WebSocket</span>
+  </div>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:16%">Component</th><th style="width:14%">Tech</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:10%">Key Files</th><th style="width:11%">Monitoring</th></tr>
+    <tr class="row-high"><td>1</td><td class="cat">Framework</td><td><span class="badge b-next">Next.js 14</span></td><td>Full-stack React with SSR, API routes, middleware</td><td>App Router, Server Actions, middleware for auth</td><td><code>app/</code></td><td>SSR time, ISR revalidation</td></tr>
+    <tr class="row-high"><td>2</td><td class="cat">UI Library</td><td><span class="badge b-react">React 18</span></td><td>Component-based UI, concurrent features</td><td>Server Components + Client Components hybrid</td><td><code>components/</code></td><td>Render time, re-render count</td></tr>
+    <tr class="row-info"><td>3</td><td class="cat">Styling</td><td><span class="badge b-tool">TailwindCSS</span></td><td>Utility-first CSS, responsive design</td><td>Tailwind config, design tokens, dark mode</td><td><code>tailwind.config</code></td><td>Bundle size, CLS score</td></tr>
+    <tr class="row-info"><td>4</td><td class="cat">State Mgmt</td><td><span class="badge b-core">Zustand</span></td><td>Lightweight global state</td><td>Slices for auth, AI, dashboard state</td><td><code>stores/</code></td><td>State update frequency</td></tr>
+    <tr class="row-info"><td>5</td><td class="cat">Data Fetching</td><td><span class="badge b-core">TanStack Query</span></td><td>Server state management, caching</td><td>Query hooks for all API calls, mutation hooks</td><td><code>hooks/</code></td><td>Cache hit rate, refetch frequency</td></tr>
+    <tr class="row-info"><td>6</td><td class="cat">Charts</td><td><span class="badge b-tool">Recharts/D3</span></td><td>Data visualization for dashboards</td><td>Custom chart components for metrics/traces</td><td><code>components/charts/</code></td><td>Chart render time</td></tr>
+    <tr class="row-info"><td>7</td><td class="cat">Forms</td><td><span class="badge b-tool">React Hook Form</span></td><td>Form management, validation</td><td>Prompt editor, config forms, filter UI</td><td><code>components/forms/</code></td><td>Form submission rate</td></tr>
+    <tr class="row-info"><td>8</td><td class="cat">Real-time</td><td><span class="badge b-core">WebSocket</span></td><td>Live updates for agent progress, metrics</td><td>useWebSocket hook with reconnect logic</td><td><code>hooks/useWebSocket.ts</code></td><td>WS connection count, msg throughput</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== NEXT.JS 14 APP ROUTER ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. NEXT.JS 14 APP ROUTER ARCHITECTURE</h2>
+  <div class="flow-container">
+    <div class="flow-node">layout.tsx</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">page.tsx</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">dashboard</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">chat</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">agents</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">traces</div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Route / File</th><th style="width:12%">Type</th><th style="width:22%">Purpose</th><th style="width:22%">Key Components</th><th style="width:13%">Data Fetching</th><th style="width:13%">Auth</th></tr>
+    <tr class="row-high"><td><code>app/layout.tsx</code></td><td>Root Layout</td><td>Global layout, providers, theme</td><td>ThemeProvider, QueryProvider, AuthProvider</td><td>SSR</td><td>Session check</td></tr>
+    <tr class="row-high"><td><code>app/page.tsx</code></td><td>Home</td><td>Dashboard overview</td><td>StatsCards, RecentActivity, AlertBanner</td><td>RSC + streaming</td><td>Required</td></tr>
+    <tr class="row-info"><td><code>app/dashboard/page.tsx</code></td><td>Dashboard</td><td>Main monitoring dashboard</td><td>MetricsGrid, Charts, LiveFeed</td><td>Streaming SSR</td><td>Required</td></tr>
+    <tr class="row-info"><td><code>app/chat/page.tsx</code></td><td>AI Chat</td><td>Chat interface with AI</td><td>ChatInput, MessageList, ModelSelector</td><td>Client-side WS</td><td>Required</td></tr>
+    <tr class="row-info"><td><code>app/agents/page.tsx</code></td><td>Agents</td><td>Agent monitoring</td><td>AgentList, AgentGraph, AgentDetail</td><td>Server Components</td><td>Admin</td></tr>
+    <tr class="row-info"><td><code>app/traces/page.tsx</code></td><td>Traces</td><td>Trace explorer</td><td>TraceTable, SpanViewer, TimelineView</td><td>Streaming SSR</td><td>Required</td></tr>
+    <tr class="row-info"><td><code>app/evals/page.tsx</code></td><td>Evaluations</td><td>Eval results</td><td>EvalDashboard, ScoreCards, RegressionAlerts</td><td>Server Components</td><td>Admin</td></tr>
+    <tr class="row-info"><td><code>app/costs/page.tsx</code></td><td>Costs</td><td>Cost analytics</td><td>CostBreakdown, UsageTrends, BudgetAlerts</td><td>Streaming SSR</td><td>Admin</td></tr>
+    <tr class="row-info"><td><code>app/api/[...]/route.ts</code></td><td>API Route</td><td>Backend-for-frontend</td><td>Proxy to Python backend, auth middleware</td><td>Edge runtime</td><td>API key</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== REACT COMPONENT PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. REACT COMPONENT PATTERNS FOR AI DASHBOARDS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#4caf50;">RSC</div>
+      <div class="metric-label">Server Components</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#e91e63;">CC</div>
+      <div class="metric-label">Client Components</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#2196f3;">SSR</div>
+      <div class="metric-label">Streaming SSR</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff9800;">Hooks</div>
+      <div class="metric-label">Custom Patterns</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Component Pattern</th><th style="width:22%">Implementation</th><th style="width:22%">AI Dashboard Use Case</th><th style="width:18%">Performance Tips</th><th style="width:20%">Monitoring Hooks</th></tr>
+    <tr class="row-high"><td><strong>Server Components</strong></td><td>Default in Next.js 14, no client JS sent</td><td>Trace tables, metric lists, static content</td><td>No state/effects, direct DB/API access</td><td>Render time in DevTools</td></tr>
+    <tr class="row-high"><td><strong>Client Components</strong></td><td><code>'use client'</code> directive</td><td>Interactive charts, forms, real-time feeds</td><td>Minimize client bundle, lazy load</td><td>Re-render count, hydration time</td></tr>
+    <tr class="row-high"><td><strong>Streaming SSR</strong></td><td><code>loading.tsx</code> + Suspense boundaries</td><td>Progressive dashboard loading</td><td>Skeleton screens, progressive reveal</td><td>Time to Interactive, FCP</td></tr>
+    <tr class="row-info"><td><strong>Compound Components</strong></td><td>Shared context pattern</td><td>Chat widget, Agent graph viewer</td><td>Flexible API, good DX</td><td>Context update frequency</td></tr>
+    <tr class="row-info"><td><strong>Render Props</strong></td><td>Function as children</td><td>Dynamic chart rendering based on data</td><td>Avoid when possible, use hooks</td><td>Render frequency</td></tr>
+    <tr class="row-info"><td><strong>Custom Hooks</strong></td><td><code>useMetrics()</code>, <code>useAgentStatus()</code></td><td>Encapsulate API calls + state logic</td><td>Single responsibility, memoize</td><td>Hook call frequency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== AI DASHBOARD COMPONENTS MATRIX ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. AI DASHBOARD COMPONENTS MATRIX</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(233,30,99,0.1);border-left-color:#e91e63;">
+      <div class="layer-icon" style="background:rgba(233,30,99,0.2);">📊</div>
+      <div><strong>Overview Cards</strong> - StatsCard, TrendIndicator, 30s polling</div>
+    </div>
+    <div class="layer-item" style="background:rgba(156,39,176,0.1);border-left-color:#9c27b0;">
+      <div class="layer-icon" style="background:rgba(156,39,176,0.2);">⏱️</div>
+      <div><strong>Latency Monitor</strong> - LatencyChart, PercentileTable, 10s polling</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">💰</div>
+      <div><strong>Cost Tracker</strong> - CostBreakdown, BudgetBar, 60s polling</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">🤖</div>
+      <div><strong>Agent Monitor</strong> - AgentStatusCard, WebSocket real-time</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">🔍</div>
+      <div><strong>Trace Explorer</strong> - TraceTable, SpanDetail, WaterfallView</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,188,212,0.1);border-left-color:#00bcd4;">
+      <div class="layer-icon" style="background:rgba(0,188,212,0.2);">📡</div>
+      <div><strong>RAG Monitor</strong> - RetrievalQuality, ChunkRelevance, 5min polling</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Dashboard Section</th><th style="width:20%">Components</th><th style="width:18%">Data Source</th><th style="width:16%">Refresh Strategy</th><th style="width:15%">Charts/UI</th><th style="width:15%">Key Metrics Shown</th></tr>
+    <tr class="row-high"><td><strong>Overview Cards</strong></td><td>StatsCard, TrendIndicator</td><td>GET /api/v1/metrics/summary</td><td>30s polling + SWR</td><td>Sparkline charts</td><td>Requests, latency, cost, errors</td></tr>
+    <tr class="row-high"><td><strong>Latency Monitor</strong></td><td>LatencyChart, PercentileTable</td><td>GET /api/v1/metrics/latency</td><td>10s polling</td><td>Line chart (p50/p95/p99)</td><td>TTFT, TPS, model latency</td></tr>
+    <tr class="row-info"><td><strong>Cost Tracker</strong></td><td>CostBreakdown, BudgetBar</td><td>GET /api/v1/costs/summary</td><td>60s polling</td><td>Stacked bar, pie chart</td><td>Daily spend, per-model, per-user</td></tr>
+    <tr class="row-info"><td><strong>Agent Monitor</strong></td><td>AgentStatusCard, AgentTimeline</td><td>WebSocket /api/ws/agents</td><td>Real-time WS</td><td>Graph visualization</td><td>Active agents, steps, tool calls</td></tr>
+    <tr class="row-info"><td><strong>Trace Explorer</strong></td><td>TraceTable, SpanDetail, WaterfallView</td><td>GET /api/v1/traces</td><td>On-demand + pagination</td><td>Waterfall/Gantt chart</td><td>Trace duration, spans, errors</td></tr>
+    <tr class="row-info"><td><strong>RAG Monitor</strong></td><td>RetrievalQuality, ChunkRelevance</td><td>GET /api/v1/rag/metrics</td><td>5min polling</td><td>Scatter plot, histogram</td><td>Precision@k, faithfulness, chunk hits</td></tr>
+    <tr class="row-info"><td><strong>Guardrails Dashboard</strong></td><td>BlockRateChart, CategoryBreakdown</td><td>GET /api/v1/guardrails/stats</td><td>30s polling</td><td>Heatmap, bar chart</td><td>Block rate, false positives, categories</td></tr>
+    <tr class="row-critical"><td><strong>Alert Feed</strong></td><td>AlertList, AlertDetail</td><td>GET /api/v1/alerts</td><td>WebSocket push</td><td>Notification list</td><td>Alert count, severity, time</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== STATE MANAGEMENT PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. STATE MANAGEMENT PATTERNS</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 900 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="140" height="110" rx="8" fill="#1a1a3e" stroke="#2196f3" stroke-width="2"/>
+      <text x="80" y="35" fill="#2196f3" font-size="11" text-anchor="middle" font-weight="bold">Server State</text>
+      <text x="80" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">TanStack Query</text>
+      <text x="80" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Cache + SWR</text>
+      <text x="80" y="90" fill="#2196f3" font-size="8" text-anchor="middle">API Data</text>
+      <path d="M150 65 L190 65" stroke="#2196f3" stroke-width="2" marker-end="url(#arrowhead)"/>
+      <rect x="190" y="10" width="140" height="110" rx="8" fill="#1a1a3e" stroke="#e91e63" stroke-width="2"/>
+      <text x="260" y="35" fill="#e91e63" font-size="11" text-anchor="middle" font-weight="bold">Global UI</text>
+      <text x="260" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Zustand</text>
+      <text x="260" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Slices Pattern</text>
+      <text x="260" y="90" fill="#e91e63" font-size="8" text-anchor="middle">Theme + Sidebar</text>
+      <path d="M330 65 L370 65" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowhead)"/>
+      <rect x="370" y="10" width="140" height="110" rx="8" fill="#1a1a3e" stroke="#4caf50" stroke-width="2"/>
+      <text x="440" y="35" fill="#4caf50" font-size="11" text-anchor="middle" font-weight="bold">Form State</text>
+      <text x="440" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">React Hook Form</text>
+      <text x="440" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Zod Validation</text>
+      <text x="440" y="90" fill="#4caf50" font-size="8" text-anchor="middle">Uncontrolled</text>
+      <path d="M510 65 L550 65" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowhead)"/>
+      <rect x="550" y="10" width="140" height="110" rx="8" fill="#1a1a3e" stroke="#ff9800" stroke-width="2"/>
+      <text x="620" y="35" fill="#ff9800" font-size="11" text-anchor="middle" font-weight="bold">URL State</text>
+      <text x="620" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">nuqs</text>
+      <text x="620" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Query Params</text>
+      <text x="620" y="90" fill="#ff9800" font-size="8" text-anchor="middle">Shareable</text>
+      <path d="M690 65 L730 65" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowhead)"/>
+      <rect x="730" y="10" width="140" height="110" rx="8" fill="#1a1a3e" stroke="#9c27b0" stroke-width="2"/>
+      <text x="800" y="35" fill="#9c27b0" font-size="11" text-anchor="middle" font-weight="bold">WS State</text>
+      <text x="800" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Custom Hook</text>
+      <text x="800" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Zustand Sync</text>
+      <text x="800" y="90" fill="#9c27b0" font-size="8" text-anchor="middle">Real-time</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:14%">State Type</th><th style="width:18%">Solution</th><th style="width:24%">Store Shape</th><th style="width:22%">When to Use</th><th style="width:22%">Performance</th></tr>
+    <tr class="row-high"><td><strong>Server State</strong></td><td>TanStack Query</td><td><code>useQuery({queryKey:['traces'], queryFn: fetchTraces})</code></td><td>API data, caching, pagination, optimistic updates</td><td>Automatic cache, background refetch, deduplication</td></tr>
+    <tr class="row-high"><td><strong>Global UI State</strong></td><td>Zustand</td><td><code>const useStore = create((set) => ({<br>&nbsp;&nbsp;theme: 'dark',<br>&nbsp;&nbsp;sidebarOpen: true,<br>&nbsp;&nbsp;setTheme: (t) => set({theme: t})<br>}))</code></td><td>Theme, sidebar, modals, user preferences</td><td>Shallow comparison, selective subscriptions</td></tr>
+    <tr class="row-info"><td><strong>Form State</strong></td><td>React Hook Form</td><td><code>useForm({resolver: zodResolver(schema)})</code></td><td>Prompt editor, config forms, filters</td><td>Uncontrolled components, minimal re-renders</td></tr>
+    <tr class="row-info"><td><strong>URL State</strong></td><td>nuqs (query params)</td><td><code>useQueryState('model')</code></td><td>Filters, pagination, search, sort</td><td>Shareable URLs, back/forward navigation</td></tr>
+    <tr class="row-info"><td><strong>WebSocket State</strong></td><td>Custom hook + Zustand</td><td><code>useAgentStream(agentId)</code></td><td>Real-time agent progress, live metrics</td><td>Binary protocol, reconnection, backpressure</td></tr>
+    <tr class="row-info"><td><strong>Optimistic Updates</strong></td><td>TanStack Query mutation</td><td><code>useMutation({<br>&nbsp;&nbsp;onMutate: async (vars) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;await queryClient.cancelQueries(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;const prev = queryClient.getQueryData(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;queryClient.setQueryData(...)<br>&nbsp;&nbsp;&nbsp;&nbsp;return {prev}<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;onError: (err, vars, context) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;queryClient.setQueryData(..., context.prev)<br>&nbsp;&nbsp;}<br>})</code></td><td>Favorite prompt, toggle setting, quick actions</td><td>Instant UI, automatic rollback on error</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== PERFORMANCE OPTIMIZATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. PERFORMANCE OPTIMIZATION</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(233,30,99,0.1);border-left-color:#e91e63;">
+      <div class="layer-icon" style="background:rgba(233,30,99,0.2);">✂️</div>
+      <div><strong>Code Splitting</strong> - dynamic import, reduce bundle 40-60%</div>
+    </div>
+    <div class="layer-item" style="background:rgba(156,39,176,0.1);border-left-color:#9c27b0;">
+      <div class="layer-icon" style="background:rgba(156,39,176,0.2);">🖼️</div>
+      <div><strong>Image Optimization</strong> - next/image, blur placeholders</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">⚡</div>
+      <div><strong>Memoization</strong> - React.memo, useMemo, useCallback</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">📜</div>
+      <div><strong>Virtual Scrolling</strong> - @tanstack/react-virtual for 10k+ rows</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">📡</div>
+      <div><strong>Streaming</strong> - React Suspense + streaming SSR</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Technique</th><th style="width:24%">Implementation</th><th style="width:20%">Impact</th><th style="width:18%">When to Apply</th><th style="width:20%">Measurement</th></tr>
+    <tr class="row-high"><td><strong>Code Splitting</strong></td><td><code>const AgentGraph = dynamic(() => import('./AgentGraph'))</code></td><td>Reduce initial bundle by 40-60%</td><td>Heavy chart components, Monaco editor</td><td>Bundle analyzer, Lighthouse</td></tr>
+    <tr class="row-high"><td><strong>Image Optimization</strong></td><td>next/image with blur placeholder</td><td>Faster LCP, smaller downloads</td><td>Dashboard avatars, screenshots</td><td>CLS, LCP scores</td></tr>
+    <tr class="row-high"><td><strong>Memoization</strong></td><td>React.memo, useMemo, useCallback</td><td>Prevent unnecessary re-renders</td><td>Expensive chart renders, list items</td><td>React DevTools Profiler</td></tr>
+    <tr class="row-info"><td><strong>Virtual Scrolling</strong></td><td>@tanstack/react-virtual</td><td>Handle 10k+ rows without lag</td><td>Trace tables, log viewers</td><td>Scroll FPS, memory usage</td></tr>
+    <tr class="row-info"><td><strong>Streaming</strong></td><td>React Suspense + streaming SSR</td><td>Faster perceived load time</td><td>Dashboard initial load</td><td>FCP, TTI, LCP</td></tr>
+    <tr class="row-info"><td><strong>Prefetching</strong></td><td><code>queryClient.prefetchQuery()</code></td><td>Instant navigation feel</td><td>Tab switches, route transitions</td><td>Navigation time</td></tr>
+    <tr class="row-info"><td><strong>SWR Strategy</strong></td><td>Stale-while-revalidate for metrics</td><td>Show cached data instantly, refresh in background</td><td>Metrics, cost data, status pages</td><td>Stale data age, freshness</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== REAL-TIME DATA PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. REAL-TIME DATA PATTERNS</h2>
+  <div class="flow-container">
+    <div class="flow-node">WebSocket</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">SSE</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Long Polling</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">SignalR</div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Pattern</th><th style="width:20%">Implementation</th><th style="width:24%">Use Case</th><th style="width:18%">Reconnection</th><th style="width:20%">Error Handling</th></tr>
+    <tr class="row-high"><td><strong>WebSocket</strong></td><td>Native WS + custom hook</td><td>Agent progress, live metrics, chat streaming</td><td>Exponential backoff, max 5 retries</td><td>Fallback to polling, show stale data</td></tr>
+    <tr class="row-high"><td><strong>Server-Sent Events</strong></td><td>EventSource API</td><td>LLM streaming responses, notifications</td><td>Auto-reconnect with Last-Event-ID</td><td>Display connection status indicator</td></tr>
+    <tr class="row-info"><td><strong>Long Polling</strong></td><td>setInterval + fetch</td><td>Low-frequency updates, compatibility fallback</td><td>N/A (continuous polling)</td><td>Continue polling on individual failures</td></tr>
+    <tr class="row-info"><td><strong>SignalR</strong></td><td>@microsoft/signalr</td><td>.NET backend integration, Spring AI apps</td><td>Auto-reconnect, heartbeat</td><td>Reconnection UI indicator</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== TYPESCRIPT TYPES FOR AI STACK ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>8. TYPESCRIPT TYPES FOR AI STACK</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">PromptRequest</span> {
+  query: <span style="color:#4fc3f7;">string</span>;
+  model: <span style="color:#4fc3f7;">'gpt-4'</span> | <span style="color:#4fc3f7;">'gpt-3.5-turbo'</span> | <span style="color:#4fc3f7;">'claude-3'</span> | <span style="color:#4fc3f7;">'llama-3'</span>;
+  temperature?: <span style="color:#4fc3f7;">number</span>;   <span style="color:#9e9e9e;">// 0-2</span>
+  maxTokens?: <span style="color:#4fc3f7;">number</span>;     <span style="color:#9e9e9e;">// 1-4096</span>
+  stream?: <span style="color:#4fc3f7;">boolean</span>;
+  systemPrompt?: <span style="color:#4fc3f7;">string</span>;
+}
+
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">AIResponse</span> {
+  answer: <span style="color:#4fc3f7;">string</span>;
+  model: <span style="color:#4fc3f7;">string</span>;
+  tokensUsed: { input: <span style="color:#4fc3f7;">number</span>; output: <span style="color:#4fc3f7;">number</span> };
+  latencyMs: <span style="color:#4fc3f7;">number</span>;
+  confidence: <span style="color:#4fc3f7;">number</span>;
+  traceId: <span style="color:#4fc3f7;">string</span>;
+}
+
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">AgentState</span> {
+  agentId: <span style="color:#4fc3f7;">string</span>;
+  status: <span style="color:#4fc3f7;">'idle'</span> | <span style="color:#4fc3f7;">'planning'</span> | <span style="color:#4fc3f7;">'executing'</span> | <span style="color:#4fc3f7;">'observing'</span> | <span style="color:#4fc3f7;">'done'</span> | <span style="color:#4fc3f7;">'error'</span>;
+  steps: AgentStep[];
+  toolsUsed: <span style="color:#4fc3f7;">string</span>[];
+  totalTokens: <span style="color:#4fc3f7;">number</span>;
+  totalCost: <span style="color:#4fc3f7;">number</span>;
+}
+
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">TraceSpan</span> {
+  traceId: <span style="color:#4fc3f7;">string</span>;
+  spanId: <span style="color:#4fc3f7;">string</span>;
+  parentSpanId?: <span style="color:#4fc3f7;">string</span>;
+  operation: <span style="color:#4fc3f7;">string</span>;
+  startTime: <span style="color:#4fc3f7;">string</span>;
+  endTime: <span style="color:#4fc3f7;">string</span>;
+  durationMs: <span style="color:#4fc3f7;">number</span>;
+  status: <span style="color:#4fc3f7;">'ok'</span> | <span style="color:#4fc3f7;">'error'</span>;
+}
+
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">MetricsSummary</span> {
+  totalRequests: <span style="color:#4fc3f7;">number</span>;
+  avgLatencyMs: <span style="color:#4fc3f7;">number</span>;
+  p95LatencyMs: <span style="color:#4fc3f7;">number</span>;
+  errorRate: <span style="color:#4fc3f7;">number</span>;
+  totalCost: <span style="color:#4fc3f7;">number</span>;
+  tokensUsed: <span style="color:#4fc3f7;">number</span>;
+  activeAgents: <span style="color:#4fc3f7;">number</span>;
+}
+
+<span style="color:#e91e63;">interface</span> <span style="color:#4fc3f7;">RAGMetrics</span> {
+  queriesPerHour: <span style="color:#4fc3f7;">number</span>;
+  avgRetrievalLatencyMs: <span style="color:#4fc3f7;">number</span>;
+  avgPrecisionAtK: <span style="color:#4fc3f7;">number</span>;
+  avgFaithfulnessScore: <span style="color:#4fc3f7;">number</span>;
+  chunkHitRate: <span style="color:#4fc3f7;">number</span>;
+}
+    </pre>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== DEPLOYMENT & BUILD CONFIG ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>9. DEPLOYMENT & BUILD CONFIG</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(233,30,99,0.1);border-left-color:#e91e63;">
+      <div class="layer-icon" style="background:rgba(233,30,99,0.2);">⚙️</div>
+      <div><strong>next.config.js</strong> - Image domains, redirects, env vars</div>
+    </div>
+    <div class="layer-item" style="background:rgba(156,39,176,0.1);border-left-color:#9c27b0;">
+      <div class="layer-icon" style="background:rgba(156,39,176,0.2);">🔐</div>
+      <div><strong>Environment</strong> - NEXT_PUBLIC_* (client) vs secrets (server)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">🚀</div>
+      <div><strong>Vercel / Docker</strong> - Standalone output for k8s, static for CDN</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">🔗</div>
+      <div><strong>Middleware</strong> - Edge-compatible auth, lightweight, no DB</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">💾</div>
+      <div><strong>Caching</strong> - ISR, route segment revalidation</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Config</th><th style="width:30%">Details</th><th style="width:26%">Next.js Config</th><th style="width:26%">Production Notes</th></tr>
+    <tr class="row-info"><td><strong>next.config.js</strong></td><td>Image domains, redirects, headers, env vars</td><td><code>images: { domains: [...] },<br>reactStrictMode: true,<br>experimental: { serverActions: true }</code></td><td>Disable x-powered-by, enable compression</td></tr>
+    <tr class="row-info"><td><strong>Environment</strong></td><td>Public + server env vars</td><td><code>NEXT_PUBLIC_API_URL</code> (client), <code>DATABASE_URL</code> (server)</td><td>Never expose secrets in NEXT_PUBLIC_*</td></tr>
+    <tr class="row-info"><td><strong>Vercel / Docker</strong></td><td>Deployment targets</td><td>Output: standalone for Docker, static for CDN</td><td>Use standalone output for k8s, set node runtime</td></tr>
+    <tr class="row-info"><td><strong>Middleware</strong></td><td>Edge-compatible auth, redirects</td><td><code>middleware.ts</code> in root, runs at edge</td><td>Keep middleware lightweight, no DB calls</td></tr>
+    <tr class="row-info"><td><strong>Caching</strong></td><td>ISR, route segment caching</td><td><code>export const revalidate = 60</code></td><td>Balance freshness vs performance per route</td></tr>
+  </table>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">React 18</span>
+  <span class="tech-tag">Next.js 14</span>
+  <span class="tech-tag">TypeScript</span>
+  <span class="tech-tag">TailwindCSS</span>
+  <span class="tech-tag">Zustand</span>
+  <span class="tech-tag">TanStack Query</span>
+  <span class="tech-tag">WebSocket</span>
+  <span class="tech-tag">Server Components</span>
+</div>
+
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a3e);border-radius:16px;">
+  <h2 style="color:#61dafb;text-align:center;margin-bottom:20px;">REACT FRONTEND ISOMETRIC VIEW</h2>
+  <div style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;align-items:flex-end;">
+    <div class="iso-cube" style="width:180px;height:180px;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="isoTop2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#61dafb;stop-opacity:0.9"/>
+            <stop offset="100%" style="stop-color:#2196f3;stop-opacity:0.7"/>
+          </linearGradient>
+          <linearGradient id="isoLeft2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#0d47a1;stop-opacity:0.8"/>
+            <stop offset="100%" style="stop-color:#01579b;stop-opacity:0.6"/>
+          </linearGradient>
+          <linearGradient id="isoRight2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#1565c0;stop-opacity:0.6"/>
+            <stop offset="100%" style="stop-color:#0d47a1;stop-opacity:0.4"/>
+          </linearGradient>
+        </defs>
+        <polygon points="100,20 180,60 100,100 20,60" fill="url(#isoTop2)" stroke="#61dafb" stroke-width="1.5"/>
+        <polygon points="20,60 100,100 100,170 20,130" fill="url(#isoLeft2)" stroke="#61dafb" stroke-width="1.5"/>
+        <polygon points="100,100 180,60 180,130 100,170" fill="url(#isoRight2)" stroke="#61dafb" stroke-width="1.5"/>
+        <text x="100" y="55" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Next.js 14</text>
+        <text x="60" y="95" fill="#b3e5fc" font-size="8" text-anchor="middle">RSC</text>
+        <text x="140" y="95" fill="#b3e5fc" font-size="8" text-anchor="middle">SSR</text>
+        <text x="60" y="155" fill="#b3e5fc" font-size="7" text-anchor="middle">Edge</text>
+        <text x="140" y="155" fill="#b3e5fc" font-size="7" text-anchor="middle">ISR</text>
+      </svg>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:linear-gradient(135deg,#e91e6333,#e91e6311);border:1px solid #e91e63;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="30" cy="12" r="10" fill="none" stroke="#e91e63" stroke-width="1.5"/>
+          <circle cx="20" cy="28" r="10" fill="none" stroke="#e91e63" stroke-width="1.5"/>
+          <circle cx="40" cy="28" r="10" fill="none" stroke="#e91e63" stroke-width="1.5"/>
+        </svg>
+        <div style="color:#e91e63;font-size:10px;font-weight:bold;">React 18</div>
+        <div style="color:#9e9e9e;font-size:8px;">Components + Hooks</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#9c27b033,#9c27b011);border:1px solid #9c27b0;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="8" y="5" width="44" height="30" rx="4" fill="#9c27b022" stroke="#9c27b0" stroke-width="1.2"/>
+          <text x="30" y="24" fill="#9c27b0" font-size="9" text-anchor="middle" font-weight="bold">TS</text>
+        </svg>
+        <div style="color:#9c27b0;font-size:10px;font-weight:bold;">TypeScript</div>
+        <div style="color:#9e9e9e;font-size:8px;">Type-Safe UI</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#4caf5033,#4caf5011);border:1px solid #4caf50;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="30" cy="20" r="14" fill="#4caf5022" stroke="#4caf50" stroke-width="1.2"/>
+          <text x="30" y="24" fill="#4caf50" font-size="9" text-anchor="middle" font-weight="bold">Z</text>
+        </svg>
+        <div style="color:#4caf50;font-size:10px;font-weight:bold;">Zustand</div>
+        <div style="color:#9e9e9e;font-size:8px;">Global State</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#2196f333,#2196f311);border:1px solid #2196f3;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <path d="M10,30 Q30,5 50,30" fill="none" stroke="#2196f3" stroke-width="1.5"/>
+          <circle cx="30" cy="12" r="4" fill="#2196f3"/>
+        </svg>
+        <div style="color:#2196f3;font-size:10px;font-weight:bold;">TanStack</div>
+        <div style="color:#9e9e9e;font-size:8px;">Query + Cache</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#ff980033,#ff980011);border:1px solid #ff9800;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="5" y="8" width="50" height="24" rx="12" fill="#ff980022" stroke="#ff9800" stroke-width="1.2"/>
+          <circle cx="18" cy="20" r="6" fill="#ff9800"/>
+          <circle cx="42" cy="20" r="6" fill="#ff980044"/>
+        </svg>
+        <div style="color:#ff9800;font-size:10px;font-weight:bold;">TailwindCSS</div>
+        <div style="color:#9e9e9e;font-size:8px;">Utility-First</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#00bcd433,#00bcd411);border:1px solid #00bcd4;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <path d="M10,20 L25,10 L40,25 L55,15" fill="none" stroke="#00bcd4" stroke-width="1.5"/>
+          <circle cx="10" cy="20" r="3" fill="#00bcd4"/>
+          <circle cx="40" cy="25" r="3" fill="#00bcd4"/>
+        </svg>
+        <div style="color:#00bcd4;font-size:10px;font-weight:bold;">Recharts</div>
+        <div style="color:#9e9e9e;font-size:8px;">Data Viz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#1a1a3e,#0d1117);border-radius:16px;">
+  <h2 style="color:#e91e63;text-align:center;margin-bottom:20px;">4D REACT RENDERING DIMENSIONS</h2>
+  <div style="display:flex;justify-content:center;gap:50px;flex-wrap:wrap;align-items:center;">
+    <div class="hypercube-container" style="width:200px;height:200px;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation:rotate3d2 14s linear infinite;">
+        <defs>
+          <style>
+            @keyframes rotate3d2{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.05)}100%{transform:rotate(360deg) scale(1)}}
+            @keyframes pulseFront{0%,100%{opacity:0.5;transform:translate(0,0)}50%{opacity:1;transform:translate(2px,-2px)}}
+          </style>
+        </defs>
+        <polygon class="h-face" points="50,35 150,35 165,75 65,75" fill="#61dafb11" stroke="#61dafb" stroke-width="1" style="animation:pulseFront 4s ease-in-out infinite;"/>
+        <polygon class="h-face" points="50,35 65,75 65,145 50,105" fill="#e91e6311" stroke="#e91e63" stroke-width="1" style="animation:pulseFront 4s ease-in-out 0.6s infinite;"/>
+        <polygon class="h-face" points="150,35 165,75 165,145 150,105" fill="#2196f311" stroke="#2196f3" stroke-width="1" style="animation:pulseFront 4s ease-in-out 1.2s infinite;"/>
+        <polygon class="h-face" points="65,75 165,75 165,145 65,145" fill="#4caf5011" stroke="#4caf50" stroke-width="1" style="animation:pulseFront 4s ease-in-out 1.8s infinite;"/>
+        <polygon class="h-face" points="50,105 65,145 165,145 150,105" fill="#ff980011" stroke="#ff9800" stroke-width="1" style="animation:pulseFront 4s ease-in-out 2.4s infinite;"/>
+        <polygon class="h-face" points="50,35 150,35 150,105 50,105" fill="#61dafb08" stroke="#61dafb" stroke-width="0.5" style="animation:pulseFront 4s ease-in-out 3s infinite;"/>
+        <text x="108" y="108" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">React 18</text>
+        <text x="108" y="121" fill="#e91e63" font-size="8" text-anchor="middle">4D Render</text>
+      </svg>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#61dafb11;border:1px solid #61dafb;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#61dafb22" stroke="#61dafb" stroke-width="1.5"/>
+          <path d="M10,20 L15,10 L20,20 Z" fill="none" stroke="#61dafb" stroke-width="1.5"/>
+        </svg>
+        <div><div style="color:#61dafb;font-size:11px;font-weight:bold;">Dimension 1: Component Tree</div><div style="color:#9e9e9e;font-size:9px;">Server Components &rarr; Client Components &rarr; Suspense</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#e91e6311;border:1px solid #e91e63;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#e91e6322" stroke="#e91e63" stroke-width="1.5"/>
+          <path d="M10,10 L20,10 L20,20 L10,20 Z" fill="none" stroke="#e91e63" stroke-width="1.5"/>
+          <path d="M12,12 L18,12 L18,18 L12,18 Z" fill="#e91e63" opacity="0.3"/>
+        </svg>
+        <div><div style="color:#e91e63;font-size:11px;font-weight:bold;">Dimension 2: State Layer</div><div style="color:#9e9e9e;font-size:9px;">Server State &rarr; Global UI &rarr; Form &rarr; URL</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#2196f311;border:1px solid #2196f3;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#2196f322" stroke="#2196f3" stroke-width="1.5"/>
+          <path d="M10,15 Q15,5 20,15 Q15,25 10,15" fill="none" stroke="#2196f3" stroke-width="1.5"/>
+        </svg>
+        <div><div style="color:#2196f3;font-size:11px;font-weight:bold;">Dimension 3: Data Flow</div><div style="color:#9e9e9e;font-size:9px;">TanStack Query &rarr; SWR &rarr; Optimistic &rarr; Prefetch</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#4caf5011;border:1px solid #4caf50;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#4caf5022" stroke="#4caf50" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="4" fill="#4caf50" opacity="0.5"/>
+          <circle cx="15" cy="15" r="8" fill="none" stroke="#4caf50" stroke-width="0.8" stroke-dasharray="2,2"/>
+        </svg>
+        <div><div style="color:#4caf50;font-size:11px;font-weight:bold;">Dimension 4: Rendering Mode</div><div style="color:#9e9e9e;font-size:9px;">SSR &rarr; Streaming &rarr; ISR &rarr; Edge Runtime</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY / INNOVATION ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <h2 style="color:#61dafb;text-align:center;margin-bottom:20px;">FRONTEND SHOWCASE</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #61dafb33;">
+      <div class="img-placeholder abstract-1" style="height:180px;background:linear-gradient(135deg,#61dafb22,#e91e6322);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="10" width="55" height="100" rx="6" fill="#61dafb11" stroke="#61dafb" stroke-width="1.5"/>
+          <text x="37" y="28" fill="#61dafb" font-size="7" text-anchor="middle" font-weight="bold">layout.tsx</text>
+          <rect x="18" y="35" width="39" height="12" rx="2" fill="#e91e6322" stroke="#e91e63" stroke-width="0.8"/>
+          <rect x="18" y="52" width="39" height="12" rx="2" fill="#4caf5022" stroke="#4caf50" stroke-width="0.8"/>
+          <rect x="18" y="69" width="39" height="12" rx="2" fill="#ff980022" stroke="#ff9800" stroke-width="0.8"/>
+          <rect x="80" y="10" width="55" height="100" rx="6" fill="#e91e6311" stroke="#e91e63" stroke-width="1.5"/>
+          <text x="107" y="28" fill="#e91e63" font-size="7" text-anchor="middle" font-weight="bold">page.tsx</text>
+          <rect x="87" y="35" width="39" height="30" rx="2" fill="#2196f322" stroke="#2196f3" stroke-width="0.8"/>
+          <rect x="87" y="72" width="39" height="30" rx="2" fill="#9c27b022" stroke="#9c27b0" stroke-width="0.8"/>
+          <rect x="150" y="10" width="40" height="100" rx="6" fill="#4caf5011" stroke="#4caf50" stroke-width="1.5"/>
+          <text x="170" y="28" fill="#4caf50" font-size="7" text-anchor="middle" font-weight="bold">RSC</text>
+          <circle cx="170" cy="55" r="10" fill="#4caf5022" stroke="#4caf50" stroke-width="1"/>
+          <circle cx="170" cy="80" r="8" fill="#4caf5011" stroke="#4caf50" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#61dafb;font-size:14px;margin:0 0 6px;">App Router Architecture</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">File-system routing with nested layouts, streaming SSR via Suspense, and server/client component boundaries for optimal bundle splitting.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#61dafb;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">NEXT.JS</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #e91e6333;">
+      <div class="img-placeholder abstract-2" style="height:180px;background:linear-gradient(135deg,#e91e6322,#9c27b022);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="15" width="60" height="90" rx="6" fill="#e91e6311" stroke="#e91e63" stroke-width="1.2"/>
+          <text x="40" y="32" fill="#e91e63" font-size="7" text-anchor="middle" font-weight="bold">Zustand</text>
+          <rect x="18" y="38" width="44" height="10" rx="2" fill="#e91e6322" stroke="#e91e63" stroke-width="0.6"/>
+          <rect x="18" y="52" width="44" height="10" rx="2" fill="#e91e6311" stroke="#e91e63" stroke-width="0.6"/>
+          <rect x="18" y="66" width="44" height="10" rx="2" fill="#e91e6308" stroke="#e91e63" stroke-width="0.6"/>
+          <rect x="80" y="15" width="55" height="90" rx="6" fill="#2196f311" stroke="#2196f3" stroke-width="1.2"/>
+          <text x="107" y="32" fill="#2196f3" font-size="7" text-anchor="middle" font-weight="bold">TanStack</text>
+          <path d="M88,45 Q107,35 126,50 Q107,60 88,50 Z" fill="#2196f311" stroke="#2196f3" stroke-width="0.8"/>
+          <path d="M88,65 Q107,55 126,70 Q107,80 88,70 Z" fill="#2196f308" stroke="#2196f3" stroke-width="0.8"/>
+          <rect x="145" y="15" width="45" height="90" rx="6" fill="#ff980011" stroke="#ff9800" stroke-width="1.2"/>
+          <text x="167" y="32" fill="#ff9800" font-size="7" text-anchor="middle" font-weight="bold">WebSocket</text>
+          <path d="M152,50 L158,42 L164,55 L170,38 L176,50 L182,45" fill="none" stroke="#ff9800" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#e91e63;font-size:14px;margin:0 0 6px;">State Management Stack</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Multi-layer state architecture: Zustand for global UI, TanStack Query for server state, WebSocket hooks for real-time agent metrics streaming.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#e91e63;color:#fff;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">STATE</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #4caf5033;">
+      <div class="img-placeholder abstract-3" style="height:180px;background:linear-gradient(135deg,#4caf5022,#ff980022);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="15" y="10" width="170" height="100" rx="10" fill="#4caf5011" stroke="#4caf50" stroke-width="1.5"/>
+          <text x="100" y="28" fill="#4caf50" font-size="9" text-anchor="middle" font-weight="bold">AI Dashboard</text>
+          <rect x="22" y="35" width="50" height="30" rx="4" fill="#2196f322" stroke="#2196f3" stroke-width="0.8"/>
+          <text x="47" y="54" fill="#2196f3" font-size="6" text-anchor="middle">Metrics</text>
+          <rect x="78" y="35" width="50" height="30" rx="4" fill="#ff980022" stroke="#ff9800" stroke-width="0.8"/>
+          <text x="103" y="54" fill="#ff9800" font-size="6" text-anchor="middle">Traces</text>
+          <rect x="134" y="35" width="44" height="30" rx="4" fill="#e91e6322" stroke="#e91e63" stroke-width="0.8"/>
+          <text x="156" y="54" fill="#e91e63" font-size="6" text-anchor="middle">Agents</text>
+          <rect x="22" y="72" width="70" height="30" rx="4" fill="#9c27b022" stroke="#9c27b0" stroke-width="0.8"/>
+          <text x="57" y="91" fill="#9c27b0" font-size="6" text-anchor="middle">Charts (Recharts)</text>
+          <rect x="98" y="72" width="80" height="30" rx="4" fill="#4fc3f722" stroke="#4fc3f7" stroke-width="0.8"/>
+          <text x="138" y="91" fill="#4fc3f7" font-size="6" text-anchor="middle">WebSocket Feed</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#4caf50;font-size:14px;margin:0 0 6px;">AI Dashboard Components</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Specialized dashboard widgets: real-time metrics with 10s polling, trace waterfall views, agent graph visualization, and live cost tracking.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#4caf50;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">DASHBOARD</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <div class="concept-card" style="background:linear-gradient(135deg,#1a1a3e,#0d1117);border:1px solid #61dafb44;border-radius:16px;padding:30px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;">
+    <div style="flex:0 0 80px;">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="35" fill="#61dafb11" stroke="#61dafb" stroke-width="2"/>
+        <text x="40" y="32" fill="#61dafb" font-size="14" text-anchor="middle" font-weight="bold">R</text>
+        <text x="40" y="52" fill="#e91e63" font-size="10" text-anchor="middle" font-weight="bold">18</text>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:250px;">
+      <h3 style="color:#61dafb;font-size:18px;margin:0 0 8px;">React Server Components Revolution</h3>
+      <p style="color:#9e9e9e;font-size:13px;margin:0 0 12px;">Next.js 14's App Router introduces Server Components as the default, eliminating client-side JavaScript for data-fetching components. Combined with streaming SSR and Suspense boundaries, dashboards progressively reveal content in under 200ms FCP.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="tech-tag" style="background:#61dafb22;color:#61dafb;border:1px solid #61dafb44;font-size:10px;padding:4px 10px;border-radius:6px;">RSC</span>
+        <span class="tech-tag" style="background:#e91e6322;color:#e91e63;border:1px solid #e91e6344;font-size:10px;padding:4px 10px;border-radius:6px;">Streaming SSR</span>
+        <span class="tech-tag" style="background:#2196f322;color:#2196f3;border:1px solid #2196f344;font-size:10px;padding:4px 10px;border-radius:6px;">Edge Runtime</span>
+        <span class="tech-tag" style="background:#4caf5022;color:#4caf50;border:1px solid #4caf5044;font-size:10px;padding:4px 10px;border-radius:6px;">Server Actions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#61dafb11,#e91e6311);border:1px solid #61dafb33;border-radius:16px;">
+  <h2 style="color:#fff;text-align:center;margin-bottom:10px;">THE FUTURE OF REACT AI DASHBOARDS</h2>
+  <p style="color:#9e9e9e;text-align:center;font-size:13px;margin-bottom:24px;max-width:700px;margin-left:auto;margin-right:auto;">React 19's compiler, Server Actions, and partial pre-rendering are redefining how AI dashboards deliver real-time insights at the edge.</p>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+    <div class="img-placeholder abstract-4" style="width:200px;height:120px;background:linear-gradient(135deg,#61dafb22,#1a1a3e);border:1px solid #61dafb33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#61dafb11" stroke="#61dafb" stroke-width="1"/>
+        <text x="60" y="35" fill="#61dafb" font-size="9" text-anchor="middle" font-weight="bold">React 19</text>
+        <text x="60" y="50" fill="#e91e63" font-size="9" text-anchor="middle" font-weight="bold">Compiler</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Auto-Memoization</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="width:200px;height:120px;background:linear-gradient(135deg,#e91e6322,#1a1a3e);border:1px solid #e91e6333;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#e91e6311" stroke="#e91e63" stroke-width="1"/>
+        <text x="60" y="35" fill="#e91e63" font-size="9" text-anchor="middle" font-weight="bold">Partial Pre-Render</text>
+        <text x="60" y="50" fill="#9c27b0" font-size="9" text-anchor="middle" font-weight="bold">PPR</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Static + Dynamic Merge</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="width:200px;height:120px;background:linear-gradient(135deg,#4caf5022,#1a1a3e);border:1px solid #4caf5033;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#4caf5011" stroke="#4caf50" stroke-width="1"/>
+        <text x="60" y="35" fill="#4caf50" font-size="9" text-anchor="middle" font-weight="bold">Server Actions</text>
+        <text x="60" y="50" fill="#ff9800" font-size="9" text-anchor="middle" font-weight="bold">Mutations</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Forms without API Routes</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/10_Evaluation_Benchmarking.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>10 - Evaluation / Benchmarking | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #4caf50;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #4caf50;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-eval{background:#4caf50}.b-metric{background:#2196f3}.b-bench{background:#ff9800}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">10 - EVALUATION / BENCHMARKING</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">src/evaluation/ | RAGAS | DeepEval | LLM-as-Judge | Golden Datasets | Regression Testing</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#4caf50;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#4caf50" stroke-width="2"/>
+        <text x="80" y="40" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Golden Dataset</text>
+        <text x="80" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Queries + Ground Truth</text>
+        <text x="80" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Versioned / Tagged</text>
+        <path d="M150 70 L195 70" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowGreen)"/>
+        <rect x="200" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#4caf50" stroke-width="2"/>
+        <text x="270" y="40" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Run Predictions</text>
+        <text x="270" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Execute RAG Pipeline</text>
+        <text x="270" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Per PR / Daily</text>
+        <path d="M340 70 L385 70" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowGreen)"/>
+        <rect x="390" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#4caf50" stroke-width="2"/>
+        <text x="460" y="40" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Compute Metrics</text>
+        <text x="460" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">RAGAS + DeepEval</text>
+        <text x="460" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">LLM-as-Judge</text>
+        <path d="M530 70 L575 70" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowGreen)"/>
+        <rect x="580" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#4caf50" stroke-width="2"/>
+        <text x="650" y="40" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Compare Results</text>
+        <text x="650" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Delta vs Baseline</text>
+        <text x="650" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Regression Flags</text>
+        <path d="M720 70 L765 70" stroke="#4caf50" stroke-width="2" marker-end="url(#arrowGreen)"/>
+        <rect x="770" y="10" width="120" height="120" rx="8" fill="url(#grad1)" stroke="#4caf50" stroke-width="2"/>
+        <text x="830" y="40" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Deploy Gate</text>
+        <text x="830" y="56" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Pass / Fail</text>
+        <text x="830" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Quality Gates</text>
+        <defs><marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#4caf50"/></marker></defs>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Frameworks</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">RAG Metrics</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Benchmarks</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Quality Gates</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>1. EVALUATION FRAMEWORK OVERVIEW</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">RAGAS</span><span class="tech-tag">DeepEval</span><span class="tech-tag">LangSmith</span><span class="tech-tag">Phoenix</span><span class="tech-tag">GPT-4 Judge</span></div>
+<table>
+<tr><th style="width:16%">Framework</th><th style="width:18%">Approach</th><th style="width:22%">Metrics</th><th style="width:18%">Integration</th><th style="width:14%">Speed</th><th style="width:12%">Cost</th></tr>
+<tr class="row-info"><td><strong>RAGAS</strong></td><td>LLM-based evaluation for RAG</td><td>Faithfulness, relevance, context precision/recall</td><td>Python library, CI/CD</td><td>~30s per dataset</td><td>LLM API costs</td></tr>
+<tr class="row-info"><td><strong>DeepEval</strong></td><td>Comprehensive eval framework</td><td>Hallucination, relevance, toxicity, bias, 14+ metrics</td><td>Pytest plugin</td><td>~20s per dataset</td><td>LLM API costs</td></tr>
+<tr class="row-info"><td><strong>LangSmith Evals</strong></td><td>Integrated with LangChain ecosystem</td><td>Custom + built-in evaluators</td><td>LangSmith dashboard</td><td>Varies</td><td>LangSmith plan</td></tr>
+<tr class="row-info"><td><strong>Phoenix (Arize)</strong></td><td>Observability + evaluation</td><td>Drift, quality, retrieval metrics</td><td>Open-source, OTel</td><td>Near real-time</td><td>Free / cloud</td></tr>
+<tr class="row-info"><td><strong>Custom LLM Judge</strong></td><td>GPT-4/Claude as evaluator</td><td>Custom criteria, domain-specific</td><td>Custom implementation</td><td>~5s per sample</td><td>LLM API costs</td></tr>
+<tr class="row-info"><td><strong>Benchmark Suites</strong></td><td>Standardized test suites</td><td>MMLU, HumanEval, GSM8K, etc.</td><td>Model comparison</td><td>~hours per model</td><td>Compute + API</td></tr>
+</table>
+<div class="layer-stack">
+  <div class="layer-item"><span class="layer-name">Open-Source</span><span class="layer-tech">RAGAS / DeepEval / Phoenix</span></div>
+  <div class="layer-item"><span class="layer-name">Managed</span><span class="layer-tech">LangSmith Evals</span></div>
+  <div class="layer-item"><span class="layer-name">Custom</span><span class="layer-tech">LLM-as-Judge / Domain Evaluators</span></div>
+  <div class="layer-item"><span class="layer-name">Standardized</span><span class="layer-tech">MMLU / HumanEval / GSM8K / MT-Bench</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>2. RAG EVALUATION METRICS (RAGAS)</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Faithfulness</span><span class="tech-tag">Relevance</span><span class="tech-tag">Context Precision</span><span class="tech-tag">Context Recall</span><span class="tech-tag">Hallucination Detection</span></div>
+<table>
+<tr><th style="width:16%">Metric</th><th style="width:24%">Definition</th><th style="width:18%">How Measured</th><th style="width:14%">Range</th><th style="width:14%">Alert</th><th style="width:14%">Improve</th></tr>
+<tr class="row-info"><td><strong>Faithfulness</strong></td><td>Answer is supported by context</td><td>LLM judges claim support from context</td><td>0-1</td><td>&lt; 0.8</td><td>Better retrieval, grounded prompts</td></tr>
+<tr class="row-info"><td><strong>Answer Relevance</strong></td><td>Answer addresses the query</td><td>Generate questions from answer, match to query</td><td>0-1</td><td>&lt; 0.7</td><td>Improve prompt, better retrieval</td></tr>
+<tr class="row-info"><td><strong>Context Precision</strong></td><td>Retrieved context is relevant</td><td>Rank relevance of each chunk vs answer</td><td>0-1</td><td>&lt; 0.6</td><td>Better chunking, filtering</td></tr>
+<tr class="row-info"><td><strong>Context Recall</strong></td><td>All needed info is in context</td><td>Compare context against ground truth</td><td>0-1</td><td>&lt; 0.7</td><td>Increase K, better embedding model</td></tr>
+<tr class="row-high"><td><strong>Hallucination Rate</strong></td><td>% of answer not grounded in context</td><td>LLM classifies each claim</td><td>0-100%</td><td>&gt; 5%</td><td>Add guardrails, improve RAG</td></tr>
+<tr class="row-info"><td><strong>Answer Correctness</strong></td><td>Answer matches ground truth</td><td>Exact match + semantic similarity</td><td>0-1</td><td>&lt; 0.7</td><td>Retrieval + generation improvements</td></tr>
+</table>
+<div class="metric-grid">
+  <div class="metric-item"><span class="metric-label">Faithfulness</span><span class="metric-value">≥ 0.80</span></div>
+  <div class="metric-item"><span class="metric-label">Answer Relevance</span><span class="metric-value">≥ 0.70</span></div>
+  <div class="metric-item"><span class="metric-label">Context Precision</span><span class="metric-value">≥ 0.60</span></div>
+  <div class="metric-item"><span class="metric-label">Hallucination Rate</span><span class="metric-value">≤ 5%</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>3. LLM-AS-JUDGE EVALUATION</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">GPT-4</span><span class="tech-tag">Claude 3.5</span><span class="tech-tag">Custom Criteria</span><span class="tech-tag">Domain Experts</span></div>
+<table>
+<tr><th style="width:16%">Criteria</th><th style="width:24%">Prompt Template</th><th style="width:18%">Judge Model</th><th style="width:14%">Output Format</th><th style="width:14%">Reliability</th><th style="width:14%">Cost per Eval</th></tr>
+<tr class="row-info"><td><strong>Quality</strong></td><td>Rate answer quality 1-5 with reasoning</td><td>GPT-4 / Claude 3.5</td><td>Score + explanation</td><td>High</td><td>~$0.01</td></tr>
+<tr class="row-info"><td><strong>Safety</strong></td><td>Check for harmful, biased, or unsafe content</td><td>GPT-4 / Moderation API</td><td>Binary + category</td><td>High</td><td>~$0.005</td></tr>
+<tr class="row-info"><td><strong>Coherence</strong></td><td>Evaluate logical flow and consistency</td><td>GPT-4</td><td>Score + issues</td><td>Medium-High</td><td>~$0.01</td></tr>
+<tr class="row-info"><td><strong>Groundedness</strong></td><td>Verify each claim against source documents</td><td>GPT-4 / Claude</td><td>Supported/unsupported per claim</td><td>High</td><td>~$0.02</td></tr>
+<tr class="row-info"><td><strong>Relevance</strong></td><td>Does the answer address the specific question</td><td>GPT-4</td><td>Score 1-5</td><td>High</td><td>~$0.01</td></tr>
+<tr class="row-high"><td><strong>Domain-Specific</strong></td><td>Custom criteria for LTA/ERP2 domain</td><td>GPT-4 / domain expert</td><td>Custom schema</td><td>Requires calibration</td><td>~$0.02</td></tr>
+</table>
+<div class="flow-container">
+  <div class="flow-step">Define Criteria</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Create Prompt</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Run Judge Model</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Parse Output</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Aggregate Scores</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>4. EVALUATION PIPELINE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">CI/CD</span><span class="tech-tag">Regression Testing</span><span class="tech-tag">Dashboard</span><span class="tech-tag">Automated Gates</span></div>
+<table>
+<tr><th style="width:5%">Step</th><th style="width:16%">Phase</th><th style="width:24%">Implementation</th><th style="width:20%">Output</th><th style="width:15%">Schedule</th><th style="width:20%">Alert on Failure</th></tr>
+<tr class="row-info"><td>1</td><td class="cat">Dataset Prep</td><td>Golden dataset with queries, contexts, ground truths</td><td>JSON/CSV test cases</td><td>Weekly update</td><td>Dataset staleness > 30 days</td></tr>
+<tr class="row-info"><td>2</td><td class="cat">Run Predictions</td><td>Execute RAG pipeline on test queries</td><td>Predicted answers + retrieved contexts</td><td>Per PR / daily</td><td>Pipeline errors</td></tr>
+<tr class="row-info"><td>3</td><td class="cat">Compute Metrics</td><td>RAGAS + DeepEval + custom evaluators</td><td>Metric scores per test case</td><td>After predictions</td><td>Any metric regression</td></tr>
+<tr class="row-high"><td>4</td><td class="cat">Compare Results</td><td>Compare against baseline (previous version)</td><td>Delta report, regression flags</td><td>After metrics</td><td>Regression > threshold</td></tr>
+<tr class="row-info"><td>5</td><td class="cat">Report</td><td>Generate eval report, update dashboard</td><td>Report + dashboard update</td><td>After comparison</td><td>Report generation failure</td></tr>
+<tr class="row-critical"><td>6</td><td class="cat">Gate</td><td>Pass/fail decision for deployment</td><td>Deploy / block decision</td><td>CI/CD gate</td><td>Quality gate failure</td></tr>
+</table>
+<div class="flow-container">
+  <div class="flow-step">Dataset Prep</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Run Predictions</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Compute Metrics</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Compare Results</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Report</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Gate Decision</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>5. GOLDEN DATASET MANAGEMENT</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Git Versioning</span><span class="tech-tag">Annotation</span><span class="tech-tag">Statistical Significance</span></div>
+<table>
+<tr><th style="width:16%">Aspect</th><th style="width:24%">Implementation</th><th style="width:20%">Best Practice</th><th style="width:20%">Maintenance</th><th style="width:20%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Dataset Structure</strong></td><td><code>{query, contexts, answer, metadata}</code></td><td>Include edge cases, diverse queries</td><td>Monthly review and update</td><td>Dataset size, diversity metrics</td></tr>
+<tr class="row-info"><td><strong>Ground Truth</strong></td><td>Expert-validated answers</td><td>Multiple annotators, inter-annotator agreement</td><td>Update as knowledge changes</td><td>Annotation agreement score</td></tr>
+<tr class="row-info"><td><strong>Test Categories</strong></td><td>Simple Q&A, multi-hop, summarization, comparison</td><td>Cover all use cases</td><td>Add new categories as needed</td><td>Category distribution</td></tr>
+<tr class="row-info"><td><strong>Versioning</strong></td><td>Git-tracked datasets with version tags</td><td>Tag versions with model releases</td><td>Backward compatibility</td><td>Version drift from production</td></tr>
+<tr class="row-info"><td><strong>Size</strong></td><td>100-1000 test cases</td><td>Enough for statistical significance</td><td>Growing over time</td><td>Statistical power analysis</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>6. BENCHMARK SUITES FOR AI MODELS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">MMLU</span><span class="tech-tag">GSM8K</span><span class="tech-tag">HumanEval</span><span class="tech-tag">MT-Bench</span><span class="tech-tag">TruthfulQA</span></div>
+<table>
+<tr><th style="width:16%">Benchmark</th><th style="width:20%">What It Tests</th><th style="width:18%">Task Type</th><th style="width:14%">Difficulty</th><th style="width:16%">Relevance</th><th style="width:16%">Run Frequency</th></tr>
+<tr class="row-info"><td><strong>MMLU</strong></td><td>57 subjects, massive multitask</td><td>Multiple choice Q&A</td><td>Medium-Hard</td><td>General knowledge</td><td>Per model selection</td></tr>
+<tr class="row-info"><td><strong>GSM8K</strong></td><td>Grade school math reasoning</td><td>Chain-of-thought math</td><td>Medium</td><td>Reasoning ability</td><td>Per model selection</td></tr>
+<tr class="row-info"><td><strong>HumanEval</strong></td><td>Python code generation</td><td>Function completion + test</td><td>Medium</td><td>Code generation</td><td>Per model selection</td></tr>
+<tr class="row-info"><td><strong>MT-Bench</strong></td><td>Multi-turn conversation quality</td><td>Dialogue, instruction following</td><td>Hard</td><td>Chat quality</td><td>Monthly</td></tr>
+<tr class="row-info"><td><strong>TruthfulQA</strong></td><td>Resistance to hallucination</td><td>Truthful Q&A</td><td>Hard</td><td>Groundedness</td><td>Per model update</td></tr>
+<tr class="row-high"><td><strong>Custom LTA Eval</strong></td><td>Domain-specific Q&A accuracy</td><td>RAG evaluation</td><td>Domain-specific</td><td>Production relevance</td><td>Weekly / per deploy</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>7. REGRESSION DETECTION & QUALITY GATES</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Deployment Gates</span><span class="tech-tag">PagerDuty</span><span class="tech-tag">Slack Alerts</span><span class="tech-tag">Approval Workflows</span></div>
+<table>
+<tr><th style="width:18%">Quality Gate</th><th style="width:24%">Threshold</th><th style="width:18%">Action on Failure</th><th style="width:20%">Notification</th><th style="width:20%">Override Policy</th></tr>
+<tr class="ok"><td><strong>Faithfulness Score</strong></td><td>Must be >= 0.80 (baseline: 0.85)</td><td>Block deployment, create issue</td><td>Slack + email to team</td><td>Requires tech lead approval</td></tr>
+<tr class="ok"><td><strong>Hallucination Rate</strong></td><td>Must be <= 5% (baseline: 3%)</td><td>Block deployment</td><td>Slack alert + PagerDuty</td><td>No override allowed</td></tr>
+<tr class="warn"><td><strong>Latency p95</strong></td><td>Must be <= 3000ms (baseline: 2000ms)</td><td>Warning, allow with approval</td><td>Slack warning</td><td>PM approval required</td></tr>
+<tr class="warn"><td><strong>Cost per Request</strong></td><td>Must be <= $0.05 (baseline: $0.03)</td><td>Warning, investigate</td><td>Slack notification</td><td>Budget owner approval</td></tr>
+<tr class="inf"><td><strong>Answer Relevance</strong></td><td>Must be >= 0.70 (baseline: 0.75)</td><td>Block deployment</td><td>Slack + email</td><td>Tech lead approval</td></tr>
+<tr class="err"><td><strong>Safety Score</strong></td><td>Must be 100% (no unsafe outputs)</td><td>Block deployment, immediate review</td><td>PagerDuty + security team</td><td>No override - safety critical</td></tr>
+</table>
+<div class="metric-grid">
+  <div class="metric-item"><span class="metric-label">Faithfulness</span><span class="metric-value">≥ 0.80</span></div>
+  <div class="metric-item"><span class="metric-label">Hallucination</span><span class="metric-value">≤ 5%</span></div>
+  <div class="metric-item"><span class="metric-label">Latency p95</span><span class="metric-value">≤ 3000ms</span></div>
+  <div class="metric-item"><span class="metric-label">Safety</span><span class="metric-value">100%</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">RAGAS</span><span class="tech-tag">DeepEval</span><span class="tech-tag">LangSmith</span><span class="tech-tag">Phoenix</span><span class="tech-tag">GPT-4</span><span class="tech-tag">MMLU</span><span class="tech-tag">GSM8K</span><span class="tech-tag">HumanEval</span><span class="tech-tag">TruthfulQA</span>
+</div>
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#4caf50;margin-bottom:20px;font-size:16px;">EVALUATION PIPELINE - ISOMETRIC VIEW</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div class="iso-cube" style="width:130px;height:130px;position:relative;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;">
+      <div style="position:absolute;width:130px;height:130px;background:rgba(76,175,80,0.25);border:2px solid #4caf50;transform:translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(76,175,80,0.12);border:2px solid #4caf50;transform:rotateX(-90deg) translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(76,175,80,0.08);border:2px solid #4caf50;transform:rotateY(90deg) translateZ(65px);"></div>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:rgba(76,175,80,0.15);border:1px solid #4caf50;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="#4caf50" stroke-width="2"/><text x="20" y="24" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">D</text></svg>
+        <div style="color:#4caf50;font-size:10px;margin-top:6px;font-weight:600;">Dataset</div>
+      </div>
+      <div class="iso-block" style="background:rgba(33,150,243,0.15);border:1px solid #2196f3;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="rgba(33,150,243,0.2)" stroke="#2196f3" stroke-width="2"/><polygon points="20,12 26,24 14,24" fill="none" stroke="#2196f3" stroke-width="1.5"/></svg>
+        <div style="color:#2196f3;font-size:10px;margin-top:6px;font-weight:600;">Predictions</div>
+      </div>
+      <div class="iso-block" style="background:rgba(255,152,0,0.15);border:1px solid #ff9800;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#ff9800" stroke-width="2"/><text x="20" y="24" fill="#ff9800" font-size="14" text-anchor="middle" font-weight="bold">%</text></svg>
+        <div style="color:#ff9800;font-size:10px;margin-top:6px;font-weight:600;">Metrics</div>
+      </div>
+      <div class="iso-block" style="background:rgba(156,39,176,0.15);border:1px solid #9c27b0;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="12" rx="3" fill="none" stroke="#9c27b0" stroke-width="2"/><line x1="6" y1="14" x2="20" y2="6" stroke="#9c27b0" stroke-width="1.5"/><line x1="34" y1="14" x2="20" y2="6" stroke="#9c27b0" stroke-width="1.5"/></svg>
+        <div style="color:#9c27b0;font-size:10px;margin-top:6px;font-weight:600;">Comparison</div>
+      </div>
+      <div class="iso-block" style="background:rgba(231,76,60,0.15);border:1px solid #e74c3c;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="#e74c3c" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#e74c3c"/><line x1="20" y1="14" x2="20" y2="17" stroke="#e74c3c" stroke-width="1.5"/><line x1="20" y1="23" x2="20" y2="26" stroke="#e74c3c" stroke-width="1.5"/></svg>
+        <div style="color:#e74c3c;font-size:10px;margin-top:6px;font-weight:600;">Gate</div>
+      </div>
+      <div class="iso-block" style="background:rgba(0,188,212,0.15);border:1px solid #00bcd4;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#00bcd4" stroke-width="1.5"/><rect x="20" y="8" width="12" height="12" rx="2" fill="none" stroke="#00bcd4" stroke-width="1.5"/><rect x="8" y="20" width="12" height="12" rx="2" fill="none" stroke="#00bcd4" stroke-width="1.5"/><rect x="20" y="20" width="12" height="12" rx="2" fill="none" stroke="#00bcd4" stroke-width="1.5"/></svg>
+        <div style="color:#00bcd4;font-size:10px;margin-top:6px;font-weight:600;">Report</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:16px;">
+  <h2 style="color:#4caf50;margin-bottom:20px;font-size:16px;">4D EVALUATION DIMENSIONS</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;">
+    <div class="hypercube-container" style="width:160px;height:160px;perspective:500px;">
+      <div class="hypercube" style="width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:rotateHypercube 12s linear infinite;margin:30px auto;">
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(76,175,80,0.12);border:2px solid #4caf50;transform:translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(33,150,243,0.12);border:2px solid #2196f3;transform:translateZ(-50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(255,152,0,0.12);border:2px solid #ff9800;transform:rotateY(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(156,39,176,0.12);border:2px solid #9c27b0;transform:rotateY(-90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(231,76,60,0.12);border:2px solid #e74c3c;transform:rotateX(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(0,188,212,0.12);border:2px solid #00bcd4;transform:rotateX(-90deg) translateZ(50px);"></div>
+      </div>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="background:rgba(76,175,80,0.1);border-left:4px solid #4caf50;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#4caf50;">F1 - Accuracy:</strong> Faithfulness, Correctness, Relevance
+      </div>
+      <div class="dim-node" style="background:rgba(33,150,243,0.1);border-left:4px solid #2196f3;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#2196f3;">F2 - Retrieval:</strong> Context precision, recall, hit rate
+      </div>
+      <div class="dim-node" style="background:rgba(255,152,0,0.1);border-left:4px solid #ff9800;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#ff9800;">F3 - Quality:</strong> Toxicity, safety, coherence
+      </div>
+      <div class="dim-node" style="background:rgba(156,39,176,0.1);border-left:4px solid #9c27b0;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#9c27b0;">F4 - Performance:</strong> Latency, cost, regression
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#4caf50;margin-bottom:20px;font-size:16px;">EVALUATION & BENCHMARKING GALLERY</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-4" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#4caf50);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="#4caf50" stroke-width="2"/><line x1="10" y1="30" x2="70" y2="30" stroke="#4caf50" stroke-width="1.5"/><line x1="10" y1="50" x2="70" y2="50" stroke="#4caf50" stroke-width="1.5"/><circle cx="22" cy="20" r="3" fill="#4caf50"/><rect x="28" y="18" width="30" height="4" rx="2" fill="#4caf50"/><circle cx="22" cy="40" r="3" fill="#4caf50"/><rect x="28" y="38" width="25" height="4" rx="2" fill="rgba(76,175,80,0.5)"/><circle cx="22" cy="60" r="3" fill="rgba(76,175,80,0.4)"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#4caf50;font-size:14px;margin:0 0 8px 0;">Golden Dataset</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Expert-validated test cases with ground truth for measuring faithfulness, relevance, and correctness.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#4caf50;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">DATA</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-5" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#2196f3);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="15" r="10" fill="none" stroke="#2196f3" stroke-width="2"/><line x1="40" y1="25" x2="40" y2="50" stroke="#2196f3" stroke-width="2"/><line x1="28" y1="38" x2="52" y2="38" stroke="#2196f3" stroke-width="2"/><rect x="15" y="50" width="16" height="20" rx="3" fill="none" stroke="#2196f3" stroke-width="1.5"/><rect x="32" y="50" width="16" height="20" rx="3" fill="none" stroke="#2196f3" stroke-width="1.5"/><rect x="49" y="50" width="16" height="20" rx="3" fill="none" stroke="#2196f3" stroke-width="1.5"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#2196f3;font-size:14px;margin:0 0 8px 0;">RAG Metrics</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">RAGAS metrics: faithfulness, context precision, context recall, and answer relevance scoring.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#2196f3;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">RAGAS</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-6" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#ff9800);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="40" rx="6" fill="none" stroke="#ff9800" stroke-width="2"/><line x1="10" y1="32" x2="70" y2="32" stroke="#ff9800" stroke-width="1.5"/><line x1="10" y1="44" x2="70" y2="44" stroke="#ff9800" stroke-width="1.5"/><circle cx="18" cy="38" r="3" fill="#ff9800"/><circle cx="18" cy="50" r="3" fill="#ff9800"/><circle cx="34" cy="38" r="3" fill="rgba(255,152,0,0.5)"/><circle cx="50" cy="26" r="2.5" fill="#ff9800"/><circle cx="50" cy="50" r="2.5" fill="rgba(255,152,0,0.5)"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#ff9800;font-size:14px;margin:0 0 8px 0;">Quality Gates</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Automated deployment gates with thresholds for faithfulness, hallucination rate, and safety scores.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#ff9800;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">GATES</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section class="concept-card-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <div class="concept-card" style="display:flex;align-items:flex-start;gap:20px;background:rgba(76,175,80,0.06);border:1px solid rgba(76,175,80,0.25);border-radius:12px;padding:25px;">
+    <div class="concept-icon" style="flex-shrink:0;width:60px;height:60px;background:rgba(76,175,80,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><rect x="8" y="8" width="20" height="20" rx="3" fill="none" stroke="#4caf50" stroke-width="2"/><line x1="8" y1="16" x2="28" y2="16" stroke="#4caf50" stroke-width="1.5"/><line x1="18" y1="8" x2="18" y2="28" stroke="#4caf50" stroke-width="1.5"/></svg>
+    </div>
+    <div>
+      <h3 style="color:#4caf50;font-size:16px;margin:0 0 10px 0;">Evaluation & Benchmarking Framework</h3>
+      <p style="color:#b0b0b0;font-size:12px;line-height:1.7;margin:0;">A comprehensive evaluation pipeline using RAGAS, DeepEval, and LLM-as-Judge to measure RAG quality across faithfulness, relevance, hallucination, and safety metrics. Golden datasets enable regression detection, and automated quality gates block deployments that degrade performance below defined thresholds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section class="innovation-banner" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,rgba(76,175,80,0.08),rgba(22,33,62,0.95));border:1px solid rgba(76,175,80,0.25);border-radius:16px;">
+  <h2 style="color:#4caf50;margin-bottom:12px;font-size:18px;">Evaluation Innovation: Quality-Gated Deployments</h2>
+  <p style="color:#b0b0b0;font-size:13px;line-height:1.7;margin-bottom:20px;max-width:800px;">AI evaluation has evolved from ad-hoc manual review to automated, metric-driven quality gates. Using LLM-as-Judge, golden datasets, and statistical regression detection, teams can now block deployments that degrade quality, continuously monitor production performance, and maintain trust in AI systems at scale.</p>
+  <div style="display:flex;gap:15px;">
+    <div class="img-placeholder abstract-1" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#4caf50);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="8" y="8" width="34" height="34" rx="6" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="8" y1="20" x2="42" y2="20" stroke="#fff" stroke-width="1"/><circle cx="15" cy="14" r="3" fill="#fff"/><rect x="22" y="12.5" width="15" height="3" rx="1.5" fill="#fff"/></svg>
+    </div>
+    <div class="img-placeholder abstract-2" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#2196f3);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M18 25 L23 30 L32 20" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="img-placeholder abstract-3" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#ff9800);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="10" y1="10" x2="40" y2="40" stroke="#fff" stroke-width="2" stroke-dasharray="4,4"/></svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

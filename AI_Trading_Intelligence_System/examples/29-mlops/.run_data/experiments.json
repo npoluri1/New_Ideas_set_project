@@ -1,0 +1,25 @@
+{
+  "runs": {
+    "run_0e0625e5ee": {
+      "run_id": "run_0e0625e5ee",
+      "experiment": "retrain",
+      "params": {
+        "lr": 0.001
+      },
+      "metrics": {
+        "f1_step0": 0.93
+      },
+      "artifacts": [
+        "models/retrain.pt"
+      ],
+      "status": "finished",
+      "created_at": 1786274001.4191804,
+      "end_time": 1786274001.4201796
+    }
+  },
+  "by_experiment": {
+    "retrain": [
+      "run_0e0625e5ee"
+    ]
+  }
+}

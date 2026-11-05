@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/12_Infrastructure_IaC_Docker.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>12 - Infrastructure / IaC / Docker | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #607d8b;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #607d8b;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-docker{background:#2496ed}.b-k8s{background:#326ce5}.b-tf{background:#7b42bc}.b-cicd{background:#ff5722}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">12 - INFRASTRUCTURE / IaC / DOCKER</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">infra/ | Docker | Kubernetes | Terraform | CI/CD | GPU Infrastructure</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#607d8b;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#607d8b" stroke-width="2"/>
+        <text x="95" y="40" fill="#607d8b" font-size="12" text-anchor="middle" font-weight="bold">Container Build</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Docker | Multi-Stage</text>
+        <path d="M180 70 L230 70" stroke="#607d8b" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#607d8b" stroke-width="2"/>
+        <text x="315" y="40" fill="#607d8b" font-size="12" text-anchor="middle" font-weight="bold">Orchestrate</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Kubernetes | Helm</text>
+        <path d="M400 70 L450 70" stroke="#607d8b" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#607d8b" stroke-width="2"/>
+        <text x="535" y="40" fill="#607d8b" font-size="12" text-anchor="middle" font-weight="bold">Deploy &amp; Scale</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Terraform | CI/CD</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Docker Services</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">K8s Resources</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">CI/CD Stages</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">GPU Types</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. DOCKER ARCHITECTURE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Docker</span><span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span><span class="tech-tag">Grafana</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Jaeger</span></div>
+<div class="layer-stack">
+<table>
+<tr><th style="width:16%">Service</th><th style="width:12%">Base Image</th><th style="width:18%">Key Dependencies</th><th style="width:16%">Ports</th><th style="width:14%">Resources</th><th style="width:12%">Volumes</th><th style="width:12%">Health Check</th></tr>
+<tr class="row-info"><td><strong>API Server</strong></td><td>python:3.11-slim</td><td>FastAPI, uvicorn, LangChain</td><td>8000</td><td>1GB RAM, 1 CPU</td><td>None</td><td>/health endpoint</td></tr>
+<tr class="row-info"><td><strong>Worker</strong></td><td>python:3.11-slim</td><td>Celery, Redis, AI libs</td><td>None</td><td>2GB RAM, 2 CPU</td><td>None</td><td>Redis ping</td></tr>
+<tr class="row-info"><td><strong>Frontend</strong></td><td>node:20-alpine</td><td>Next.js 14, React</td><td>3000</td><td>512MB RAM, 0.5 CPU</td><td>None</td><td>GET /</td></tr>
+<tr class="row-info"><td><strong>PostgreSQL</strong></td><td>postgres:16-alpine</td><td>pgvector extension</td><td>5432</td><td>2GB RAM, 1 CPU</td><td>pgdata, backups</td><td>pg_isready</td></tr>
+<tr class="row-info"><td><strong>Redis</strong></td><td>redis:7-alpine</td><td>Redis modules</td><td>6379</td><td>1GB RAM</td><td>redis-data</td><td>redis-cli ping</td></tr>
+<tr class="row-info"><td><strong>Grafana</strong></td><td>grafana/grafana:latest</td><td>Dashboards, alerting</td><td>3000</td><td>512MB RAM</td><td>grafana-data</td><td>GET /api/health</td></tr>
+<tr class="row-info"><td><strong>Prometheus</strong></td><td>prom/prometheus:latest</td><td>Metrics collection</td><td>9090</td><td>1GB RAM</td><td>prometheus-data</td><td>GET /-/healthy</td></tr>
+<tr class="row-info"><td><strong>Jaeger</strong></td><td>jaegertracing/all-in-one</td><td>Distributed tracing</td><td>16686, 4318</td><td>512MB RAM</td><td>None</td><td>GET /</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. DOCKER-COMPOSE CONFIGURATION</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">docker-compose</span><span class="tech-tag">Health Checks</span><span class="tech-tag">Resource Limits</span><span class="tech-tag">Volumes</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+      target: production
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://user:pass@postgres:5432/aiplatform
+      - REDIS_URL=redis://redis:6379/0
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318
+      - LLM_API_KEY=${LLM_API_KEY}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  worker:
+    build: .
+    command: celery -A src.tasks worker -l info -c 4
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '4.0'
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: aiplatform
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d aiplatform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 1gb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+    volumes:
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning
+    ports:
+      - "3000:3000"
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686"
+      - "4318:4318"
+
+volumes:
+  pgdata:
+  redis-data:
+  prometheus-data:
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. MULTI-STAGE DOCKERFILE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Multi-Stage Build</span><span class="tech-tag">Non-Root User</span><span class="tech-tag">Security</span><span class="tech-tag">Health Check</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# ===== Stage 1: Dependencies =====
+FROM python:3.11-slim as deps
+WORKDIR /app
+COPY pyproject.toml poetry.lock ./
+RUN pip install poetry && \
+    poetry config virtualenvs.create false && \
+    poetry install --no-dev --no-root
+
+# ===== Stage 2: Build =====
+FROM deps as builder
+COPY src/ ./src/
+COPY alembic.ini ./
+RUN python -c "from src.main import app; print('Build OK')"
+
+# ===== Stage 3: Production =====
+FROM python:3.11-slim as production
+WORKDIR /app
+
+# Security: non-root user
+RUN useradd --create-home appuser
+USER appuser
+
+# Copy dependencies and code
+COPY --from=deps /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=deps /usr/local/bin /usr/local/bin
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/alembic.ini ./
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+  CMD curl -f http://localhost:8000/health || exit 1
+
+EXPOSE 8000
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. KUBERNETES DEPLOYMENT</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Kubernetes</span><span class="tech-tag">HPA</span><span class="tech-tag">StatefulSet</span><span class="tech-tag">GPU Workers</span><span class="tech-tag">PVC</span></div>
+<div class="layer-stack">
+<table>
+<tr><th style="width:16%">Resource</th><th style="width:24%">Configuration</th><th style="width:18%">Replicas</th><th style="width:14%">Resources</th><th style="width:14%">Scaling</th><th style="width:14%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>API Deployment</strong></td><td>K8s Deployment + Service + Ingress</td><td>3-10 (HPA)</td><td>2G RAM, 2 CPU</td><td>HPA: CPU>70%, custom metrics</td><td>Pod health, request latency</td></tr>
+<tr class="row-info"><td><strong>Worker Deployment</strong></td><td>K8s Deployment</td><td>2-8 (HPA)</td><td>4G RAM, 4 CPU</td><td>HPA: queue depth > 100</td><td>Queue depth, task completion</td></tr>
+<tr class="row-critical"><td><strong>GPU Worker</strong></td><td>K8s Deployment + GPU selector</td><td>1-4 (HPA)</td><td>8G RAM, 1 GPU (A100/T4)</td><td>HPA: GPU util > 80%</td><td>GPU util, VRAM, inference speed</td></tr>
+<tr class="row-info"><td><strong>PostgreSQL</strong></td><td>StatefulSet + PVC + Headless Service</td><td>1 primary + 1 replica</td><td>8G RAM, 4 CPU</td><td>Manual scale, read replicas</td><td>Connection pool, query time, replication lag</td></tr>
+<tr class="row-info"><td><strong>Redis</strong></td><td>StatefulSet + PVC or Redis Sentinel</td><td>3 (sentinel mode)</td><td>2G RAM per node</td><td>Manual scale</td><td>Memory usage, hit rate, latency</td></tr>
+<tr class="row-info"><td><strong>VectorDB</strong></td><td>Managed (Pinecone) or StatefulSet</td><td>Provider-managed</td><td>Depends on index size</td><td>Auto-scale</td><td>Query latency, index size, QPS</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. TERRAFORM / IaC</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Terraform</span><span class="tech-tag">AWS EKS</span><span class="tech-tag">GKE</span><span class="tech-tag">RDS</span><span class="tech-tag">ElastiCache</span><span class="tech-tag">GitHub Actions</span></div>
+<table>
+<tr><th style="width:16%">Resource</th><th style="width:22%">Terraform Module</th><th style="width:22%">Key Config</th><th style="width:18%">Cost Est.</th><th style="width:22%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>GPU Cluster</strong></td><td>aws eks / gke node pool</td><td>GPU instances (p3.2xlarge, a2-highgpu)</td><td>$3-10/hr per GPU</td><td>Node health, GPU availability</td></tr>
+<tr class="row-info"><td><strong>K8s Cluster</strong></td><td>aws_eks / google_container_cluster</td><td>Node pools: general, GPU, memory-optimized</td><td>$73/mo (control plane)</td><td>Cluster health, node count</td></tr>
+<tr class="row-info"><td><strong>Database</strong></td><td>aws_rds / google_sql_database</td><td>PostgreSQL 16, Multi-AZ, pgvector</td><td>$200-1000/mo</td><td>Connection count, storage, IOPS</td></tr>
+<tr class="row-info"><td><strong>Redis</strong></td><td>aws_elasticache / google_redis_instance</td><td>Redis 7, cluster mode, encryption</td><td>$100-500/mo</td><td>Memory, eviction, latency</td></tr>
+<tr class="row-info"><td><strong>VectorDB</strong></td><td>pinecone / weaviate cloud</td><td>Serverless, pods, index config</td><td>$70-700/mo</td><td>Query metrics, storage</td></tr>
+<tr class="row-info"><td><strong>Observability</strong></td><td>Grafana Cloud / Datadog</td><td>Metrics, logs, traces, dashboards</td><td>$50-500/mo</td><td>Ingestion volume, retention</td></tr>
+<tr class="row-info"><td><strong>CI/CD</strong></td><td>GitHub Actions / GitLab CI</td><td>Pipelines, runners, registries</td><td>$20-100/mo</td><td>Build time, success rate</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. CI/CD PIPELINE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Trivy</span><span class="tech-tag">RAGAS</span><span class="tech-tag">Helm</span><span class="tech-tag">Argo Rollouts</span><span class="tech-tag">Canary</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:5%">Stage</th><th style="width:16%">Step</th><th style="width:22%">Actions</th><th style="width:22%">Tools</th><th style="width:15%">Gate Criteria</th><th style="width:20%">Time</th></tr>
+<tr class="row-info"><td>1</td><td class="cat">Lint & Format</td><td>Code quality, type checking</td><td>ruff, mypy, eslint, prettier</td><td>Zero errors</td><td>~1 min</td></tr>
+<tr class="row-info"><td>2</td><td class="cat">Unit Tests</td><td>Run pytest, jest</td><td>pytest, jest, coverage</td><td>>90% coverage</td><td>~3 min</td></tr>
+<tr class="row-info"><td>3</td><td class="cat">Security Scan</td><td>SAST, dependency audit</td><td>bandit, safety, trivy</td><td>No critical CVEs</td><td>~2 min</td></tr>
+<tr class="row-info"><td>4</td><td class="cat">Integration Tests</td><td>API tests with testcontainers</td><td>pytest + testcontainers</td><td>All pass</td><td>~5 min</td></tr>
+<tr class="row-info"><td>5</td><td class="cat">AI Eval</td><td>RAGAS evaluation on golden set</td><td>RAGAS + custom eval</td><td>Metrics above thresholds</td><td>~10 min</td></tr>
+<tr class="row-info"><td>6</td><td class="cat">Build & Push</td><td>Docker build, scan, push to registry</td><td>Docker, Trivy, ECR/GCR</td><td>Scan clean</td><td>~5 min</td></tr>
+<tr class="row-info"><td>7</td><td class="cat">Deploy Staging</td><td>Helm upgrade, smoke tests</td><td>Helm, kubectl, curl</td><td>Health checks pass</td><td>~3 min</td></tr>
+<tr class="row-info"><td>8</td><td class="cat">Deploy Prod</td><td>Canary deployment, monitoring</td><td>Argo Rollouts, Prometheus</td><td>Canary metrics OK</td><td>~10 min</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>7. GPU INFRASTRUCTURE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">NVIDIA T4</span><span class="tech-tag">A10G</span><span class="tech-tag">A100</span><span class="tech-tag">H100</span><span class="tech-tag">L4</span><span class="tech-tag">DCGM</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:14%">GPU Type</th><th style="width:14%">VRAM</th><th style="width:16%">Use Case</th><th style="width:14%">Cost/hr</th><th style="width:16%">Max Model Size</th><th style="width:12%">Provider</th><th style="width:14%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>NVIDIA T4</strong></td><td>16GB</td><td>Inference, small fine-tuning</td><td>~$0.50</td><td>7B (QLoRA)</td><td>AWS, GCP</td><td>nvidia-smi, DCGM</td></tr>
+<tr class="row-info"><td><strong>NVIDIA A10G</strong></td><td>24GB</td><td>Inference, LoRA training</td><td>~$1.00</td><td>13B (QLoRA)</td><td>AWS</td><td>nvidia-smi, DCGM</td></tr>
+<tr class="row-critical"><td><strong>NVIDIA A100</strong></td><td>80GB</td><td>Training, large model inference</td><td>~$3.00</td><td>70B (full fine-tune)</td><td>AWS, GCP</td><td>nvidia-smi, DCGM</td></tr>
+<tr class="row-critical"><td><strong>NVIDIA H100</strong></td><td>80GB</td><td>Large-scale training</td><td>~$5.00</td><td>70B+ (full fine-tune)</td><td>AWS, GCP</td><td>nvidia-smi, DCGM</td></tr>
+<tr class="row-info"><td><strong>L4</strong></td><td>24GB</td><td>Cost-effective inference</td><td>~$0.80</td><td>13B (QLoRA)</td><td>GCP</td><td>nvidia-smi</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Docker</span>
+  <span class="tech-tag">Kubernetes</span>
+  <span class="tech-tag">Terraform</span>
+  <span class="tech-tag">CI/CD</span>
+  <span class="tech-tag">GPU</span>
+</div>
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

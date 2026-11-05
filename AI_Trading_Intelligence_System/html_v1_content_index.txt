@@ -1,0 +1,215 @@
+=== 00_MASTER_INDEX.html | 44,705 bytes / 602 lines ===
+TITLE : AI TechStack Master Index | Complete Reference
+H1    : AI TECHSTACK
+H2 (4)  : END-TO-END AI ARCHITECTURE || &#9670; AI TechStack Isometric Architecture || &#9638; AI TechStack 4D Dimension Map (Time + Evolution) || AI TechStack Innovation Platform
+TABLES: 0 tables / 0 rows
+HDR   : -
+H3 x3 : AI Architecture || Agent Ecosystem || ML Pipeline
+OPEN  : AI TECHSTACK COMPLETE REFERENCE 23 Modules | 260+ Tables | 60+ Technologies | End-to-End AI Architecture 0 HTML Modules 0 Tables 0 Technologies 0 Content Rows 0 AI Domains END-TO-END AI ARCHITECTURE CLIENT LAYER ReactJS Next.js 14 Dashboard Mobile App AI GATEWAY Auth Rate Limit Router Cost Track Cache Circuit Brk Load Bal AI SERVICE LAYER LangChain Chains | Prompts RAG Pipeline LlamaIndex | Retrieval LLM Providers GPT-4 | Claude | Llama AI Agents REAct | Tools | Memory Spring AI Java | Kotlin | Enterprise Embeddings OpenAI | Cohere | BGE AGENT ORCHESTRATION LangGraph CrewAI AutoGen Multi-Agent
+
+=== 01_Backend_Python.html | 77,258 bytes / 883 lines ===
+TITLE : 01 - Backend / Python | AI TechStack
+H1    : 01 - BACKEND / PYTHON LAYER
+H2 (17)  : 1. PYTHON BACKEND ARCHITECTURE || 2. FASTAPI COMPLETE REFERENCE || 3. ASYNC PYTHON PATTERNS || 4. PYDANTIC V2 MODELS FOR AI || 5. DATABASE & ORM LAYER || 6. AUTHENTICATION & SECURITY || 7. TASK QUEUE & BACKGROUND PROCESSING || 8. PROJECT STRUCTURE || 9. MIDDLEWARE STACK || 10. ERROR HANDLING PATTERNS || 11. CONFIGURATION MANAGEMENT || 12. TESTING STRATEGY || 13. DEPENDENCY INJECTION PATTERNS || PYTHON BACKEND ISOMETRIC VIEW || 4D PYTHON SERVICE DIMENSIONS || PYTHON BACKEND SHOWCASE || THE FUTURE OF PYTHON AI BACKENDS
+TABLES: 12 tables / 91 rows
+HDR   : # || Component || Technology || Purpose || Implementation || Key Files || Monitoring || Feature || Code Pattern || Best Practice || AI Observability Integration || Pattern || When to Use || Pitfalls || Model Type || Schema
+H3 x4 : FastAPI Router Architecture || Database Layer || Celery Task Pipeline || Async-First Python Architecture
+OPEN  : 01 - BACKEND / PYTHON LAYER src/main.py | FastAPI | Python 3.11+ | Async | Production Architecture CLIENT React/Next.js WebSocket FASTAPI Middleware Auth/RateLimit AI SERVICE LLM Router Agent Orchestration DATA LAYER PostgreSQL Redis/VectorDB Architecture FastAPI Async Patterns Pydantic Database Auth Task Queue Project Structure Middleware Error Handling Configuration Testing Dependency Injection 0 Tables 0 Lines of Code 0 Architecture Layers 0 Key Components 1. PYTHON BACKEND ARCHITECTURE # Component Technology Purpose Implementation Key Files Monitoring 1 Entry Point Core Application bootstr
+
+=== 02_Frontend_TypeScript.html | 60,923 bytes / 718 lines ===
+TITLE : 02 - Frontend / TypeScript | AI TechStack
+H1    : 02 - FRONTEND / TYPESCRIPT LAYER
+H2 (13)  : 1. FRONTEND ARCHITECTURE OVERVIEW || 2. NEXT.JS 14 APP ROUTER ARCHITECTURE || 3. REACT COMPONENT PATTERNS FOR AI DASHBOARDS || 4. AI DASHBOARD COMPONENTS MATRIX || 5. STATE MANAGEMENT PATTERNS || 6. PERFORMANCE OPTIMIZATION || 7. REAL-TIME DATA PATTERNS || 8. TYPESCRIPT TYPES FOR AI STACK || 9. DEPLOYMENT & BUILD CONFIG || REACT FRONTEND ISOMETRIC VIEW || 4D REACT RENDERING DIMENSIONS || FRONTEND SHOWCASE || THE FUTURE OF REACT AI DASHBOARDS
+TABLES: 8 tables / 61 rows
+HDR   : # || Component || Tech || Purpose || Implementation || Key Files || Monitoring || Route / File || Type || Key Components || Data Fetching || Auth || Component Pattern || AI Dashboard Use Case || Performance Tips || Monitoring Hooks
+H3 x4 : App Router Architecture || State Management Stack || AI Dashboard Components || React Server Components Revolution
+OPEN  : 02 - FRONTEND / TYPESCRIPT LAYER React 18 | Next.js 14 | TypeScript | TailwindCSS | AI Dashboard Architecture React 18 Components Server + Client Hooks Concurrent Next.js 14 App Router SSR + Streaming RSC Edge Runtime Zustand Global State Slices Pattern Middleware Devtools TanStack Query Cache + SWR Mutations Optimistic WebSocket Real-time Agent Progress Live Metrics Reconnect 0 Components 0 Routes 0 State Types 0 Patterns 1. FRONTEND ARCHITECTURE OVERVIEW Next.js 14 React 18 TailwindCSS Zustand TanStack Query Recharts React Hook Form WebSocket # Component Tech Purpose Implementation Key Files
+
+=== 03_AI_LLM_Agent_Layer.html | 60,709 bytes / 727 lines ===
+TITLE : 03 - AI / LLM / Agent Layer | AI TechStack
+H1    : 03 - AI / LLM / AGENT LAYER
+H2 (16)  : 1. LLM PROVIDERS COMPARISON || 2. LLM CLIENT ARCHITECTURE || 3. LANGCHAIN CHAINS & PATTERNS || 4. AI AGENTS - COMPLETE PATTERNS || 5. TOOL / FUNCTION CALLING || 6. MEMORY MANAGEMENT PATTERNS || 7. LLM OBSERVABILITY METRICS || 8. AGENT LOOP ARCHITECTURE || 9. MULTI-AGENT PATTERNS || AI AGENT LAYER ISOMETRIC VIEW || 4D AGENT REASONING DIMENSIONS || AI AGENT SHOWCASE || THE FUTURE OF AI AGENTS || 10. LATEST LLM MODELS (2025-2026) || 11. OPEN LLM ACCESS & DEPLOYMENT || 12. EMBEDDINGS REFERENCE
+TABLES: 12 tables / 95 rows
+HDR   : Provider || Model || Context || Cost/1M tokens || Latency || Strengths || Use Case || Observability || Component || Implementation || Pattern || Error Handling || Monitoring || Chain Type || When to Use || Components
+H3 x4 : Tool-Calling Agent Loop || Multi-Agent Collaboration || LangGraph State Machines || Agentic Reasoning Loops
+OPEN  : 03 - AI / LLM / AGENT LAYER src/ai/ | LLM Providers | LangChain | Agents | Tool Calling | Memory | Complete AI Stack LLM PROVIDERS OpenAI / Anthropic Google / Meta vLLM / Ollama LANGCHAIN Chains Agents Tools AI AGENTS REAct Multi-Agent Tool Calling MEMORY Buffer Vector Entity 1. LLM PROVIDERS COMPARISON 0 Providers 0 Models 0 Max Context 0 Ms TTFT Provider Model Context Cost/1M tokens Latency Strengths Use Case Observability OpenAI GPT-4o 128K $2.5/$10 ~500ms TTFT Best reasoning, function calling Complex agents, code gen OpenAI API usage, token tracking OpenAI GPT-4o-mini 128K $0.15/$0.6 ~300m
+
+=== 04_Memory_Stateful_Store.html | 49,431 bytes / 585 lines ===
+TITLE : 04 - Memory / Stateful Store | AI TechStack
+H1    : 04 - MEMORY / STATEFUL STORE LAYER
+H2 (11)  : 1. MEMORY ARCHITECTURE OVERVIEW || 2. REDIS IMPLEMENTATION || 2B. REDIS DATA STRUCTURES FOR AI || 3. POSTGRESQL MEMORY SCHEMA || 4. MEMORY RETRIEVAL STRATEGIES || 5. SESSION MANAGEMENT || 6. MEMORY OPTIMIZATION || MEMORY STORE ISOMETRIC VIEW || 4D MEMORY PERSISTENCE DIMENSIONS || MEMORY ARCHITECTURE SHOWCASE || THE FUTURE OF AI MEMORY SYSTEMS
+TABLES: 6 tables / 41 rows
+HDR   : Memory Type || Scope || Storage || Latency || Persistence || Capacity || Use Case || Feature || Implementation || Key Pattern || Config || Monitoring || Table || Schema || Indexes || Partitioning
+H3 x4 : Redis Data Structures for AI || Multi-Tier Memory Hierarchy || Hybrid Memory Retrieval || Multi-Tier Memory Architecture
+OPEN  : 04 - MEMORY / STATEFUL STORE LAYER Redis | PostgreSQL | In-Memory | Session Management for AI Agents Working In-process RAM &lt;1ms No persistence Session Redis ~2-5ms TTL-based Entity PostgreSQL ~5-20ms Permanent Semantic VectorDB ~10-50ms Embeddings Episodic VectorDB ~10-50ms Experiences 0 Memory Types 0 Redis Features 0 Retrieval Strategies 0 Optimizations 1. MEMORY ARCHITECTURE OVERVIEW Working Memory Short-term Buffer Session Store Semantic Memory Entity Memory Episodic Memory Procedural Memory Memory Type Scope Storage Latency Persistence Capacity Use Case Working Memory Current turn In-
+
+=== 05_VectorDB_RAG_Embeddings.html | 35,497 bytes / 453 lines ===
+TITLE : 05 - VectorDB / RAG / Embeddings | AI TechStack
+H1    : 05 - VECTORDB / RAG / EMBEDDINGS LAYER
+H2 (13)  : 1. VECTOR DATABASE COMPARISON || 2. EMBEDDING MODELS COMPARISON || 3. RAG PIPELINE ARCHITECTURE || 4. RAG RETRIEVAL STRATEGIES || 5. RAG EVALUATION METRICS || 6. TEXT SPLITTING STRATEGIES || 7. EMBEDDING PIPELINE || Vector Database Architecture — 3D Isometric View || 4D Embedding Pipeline — Multi-Dimensional Flow || RAG & Vector Search Innovations || 8. DATA EXTRACTION TOOLS || 9. EMBEDDINGS PROVIDERS || 10. ADVANCED RAG PATTERNS
+TABLES: 10 tables / 80 rows
+HDR   : Database || Type || Performance || Scalability || Features || Cost || Best For || Monitoring || Model || Provider || Dimensions || Max Tokens || Speed || Quality (MTEB) || Cost/1M tokens || Use Case
+H3 x0 : -
+OPEN  : 05 - VECTORDB / RAG / EMBEDDINGS LAYER src/rag/ | Vector Databases | Embedding Models | RAG Pipeline | Retrieval Strategies DOCUMENTS PDF / HTML / DB Text Splitting Chunking EMBEDDINGS OpenAI / Cohere HuggingFace Local Models VECTORDB Pinecone Weaviate Qdrant RAG PIPELINE Retrieval Reranking Generation 1. VECTOR DATABASE COMPARISON 0 Databases 0 Ms FAISS 0 Ms Pinecone 0 Ms pgvector Database Type Performance Scalability Features Cost Best For Monitoring Pinecone Managed ~10ms p99 Auto-scale, serverless Metadata filtering, hybrid search, namespaces Pay-per-use Production, no ops overhead Pinecon
+
+=== 06_MCP_Tool_Layer.html | 36,950 bytes / 416 lines ===
+TITLE : 06 - MCP Tool Layer | AI TechStack
+H1    : 06 - MCP TOOL LAYER
+H2 (10)  : 1. MCP ARCHITECTURE || 2. MCP PROTOCOL DETAILS || 3. MCP SERVER IMPLEMENTATION || 4. MCP TOOL REGISTRY || 5. MCP CLIENT IMPLEMENTATION || 6. MCP SERVER TYPES || MCP TOOL LAYER - ISOMETRIC VIEW || 4D PROTOCOL DIMENSIONS || MCP TOOL ECOSYSTEM GALLERY || MCP Innovation: Universal Tool Protocol
+TABLES: 5 tables / 36 rows
+HDR   : Component || Role || Implementation || Communication || Error Handling || Monitoring || Feature || Details || Transport || Tool Category || Tool Name || Schema || Configuration || Server Type || Tools Provided || Deployment
+H3 x4 : Tool Discovery || Function Calling || Server Architecture || Model Context Protocol (MCP)
+OPEN  : 06 - MCP TOOL LAYER Model Context Protocol | Tool Registry | MCP Server/Client | Function Calling MCP Host AI Application Initiates requests Claude / Agent MCP Client SDK Library JSON-RPC stdio/SSE/HTTP MCP Server Tools + Resources Executes calls Python/TypeScript Tool Registry JSON Schema Dynamic Registration Validation Tools DB, Search API, Files Calc, Notify 0 Components 0 Protocol Features 0 Tool Types 0 Server Types 1. MCP ARCHITECTURE MCP Host MCP Client MCP Server Tool Registry Resource Provider JSON-RPC Component Role Implementation Communication Error Handling Monitoring MCP Host Appl
+
+=== 07_LangGraph_Workflow_Graphs.html | 45,154 bytes / 514 lines ===
+TITLE : 07 - LangGraph / Workflow Graphs | AI TechStack
+H1    : 07 - LANGGRAPH / WORKFLOW GRAPHS
+H2 (12)  : 1. LANGGRAPH CORE CONCEPTS || 2. AI GRAPH PATTERNS || 3. LANGGRAPH IMPLEMENTATION PATTERNS || 4. LANGGRAPH STATE MANAGEMENT || 5. GRAPH VISUALIZATION & DEBUGGING || 6. LANGGRAPH PERFORMANCE OPTIMIZATION || 7. CHECKPOINTING & TIME TRAVEL || 8. BEST PRACTICES || LANGGRAPH WORKFLOW - ISOMETRIC VIEW || 4D WORKFLOW DIMENSIONS || LANGGRAPH PATTERN GALLERY || LangGraph Innovation: Graph-Based AI Orchestration
+TABLES: 6 tables / 39 rows
+HDR   : Concept || Description || Implementation || Example || Monitoring || Pattern || Graph Structure || Use Case || Key Features || State Pattern || When to Use || Performance || Tool || Purpose || Output || Integration
+H3 x4 : REAct Loop || State Persistence || Parallel Fan-out || LangGraph State Machine Workflows
+OPEN  : 07 - LANGGRAPH / WORKFLOW GRAPHS src/ai/graphs/ | LangGraph State Machines | AI Graph Patterns | Cyclic Workflows STATE GRAPH TypedDict State Nodes Edges CONDITIONAL Dynamic Routing Decision Logic Branching CHECKPOINTER State Persistence Time Travel Resume HUMAN-IN-LOOP Interrupt Approval Feedback 1. LANGGRAPH CORE CONCEPTS 📊 StateGraph - Graph definition with typed state ⚡ Nodes - Functions that process state 🔗 Edges - Connections between nodes 🔀 Conditional Edges - Dynamic routing 💾 Checkpointer - State persistence 👤 Human-in-the-Loop - Pause for input Concept Description Implementation Exam
+
+=== 08_Guardrails_Safety.html | 40,297 bytes / 443 lines ===
+TITLE : 08 - Guardrails / Safety | AI TechStack
+H1    : 08 - GUARDRAILS / SAFETY
+H2 (11)  : 1. GUARDRAILS ARCHITECTURE || 2. INPUT VALIDATION GUARDRAILS || 3. OUTPUT VALIDATION GUARDRAILS || 4. PII DETECTION & MASKING || 5. INJECTION DETECTION || 6. GUARDRAILS FRAMEWORKS || 7. GUARDRAILS MONITORING DASHBOARD || GUARDRAILS ARCHITECTURE - ISOMETRIC VIEW || 4D SAFETY DIMENSIONS || GUARDRAILS SAFETY GALLERY || Guardrails Innovation: Multi-Layer AI Safety
+TABLES: 7 tables / 51 rows
+HDR   : Layer || Type || Implementation || Latency Impact || Priority || Monitoring || Guardrail || Detection Method || Response || PII Type || Pattern || Masking Strategy || Compliance || Example || Attack Type || Severity
+H3 x4 : Injection Prevention || PII Detection & Masking || Audit & Compliance || AI Guardrails & Safety Framework
+OPEN  : 08 - GUARDRAILS / SAFETY Content Filtering | PII Detection | Injection Prevention | Compliance Pre-Generation Input Validation Injection Detection ~5-20ms During Gen Streaming Filter Real-time Check ~1-3ms/chunk Post-Generation Output Validation PII Masking ~50-200ms Continuous Content Policy Audit Logging Async 0 Guardrail Layers 0 PII Types 0 Injection Attacks 0 Frameworks 1. GUARDRAILS ARCHITECTURE Pre-Generation During Generation Post-Generation Continuous PII Detection Injection Prevention Layer Type Implementation Latency Impact Priority Monitoring Pre-Generation Input Validation Regex +
+
+=== 09_AI_Gateway.html | 37,606 bytes / 382 lines ===
+TITLE : 09 - AI Gateway | AI TechStack
+H1    : 09 - AI GATEWAY
+H2 (10)  : 1. AI GATEWAY ARCHITECTURE || 2. MODEL ROUTING STRATEGIES || 2B. ROUTER IMPLEMENTATION || 3. RATE LIMITING STRATEGIES || 4. CIRCUIT BREAKER PATTERN || 5. GATEWAY MIDDLEWARE STACK || AI GATEWAY ARCHITECTURE - ISOMETRIC VIEW || 4D GATEWAY DIMENSIONS || AI GATEWAY COMPONENTS GALLERY || Gateway Innovation: Intelligent Model Routing
+TABLES: 5 tables / 40 rows
+HDR   : # || Component || Technology || Purpose || Implementation || Latency || Monitoring || Strategy || Logic || When to Use || Pros || Cons || Algorithm || Scope || Window || Config
+H3 x4 : Model Routing || Rate Limiting || Circuit Breaker || AI Gateway: Unified Model Access
+OPEN  : 09 - AI GATEWAY src/core/gateway/ | Request Routing | Rate Limiting | Load Balancing | Cost Control Client Request Auth + CORS Token Validation Rate Limiter Sliding Window Token Bucket Model Router Cost / Latency / Quality Circuit Breaker Model Backend Load Balanced Fallback Chain Cache + Response Cost Tracked 0 Components 0 Routing Strategies 0 Rate Limiting 0 Circuit States 1. AI GATEWAY ARCHITECTURE Redis OpenTelemetry Prometheus JWT Singpass OAuth # Component Technology Purpose Implementation Latency Monitoring 1 Request Router Core Route requests to appropriate model/service Rule-based + 
+
+=== 10_Evaluation_Benchmarking.html | 37,135 bytes / 358 lines ===
+TITLE : 10 - Evaluation / Benchmarking | AI TechStack
+H1    : 10 - EVALUATION / BENCHMARKING
+H2 (11)  : 1. EVALUATION FRAMEWORK OVERVIEW || 2. RAG EVALUATION METRICS (RAGAS) || 3. LLM-AS-JUDGE EVALUATION || 4. EVALUATION PIPELINE || 5. GOLDEN DATASET MANAGEMENT || 6. BENCHMARK SUITES FOR AI MODELS || 7. REGRESSION DETECTION & QUALITY GATES || EVALUATION PIPELINE - ISOMETRIC VIEW || 4D EVALUATION DIMENSIONS || EVALUATION & BENCHMARKING GALLERY || Evaluation Innovation: Quality-Gated Deployments
+TABLES: 7 tables / 48 rows
+HDR   : Framework || Approach || Metrics || Integration || Speed || Cost || Metric || Definition || How Measured || Range || Alert || Improve || Criteria || Prompt Template || Judge Model || Output Format
+H3 x4 : Golden Dataset || RAG Metrics || Quality Gates || Evaluation & Benchmarking Framework
+OPEN  : 10 - EVALUATION / BENCHMARKING src/evaluation/ | RAGAS | DeepEval | LLM-as-Judge | Golden Datasets | Regression Testing Golden Dataset Queries + Ground Truth Versioned / Tagged Run Predictions Execute RAG Pipeline Per PR / Daily Compute Metrics RAGAS + DeepEval LLM-as-Judge Compare Results Delta vs Baseline Regression Flags Deploy Gate Pass / Fail Quality Gates 0 Frameworks 0 RAG Metrics 0 Benchmarks 0 Quality Gates 1. EVALUATION FRAMEWORK OVERVIEW RAGAS DeepEval LangSmith Phoenix GPT-4 Judge Framework Approach Metrics Integration Speed Cost RAGAS LLM-based evaluation for RAG Faithfulness, rel
+
+=== 11_FineTuning_LoRA_QLoRA.html | 17,607 bytes / 167 lines ===
+TITLE : 11 - Fine-Tuning LoRA/QLoRA | AI TechStack
+H1    : 11 - FINE-TUNING / LORA / QLORA
+H2 (6)  : 1. FINE-TUNING APPROACHES COMPARISON || 2. LoRA / QLoRA DEEP DIVE || 3. TRAINING PIPELINE || 4. TRAINING MONITORING || 5. TOOLS & LIBRARIES || 6. QLORA SPECIFICS
+TABLES: 6 tables / 49 rows
+HDR   : Approach || Params Trained || GPU Memory || Quality || Speed || Cost || Best For || Monitoring || Parameter || Description || Recommended Values || Impact || Tuning Guide || Step || Phase || Implementation
+H3 x0 : -
+OPEN  : 11 - FINE-TUNING / LORA / QLORA src/ai/finetuning/ | LoRA | QLoRA | PEFT | Training Pipeline | Model Management LoRA Adapters PEFT | Rank Decomposition QLoRA Quantize 4-bit NF4 | Double Quant Model Registry MLflow | W&amp;B | HF Hub 0 Fine-Tuning Approaches 0 Pipeline Steps 0 Tools Tracked 0 Monitoring Metrics 1. FINE-TUNING APPROACHES COMPARISON LoRA QLoRA Prefix Tuning Prompt Tuning Adapter Layers PEFT Approach Params Trained GPU Memory Quality Speed Cost Best For Monitoring Full Fine-Tuning 100% of weights ~80GB (7B model) Best Slow $$$ Largest datasets, max quality Full training metrics Lo
+
+=== 12_Infrastructure_IaC_Docker.html | 18,754 bytes / 302 lines ===
+TITLE : 12 - Infrastructure / IaC / Docker | AI TechStack
+H1    : 12 - INFRASTRUCTURE / IaC / DOCKER
+H2 (7)  : 1. DOCKER ARCHITECTURE || 2. DOCKER-COMPOSE CONFIGURATION || 3. MULTI-STAGE DOCKERFILE || 4. KUBERNETES DEPLOYMENT || 5. TERRAFORM / IaC || 6. CI/CD PIPELINE || 7. GPU INFRASTRUCTURE
+TABLES: 5 tables / 39 rows
+HDR   : Service || Base Image || Key Dependencies || Ports || Resources || Volumes || Health Check || Resource || Configuration || Replicas || Scaling || Monitoring || Terraform Module || Key Config || Cost Est. || Stage
+H3 x0 : -
+OPEN  : 12 - INFRASTRUCTURE / IaC / DOCKER infra/ | Docker | Kubernetes | Terraform | CI/CD | GPU Infrastructure Container Build Docker | Multi-Stage Orchestrate Kubernetes | Helm Deploy &amp; Scale Terraform | CI/CD 0 Docker Services 0 K8s Resources 0 CI/CD Stages 0 GPU Types 1. DOCKER ARCHITECTURE Docker FastAPI PostgreSQL Redis Grafana Prometheus Jaeger Service Base Image Key Dependencies Ports Resources Volumes Health Check API Server python:3.11-slim FastAPI, uvicorn, LangChain 8000 1GB RAM, 1 CPU None /health endpoint Worker python:3.11-slim Celery, Redis, AI libs None 2GB RAM, 2 CPU None Redis 
+
+=== 13_Spring_AI_Compatibility.html | 17,074 bytes / 293 lines ===
+TITLE : 13 - Spring AI Compatibility | AI TechStack
+H1    : 13 - SPRING AI COMPATIBILITY
+H2 (6)  : 1. SPRING AI ECOSYSTEM || 2. SPRING BOOT + SPRING AI ARCHITECTURE || 3. SPRING AI CODE PATTERNS || 4. SPRING AI CONFIGURATION || 5. JAVA/KOTLIN VS PYTHON AI COMPARISON || 6. SPRING AI OBSERVABILITY
+TABLES: 4 tables / 32 rows
+HDR   : Component || Module || Purpose || Implementation || Status || Monitoring || Layer || Technology || Config || Aspect || Spring AI (Java/Kotlin) || LangChain (Python) || When Java || When Python || Metric || Tags
+H3 x0 : -
+OPEN  : 13 - SPRING AI COMPATIBILITY Java/Kotlin | Spring Boot 3 | Spring AI | Micrometer | Enterprise AI Integration Spring Boot 3 Web MVC | Security | Data Spring AI ChatModel | VectorStore | RAG Enterprise Micrometer | Actuator | OTel 0 AI Components 0 Architecture Layers 0 Observability Metrics 0 Comparison Aspects 1. SPRING AI ECOSYSTEM ChatModel EmbeddingModel VectorStore RAG Function Calling MCP Component Module Purpose Implementation Status Monitoring Chat Models spring-ai-openai LLM integration (OpenAI, Anthropic, Ollama) ChatClient, ChatModel interfaces GA Micrometer metrics Embeddings sprin
+
+=== 14_Agents_MultiAgents_React_Loops_Awareness.html | 24,821 bytes / 329 lines ===
+TITLE : 14 - Agents / Multi-Agents / REAct / Agent Loops / Awareness | AI TechStack
+H1    : 14 - AGENTS / MULTI-AGENTS / REACT LOOPS
+H2 (10)  : 1. REAct PATTERN COMPLETE || 1B. REAct IMPLEMENTATION || 2. AGENT LOOP ARCHITECTURE || 3. MULTI-AGENT PATTERNS || 4. CREWAI PATTERNS || 5. AGENT AWARENESS || 6. AGENT OBSERVABILITY DASHBOARD || 7. AGENT LOOPING PATTERNS || 8. AGENT AWARENESS CAPABILITIES || 9. MULTI-AGENT COMMUNICATION PATTERNS
+TABLES: 8 tables / 63 rows
+HDR   : Step || Name || What Happens || LLM Prompt || Output || Monitoring || Loop Phase || Purpose || Implementation || Termination || Pattern || Structure || Communication || Use Case || Framework || Awareness Type
+H3 x0 : -
+OPEN  : 14 - AGENTS / MULTI-AGENTS / REACT LOOPS src/ai/agents/ | REAct Pattern | Agent Loops | Multi-Agent Systems | Agent Awareness REAct Loop Thought | Action | Observe Multi-Agent CrewAI | AutoGen | LangGraph Awareness Self | Context | Goal | Risk 0 REAct Steps 0 Loop Phases 0 Multi-Agent Patterns 0 Awareness Types 1. REAct PATTERN COMPLETE Thought Action Observation Decision Tool Calling Step Name What Happens LLM Prompt Output Monitoring 1 Thought LLM analyzes current state, decides what to do next "Based on the context, I need to..." Reasoning text Thought quality, reasoning depth 2 Action LLM 
+
+=== 15_Prompting_All_Types.html | 16,872 bytes / 202 lines ===
+TITLE : 15 - Prompting (All Types) | AI TechStack
+H1    : 15 - PROMPTING / ALL TYPES
+H2 (5)  : 1. PROMPTING TECHNIQUES COMPLETE GUIDE || 2. PROMPT ENGINEERING PATTERNS || 2B. PROMPT TEMPLATES WITH VARIABLES || 3. CHAIN-OF-THOUGHT VARIANTS || 4. PROMPT VERSION MANAGEMENT
+TABLES: 4 tables / 37 rows
+HDR   : Technique || Description || Example Pattern || When to Use || Token Cost || Quality || Pattern || Structure || Example || Best For || Monitoring || Variant || How It Works || Cost vs Basic || Quality Gain || Implementation
+H3 x0 : -
+OPEN  : 15 - PROMPTING / ALL TYPES Prompt Engineering | Zero-Shot to Complex Patterns | Prompt Templates | Version Management Zero-Shot / Few-Shot Basic | Examples CoT / ToT / ReAct Reasoning Patterns Meta / Evolution Self-Optimizing Prompts 0 Prompting Techniques 0 Engineering Patterns 0 CoT Variants 0 Version Mgmt Aspects 1. PROMPTING TECHNIQUES COMPLETE GUIDE Zero-Shot Few-Shot Chain-of-Thought ReAct Self-Consistency Meta-Prompting Technique Description Example Pattern When to Use Token Cost Quality Zero-Shot No examples, just the instruction Classify: "Great product" -> Simple, clear tasks Lowest 
+
+=== 16_AI_Design_Patterns.html | 15,428 bytes / 147 lines ===
+TITLE : 16 - AI Design Patterns | AI TechStack
+H1    : 16 - AI DESIGN PATTERNS
+H2 (5)  : 1. AI ARCHITECTURE PATTERNS || 2. AI OPTIMIZATION PATTERNS || 3. AI SAFETY PATTERNS || 4. AI ANTI-PATTERNS TO AVOID || 5. DESIGN PATTERN SELECTION GUIDE
+TABLES: 5 tables / 40 rows
+HDR   : Pattern || Description || Components || When to Use || Observability || How It Works || Savings || Trade-off || Implementation || Priority || Monitoring || Anti-Pattern || Problem || Impact || Solution || Detection
+H3 x0 : -
+OPEN  : 16 - AI DESIGN PATTERNS Enterprise AI Patterns | Architecture Patterns | Optimization Patterns | Anti-Patterns Architecture Gateway | Chain | Router Optimization Caching | Routing | Batch Safety Guardrails | HITL | Sandbox 0 Architecture Patterns 0 Optimization Patterns 0 Safety Patterns 0 Anti-Patterns 1. AI ARCHITECTURE PATTERNS Gateway Chain Router Orchestrator Evaluator-Optimizer Retrieval Agentic RAG Pattern Description Components When to Use Observability Gateway Pattern Single entry point for all AI requests API Gateway + Auth + Rate Limit + Router Always (production) Request/response l
+
+=== 17_MLOps.html | 16,559 bytes / 195 lines ===
+TITLE : 17 - MLOps | AI TechStack
+H1    : 17 - MLOPS
+H2 (6)  : 1. MLOps LIFECYCLE || 2. EXPERIMENT TRACKING (MLflow / W&B) || 3. MODEL REGISTRY || 4. DRIFT DETECTION || 5. CI/CD FOR ML || 6. MLOps TOOLS MATRIX
+TABLES: 6 tables / 43 rows
+HDR   : # || Phase || Activities || Tools || Key Metrics || Automation || Component || MLflow || Weights & Biases || Key Data Logged || Best Practice || Stage || Description || Criteria to Advance || Gatekeeper || Monitoring
+H3 x0 : -
+OPEN  : 17 - MLOPS Experiment Tracking | Model Registry | Pipeline Orchestration | Drift Detection | Deployment Data &amp; Experiments DVC | MLflow | W&amp;B Training &amp; Eval PyTorch | RAGAS | HuggingFace Deploy &amp; Monitor Argo | Prometheus | Evidently 0 Lifecycle Phases 0 Tools Tracked 0 Drift Types 0 CI/CD Stages 1. MLOps LIFECYCLE DVC Great Expectations Feast MLflow Argo Rollouts Prometheus Evidently # Phase Activities Tools Key Metrics Automation 1 Data Management Data collection, validation, versioning, feature engineering DVC, Great Expectations, Feast Data quality score, feature coverage 
+
+=== 18_Governance.html | 17,478 bytes / 208 lines ===
+TITLE : 18 - Governance | AI TechStack
+H1    : 18 - GOVERNANCE
+H2 (6)  : 1. AI GOVERNANCE FRAMEWORK || 2. MODEL CARDS || 3. COMPLIANCE MATRIX (GovTech) || 4. AUDIT TRAIL || 5. RESPONSIBLE AI CHECKLIST || 6. GOVERNANCE DASHBOARD
+TABLES: 6 tables / 55 rows
+HDR   : Pillar || Activities || Implementation || Compliance || Monitoring || Field || Content || Example || Required? || Standard || Requirement || AI Implementation || Evidence || Audit Check || Event Type || What to Log
+H3 x0 : -
+OPEN  : 18 - GOVERNANCE Model Cards | Audit Trails | Compliance | PDPA | IM8 | Responsible AI | Policy Enforcement Model Governance Cards | Registry | Lineage Audit &amp; Compliance IM8 | PDPA | ISO 27001 Responsible AI Bias | Fairness | Transparency 0 Governance Pillars 0 Model Card Fields 0 Compliance Standards 0 Checklist Items 1. AI GOVERNANCE FRAMEWORK MLflow DVC Great Expectations PDPA IM8 RBAC Pillar Activities Implementation Compliance Monitoring Model Governance Model cards, versioning, lineage, approval MLflow Registry, custom model cards IM8, internal policies Card completeness, approval wo
+
+=== 19_Sovereign_AI.html | 54,510 bytes / 519 lines ===
+TITLE : 19 - Sovereign AI | AI TechStack
+H1    : 19 - SOVEREIGN AI
+H2 (14)  : 1. SOVEREIGN AI — DEFINITION &amp; KEY DIMENSIONS || 2. GLOBAL SOVEREIGN AI INITIATIVES || 3. SOVEREIGN AI INFRASTRUCTURE COMPONENTS || 4. COMPLETE AI TECH STACK — BY CATEGORY || 5. ENTERPRISE AI TECH STACK — PRODUCTION || 6. SOVEREIGN AI PIPELINE || 7. SOVEREIGN AI TECHNOLOGY LAYERS || 🇸🇬 Singapore Sovereign AI Strategy || 8. SOVEREIGN AI — 3D ISOMETRIC VIEW || 9. SOVEREIGN AI — 4D STRATEGIC DIMENSIONS || 10. SOVEREIGN AI GALLERY — ECOSYSTEM LANDSCAPE || 11. SOVEREIGN AI — CONCEPT CARDS || 12. QUICK REFERENCE — SOVEREIGN AI AT A GLANCE || 13. KEY METRICS — SOVEREIGN AI LANDSCAPE
+TABLES: 6 tables / 117 rows
+HDR   : Dimension || Description || Key Imperatives || Metrics || Nation / Bloc || Flagship Model || Infrastructure || Investment || Strategy Name || Key Focus || Component || Leading Options || Sovereign Considerations || National Examples || Category || Technology
+H3 x6 : National LLM Hub || GPU Sovereignty || Sovereign Cloud || AI Security &amp; Guardrails || AI Regulation || Global AI Race
+OPEN  : 19 - SOVEREIGN AI National AI Independence | Self-Reliant Infrastructure | Domestic LLMs | Sovereign Cloud | Strategic Autonomy Sovereign AI Core National AI Strategy Domestic LLM Development AI Governance &amp; Regulation ⬆ Strategic Autonomy ⬆ Economic Competitiveness ⬆ National Security Domestic LLMs Falcon (UAE) HUMAIN (Saudi) SEA-LION (SG) Mistral (EU) DeepSeek (CN) GigaChat (RU) ⬆ 25+ National LLMs Sovereign Infra National GPU Clusters Sovereign Cloud Domestic Data Centers AI Chips (Domestic) Secure Data Stores ⬆ National Compute AI Governance Data Sovereignty AI Regulation Ethics &amp; 
+
+=== 20_Graphics_Engineering.html | 45,015 bytes / 518 lines ===
+TITLE : 20 - Graphics Engineering | AI TechStack
+H1    : 20 - GRAPHICS ENGINEERING
+H2 (19)  : 1. AI GRAPHICS ENGINEERING OVERVIEW || 2. COMPUTER GRAPHICS CORE CONCEPTS || 3. AI-POWERED RENDERING || 4. 3D RECONSTRUCTION PIPELINE || 5. GENERATIVE GRAPHICS & AI ART || 6. VISUALIZATION TOOLS & FRAMEWORKS || AI Graphics Revolution || 7. AI FOR ANIMATION & VFX || 8. GRAPHICS FRAMEWORKS & LIBRARIES || 9. GPU COMPUTING & ACCELERATION || 10. REAL-TIME RENDERING TECHNIQUES || 11. SCIENTIFIC VISUALIZATION || 12. XR / AR / VR GRAPHICS || 13. ISO-DIAGRAM: GRAPHICS TECHNOLOGY STACK || 14. 4D DIAGRAM: GRAPHICS EVOLUTION || 15. GALLERY: GRAPHICS ENGINEERING DOMAINS || 16. CONCEPT CARDS: KEY PARADIGMS || 17. GRAPHICS PIPELINE FLOW || 18. KEY METRICS
+TABLES: 12 tables / 107 rows
+HDR   : Domain || Definition || Key Technologies || AI Integration || Applications || Concept || Description || Pipeline Stage || AI Overlap || Example Use || Technology || Type || How It Works || AI Component || Performance Gain || Method
+H3 x6 : Real-Time Rendering || Neural Rendering || Scientific Visualization || Generative Graphics || XR / Spatial Computing || GPU Compute
+OPEN  : 20 - GRAPHICS ENGINEERING Rendering | AI-Powered Graphics | 3D Reconstruction | Visualization | GPU Computing | XR Scene Input Geometry, Textures Lights, Camera, Materials Mesh | UV | PBR Rendering Pipeline Vertex → Raster → Fragment Ray Tracing / Deferred Vulkan | DirectX | Metal AI Enhancement DLSS | NeRF | Splatting Super Resolution | Denoise CUDA | TensorRT Display Output HDR | Tonemapping XR | Screen | Print 4K | 8K | HDR10 0 Graphics Domains 0 Rendering Techniques 0 GPU Frameworks 0 AI Graphics Tools 1. AI GRAPHICS ENGINEERING OVERVIEW Rendering Ray Tracing NeRF Gaussian Splatting DLSS W
+
+=== 21_LangChain.html | 68,810 bytes / 815 lines ===
+TITLE : 21 - LangChain Framework | AI TechStack
+H1    : 21 - LANGCHAIN FRAMEWORK
+H2 (20)  : 1. LANGCHAIN OVERVIEW || 2. CORE COMPONENTS || 3. MODEL I/O || 4. CHAINS || 5. AGENTS || 6. TOOLS & TOOLKITS || 7. MEMORY TYPES || 8. LANGCHAIN EXPRESSION LANGUAGE (LCEL) || 9. DOCUMENT LOADERS || 10. TEXT SPLITTERS || 11. VECTOR STORE INTEGRATIONS || 12. RETRIEVERS || 13. CALLBACKS & STREAMING || 14. LANGCHAIN ECOSYSTEM || 15. INTEGRATION PARTNERS || 16. PRODUCTION BEST PRACTICES || LANGCHAIN - ISOMETRIC VIEW || 4D LANGCHAIN DIMENSIONS || LANGCHAIN ECOSYSTEM GALLERY || LangChain Innovation: The LLM Application Standard
+TABLES: 16 tables / 120 rows
+HDR   : Attribute || Details || Key Features || Use Case || Component || Purpose || Implementation || Key Classes || Observability || Monitoring || Description || Chain Type || When to Use || Agent Type || Mechanism || Best For
+H3 x4 : LCEL Chains || RAG Architecture || Agent Ecosystem || LangChain Framework: Composable LLM Application Platform
+OPEN  : 21 - LANGCHAIN FRAMEWORK LangChain | LCEL | Chains | Agents | RAG | Memory | LangSmith | LangGraph | LangServe Model I/O LLMs, Chat Models Prompts, Parsers Chains Sequential, Router LCEL, Runnable Agents REAct, OpenAIFunctions Tool Calling, Memory Ecosystem LangSmith, LangGraph LangServe, CLI 0 Integrations 0 Core Components 0 Stars (K) 0 Ecosystem Tools 1. LANGCHAIN OVERVIEW Python TypeScript LLM Framework Open Source Harrison Chase Attribute Details Key Features Use Case What It Is Open-source framework for building LLM-powered applications Unified interface across 40+ LLM providers Chatbots
+
+=== 22_LlamaIndex.html | 70,291 bytes / 858 lines ===
+TITLE : 22 - LlamaIndex RAG Framework | AI TechStack
+H1    : 22 - LLAMAINDEX RAG FRAMEWORK
+H2 (22)  : 1. LLAMAINDEX OVERVIEW || 2. CORE COMPONENTS || 3. DATA CONNECTORS / READERS || 4. DOCUMENT PROCESSING & NODE PARSING || 5. INDEX TYPES || 6. RETRIEVERS || 7. QUERY ENGINES || 8. ADVANCED RAG PATTERNS || 9. RESPONSE SYNTHESIS || 10. EMBEDDING MODEL INTEGRATIONS || 11. LLM INTEGRATIONS || 12. STORAGE LAYER || 13. LLAMAINDEX + LANGCHAIN INTEGRATION || 14. LLAMACLOUD / LLAMAPARSE || 15. PRODUCTION BEST PRACTICES || 16. LLAMAINDEX vs LANGCHAIN || LlamaIndex RAG Architecture — 3D Isometric View || 4D LlamaIndex Query Flow — Multi-Dimensional Processing || LlamaIndex & the Future of RAG || LlamaIndex Implementation Gallery || LLAMAINDEX ECOSYSTEM & INNOVATIONS || LlamaIndex Tech Stack
+TABLES: 16 tables / 104 rows
+HDR   : Attribute || Details || Version || Release Date || Highlights || Component || Description || Key Methods || Integration || Use Case || Reader || Source || Installation || Output Format || Key Config || Auth
+H3 x4 : RAG Pipeline || Agentic Retrieval || Property Graph Index || The LlamaIndex Advantage — Data-Centric RAG
+OPEN  : 22 - LLAMAINDEX RAG FRAMEWORK src/rag/llamaindex/ | Data Framework | Index Construction | Query Engines | Advanced RAG | LlamaParse DATA LOADERS PDF / HTML / SQL Notion / Slack GitHub / S3 Discord / APIs NODE PARSERS SentenceSplitter SemanticSplitter Metadata Extraction Chunking Strategy INDEX TYPES VectorStoreIndex SummaryIndex KeywordTableIndex PropertyGraphIndex QUERY ENGINE RetrieverQueryEngine RouterQueryEngine SubQuestionQueryEngine SQLQueryEngine 1. LLAMAINDEX OVERVIEW 0 Index Types 0 Data Connectors 0 Query Engines 0 PyPI Downloads/Mo Attribute Details Version Release Date Highlights W
+
+=== AI_Observability_Monitoring_Platform.html | 63,681 bytes / 1652 lines ===
+TITLE : AI Observability & Monitoring Platform - Complete TechStack
+H1    : AI OBSERVABILITY &amp; MONITORING PLATFORM
+H2 (12)  : 1. HIGH-LEVEL ARCHITECTURE || 2. COMPLETE AI TECHSTACK COMPONENTS MATRIX || 3. OBSERVABILITY PILLARS - DETAILED BREAKDOWN || 4. MONITORING PIPELINE - STEP BY STEP || 5. AGENT-SPECIFIC OBSERVABILITY || 6. GUARDRAILS & GOVERNANCE MONITORING || 7. MLOps & FINE-TUNING OBSERVABILITY || 8. ARCHITECTURE DIAGRAM - TEXT REPRESENTATION || 9. TECH STACK SELECTION GUIDE || 10. INTERVIEW Q&A - QUICK REFERENCE || 11. PRODUCTION DEPLOYMENT CHECKLIST || 12. COST & PERFORMANCE OPTIMIZATION
+TABLES: 11 tables / 111 rows
+HDR   : # || Layer || Components || Technology Stack || Purpose || Observability Touchpoint || Technology / Concept || Category || Description || Role in Observability Platform || Key Metrics to Monitor || Tools / Libraries || Pillar || What It Captures || AI-Specific Metrics || Tools
+H3 x0 : -
+OPEN  : AI OBSERVABILITY &amp; MONITORING PLATFORM Complete End-to-End AI TechStack Reference | Interview Preparation Guide Instrument OTEL | SDK | Tracing Analyze Prometheus | Grafana | ELK Alert &amp; Act AlertManager | PagerDuty 0 Layers 0 Components 0 Architecture Tiers 0 Observability Pillars 1. HIGH-LEVEL ARCHITECTURE React FastAPI LangChain LangGraph OpenTelemetry Pinecone MLflow # Layer Components Technology Stack Purpose Observability Touchpoint 1 Client / UI Layer ReactJS, NextJS Frontend, Dashboards React 18, Next.js 14, TailwindCSS, D3.js, Recharts, Grafana Embed User interface for monitor

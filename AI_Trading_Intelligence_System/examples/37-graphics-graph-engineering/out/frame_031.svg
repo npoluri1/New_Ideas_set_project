@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" fill="#0f172a"/>
+  <text x="12" y="22" fill="#94a3b8" font-family="monospace">frame 031 / 36</text>
+  <line x1="320.0" y1="395.1" x2="143.2" y2="175.8" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+  <line x1="320.0" y1="395.1" x2="476.9" y2="164.9" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+  <line x1="320.0" y1="395.1" x2="425.5" y2="242.8" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+  <line x1="143.2" y1="175.8" x2="363.4" y2="-15.4" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+  <line x1="476.9" y1="164.9" x2="363.4" y2="-15.4" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="320.0" cy="395.1" r="9.2" fill="#22c55e" stroke="#0f172a" stroke-width="2" opacity="0.93"/>
+  <text x="320.0" y="417.1" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle" opacity="0.93">coordinator</text>
+  <circle cx="143.2" cy="175.8" r="8.8" fill="#22c55e" stroke="#0f172a" stroke-width="2" opacity="0.90"/>
+  <text x="143.2" y="197.8" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle" opacity="0.90">research</text>
+  <circle cx="476.9" cy="164.9" r="8.5" fill="#22c55e" stroke="#0f172a" stroke-width="2" opacity="0.86"/>
+  <text x="476.9" y="186.9" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle" opacity="0.86">analyst</text>
+  <circle cx="425.5" cy="242.8" r="13.8" fill="#22c55e" stroke="#0f172a" stroke-width="2" opacity="1.21"/>
+  <text x="425.5" y="264.8" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle" opacity="1.21">execution</text>
+  <circle cx="363.4" cy="-15.4" r="10.5" fill="#22c55e" stroke="#0f172a" stroke-width="2" opacity="1.04"/>
+  <text x="363.4" y="6.6" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle" opacity="1.04">review</text>
+  <polyline points="320.0,395.1 143.2,175.8 476.9,164.9 363.4,-15.4" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.9"/>
+  <circle cx="320.0" cy="395.1" r="5" fill="#f59e0b"/>
+</svg>

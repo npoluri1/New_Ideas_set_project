@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/20_Graphics_Engineering.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>20 - Graphics Engineering | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #6a1b9a;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e8eaf6;padding:8px 15px;border-left:5px solid #6a1b9a;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#1a237e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #283593}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8eaf6}
+.cat{background:#e8eaf6;font-weight:700;color:#1a237e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-gpu{background:#6a1b9a}.b-ai{background:#f44336}.b-render{background:#00838f}.b-viz{background:#2e7d32}.b-xr{background:#1565c0}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">20 - GRAPHICS ENGINEERING</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Rendering | AI-Powered Graphics | 3D Reconstruction | Visualization | GPU Computing | XR</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gfx1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6a1b9a;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#1a237e;stop-opacity:0.1"/></linearGradient>
+          <marker id="arrowGfx" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6a1b9a"/></marker>
+        </defs>
+        <rect x="10" y="10" width="160" height="130" rx="8" fill="url(#gfx1)" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="90" y="40" fill="#6a1b9a" font-size="12" text-anchor="middle" font-weight="bold">Scene Input</text>
+        <text x="90" y="58" fill="#9e9e9e" font-size="9" text-anchor="middle">Geometry, Textures</text>
+        <text x="90" y="72" fill="#9e9e9e" font-size="9" text-anchor="middle">Lights, Camera, Materials</text>
+        <text x="90" y="100" fill="#ce93d8" font-size="10" text-anchor="middle">Mesh | UV | PBR</text>
+        <path d="M170 75 L220 75" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrowGfx)"/>
+        <rect x="220" y="10" width="160" height="130" rx="8" fill="url(#gfx1)" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="300" y="40" fill="#6a1b9a" font-size="12" text-anchor="middle" font-weight="bold">Rendering Pipeline</text>
+        <text x="300" y="58" fill="#9e9e9e" font-size="9" text-anchor="middle">Vertex → Raster → Fragment</text>
+        <text x="300" y="72" fill="#9e9e9e" font-size="9" text-anchor="middle">Ray Tracing / Deferred</text>
+        <text x="300" y="100" fill="#ce93d8" font-size="10" text-anchor="middle">Vulkan | DirectX | Metal</text>
+        <path d="M380 75 L430 75" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrowGfx)"/>
+        <rect x="430" y="10" width="160" height="130" rx="8" fill="url(#gfx1)" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="510" y="40" fill="#6a1b9a" font-size="12" text-anchor="middle" font-weight="bold">AI Enhancement</text>
+        <text x="510" y="58" fill="#9e9e9e" font-size="9" text-anchor="middle">DLSS | NeRF | Splatting</text>
+        <text x="510" y="72" fill="#9e9e9e" font-size="9" text-anchor="middle">Super Resolution | Denoise</text>
+        <text x="510" y="100" fill="#ce93d8" font-size="10" text-anchor="middle">CUDA | TensorRT</text>
+        <path d="M590 75 L640 75" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrowGfx)"/>
+        <rect x="640" y="10" width="160" height="130" rx="8" fill="url(#gfx1)" stroke="#6a1b9a" stroke-width="2"/>
+        <text x="720" y="40" fill="#6a1b9a" font-size="12" text-anchor="middle" font-weight="bold">Display Output</text>
+        <text x="720" y="58" fill="#9e9e9e" font-size="9" text-anchor="middle">HDR | Tonemapping</text>
+        <text x="720" y="72" fill="#9e9e9e" font-size="9" text-anchor="middle">XR | Screen | Print</text>
+        <text x="720" y="100" fill="#ce93d8" font-size="10" text-anchor="middle">4K | 8K | HDR10</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="12">0</span><span class="stat-label">Graphics Domains</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Rendering Techniques</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">GPU Frameworks</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="10">0</span><span class="stat-label">AI Graphics Tools</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. AI GRAPHICS ENGINEERING OVERVIEW</h2>
+<div class="tech-tags"><span class="tech-tag">Rendering</span><span class="tech-tag">Ray Tracing</span><span class="tech-tag">NeRF</span><span class="tech-tag">Gaussian Splatting</span><span class="tech-tag">DLSS</span><span class="tech-tag">WebGPU</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:18%">Domain</th><th style="width:22%">Definition</th><th style="width:22%">Key Technologies</th><th style="width:18%">AI Integration</th><th style="width:20%">Applications</th></tr>
+<tr><td class="cat"><strong>Rendering</strong></td><td>Generating 2D images from 3D scene descriptions</td><td>Ray tracing, rasterization, path tracing</td><td>AI denoising, super-resolution, neural rendering</td><td>Games, VFX, CAD, film</td></tr>
+<tr><td class="cat"><strong>3D Reconstruction</strong></td><td>Creating 3D models from real-world captures</td><td>Photogrammetry, NeRF, SDF, point clouds</td><td>Neural reconstruction, Gaussian splatting</td><td>Mapping, heritage, medical</td></tr>
+<tr class="row-high"><td class="cat"><strong>Generative Graphics</strong></td><td>AI-created visuals from prompts or conditions</td><td>Stable Diffusion, Midjourney, DALL-E, Imagen</td><td>Diffusion models, GANs, transformers</td><td>Art, design, advertising</td></tr>
+<tr><td class="cat"><strong>Scientific Visualization</strong></td><td>Visualizing complex scientific data</td><td>Volume rendering, isosurfaces, particle systems</td><td>AI-driven feature detection, denoising</td><td>Medical, climate, physics</td></tr>
+<tr class="row-high"><td class="cat"><strong>XR/AR/VR</strong></td><td>Immersive interactive experiences</td><td>Unity, Unreal, Omniverse, WebXR</td><td>AI scene understanding, hand tracking</td><td>Training, simulation, entertainment</td></tr>
+<tr><td class="cat"><strong>GPU Computing</strong></td><td>Parallel computation on graphics hardware</td><td>CUDA, cuDNN, TensorRT, Vulkan Compute</td><td>AI acceleration, neural network inference</td><td>ML training, simulation, rendering</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. COMPUTER GRAPHICS CORE CONCEPTS</h2>
+<div class="tech-tags"><span class="tech-tag">Rasterization</span><span class="tech-tag">Ray Tracing</span><span class="tech-tag">Shaders</span><span class="tech-tag">PBR</span><span class="tech-tag">Deferred Shading</span><span class="tech-tag">HDR</span></div>
+<table>
+<tr><th style="width:18%">Concept</th><th style="width:24%">Description</th><th style="width:22%">Pipeline Stage</th><th style="width:18%">AI Overlap</th><th style="width:18%">Example Use</th></tr>
+<tr><td><strong>Rasterization</strong></td><td>Converting 3D triangles to 2D pixels using projection</td><td>Vertex → Raster → Fragment</td><td>AI antialiasing, upscaling</td><td>Real-time game engines</td></tr>
+<tr><td><strong>Ray Tracing</strong></td><td>Simulating light paths from camera through scene</td><td>Ray gen → Intersect → Shade</td><td>AI denoising, importance sampling</td><td>Cinematic rendering, RTX</td></tr>
+<tr><td><strong>Path Tracing</strong></td><td>Monte Carlo light transport simulation</td><td>Recursive ray → Accumulate → Output</td><td>Neural radiance caching</td><td>Film-quality rendering</td></tr>
+<tr class="row-high"><td><strong>Shaders</strong></td><td>Programs executed on GPU for vertex/fragment/compute</td><td>Vertex → Geometry → Fragment → Compute</td><td>AI shader generation, optimization</td><td>Custom visual effects</td></tr>
+<tr><td><strong>PBR (Physically Based Rendering)</strong></td><td>Material model based on physical light properties</td><td>Material evaluation stage</td><td>AI material estimation from images</td><td>Realistic surfaces</td></tr>
+<tr class="row-high"><td><strong>Deferred Shading</strong></td><td>Geometry pass then lighting pass in screen space</td><td>G-buffer → Lighting → Post</td><td>AI lighting inference</td><td>AAA game engines</td></tr>
+<tr><td><strong>HDR / Tonemapping</strong></td><td>High dynamic range capture and display mapping</td><td>Post-processing stage</td><td>AI auto-exposure, local tonemapping</td><td>Cinematography, games</td></tr>
+<tr class="row-high"><td><strong>Anti-Aliasing</strong></td><td>Reducing aliasing artifacts at pixel boundaries</td><td>Post-processing / MSAA</td><td>DLAA, AI-based edge detection</td><td>Smooth edges in games</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. AI-POWERED RENDERING</h2>
+<div class="tech-tags"><span class="tech-tag">DLSS</span><span class="tech-tag">FSR</span><span class="tech-tag">XeSS</span><span class="tech-tag">NeRF</span><span class="tech-tag">Gaussian Splatting</span><span class="tech-tag">Neural Rendering</span></div>
+<table>
+<tr><th style="width:16%">Technology</th><th style="width:20%">Type</th><th style="width:24%">How It Works</th><th style="width:20%">AI Component</th><th style="width:20%">Performance Gain</th></tr>
+<tr><td><strong>NVIDIA DLSS</strong></td><td>Super Resolution</td><td>Render at lower res, AI upscale to target using CNN</td><td>Autoencoder trained on high-quality frames</td><td>2-4x fps improvement</td></tr>
+<tr class="row-high"><td><strong>AMD FSR</strong></td><td>Super Resolution</td><td>Spatial upscaling with edge reconstruction</td><td>Lanczos-based + optional AI sharpening</td><td>1.5-3x fps improvement</td></tr>
+<tr><td><strong>Intel XeSS</strong></td><td>Super Resolution</td><td>Xe Matrix eXtension (XMX) AI upscaling</td><td>Neural network trained per-game</td><td>1.5-2.5x fps improvement</td></tr>
+<tr class="row-high"><td><strong>NeRF</strong></td><td>Neural Radiance Field</td><td>MLP maps 5D coords (x,y,z,θ,φ) to color + density</td><td>Fully connected neural network</td><td>Novel view synthesis</td></tr>
+<tr><td><strong>3D Gaussian Splatting</strong></td><td>Point-based Rendering</td><td>3D Gaussians with opacity, color, covariance</td><td>Differentiable rasterization optimization</td><td>Real-time novel view</td></tr>
+<tr class="row-high"><td><strong>Neural Denoising</strong></td><td>Post-process Denoising</td><td>CNN filters noisy Monte Carlo renderings</td><td>U-Net / autoencoder denoiser</td><td>Fewer samples needed</td></tr>
+<tr><td><strong>Neural Texture Compression</strong></td><td>Texture Compression</td><td>Neural network compresses textures at runtime</td><td>Small MLP decoded per-pixel</td><td>10-20x compression</td></tr>
+<tr class="row-high"><td><strong>Neural Radiance Cache</strong></td><td>Lighting Cache</td><td>MLP caches indirect lighting in path tracing</td><td>Small neural network</td><td>2-5x path tracing speed</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. 3D RECONSTRUCTION PIPELINE</h2>
+<div class="tech-tags"><span class="tech-tag">Photogrammetry</span><span class="tech-tag">NeRF</span><span class="tech-tag">SDF</span><span class="tech-tag">Point Cloud</span><span class="tech-tag">COLMAP</span><span class="tech-tag">Instant NGP</span></div>
+<div class="flow-container">
+<div class="flow-node">Image / Video Capture</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Structure from Motion</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Depth Estimation</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Point Cloud Generation</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Mesh Reconstruction</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Texture / Material</div>
+</div>
+<table>
+<tr><th style="width:16%">Method</th><th style="width:22%">Input</th><th style="width:24%">Output</th><th style="width:18%">AI Technique</th><th style="width:20%">Best For</th></tr>
+<tr><td><strong>Photogrammetry</strong></td><td>Multiple photos from angles</td><td>3D mesh with texture</td><td>Feature matching (SIFT, LoFTR)</td><td>Real-world objects, landscapes</td></tr>
+<tr class="row-high"><td><strong>NeRF</strong></td><td>Sparse image set</td><td>Neural density + color field</td><td>MLP volume rendering</td><td>Novel view synthesis</td></tr>
+<tr><td><strong>3D Gaussian Splatting</strong></td><td>Images + SfM initialization</td><td>Gaussian primitives</td><td>Differentiable rasterization</td><td>Real-time rendering</td></tr>
+<tr class="row-high"><td><strong>Neural SDF</strong></td><td>Images or point clouds</td><td>Signed distance function</td><td>Implicit neural representation</td><td>Shape completion, fusion</td></tr>
+<tr><td><strong>Point Cloud</strong></td><td>LiDAR / depth sensor</td><td>3D point set</td><td>PointNet, PointNet++ processing</td><td>Autonomous driving, scanning</td></tr>
+<tr class="row-high"><td><strong>Multi-view Stereo</strong></td><td>Calibrated images</td><td>Dense depth maps</td><td>MVS-Net, deep stereo</td><td>Detailed reconstruction</td></tr>
+<tr><td><strong>Volumetric Fusion</strong></td><td>Depth maps over time</td><td>TSDF volume → mesh</td><td>Neural implicit fusion</td><td>Real-time 3D scanning</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. GENERATIVE GRAPHICS & AI ART</h2>
+<div class="tech-tags"><span class="tech-tag">Stable Diffusion</span><span class="tech-tag">Midjourney</span><span class="tech-tag">DALL-E</span><span class="tech-tag">Imagen</span><span class="tech-tag">ControlNet</span><span class="tech-tag">LoRA</span></div>
+<table>
+<tr><th style="width:16%">Model</th><th style="width:20%">Type</th><th style="width:24%">Architecture</th><th style="width:18%">Resolution</th><th style="width:22%">Key Feature</th></tr>
+<tr><td><strong>Stable Diffusion 3</strong></td><td>Text-to-Image / Inpainting</td><td>MMDiT (Multimodal Diffusion Transformer)</td><td>1024×1024</td><td>Open-source, fine-tunable, fast</td></tr>
+<tr class="row-high"><td><strong>Midjourney v6</strong></td><td>Text-to-Image</td><td>Proprietary diffusion model</td><td>2048×2048</td><td>Aesthetic quality, style consistency</td></tr>
+<tr><td><strong>DALL-E 3</strong></td><td>Text-to-Image</td><td>Diffusion + Transformer + CLIP</td><td>1792×1792</td><td>Prompt adherence, text rendering</td></tr>
+<tr class="row-high"><td><strong>Imagen</strong></td><td>Text-to-Image</td><td>Cascaded diffusion (T5-XXL)</td><td>1024×1024</td><td>Language understanding, photorealism</td></tr>
+<tr><td><strong>ControlNet</strong></td><td>Conditional Control</td><td>Copy of SD with trainable copy blocks</td><td>Varies</td><td>Pose/edge/depth conditioning</td></tr>
+<tr class="row-high"><td><strong>Flux</strong></td><td>Text-to-Image</td><td>Rectified flow transformers</td><td>1024×1024</td><td>SOTA quality, fast sampling</td></tr>
+<tr><td><strong>Adobe Firefly</strong></td><td>Generative Fill / Expand</td><td>Custom diffusion model</td><td>Varies</td><td>Commercial safe, Photoshop integration</td></tr>
+<tr class="row-high"><td><strong>Stable Video Diffusion</strong></td><td>Video Generation</td><td>Image → Video latent diffusion</td><td>576×1024</td><td>Consistent video from single image</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. VISUALIZATION TOOLS & FRAMEWORKS</h2>
+<div class="tech-tags"><span class="tech-tag">Three.js</span><span class="tech-tag">D3.js</span><span class="tech-tag">WebGL</span><span class="tech-tag">WebGPU</span><span class="tech-tag">Plotly</span><span class="tech-tag">Blender</span></div>
+<table>
+<tr><th style="width:16%">Tool</th><th style="width:18%">Type</th><th style="width:24%">Key Capabilities</th><th style="width:20%">API / Language</th><th style="width:22%">Use Case</th></tr>
+<tr><td><strong>Three.js</strong></td><td>3D Web Library</td><td>Scene graph, materials, lights, shadows, post-processing</td><td>WebGL / JavaScript</td><td>Web 3D visualization, games, demos</td></tr>
+<tr class="row-high"><td><strong>D3.js</strong></td><td>Data Visualization</td><td>SVG-based, data-driven DOM manipulation, transitions</td><td>SVG / JavaScript</td><td>Charts, graphs, dashboards</td></tr>
+<tr><td><strong>WebGL</strong></td><td>Low-level 3D API</td><td>Hardware-accelerated 3D in browser, shader support</td><td>GLSL / JavaScript</td><td>In-browser GPU rendering</td></tr>
+<tr class="row-high"><td><strong>WebGPU</strong></td><td>Next-gen Web API</td><td>Compute shaders, explicit GPU control, lower overhead</td><td>WGSL / JavaScript</td><td>High-performance web graphics</td></tr>
+<tr><td><strong>Plotly</strong></td><td>Charting Library</td><td>Interactive charts, 3D plots, subplots, dashboards</td><td>Python / R / JS</td><td>Data science, analytics</td></tr>
+<tr class="row-high"><td><strong>Matplotlib</strong></td><td>Static Plotting</td><td>Publication-quality plots, extensive customization</td><td>Python</td><td>Scientific publishing, analysis</td></tr>
+<tr><td><strong>Blender</strong></td><td>3D Creation Suite</td><td>Modeling, sculpting, rigging, animation, compositing</td><td>Python API / Cycles</td><td>3D art, VFX, film, game assets</td></tr>
+<tr class="row-high"><td><strong>Babylon.js</strong></td><td>3D Web Engine</td><td>Physics engine, glTF, PBR, WebXR, node material</td><td>WebGL/WebGPU / JS</td><td>Web 3D, AR/VR experiences</td></tr>
+<tr><td><strong>Unity</strong></td><td>Game Engine</td><td>Real-time 3D, physics, XR, AR Foundation, Shader Graph</td><td>C# / ShaderLab</td><td>Games, XR, simulation, film</td></tr>
+<tr class="row-high"><td><strong>Unreal Engine</strong></td><td>Game Engine</td><td>Nanite, Lumen, MetaHuman, Niagara VFX, Movie Render</td><td>C++ / Blueprints / HLSL</td><td>AAA games, film, archviz, XR</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="innovation-banner">
+  <div class="banner-content">
+    <div>
+      <h2>AI Graphics Revolution</h2>
+      <p>Neural rendering is transforming computer graphics — from real-time ray tracing with AI denoising to generative 3D content creation. The convergence of GPU computing, deep learning, and real-time rendering is enabling photorealistic experiences at interactive frame rates.</p>
+      <p style="margin-top:10px;">Key enablers: NVIDIA RTX (Tensor Cores), AMD RDNA (AI Accelerators), Intel XeSS (XMX), and open standards like Vulkan, DirectX 12 Ultimate, and WebGPU.</p>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:72px;font-weight:900;background:linear-gradient(135deg,#6a1b9a,#4fc3f7,#b388ff);-webkit-background-clip:text;-webkit-text-fill-color:text;background-clip:text;color:transparent;line-height:1.2;">AI</div>
+      <div style="font-size:18px;color:#9e9e9e;letter-spacing:8px;text-transform:uppercase;">Graphics</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>7. AI FOR ANIMATION & VFX</h2>
+<div class="tech-tags"><span class="tech-tag">Motion Capture</span><span class="tech-tag">Facial Animation</span><span class="tech-tag">Character Rigging</span><span class="tech-tag">AI Inbetweening</span><span class="tech-tag">Motion Matching</span></div>
+<table>
+<tr><th style="width:16%">Technique</th><th style="width:22%">Description</th><th style="width:22%">AI Method</th><th style="width:18%">Tools</th><th style="width:22%">Impact</th></tr>
+<tr><td><strong>Motion Capture (MoCap)</strong></td><td>Recording human movement for digital characters</td><td>AI markerless tracking, pose estimation</td><td>Rokoko, Move.ai, Wonder Studio</td><td>Cost-effective, no suits needed</td></tr>
+<tr class="row-high"><td><strong>Facial Animation</strong></td><td>Facial expression capture and retargeting</td><td>Video-based facial tracking, blendshape prediction</td><td>MetaHuman Animator, Faceware</td><td>Real-time lip-sync, emotion</td></tr>
+<tr><td><strong>Character Rigging</strong></td><td>Creating skeleton and controls for meshes</td><td>Auto-rigging with ML bone prediction</td><td>Mixamo, AccuRIG, Blender Auto-Rig</td><td>From hours to seconds</td></tr>
+<tr class="row-high"><td><strong>Inbetweening</strong></td><td>Generating intermediate frames between keyframes</td><td>Frame interpolation, flow-based generation</td><td>RIFE, DAIN, Flowframes</td><td>2D/3D animation automation</td></tr>
+<tr><td><strong>Motion Matching</strong></td><td>Blending animations based on motion database</td><td>ML feature matching, trajectory prediction</td><td>Unreal Engine, Unity</td><td>Natural character movement</td></tr>
+<tr class="row-high"><td><strong>Physics Simulation</strong></td><td>Cloth, hair, fluid, rigid body dynamics</td><td>Neural physics surrogates, learned simulators</td><td>Niagara, Houdini, Ziva Dynamics</td><td>Real-time physics at lower cost</td></tr>
+<tr><td><strong>Style Transfer</strong></td><td>Applying artistic style to rendered content</td><td>CNN style transfer, video consistency</td><td>EbSynth, Stable Diffusion</td><td>Non-photorealistic rendering</td></tr>
+<tr class="row-high"><td><strong>Rotoscoping</strong></td><td>Extracting subjects from footage</td><td>AI segmentation (SAM, RVM) per-pixel</td><td>Runway, After Effects (Roto Brush)</td><td>Automated masking, VFX</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>8. GRAPHICS FRAMEWORKS & LIBRARIES</h2>
+<div class="tech-tags"><span class="tech-tag">OpenGL</span><span class="tech-tag">Vulkan</span><span class="tech-tag">DirectX</span><span class="tech-tag">Metal</span><span class="tech-tag">WebGPU</span><span class="tech-tag">OpenXR</span></div>
+<div class="layer-stack">
+<div class="layer-item" style="background:rgba(106,27,154,0.08);border-left-color:#6a1b9a;">
+<span class="layer-icon" style="background:#6a1b9a;color:#fff;">APP</span>
+<strong style="width:160px;">Application Layer</strong>
+<span style="color:#9e9e9e;font-size:11px;">Game engines, renderers, visualization tools</span>
+</div>
+<div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+<span class="layer-icon" style="background:#4fc3f7;color:#000;">API</span>
+<strong style="width:160px;">Graphics API Layer</strong>
+<span style="color:#9e9e9e;font-size:11px;">Vulkan • DirectX 12 • Metal 3 • WebGPU • OpenGL</span>
+</div>
+<div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+<span class="layer-icon" style="background:#b388ff;color:#000;">SHD</span>
+<strong style="width:160px;">Shader Layer</strong>
+<span style="color:#9e9e9e;font-size:11px;">HLSL • GLSL • WGSL • MSL • SPIR-V</span>
+</div>
+<div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+<span class="layer-icon" style="background:#69f0ae;color:#000;">GPU</span>
+<strong style="width:160px;">GPU Compute Layer</strong>
+<span style="color:#9e9e9e;font-size:11px;">CUDA • cuDNN • TensorRT • ROCm • OpenCL</span>
+</div>
+<div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+<span class="layer-icon" style="background:#ffab40;color:#000;">HW</span>
+<strong style="width:160px;">Hardware Layer</strong>
+<span style="color:#9e9e9e;font-size:11px;">NVIDIA RTX • AMD RDNA • Intel Arc • Apple Silicon</span>
+</div>
+</div>
+<table>
+<tr><th style="width:16%">Framework</th><th style="width:20%">Platform</th><th style="width:22%">Language</th><th style="width:20%">Latest Version</th><th style="width:22%">Key Feature</th></tr>
+<tr><td><strong>Vulkan</strong></td><td>Cross-platform</td><td>SPIR-V / C</td><td>1.4 (2025)</td><td>Low overhead, explicit GPU control, mesh shaders</td></tr>
+<tr class="row-high"><td><strong>DirectX 12 Ultimate</strong></td><td>Windows, Xbox</td><td>HLSL / C++</td><td>12.8</td><td>DXR ray tracing, VRS, mesh shaders, sampler feedback</td></tr>
+<tr><td><strong>Metal 3</strong></td><td>Apple</td><td>MSL / Swift</td><td>3.2</td><td>MetalFX upscaling, mesh shaders, fast resource loading</td></tr>
+<tr class="row-high"><td><strong>WebGPU</strong></td><td>Browser</td><td>WGSL / JS</td><td>1.0</td><td>Compute shaders, cross-browser, modern API</td></tr>
+<tr><td><strong>OpenGL 4.6</strong></td><td>Cross-platform</td><td>GLSL / C</td><td>4.6</td><td>Legacy support, wide compatibility</td></tr>
+<tr class="row-high"><td><strong>OpenXR</strong></td><td>Cross-platform</td><td>C / C++</td><td>1.1</td><td>XR standard, device-agnostic AR/VR</td></tr>
+<tr><td><strong>CUDA 12</strong></td><td>NVIDIA GPU</td><td>C++ / Python</td><td>12.8</td><td>GPU compute, tensor cores, dynamic parallelism</td></tr>
+<tr class="row-high"><td><strong>oneAPI / SYCL</strong></td><td>Cross-vendor</td><td>C++ / SYCL</td><td>2025</td><td>Unified programming, CPU/GPU/FPGA</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>9. GPU COMPUTING & ACCELERATION</h2>
+<div class="tech-tags"><span class="tech-tag">CUDA</span><span class="tech-tag">cuDNN</span><span class="tech-tag">TensorRT</span><span class="tech-tag">ROCm</span><span class="tech-tag">Tensor Cores</span><span class="tech-tag">RT Cores</span></div>
+<table>
+<tr><th style="width:16%">Technology</th><th style="width:20%">Vendor</th><th style="width:24%">Purpose</th><th style="width:18%">Hardware Required</th><th style="width:22%">AI Graphics Use</th></tr>
+<tr><td><strong>CUDA</strong></td><td>NVIDIA</td><td>General GPU compute platform</td><td>Any NVIDIA GPU</td><td>Neural network training, rendering</td></tr>
+<tr class="row-high"><td><strong>cuDNN</strong></td><td>NVIDIA</td><td>Deep neural network primitives</td><td>NVIDIA GPU with CUDA</td><td>CNN ops for DLSS/denoising</td></tr>
+<tr><td><strong>TensorRT</strong></td><td>NVIDIA</td><td>Inference optimization, quantization</td><td>NVIDIA GPU (Tensor Cores)</td><td>Real-time AI upscaling</td></tr>
+<tr class="row-high"><td><strong>Tensor Cores</strong></td><td>NVIDIA</td><td>Mixed-precision matrix multiply</td><td>RTX 20+ / A100 / H100 / B100</td><td>DLSS, neural rendering</td></tr>
+<tr><td><strong>RT Cores</strong></td><td>NVIDIA</td><td>Hardware BVH traversal for ray-triangle intersect</td><td>RTX 20+</td><td>Real-time ray tracing</td></tr>
+<tr class="row-high"><td><strong>ROCm</strong></td><td>AMD</td><td>Open GPU compute platform</td><td>AMD Radeon / Instinct</td><td>AI compute, HIP translation</td></tr>
+<tr><td><strong>XMX (Xe Matrix eXtensions)</strong></td><td>Intel</td><td>Matrix math acceleration</td><td>Intel Arc GPU</td><td>XeSS AI upscaling</td></tr>
+<tr class="row-high"><td><strong>OptiX</strong></td><td>NVIDIA</td><td>Ray tracing acceleration framework</td><td>NVIDIA GPU</td><td>AI denoising, neural radiance</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>10. REAL-TIME RENDERING TECHNIQUES</h2>
+<div class="tech-tags"><span class="tech-tag">Deferred Shading</span><span class="tech-tag">PBR</span><span class="tech-tag">HDR</span><span class="tech-tag">Tonemapping</span><span class="tech-tag">IBL</span><span class="tech-tag">SSAO</span></div>
+<table>
+<tr><th style="width:18%">Technique</th><th style="width:24%">Purpose</th><th style="width:22%">Implementation</th><th style="width:16%">Performance Cost</th><th style="width:20%">Used In</th></tr>
+<tr><td><strong>Forward Rendering</strong></td><td>Simple direct drawing, per-object lighting</td><td>Each object rendered in single pass</td><td>Low</td><td>Mobile, simple scenes</td></tr>
+<tr class="row-high"><td><strong>Deferred Shading</strong></td><td>Decouple geometry from lighting</td><td>G-buffer → screen-space lighting pass</td><td>Medium (G-buffer memory)</td><td>AAA games with many lights</td></tr>
+<tr><td><strong>Forward+</strong></td><td>Forward with tiled light culling</td><td>Frustum-tiled light lists per tile</td><td>Medium</td><td>Hybrid mobile/desktop</td></tr>
+<tr class="row-high"><td><strong>Physically Based Rendering</strong></td><td>Realistic surface response</td><td>Cook-Torrance BRDF, GGX, energy conservation</td><td>Low-Medium</td><td>All modern engines</td></tr>
+<tr><td><strong>Image-Based Lighting</strong></td><td>Environment lighting from HDR maps</td><td>Prefiltered env maps + BRDF LUT</td><td>Low</td><td>Outdoor/studio lighting</td></tr>
+<tr class="row-high"><td><strong>Screen-Space Reflections</strong></td><td>Reflections from visible geometry</td><td>Ray march in screen space, HZB culling</td><td>Medium</td><td>Reflections in games</td></tr>
+<tr><td><strong>Temporal Anti-Aliasing (TAA)</strong></td><td>Sub-pixel stability, anti-aliasing</td><td>Frame reprojection + history blending</td><td>Low</td><td>Standard in modern engines</td></tr>
+<tr class="row-high"><td><strong>HDR Tonemapping</strong></td><td>Map HDR buffer to display range</td><td>ACES, Reinhard, Uncharted2, filmic</td><td>Very Low</td><td>Post-processing</td></tr>
+<tr><td><strong>Ambient Occlusion</strong></td><td>Contact shadows in crevices</td><td>SSAO, HBAO, GTAO, RTAO</td><td>Low-Medium</td><td>Depth perception</td></tr>
+<tr class="row-high"><td><strong>Global Illumination</strong></td><td>Indirect light bouncing</td><td>Light probes, voxel GI (Lumen), path traced</td><td>Medium-High</td><td>Realistic lighting</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>11. SCIENTIFIC VISUALIZATION</h2>
+<div class="tech-tags"><span class="tech-tag">Volume Rendering</span><span class="tech-tag">Isosurfaces</span><span class="tech-tag">Particle Systems</span><span class="tech-tag">VTK</span><span class="tech-tag">ParaView</span><span class="tech-tag">Unstructured Grid</span></div>
+<table>
+<tr><th style="width:18%">Technique</th><th style="width:22%">Data Type</th><th style="width:22%">Rendering Method</th><th style="width:18%">AI Enhancement</th><th style="width:20%">Domain</th></tr>
+<tr><td><strong>Volume Ray Casting</strong></td><td>3D scalar fields (CT/MRI)</td><td>Ray marching through volume, compositing samples</td><td>AI denoising, super-resolution volume</td><td>Medical imaging, geophysics</td></tr>
+<tr class="row-high"><td><strong>Isosurfacing</strong></td><td>Scalar fields with threshold</td><td>Marching cubes / tetrahedra → triangulated mesh</td><td>AI feature detection, auto-thresholding</td><td>Medical, fluid dynamics</td></tr>
+<tr><td><strong>Streamlines / Flow</strong></td><td>Vector fields (CFD)</td><td>Line integration convolution, hedgehogs</td><td>AI flow prediction, feature extraction</td><td>Aerodynamics, weather</td></tr>
+<tr class="row-high"><td><strong>Particle Systems</strong></td><td>Point-based simulation data</td><td>Sprite rendering, metaballs, screen-space splatting</td><td>AI upsampling, physics proxy</td><td>Fire, smoke, fluids</td></tr>
+<tr><td><strong>Unstructured Grid</strong></td><td>Irregular mesh data (FEM)</td><td>Cell projection, ray tracing</td><td>AI mesh simplification, adaptation</td><td>Engineering simulation</td></tr>
+<tr class="row-high"><td><strong>Molecular Visualization</strong></td><td>Atomic coordinates</td><td>Sphere/cylinder rendering, ribbon diagrams</td><td>AI protein folding visualization</td><td>Bioinformatics, drug discovery</td></tr>
+<tr><td><strong>Terrain Rendering</strong></td><td>Height fields / DEM</td><td>LOD, clipmaps, procedural texturing</td><td>AI terrain generation, erosion sim</td><td>GIS, planetary science</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>12. XR / AR / VR GRAPHICS</h2>
+<div class="tech-tags"><span class="tech-tag">Unity</span><span class="tech-tag">Unreal Engine</span><span class="tech-tag">Omniverse</span><span class="tech-tag">WebXR</span><span class="tech-tag">OpenXR</span><span class="tech-tag">Spatial Computing</span></div>
+<table>
+<tr><th style="width:16%">Platform</th><th style="width:20%">Type</th><th style="width:22%">Graphics Pipeline</th><th style="width:20%">AI Features</th><th style="width:22%">Key XR Tech</th></tr>
+<tr><td><strong>Unity</strong></td><td>Real-time 3D Engine</td><td>URP / HDRP, SRP batcher, DOTS renderer</td><td>AI NPCs, ML-Agents, Sentis neural engine</td><td>AR Foundation, XR Interaction Toolkit</td></tr>
+<tr class="row-high"><td><strong>Unreal Engine 5</strong></td><td>Real-time 3D Engine</td><td>Nanite (virtual geometry), Lumen (dynamic GI)</td><td>MetaHuman AI, ML deformers, neural network</td><td>VR template, nDisplay, OpenXR</td></tr>
+<tr><td><strong>NVIDIA Omniverse</strong></td><td>Collaborative Metaverse</td><td>RTX path tracing, USD interchange, MDL materials</td><td>AI scene generation, physics ML, digital twins</td><td>RTX streaming, CloudXR</td></tr>
+<tr class="row-high"><td><strong>WebXR</strong></td><td>Browser XR Standard</td><td>WebGL / WebGPU based rendering</td><td>TensorFlow.js, WebNN inference</td><td>Cross-platform XR, no install</td></tr>
+<tr><td><strong>OpenXR</strong></td><td>XR API Standard</td><td>Compositor layer, foveated rendering, projection</td><td>Hand tracking ML, eye tracking AI</td><td>Device-agnostic, SteamVR, Oculus, WMR</td></tr>
+<tr class="row-high"><td><strong>Apple Vision Pro</strong></td><td>Spatial Computer</td><td>Metal 3, RealityKit, SwiftUI compositing</td><td>Persona ML, hand tracking, scene understanding</td><td>Pass-through AR, EyeSight</td></tr>
+<tr><td><strong>Meta Quest</strong></td><td>Standalone VR/AR</td><td>Vulkan, OpenXR, foveated rendering, ASW</td><td>Inside-out tracking, depth API</td><td>Mixed reality, hand tracking</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>13. ISO-DIAGRAM: GRAPHICS TECHNOLOGY STACK</h2>
+<div class="iso-diagram">
+<div class="iso-grid">
+<div class="iso-block"><span class="iso-icon">🎨</span><div class="iso-title">Rendering</div><div class="iso-desc">Rasterization, ray tracing, path tracing, PBR, global illumination</div></div>
+<div class="iso-block"><span class="iso-icon">🧠</span><div class="iso-title">AI Graphics</div><div class="iso-desc">DLSS, NeRF, Gaussian splatting, neural rendering, denoising</div></div>
+<div class="iso-block"><span class="iso-icon">📐</span><div class="iso-title">Geometry</div><div class="iso-desc">Mesh processing, subdivision, tessellation, displacement mapping</div></div>
+<div class="iso-block"><span class="iso-icon">💡</span><div class="iso-title">Lighting</div><div class="iso-desc">Lumen, RTXDI, light probes, IBL, emissive, volumetric fog</div></div>
+<div class="iso-block"><span class="iso-icon">🎬</span><div class="iso-title">Animation</div><div class="iso-desc">FK/IK, blend shapes, motion matching, physics simulation</div></div>
+<div class="iso-block"><span class="iso-icon">🖥️</span><div class="iso-title">GPU Compute</div><div class="iso-desc">CUDA, compute shaders, tensor cores, RT cores, OptiX</div></div>
+</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>14. 4D DIAGRAM: GRAPHICS EVOLUTION</h2>
+<div class="four-d-diagram">
+<div class="dim-flow">
+<div class="dim-node"><span class="dim-num">1</span><span class="dim-label">1980s</span><span class="dim-desc">Fixed-function pipeline, Gouraud shading, depth buffer</span></div>
+<div class="dim-node"><span class="dim-num">2</span><span class="dim-label">2000s</span><span class="dim-desc">Programmable shaders (DX9/GL2), GPU compute begins</span></div>
+<div class="dim-node"><span class="dim-num">3</span><span class="dim-label">2010s</span><span class="dim-desc">Physically based rendering, compute shaders, VR</span></div>
+<div class="dim-node"><span class="dim-num">4</span><span class="dim-label">2020s</span><span class="dim-desc">AI rendering (DLSS/NeRF), real-time RTX, WebGPU</span></div>
+<div class="dim-node"><span class="dim-num">5</span><span class="dim-label">2030+</span><span class="dim-desc">Neural rendering everywhere, generative 3D, digital twins</span></div>
+</div>
+<div class="morph-container">
+<div class="morph-shape circle"></div>
+<div class="morph-shape square"></div>
+<div class="morph-shape triangle"></div>
+</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>15. GALLERY: GRAPHICS ENGINEERING DOMAINS</h2>
+<div class="gallery-grid">
+<div class="gallery-card">
+<div class="img-placeholder abstract-1"></div>
+<div class="gallery-overlay"><h3>Real-Time Rendering</h3><p>Deferred shading, PBR, HDR tonemapping, temporal upscaling in game engines</p></div>
+<span class="gallery-badge">Rendering</span>
+</div>
+<div class="gallery-card">
+<div class="img-placeholder abstract-2"></div>
+<div class="gallery-overlay"><h3>Neural Rendering</h3><p>NeRF, Gaussian splatting, neural radiance caching for novel view synthesis</p></div>
+<span class="gallery-badge">AI</span>
+</div>
+<div class="gallery-card">
+<div class="img-placeholder abstract-3"></div>
+<div class="gallery-overlay"><h3>Scientific Visualization</h3><p>Volume rendering of medical CT/MRI, flow visualization, molecular graphics</p></div>
+<span class="gallery-badge">SciVis</span>
+</div>
+<div class="gallery-card">
+<div class="img-placeholder abstract-4"></div>
+<div class="gallery-overlay"><h3>Generative Graphics</h3><p>Diffusion models, ControlNet, text-to-3D, generative texture synthesis</p></div>
+<span class="gallery-badge">Generative</span>
+</div>
+<div class="gallery-card">
+<div class="img-placeholder abstract-5"></div>
+<div class="gallery-overlay"><h3>XR / Spatial Computing</h3><p>AR/VR rendering, foveated rendering, pass-through, hand tracking graphics</p></div>
+<span class="gallery-badge">XR</span>
+</div>
+<div class="gallery-card">
+<div class="img-placeholder abstract-6"></div>
+<div class="gallery-overlay"><h3>GPU Compute</h3><p>CUDA kernels, compute shaders, tensor core inference for AI graphics</p></div>
+<span class="gallery-badge">Compute</span>
+</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>16. CONCEPT CARDS: KEY PARADIGMS</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">
+<div class="concept-card">
+<span class="concept-icon">⚡</span>
+<div class="concept-title">Real-Time Ray Tracing</div>
+<div class="concept-text">Hardware-accelerated ray tracing (NVIDIA RT Cores, AMD Ray Accelerators) enables real-time reflections, shadows, and global illumination. Combined with AI denoising (NRD, OptiX denoiser), it achieves film-quality results at interactive frame rates.</div>
+</div>
+<div class="concept-card">
+<span class="concept-icon">🧬</span>
+<div class="concept-title">Neural Rendering</div>
+<div class="concept-text">Neural networks replace or augment traditional rendering stages. NeRF synthesizes novel views from sparse images. Neural radiance caches learn indirect lighting. DLSS uses CNNs to reconstruct high-res frames from low-res renders.</div>
+</div>
+<div class="concept-card">
+<span class="concept-icon">🏗️</span>
+<div class="concept-title">Digital Twins & Metaverse</div>
+<div class="concept-text">Real-time 3D graphics power digital twins (Omniverse, Unity Reflect) and metaverse experiences. AI generates realistic avatars, procedurally builds worlds, and simulates physics for immersive shared virtual spaces.</div>
+</div>
+<div class="concept-card">
+<span class="concept-icon">🔮</span>
+<div class="concept-title">Generative 3D</div>
+<div class="concept-text">Diffusion models (Point-E, Shap-E, Zero-1-to-3) generate 3D assets from text or images. Combined with NeRF and Gaussian splatting, this enables rapid 3D content creation without manual modeling.</div>
+</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>17. GRAPHICS PIPELINE FLOW</h2>
+<div class="flow-container">
+<div class="flow-node">Application</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Vertex Shader</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Mesh Shader</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Rasterization</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Fragment Shader</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Output Merger</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">Post-Processing</div>
+</div>
+<div class="flow-container" style="margin-top:0;">
+<div class="flow-node" style="border-color:#b388ff;">Compute Shader</div>
+<div class="flow-arrow">⇄</div>
+<div class="flow-node" style="border-color:#69f0ae;">Ray Tracing Pipeline</div>
+<div class="flow-arrow">⇄</div>
+<div class="flow-node" style="border-color:#ffab40;">AI Upscale</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>18. KEY METRICS</h2>
+<div class="metric-grid">
+<div class="metric-card"><div class="metric-value">2-4x</div><div class="metric-label">DLSS Performance Gain</div></div>
+<div class="metric-card"><div class="metric-value">10GB+</div><div class="metric-label">GPU Memory (Modern Games)</div></div>
+<div class="metric-card"><div class="metric-value">60+</div><div class="metric-label">FPS Real-Time Ray Tracing</div></div>
+<div class="metric-card"><div class="metric-value">1440p</div><div class="metric-label">AI Upscale Target</div></div>
+<div class="metric-card"><div class="metric-value">80%</div><div class="metric-label">GPU Compute Utilization</div></div>
+<div class="metric-card"><div class="metric-value">8K</div><div class="metric-label">Max Rendering Resolution</div></div>
+<div class="metric-card"><div class="metric-value">12</div><div class="metric-label">Graphics API Versions</div></div>
+<div class="metric-card"><div class="metric-value">4ms</div><div class="metric-label">Frame Budget (240Hz)</div></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags">
+<span class="tech-tag">Rendering</span>
+<span class="tech-tag">Ray Tracing</span>
+<span class="tech-tag">NeRF</span>
+<span class="tech-tag">DLSS</span>
+<span class="tech-tag">WebGPU</span>
+<span class="tech-tag">Vulkan</span>
+<span class="tech-tag">CUDA</span>
+<span class="tech-tag">PBR</span>
+<span class="tech-tag">HDR</span>
+<span class="tech-tag">XR</span>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var particlesContainer = document.getElementById('heroParticles');
+  if (particlesContainer) {
+    for (var i = 0; i < 50; i++) {
+      var particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  var statValues = document.querySelectorAll('.stat-value');
+  statValues.forEach(function(el) {
+    var target = parseInt(el.getAttribute('data-target'));
+    var current = 0;
+    var increment = target / 50;
+    var timer = setInterval(function() {
+      current += increment;
+      if (current >= target) {
+        el.textContent = target;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(current);
+      }
+    }, 30);
+  });
+});
+</script>
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

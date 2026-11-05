@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/04_Memory_Stateful_Store.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>04 - Memory / Stateful Store | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #e67e22;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #e67e22;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-redis{background:#dc382d}.b-pg{background:#336791}.b-mem{background:#e67e22}.b-vector{background:#9b59b6}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HERO ===== -->
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">04 - MEMORY / STATEFUL STORE LAYER</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Redis | PostgreSQL | In-Memory | Session Management for AI Agents</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="memGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e67e22;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="130" height="120" rx="8" fill="url(#memGrad)" stroke="#e67e22" stroke-width="2"/>
+        <text x="75" y="35" fill="#e67e22" font-size="12" text-anchor="middle" font-weight="bold">Working</text>
+        <text x="75" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">In-process RAM</text>
+        <text x="75" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">&lt;1ms</text>
+        <text x="75" y="95" fill="#e67e22" font-size="8" text-anchor="middle">No persistence</text>
+        <path d="M140 70 L180 70" stroke="#e67e22" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="180" y="10" width="130" height="120" rx="8" fill="url(#memGrad)" stroke="#dc382d" stroke-width="2"/>
+        <text x="245" y="35" fill="#dc382d" font-size="12" text-anchor="middle" font-weight="bold">Session</text>
+        <text x="245" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Redis</text>
+        <text x="245" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">~2-5ms</text>
+        <text x="245" y="95" fill="#dc382d" font-size="8" text-anchor="middle">TTL-based</text>
+        <path d="M310 70 L350 70" stroke="#dc382d" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="350" y="10" width="130" height="120" rx="8" fill="url(#memGrad)" stroke="#336791" stroke-width="2"/>
+        <text x="415" y="35" fill="#336791" font-size="12" text-anchor="middle" font-weight="bold">Entity</text>
+        <text x="415" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">PostgreSQL</text>
+        <text x="415" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">~5-20ms</text>
+        <text x="415" y="95" fill="#336791" font-size="8" text-anchor="middle">Permanent</text>
+        <path d="M480 70 L520 70" stroke="#336791" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="520" y="10" width="130" height="120" rx="8" fill="url(#memGrad)" stroke="#9b59b6" stroke-width="2"/>
+        <text x="585" y="35" fill="#9b59b6" font-size="12" text-anchor="middle" font-weight="bold">Semantic</text>
+        <text x="585" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">VectorDB</text>
+        <text x="585" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">~10-50ms</text>
+        <text x="585" y="95" fill="#9b59b6" font-size="8" text-anchor="middle">Embeddings</text>
+        <path d="M650 70 L690 70" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="690" y="10" width="130" height="120" rx="8" fill="url(#memGrad)" stroke="#4caf50" stroke-width="2"/>
+        <text x="755" y="35" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">Episodic</text>
+        <text x="755" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">VectorDB</text>
+        <text x="755" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">~10-50ms</text>
+        <text x="755" y="95" fill="#4caf50" font-size="8" text-anchor="middle">Experiences</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Memory Types</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Redis Features</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Retrieval Strategies</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Optimizations</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MEMORY ARCHITECTURE OVERVIEW ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. MEMORY ARCHITECTURE OVERVIEW</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">Working Memory</span>
+    <span class="tech-tag">Short-term Buffer</span>
+    <span class="tech-tag">Session Store</span>
+    <span class="tech-tag">Semantic Memory</span>
+    <span class="tech-tag">Entity Memory</span>
+    <span class="tech-tag">Episodic Memory</span>
+    <span class="tech-tag">Procedural Memory</span>
+  </div>
+  <table>
+    <tr><th style="width:14%">Memory Type</th><th style="width:12%">Scope</th><th style="width:14%">Storage</th><th style="width:16%">Latency</th><th style="width:16%">Persistence</th><th style="width:14%">Capacity</th><th style="width:14%">Use Case</th></tr>
+    <tr class="row-high"><td class="cat"><strong>Working Memory</strong></td><td>Current turn</td><td>In-process RAM</td><td>&lt;1ms</td><td>None</td><td>Context window</td><td>Immediate reasoning context</td></tr>
+    <tr class="row-high"><td class="cat"><strong>Short-term Buffer</strong></td><td>Current session</td><td>In-memory list</td><td>&lt;1ms</td><td>Session only</td><td>Last N messages</td><td>Conversation history</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Session Store</strong></td><td>Across requests</td><td><span class="badge b-redis">Redis</span></td><td>~2-5ms</td><td>TTL-based</td><td>1MB per session</td><td>Persistent conversations</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Semantic Memory</strong></td><td>Long-term facts</td><td><span class="badge b-vector">VectorDB</span></td><td>~10-50ms</td><td>Permanent</td><td>Unlimited</td><td>Past conversations, user preferences</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Entity Memory</strong></td><td>Structured facts</td><td><span class="badge b-pg">PostgreSQL</span></td><td>~5-20ms</td><td>Permanent</td><td>Unlimited</td><td>User profiles, relationships</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Episodic Memory</strong></td><td>Past experiences</td><td><span class="badge b-vector">VectorDB</span></td><td>~10-50ms</td><td>Permanent</td><td>Unlimited</td><td>"Remember when..." queries</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Procedural Memory</strong></td><td>Learned patterns</td><td>Model weights / rules</td><td>Inference time</td><td>Permanent</td><td>Model capacity</td><td>Learned behaviors, fine-tuned patterns</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== REDIS IMPLEMENTATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. REDIS IMPLEMENTATION</h2>
+  <div class="flow-container">
+    <div class="flow-node">Session Store</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Conversation Cache</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Rate Limiter</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Token Bucket</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LLM Cache</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Feature</th><th style="width:22%">Implementation</th><th style="width:22%">Key Pattern</th><th style="width:20%">Config</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-high"><td><strong>Session Store</strong></td><td>Hash per session, JSON serialized</td><td><code>SESSION:{session_id}</code> -> Hash</td><td>TTL=3600, maxmemory=2gb</td><td>Key count, memory usage, eviction</td></tr>
+    <tr class="row-high"><td><strong>Conversation Cache</strong></td><td>List of messages per conversation</td><td><code>CONVO:{convo_id}</code> -> List</td><td>TTL=86400, max 50 messages</td><td>List length, push/pop rate</td></tr>
+    <tr class="row-info"><td><strong>Rate Limiter</strong></td><td>Sliding window counter</td><td><code>RL:{user_id}:{window}</code> -> Counter</td><td>Window=60s, limit=100</td><td>Rate limit hit rate, rejection count</td></tr>
+    <tr class="row-info"><td><strong>Token Bucket</strong></td><td>Per-model rate limiting</td><td><code>TOKEN_BKT:{model}</code> -> Hash</td><td>Capacity=1000, refill=100/s</td><td>Bucket utilization, wait time</td></tr>
+    <tr class="row-info"><td><strong>Cache Layer</strong></td><td>LLM response caching</td><td><code>LLM_CACHE:{hash(prompt)}</code> -> Response</td><td>TTL=3600, max 10k entries</td><td>Hit rate, memory usage</td></tr>
+    <tr class="row-info"><td><strong>Agent State</strong></td><td>Current agent execution state</td><td><code>AGENT:{agent_id}:STATE</code> -> Hash</td><td>TTL=1800 (in-flight only)</td><td>Active state count, transition rate</td></tr>
+    <tr class="row-info"><td><strong>Pub/Sub</strong></td><td>Real-time agent communication</td><td><code>AGENT_EVENTS</code> channel</td><td>No persistence, fire-and-forget</td><td>Message throughput, subscriber count</td></tr>
+    <tr class="row-info"><td><strong>Sorted Sets</strong></td><td>Priority queues for tasks</td><td><code>TASK_QUEUE:{type}</code> -> SortedSet</td><td>Score = priority timestamp</td><td>Queue depth, processing rate</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== REDIS DATA STRUCTURES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2B. REDIS DATA STRUCTURES FOR AI</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#9e9e9e;"># ===== Session Management =====</span>
+<span style="color:#4caf50;">SET</span> session:abc123 <span style="color:#e91e63;">'{"user_id":"u1","model":"gpt-4","created":"2024-01-15T10:00:00Z"}'</span>
+<span style="color:#4caf50;">EXPIRE</span> session:abc123 <span style="color:#ff9800;">3600</span>
+
+<span style="color:#9e9e9e;"># ===== Conversation History =====</span>
+<span style="color:#4caf50;">RPUSH</span> convo:abc123 <span style="color:#e91e63;">'{"role":"user","content":"Hello"}'</span>
+<span style="color:#4caf50;">RPUSH</span> convo:abc123 <span style="color:#e91e63;">'{"role":"assistant","content":"Hi there!"}'</span>
+<span style="color:#4caf50;">LRANGE</span> convo:abc123 <span style="color:#ff9800;">-20 -1</span>   <span style="color:#9e9e9e;"># Last 20 messages</span>
+<span style="color:#4caf50;">EXPIRE</span> convo:abc123 <span style="color:#ff9800;">86400</span>
+
+<span style="color:#9e9e9e;"># ===== Semantic Cache =====</span>
+<span style="color:#4caf50;">HSET</span> llm_cache:sha256hash response <span style="color:#e91e63;">"..."</span> model <span style="color:#e91e63;">"gpt-4"</span> tokens <span style="color:#ff9800;">150</span>
+<span style="color:#4caf50;">EXPIRE</span> llm_cache:sha256hash <span style="color:#ff9800;">3600</span>
+
+<span style="color:#9e9e9e;"># ===== Rate Limiting (Sliding Window) =====</span>
+<span style="color:#4caf50;">MULTI</span>
+<span style="color:#4caf50;">INCR</span> ratelimit:user123:1705312800
+<span style="color:#4caf50;">EXPIRE</span> ratelimit:user123:1705312800 <span style="color:#ff9800;">60</span>
+<span style="color:#4caf50;">EXEC</span>
+
+<span style="color:#9e9e9e;"># ===== Agent State =====</span>
+<span style="color:#4caf50;">HSET</span> agent:agent42:state status <span style="color:#e91e63;">"executing"</span> step <span style="color:#ff9800;">3</span> tools <span style="color:#e91e63;">'["search","calculator"]'</span>
+<span style="color:#4caf50;">EXPIRE</span> agent:agent42:state <span style="color:#ff9800;">1800</span>
+
+<span style="color:#9e9e9e;"># ===== Task Queue =====</span>
+<span style="color:#4caf50;">ZADD</span> task_queue:high <span style="color:#ff9800;">1705312800</span> <span style="color:#e91e63;">'{"task_id":"t1","type":"embedding"}'</span>
+<span style="color:#4caf50;">ZRANGEBYSCORE</span> task_queue:high <span style="color:#ff9800;">0 1705312900</span> LIMIT <span style="color:#ff9800;">0 10</span>
+    </pre>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== POSTGRESQL MEMORY SCHEMA ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. POSTGRESQL MEMORY SCHEMA</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(51,103,145,0.1);border-left-color:#336791;">
+      <div class="layer-icon" style="background:rgba(51,103,145,0.2);">📋</div>
+      <div><strong>conversations</strong> - UUID PK, user FK, model, tokens, cost</div>
+    </div>
+    <div class="layer-item" style="background:rgba(51,103,145,0.1);border-left-color:#336791;">
+      <div class="layer-icon" style="background:rgba(51,103,145,0.2);">💬</div>
+      <div><strong>messages</strong> - UUID PK, role ENUM, content TEXT, tokens, latency</div>
+    </div>
+    <div class="layer-item" style="background:rgba(51,103,145,0.1);border-left-color:#336791;">
+      <div class="layer-icon" style="background:rgba(51,103,145,0.2);">🤖</div>
+      <div><strong>agent_sessions</strong> - UUID PK, agent_type, status, steps JSONB</div>
+    </div>
+    <div class="layer-item" style="background:rgba(51,103,145,0.1);border-left-color:#336791;">
+      <div class="layer-icon" style="background:rgba(51,103,145,0.2);">🧠</div>
+      <div><strong>memory_entries</strong> - UUID PK, type ENUM, embedding VECTOR(1536)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(51,103,145,0.1);border-left-color:#336791;">
+      <div class="layer-icon" style="background:rgba(51,103,145,0.2);">📝</div>
+      <div><strong>audit_log</strong> - BIGSERIAL PK, timestamp, user, action, details JSONB</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Table</th><th style="width:30%">Schema</th><th style="width:18%">Indexes</th><th style="width:18%">Partitioning</th><th style="width:18%">Monitoring</th></tr>
+    <tr class="row-high"><td><strong>conversations</strong></td><td><code>id UUID PK, user_id FK, title, model VARCHAR, created_at TIMESTAMPTZ, total_tokens INT, total_cost DECIMAL</code></td><td>idx_user_created, idx_model</td><td>By created_at (monthly)</td><td>Row count growth, storage</td></tr>
+    <tr class="row-high"><td><strong>messages</strong></td><td><code>id UUID PK, conversation_id FK, role ENUM, content TEXT, tokens_used INT, latency_ms FLOAT, metadata JSONB</code></td><td>idx_conversation_created</td><td>By conversation_id hash</td><td>Message rate, content size</td></tr>
+    <tr class="row-info"><td><strong>agent_sessions</strong></td><td><code>id UUID PK, agent_type VARCHAR, status ENUM, goal TEXT, steps JSONB, tools_used TEXT[]</code></td><td>idx_agent_status, idx_started</td><td>By started_at (weekly)</td><td>Session count, completion rate</td></tr>
+    <tr class="row-info"><td><strong>memory_entries</strong></td><td><code>id UUID PK, user_id FK, type ENUM, content TEXT, embedding VECTOR(1536), importance FLOAT</code></td><td>idx_user_type, ivfflat_embedding</td><td>By user_id hash</td><td>Entry count, storage, access</td></tr>
+    <tr class="row-info"><td><strong>audit_log</strong></td><td><code>id BIGSERIAL PK, timestamp TIMESTAMPTZ, user_id, action, resource, details JSONB, ip_address INET</code></td><td>idx_timestamp, idx_user_action</td><td>By timestamp (daily)</td><td>Audit completeness, volume</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MEMORY RETRIEVAL STRATEGIES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. MEMORY RETRIEVAL STRATEGIES</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#e91e63;">Recency</div>
+      <div class="metric-label">O(1) - Recent N</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#9c27b0;">Relevance</div>
+      <div class="metric-label">O(log n) - Vector</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#2196f3;">Importance</div>
+      <div class="metric-label">O(n) - Scored</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#4caf50;">Hybrid</div>
+      <div class="metric-label">O(n log n) - Best</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Strategy</th><th style="width:22%">Algorithm</th><th style="width:18%">Speed</th><th style="width:18%">Accuracy</th><th style="width:14%">Use Case</th><th style="width:12%">Tuning</th></tr>
+    <tr class="row-info"><td><strong>Recency</strong></td><td>Return most recent N items</td><td>O(1)</td><td>High for recent context</td><td>Conversation continuation</td><td>N value (5-20)</td></tr>
+    <tr class="row-info"><td><strong>Relevance</strong></td><td>Vector similarity search</td><td>O(log n)</td><td>High for semantic match</td><td>Recall related facts</td><td>Threshold (0.7-0.85)</td></tr>
+    <tr class="row-info"><td><strong>Importance</strong></td><td>Score-based ranking</td><td>O(n)</td><td>Depends on scoring</td><td>Prioritize critical info</td><td>Importance weights</td></tr>
+    <tr class="row-high"><td><strong>Hybrid</strong></td><td>Recency + Relevance + Importance</td><td>O(n log n)</td><td>Best overall</td><td>General memory retrieval</td><td>Weight balance (0.3/0.5/0.2)</td></tr>
+    <tr class="row-info"><td><strong>Temporal</strong></td><td>Time-decay scoring</td><td>O(log n)</td><td>Good for time-sensitive</td><td>Recent events priority</td><td>Decay rate, half-life</td></tr>
+    <tr class="row-info"><td><strong>Frequency</strong></td><td>Access count ranking</td><td>O(n)</td><td>Good for popular items</td><td>Frequently recalled facts</td><td>Frequency threshold</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SESSION MANAGEMENT ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. SESSION MANAGEMENT</h2>
+  <div class="flow-container">
+    <div class="flow-node">Create</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Resume</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Cleanup</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Migrate</div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Component</th><th style="width:22%">Implementation</th><th style="width:22%">Configuration</th><th style="width:18%">Edge Cases</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-high"><td><strong>Session Creation</strong></td><td>UUID generation, Redis SET with TTL</td><td>TTL=1hr, max sessions per user=5</td><td>Concurrent session limit</td><td>Creation rate, active sessions</td></tr>
+    <tr class="row-high"><td><strong>Session Resume</strong></td><td>Load state from Redis, restore context</td><td>Lazy load on first request</td><td>Stale session, memory overflow</td><td>Resume success rate, load time</td></tr>
+    <tr class="row-info"><td><strong>Session Cleanup</strong></td><td>TTL expiry, cron job for orphans</td><td>Check every 5 min, archive to PG</td><td>Partial writes, crash recovery</td><td>Cleanup rate, orphan count</td></tr>
+    <tr class="row-info"><td><strong>Session Migration</strong></td><td>Move between Redis instances</td><td>On memory pressure, consistent hashing</td><td>Data loss during migration</td><td>Migration success, data integrity</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MEMORY OPTIMIZATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. MEMORY OPTIMIZATION</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(233,30,99,0.1);border-left-color:#e91e63;">
+      <div class="layer-icon" style="background:rgba(233,30,99,0.2);">📦</div>
+      <div><strong>Compression</strong> - Message summarization, 50-70% reduction</div>
+    </div>
+    <div class="layer-item" style="background:rgba(156,39,176,0.1);border-left-color:#9c27b0;">
+      <div class="layer-icon" style="background:rgba(156,39,176,0.2);">🗑️</div>
+      <div><strong>Eviction</strong> - LRU, importance-based, time-based</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">🗄️</div>
+      <div><strong>Archival</strong> - Move old sessions to cold storage (PG/S3)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">🔗</div>
+      <div><strong>Consolidation</strong> - Merge similar memory entries</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">⚡</div>
+      <div><strong>Prefetching</strong> - Predict and load likely memory</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Optimization</th><th style="width:24%">Implementation</th><th style="width:20%">Impact</th><th style="width:18%">Trade-off</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Compression</strong></td><td>Message summarization, content dedup</td><td>50-70% storage reduction</td><td>Information loss, compute cost</td><td>Compression ratio, info loss score</td></tr>
+    <tr class="row-info"><td><strong>Eviction</strong></td><td>LRU, importance-based, time-based</td><td>Control memory growth</td><td>Potential loss of relevant data</td><td>Eviction rate, recall accuracy delta</td></tr>
+    <tr class="row-info"><td><strong>Archival</strong></td><td>Move old sessions to cold storage (PG/S3)</td><td>Reduce hot storage cost</td><td>Slower retrieval for archived data</td><td>Archive rate, retrieval latency delta</td></tr>
+    <tr class="row-info"><td><strong>Consolidation</strong></td><td>Merge similar memory entries</td><td>Reduce redundancy, improve quality</td><td>Compute cost, merge accuracy</td><td>Merge frequency, dedup ratio</td></tr>
+    <tr class="row-info"><td><strong>Prefetching</strong></td><td>Predict and load likely memory</td><td>Reduce retrieval latency</td><td>Memory overhead, prefetch accuracy</td><td>Prefetch hit rate, wasted loading</td></tr>
+  </table>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Redis</span>
+  <span class="tech-tag">PostgreSQL</span>
+  <span class="tech-tag">VectorDB</span>
+  <span class="tech-tag">Session Management</span>
+  <span class="tech-tag">Memory Strategies</span>
+  <span class="tech-tag">Rate Limiting</span>
+  <span class="tech-tag">Caching</span>
+</div>
+
+</div><!-- /.container -->
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a3e);border-radius:16px;">
+  <h2 style="color:#e67e22;text-align:center;margin-bottom:20px;">MEMORY STORE ISOMETRIC VIEW</h2>
+  <div style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;align-items:flex-end;">
+    <div class="iso-cube" style="width:180px;height:180px;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="isoTop4" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#e67e22;stop-opacity:0.9"/>
+            <stop offset="100%" style="stop-color:#d35400;stop-opacity:0.7"/>
+          </linearGradient>
+          <linearGradient id="isoLeft4" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#a04000;stop-opacity:0.8"/>
+            <stop offset="100%" style="stop-color:#873600;stop-opacity:0.6"/>
+          </linearGradient>
+          <linearGradient id="isoRight4" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#ca6f1e;stop-opacity:0.6"/>
+            <stop offset="100%" style="stop-color:#a04000;stop-opacity:0.4"/>
+          </linearGradient>
+        </defs>
+        <polygon points="100,20 180,60 100,100 20,60" fill="url(#isoTop4)" stroke="#e67e22" stroke-width="1.5"/>
+        <polygon points="20,60 100,100 100,170 20,130" fill="url(#isoLeft4)" stroke="#e67e22" stroke-width="1.5"/>
+        <polygon points="100,100 180,60 180,130 100,170" fill="url(#isoRight4)" stroke="#e67e22" stroke-width="1.5"/>
+        <text x="100" y="55" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">Redis</text>
+        <text x="60" y="95" fill="#ffcc80" font-size="8" text-anchor="middle">Session</text>
+        <text x="140" y="95" fill="#ffcc80" font-size="8" text-anchor="middle">Cache</text>
+        <text x="60" y="155" fill="#ffcc80" font-size="7" text-anchor="middle">Queue</text>
+        <text x="140" y="155" fill="#ffcc80" font-size="7" text-anchor="middle">Pub/Sub</text>
+      </svg>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:linear-gradient(135deg,#dc382d33,#dc382d11);border:1px solid #dc382d;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="30" cy="20" r="14" fill="#dc382d22" stroke="#dc382d" stroke-width="1.2"/>
+          <text x="30" y="24" fill="#dc382d" font-size="10" text-anchor="middle" font-weight="bold">R</text>
+        </svg>
+        <div style="color:#dc382d;font-size:10px;font-weight:bold;">Redis</div>
+        <div style="color:#9e9e9e;font-size:8px;">~2-5ms Latency</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#33679133,#33679111);border:1px solid #336791;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <ellipse cx="30" cy="12" rx="16" ry="7" fill="#33679122" stroke="#336791" stroke-width="1.2"/>
+          <rect x="14" y="12" width="32" height="16" fill="#33679111" stroke="#336791" stroke-width="1.2"/>
+          <ellipse cx="30" cy="28" rx="16" ry="7" fill="#33679122" stroke="#336791" stroke-width="1.2"/>
+        </svg>
+        <div style="color:#336791;font-size:10px;font-weight:bold;">PostgreSQL</div>
+        <div style="color:#9e9e9e;font-size:8px;">~5-20ms Latency</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#9b59b633,#9b59b611);border:1px solid #9b59b6;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="15" cy="20" r="5" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.8"/>
+          <circle cx="30" cy="12" r="5" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.8"/>
+          <circle cx="45" cy="20" r="5" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.8"/>
+          <circle cx="30" cy="28" r="5" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.8"/>
+          <line x1="15" y1="20" x2="30" y2="12" stroke="#9b59b6" stroke-width="0.6"/>
+          <line x1="30" y1="12" x2="45" y2="20" stroke="#9b59b6" stroke-width="0.6"/>
+          <line x1="45" y1="20" x2="30" y2="28" stroke="#9b59b6" stroke-width="0.6"/>
+          <line x1="30" y1="28" x2="15" y2="20" stroke="#9b59b6" stroke-width="0.6"/>
+        </svg>
+        <div style="color:#9b59b6;font-size:10px;font-weight:bold;">VectorDB</div>
+        <div style="color:#9e9e9e;font-size:8px;">~10-50ms Latency</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#4caf5033,#4caf5011);border:1px solid #4caf50;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="8" y="5" width="44" height="30" rx="4" fill="#4caf5022" stroke="#4caf50" stroke-width="1.2"/>
+          <text x="30" y="24" fill="#4caf50" font-size="8" text-anchor="middle" font-weight="bold">RAM</text>
+        </svg>
+        <div style="color:#4caf50;font-size:10px;font-weight:bold;">In-Memory</div>
+        <div style="color:#9e9e9e;font-size:8px;">&lt;1ms Latency</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#e91e6333,#e91e6311);border:1px solid #e91e63;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="8" y="8" width="20" height="24" rx="3" fill="#e91e6322" stroke="#e91e63" stroke-width="1"/>
+          <rect x="32" y="8" width="20" height="24" rx="3" fill="#e91e6322" stroke="#e91e63" stroke-width="1"/>
+        </svg>
+        <div style="color:#e91e63;font-size:10px;font-weight:bold;">TTL Eviction</div>
+        <div style="color:#9e9e9e;font-size:8px;">Auto Cleanup</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#00bcd433,#00bcd411);border:1px solid #00bcd4;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="20" cy="20" r="10" fill="#00bcd422" stroke="#00bcd4" stroke-width="1"/>
+          <circle cx="40" cy="20" r="10" fill="#00bcd422" stroke="#00bcd4" stroke-width="1"/>
+        </svg>
+        <div style="color:#00bcd4;font-size:10px;font-weight:bold;">Hybrid Store</div>
+        <div style="color:#9e9e9e;font-size:8px;">Multi-Tier</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#1a1a3e,#0d1117);border-radius:16px;">
+  <h2 style="color:#dc382d;text-align:center;margin-bottom:20px;">4D MEMORY PERSISTENCE DIMENSIONS</h2>
+  <div style="display:flex;justify-content:center;gap:50px;flex-wrap:wrap;align-items:center;">
+    <div class="hypercube-container" style="width:200px;height:200px;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation:rotate3d4 16s linear infinite;">
+        <defs>
+          <style>
+            @keyframes rotate3d4{0%{transform:rotate(0deg)}50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+            @keyframes dataFlow{0%{stroke-dashoffset:20}100%{stroke-dashoffset:0}}
+          </style>
+        </defs>
+        <polygon class="h-face" points="50,35 150,35 165,75 65,75" fill="#dc382d11" stroke="#dc382d" stroke-width="1" style="animation:pulse4d 3s ease-in-out infinite;"/>
+        <polygon class="h-face" points="50,35 65,75 65,145 50,105" fill="#33679111" stroke="#336791" stroke-width="1" style="animation:pulse4d 3s ease-in-out 0.75s infinite;"/>
+        <polygon class="h-face" points="150,35 165,75 165,145 150,105" fill="#9b59b611" stroke="#9b59b6" stroke-width="1" style="animation:pulse4d 3s ease-in-out 1.5s infinite;"/>
+        <polygon class="h-face" points="65,75 165,75 165,145 65,145" fill="#4caf5011" stroke="#4caf50" stroke-width="1" style="animation:pulse4d 3s ease-in-out 2.25s infinite;"/>
+        <polygon class="h-face" points="50,105 65,145 165,145 150,105" fill="#e67e2211" stroke="#e67e22" stroke-width="1" style="animation:pulse4d 3s ease-in-out 3s infinite;"/>
+        <polygon class="h-face" points="50,35 150,35 150,105 50,105" fill="#dc382d08" stroke="#dc382d" stroke-width="0.5" style="animation:pulse4d 3s ease-in-out 3.75s infinite;"/>
+        <path d="M100,60 L100,80 L100,100 L100,120" fill="none" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="4,3" style="animation:dataFlow 1s linear infinite;"/>
+        <text x="108" y="90" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">Memory</text>
+        <text x="108" y="120" fill="#e67e22" font-size="8" text-anchor="middle">4D Persistence</text>
+      </svg>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#dc382d11;border:1px solid #dc382d;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#dc382d22" stroke="#dc382d" stroke-width="1.5"/>
+          <text x="15" y="20" fill="#dc382d" font-size="10" text-anchor="middle" font-weight="bold">T1</text>
+        </svg>
+        <div><div style="color:#dc382d;font-size:11px;font-weight:bold;">Dimension 1: Working Memory</div><div style="color:#9e9e9e;font-size:9px;">In-process RAM &rarr; Context Window &rarr; &lt;1ms</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#33679111;border:1px solid #336791;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#33679122" stroke="#336791" stroke-width="1.5"/>
+          <text x="15" y="20" fill="#336791" font-size="10" text-anchor="middle" font-weight="bold">T2</text>
+        </svg>
+        <div><div style="color:#336791;font-size:11px;font-weight:bold;">Dimension 2: Session Store</div><div style="color:#9e9e9e;font-size:9px;">Redis Hash &rarr; TTL Expiry &rarr; ~2-5ms</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#9b59b611;border:1px solid #9b59b6;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#9b59b622" stroke="#9b59b6" stroke-width="1.5"/>
+          <text x="15" y="20" fill="#9b59b6" font-size="10" text-anchor="middle" font-weight="bold">T3</text>
+        </svg>
+        <div><div style="color:#9b59b6;font-size:11px;font-weight:bold;">Dimension 3: Entity Memory</div><div style="color:#9e9e9e;font-size:9px;">PostgreSQL &rarr; Structured Facts &rarr; ~5-20ms</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#4caf5011;border:1px solid #4caf50;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#4caf5022" stroke="#4caf50" stroke-width="1.5"/>
+          <text x="15" y="20" fill="#4caf50" font-size="10" text-anchor="middle" font-weight="bold">T4</text>
+        </svg>
+        <div><div style="color:#4caf50;font-size:11px;font-weight:bold;">Dimension 4: Semantic Memory</div><div style="color:#9e9e9e;font-size:9px;">VectorDB &rarr; Embeddings &rarr; ~10-50ms</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY / INNOVATION ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <h2 style="color:#e67e22;text-align:center;margin-bottom:20px;">MEMORY ARCHITECTURE SHOWCASE</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #dc382d33;">
+      <div class="img-placeholder abstract-1" style="height:180px;background:linear-gradient(135deg,#dc382d22,#e67e2222);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="10" width="180" height="100" rx="8" fill="#dc382d11" stroke="#dc382d" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#dc382d" font-size="9" text-anchor="middle" font-weight="bold">Redis Data Structures</text>
+          <rect x="18" y="35" width="40" height="25" rx="4" fill="#e67e2222" stroke="#e67e22" stroke-width="0.8"/>
+          <text x="38" y="51" fill="#e67e22" font-size="7" text-anchor="middle">String</text>
+          <rect x="62" y="35" width="40" height="25" rx="4" fill="#dc382d22" stroke="#dc382d" stroke-width="0.8"/>
+          <text x="82" y="51" fill="#dc382d" font-size="7" text-anchor="middle">Hash</text>
+          <rect x="106" y="35" width="40" height="25" rx="4" fill="#33679122" stroke="#336791" stroke-width="0.8"/>
+          <text x="126" y="51" fill="#336791" font-size="7" text-anchor="middle">List</text>
+          <rect x="150" y="35" width="35" height="25" rx="4" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.8"/>
+          <text x="167" y="51" fill="#9b59b6" font-size="7" text-anchor="middle">ZSet</text>
+          <rect x="18" y="68" width="55" height="35" rx="4" fill="#4caf5022" stroke="#4caf50" stroke-width="0.8"/>
+          <text x="45" y="82" fill="#4caf50" font-size="7" text-anchor="middle">Pub/Sub</text>
+          <text x="45" y="95" fill="#9e9e9e" font-size="6" text-anchor="middle">Real-time Events</text>
+          <rect x="80" y="68" width="106" height="35" rx="4" fill="#e91e6322" stroke="#e91e63" stroke-width="0.8"/>
+          <text x="133" y="82" fill="#e91e63" font-size="7" text-anchor="middle">Sorted Set Priority Queue</text>
+          <text x="133" y="95" fill="#9e9e9e" font-size="6" text-anchor="middle">Score = Timestamp</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#dc382d;font-size:14px;margin:0 0 6px;">Redis Data Structures for AI</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Strings for caching, Hashes for sessions, Lists for conversation history, Sorted Sets for task queues, and Pub/Sub for real-time agent events.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#dc382d;color:#fff;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">REDIS</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #33679133;">
+      <div class="img-placeholder abstract-2" style="height:180px;background:linear-gradient(135deg,#33679122,#9b59b622);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="10" width="180" height="100" rx="8" fill="#33679111" stroke="#336791" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#336791" font-size="9" text-anchor="middle" font-weight="bold">Memory Hierarchy</text>
+          <polygon points="60,40 140,40 155,75 45,75" fill="#dc382d22" stroke="#dc382d" stroke-width="0.8"/>
+          <text x="100" y="62" fill="#dc382d" font-size="7" text-anchor="middle">Working (&lt;1ms)</text>
+          <polygon points="50,80 150,80 160,95 40,95" fill="#e67e2222" stroke="#e67e22" stroke-width="0.8"/>
+          <text x="100" y="90" fill="#e67e22" font-size="7" text-anchor="middle">Session (2-5ms) | Entity (5-20ms)</text>
+          <rect x="35" y="100" width="130" height="8" rx="2" fill="#9b59b622" stroke="#9b59b6" stroke-width="0.6"/>
+          <text x="100" y="107" fill="#9b59b6" font-size="6" text-anchor="middle">Semantic (10-50ms) | Permanent</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#336791;font-size:14px;margin:0 0 6px;">Multi-Tier Memory Hierarchy</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">From nanosecond RAM to millisecond Redis to persistent PostgreSQL and VectorDB. Each tier optimized for different access patterns and persistence needs.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#336791;color:#fff;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">PG</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #9b59b633;">
+      <div class="img-placeholder abstract-3" style="height:180px;background:linear-gradient(135deg,#9b59b622,#4caf5022);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="10" width="180" height="100" rx="8" fill="#9b59b611" stroke="#9b59b6" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#9b59b6" font-size="9" text-anchor="middle" font-weight="bold">Retrieval Strategies</text>
+          <circle cx="50" cy="60" r="18" fill="#dc382d22" stroke="#dc382d" stroke-width="1"/>
+          <text x="50" y="57" fill="#dc382d" font-size="6" text-anchor="middle">Recency</text>
+          <text x="50" y="66" fill="#dc382d" font-size="6" text-anchor="middle">O(1)</text>
+          <circle cx="100" cy="60" r="18" fill="#9b59b622" stroke="#9b59b6" stroke-width="1"/>
+          <text x="100" y="57" fill="#9b59b6" font-size="6" text-anchor="middle">Relevance</text>
+          <text x="100" y="66" fill="#9b59b6" font-size="6" text-anchor="middle">O(log n)</text>
+          <circle cx="150" cy="60" r="18" fill="#4caf5022" stroke="#4caf50" stroke-width="1"/>
+          <text x="150" y="57" fill="#4caf50" font-size="6" text-anchor="middle">Hybrid</text>
+          <text x="150" y="66" fill="#4caf50" font-size="6" text-anchor="middle">Best</text>
+          <line x1="68" y1="55" x2="82" y2="55" stroke="#e67e22" stroke-width="1"/>
+          <line x1="118" y1="55" x2="132" y2="55" stroke="#e67e22" stroke-width="1"/>
+          <text x="100" y="100" fill="#e67e22" font-size="7" text-anchor="middle" font-weight="bold">Weighted: 0.3 Recency + 0.5 Relevance + 0.2 Importance</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#9b59b6;font-size:14px;margin:0 0 6px;">Hybrid Memory Retrieval</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Combining recency, vector similarity, and importance scoring with configurable weights for optimal memory retrieval across diverse query types.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#9b59b6;color:#fff;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">VECTOR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <div class="concept-card" style="background:linear-gradient(135deg,#1a1a3e,#0d1117);border:1px solid #e67e2244;border-radius:16px;padding:30px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;">
+    <div style="flex:0 0 80px;">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="70" height="70" rx="16" fill="#e67e2211" stroke="#e67e22" stroke-width="2"/>
+        <text x="40" y="30" fill="#e67e22" font-size="14" text-anchor="middle">&#x1F9E0;</text>
+        <text x="40" y="50" fill="#dc382d" font-size="10" text-anchor="middle" font-weight="bold">R + PG</text>
+        <text x="40" y="65" fill="#9b59b6" font-size="8" text-anchor="middle">+ VDB</text>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:250px;">
+      <h3 style="color:#e67e22;font-size:18px;margin:0 0 8px;">Multi-Tier Memory Architecture</h3>
+      <p style="color:#9e9e9e;font-size:13px;margin:0 0 12px;">AI agents need memory that mirrors human cognition: working memory for current reasoning, session memory for conversations, entity memory for facts, and semantic memory for long-term knowledge. Redis provides the speed, PostgreSQL the structure, and VectorDB the semantic recall.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="tech-tag" style="background:#dc382d22;color:#dc382d;border:1px solid #dc382d44;font-size:10px;padding:4px 10px;border-radius:6px;">Redis</span>
+        <span class="tech-tag" style="background:#33679122;color:#336791;border:1px solid #33679144;font-size:10px;padding:4px 10px;border-radius:6px;">PostgreSQL</span>
+        <span class="tech-tag" style="background:#9b59b622;color:#9b59b6;border:1px solid #9b59b644;font-size:10px;padding:4px 10px;border-radius:6px;">VectorDB</span>
+        <span class="tech-tag" style="background:#4caf5022;color:#4caf50;border:1px solid #4caf5044;font-size:10px;padding:4px 10px;border-radius:6px;">TTL Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#e67e2211,#dc382d11);border:1px solid #e67e2233;border-radius:16px;">
+  <h2 style="color:#fff;text-align:center;margin-bottom:10px;">THE FUTURE OF AI MEMORY SYSTEMS</h2>
+  <p style="color:#9e9e9e;text-align:center;font-size:13px;margin-bottom:24px;max-width:700px;margin-left:auto;margin-right:auto;">From simple key-value caching to cognitive memory architectures, AI memory systems are evolving to support persistent, context-aware agent experiences.</p>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+    <div class="img-placeholder abstract-4" style="width:200px;height:120px;background:linear-gradient(135deg,#dc382d22,#1a1a3e);border:1px solid #dc382d33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#dc382d11" stroke="#dc382d" stroke-width="1"/>
+        <text x="60" y="35" fill="#dc382d" font-size="9" text-anchor="middle" font-weight="bold">Redis 8</text>
+        <text x="60" y="50" fill="#e67e22" font-size="9" text-anchor="middle" font-weight="bold">JSON Documents</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Native JSON + Search</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="width:200px;height:120px;background:linear-gradient(135deg,#33679122,#1a1a3e);border:1px solid #33679133;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#33679111" stroke="#336791" stroke-width="1"/>
+        <text x="60" y="35" fill="#336791" font-size="9" text-anchor="middle" font-weight="bold">pgvector + PG17</text>
+        <text x="60" y="50" fill="#9b59b6" font-size="9" text-anchor="middle" font-weight="bold">Vector + Relational</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Unified Store</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="width:200px;height:120px;background:linear-gradient(135deg,#9b59b622,#1a1a3e);border:1px solid #9b59b633;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#9b59b611" stroke="#9b59b6" stroke-width="1"/>
+        <text x="60" y="35" fill="#9b59b6" font-size="9" text-anchor="middle" font-weight="bold">Cognitive Memory</text>
+        <text x="60" y="50" fill="#4caf50" font-size="9" text-anchor="middle" font-weight="bold">Graph + Embeddings</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Neural Architecture</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

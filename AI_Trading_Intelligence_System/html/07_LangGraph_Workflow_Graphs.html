@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/07_LangGraph_Workflow_Graphs.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 - LangGraph / Workflow Graphs | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+</head>
+<body>
+
+<div class="hero-3d">
+  <h1 class="hero-title">07 - LANGGRAPH / WORKFLOW GRAPHS</h1>
+  <p class="hero-subtitle">src/ai/graphs/ | LangGraph State Machines | AI Graph Patterns | Cyclic Workflows</p>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;padding:20px;">
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#e91e63;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#9c27b0;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect x="10" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#e91e63" stroke-width="2"/>
+      <text x="80" y="50" fill="#e91e63" font-size="12" text-anchor="middle" font-weight="bold">STATE GRAPH</text>
+      <text x="80" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">TypedDict State</text>
+      <text x="80" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Nodes</text>
+      <text x="80" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Edges</text>
+      
+      <path d="M150 100 L200 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="200" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#9c27b0" stroke-width="2"/>
+      <text x="270" y="50" fill="#9c27b0" font-size="12" text-anchor="middle" font-weight="bold">CONDITIONAL</text>
+      <text x="270" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Dynamic Routing</text>
+      <text x="270" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Decision Logic</text>
+      <text x="270" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Branching</text>
+      
+      <path d="M340 100 L390 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="390" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#2196f3" stroke-width="2"/>
+      <text x="460" y="50" fill="#2196f3" font-size="12" text-anchor="middle" font-weight="bold">CHECKPOINTER</text>
+      <text x="460" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">State Persistence</text>
+      <text x="460" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Time Travel</text>
+      <text x="460" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Resume</text>
+      
+      <path d="M530 100 L580 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="580" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#4caf50" stroke-width="2"/>
+      <text x="650" y="50" fill="#4caf50" font-size="12" text-anchor="middle" font-weight="bold">HUMAN-IN-LOOP</text>
+      <text x="650" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Interrupt</text>
+      <text x="650" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Approval</text>
+      <text x="650" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Feedback</text>
+      
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#e91e63"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== LANGGRAPH CORE CONCEPTS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. LANGGRAPH CORE CONCEPTS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(233,30,99,0.1);border-left-color:#e91e63;">
+      <div class="layer-icon" style="background:rgba(233,30,99,0.2);">📊</div>
+      <div><strong>StateGraph</strong> - Graph definition with typed state</div>
+    </div>
+    <div class="layer-item" style="background:rgba(156,39,176,0.1);border-left-color:#9c27b0;">
+      <div class="layer-icon" style="background:rgba(156,39,176,0.2);">⚡</div>
+      <div><strong>Nodes</strong> - Functions that process state</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">🔗</div>
+      <div><strong>Edges</strong> - Connections between nodes</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">🔀</div>
+      <div><strong>Conditional Edges</strong> - Dynamic routing</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">💾</div>
+      <div><strong>Checkpointer</strong> - State persistence</div>
+    </div>
+    <div class="layer-item" style="background:rgba(121,85,72,0.1);border-left-color:#795548;">
+      <div class="layer-icon" style="background:rgba(121,85,72,0.2);">👤</div>
+      <div><strong>Human-in-the-Loop</strong> - Pause for input</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Concept</th><th style="width:22%">Description</th><th style="width:28%">Implementation</th><th style="width:16%">Example</th><th style="width:18%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>StateGraph</strong></td><td>Graph definition with typed state</td><td><code>graph = StateGraph(AgentState)</code></td><td>Define agent workflow structure</td><td>Graph compilation time, node count</td></tr>
+    <tr class="row-info"><td><strong>Nodes</strong></td><td>Functions that process state</td><td><code>graph.add_node("llm", call_llm)</code></td><td>LLM call, tool execution, validation</td><td>Node execution time, success rate</td></tr>
+    <tr class="row-info"><td><strong>Edges</strong></td><td>Connections between nodes</td><td><code>graph.add_edge("llm", "tools")</code></td><td>Sequential flow: plan -> execute</td><td>Edge traversal frequency</td></tr>
+    <tr class="row-info"><td><strong>Conditional Edges</strong></td><td>Dynamic routing based on state</td><td><code>graph.add_conditional_edges(<br>&nbsp;&nbsp;"llm", should_use_tool,<br>&nbsp;&nbsp;{"yes": "tools", "no": "end"}<br>)</code></td><td>Route to tools if tool call, else end</td><td>Route distribution, decision quality</td></tr>
+    <tr class="row-info"><td><strong>State</strong></td><td>TypedDict passed through graph</td><td><code>class AgentState(TypedDict):<br>&nbsp;&nbsp;messages: list[Message]<br>&nbsp;&nbsp;next_action: str</code></td><td>Messages, tool results, agent memory</td><td>State size, mutation frequency</td></tr>
+    <tr class="row-info"><td><strong>Checkpointer</strong></td><td>Persistence for state across invocations</td><td><code>MemorySaver() / SqliteSaver()</code></td><td>Conversation persistence, resume</td><td>Checkpoint count, storage, load time</td></tr>
+    <tr class="row-info"><td><strong>Human-in-the-Loop</strong></td><td>Pause for human input</td><td><code>graph.compile(<br>&nbsp;&nbsp;interrupt_before=["tools"]<br>)</code></td><td>Approval before tool execution</td><td>Interrupt count, approval latency</td></tr>
+  </table>
+</div>
+
+<!-- ===== AI GRAPH PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. AI GRAPH PATTERNS</h2>
+  <div class="flow-container">
+    <div class="flow-node">Linear</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">REAct</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Router</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Plan-Execute</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Reflection</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Parallel</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Pattern</th><th style="width:22%">Graph Structure</th><th style="width:22%">Use Case</th><th style="width:20%">Key Features</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Linear Chain</strong></td><td>A -> B -> C -> End</td><td>Simple pipeline (RAG, QA)</td><td>Sequential processing, no branching</td><td>Step latency, pipeline throughput</td></tr>
+    <tr class="row-info"><td><strong>REAct Loop</strong></td><td>Think -> Act -> Observe -> (loop back to Think)</td><td>General purpose agent</td><td>Reasoning-action cycle with termination</td><td>Loop count, convergence, termination reason</td></tr>
+    <tr class="row-info"><td><strong>Router</strong></td><td>Start -> Router -> [A | B | C] -> End</td><td>Multi-path processing</td><td>Topic-based routing, model selection</td><td>Route distribution, routing accuracy</td></tr>
+    <tr class="row-info"><td><strong>Plan-Execute</strong></td><td>Plan -> [Execute Step 1 -> ... -> Execute Step N] -> End</td><td>Complex multi-step tasks</td><td>Plan quality, execution tracking</td><td>Plan accuracy, step success, replanning</td></tr>
+    <tr class="row-info"><td><strong>Reflection</strong></td><td>Generate -> Critique -> (loop: regenerate if critique fails)</td><td>Writing improvement, code review</td><td>Self-improvement loop with quality gate</td><td>Improvement per iteration, quality scores</td></tr>
+    <tr class="row-info"><td><strong>Parallel Fan-out</strong></td><td>Start -> [A | B | C] (parallel) -> Merge -> End</td><td>Parallel tool execution, multi-perspective</td><td>asyncio.gather, result merging</td><td>Parallel efficiency, merge latency</td></tr>
+    <tr class="row-high"><td><strong>Supervisor</strong></td><td>Supervisor -> [Worker1 | Worker2 | Worker3] -> Supervisor</td><td>Multi-agent delegation</td><td>Dynamic worker selection, result aggregation</td><td>Worker utilization, delegation quality</td></tr>
+    <tr class="row-high"><td><strong>Sub-graph</strong></td><td>Node -> [SubGraph with own nodes] -> Node</td><td>Modular complex workflows</td><td>Nested graph composition</td><td>Sub-graph execution time, nested depth</td></tr>
+  </table>
+</div>
+
+<!-- ===== LANGGRAPH IMPLEMENTATION PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. LANGGRAPH IMPLEMENTATION PATTERNS</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#e91e63;">from</span> <span style="color:#4fc3f7;">langgraph.graph</span> <span style="color:#e91e63;">import</span> StateGraph, END
+<span style="color:#e91e63;">from</span> <span style="color:#4fc3f7;">langgraph.checkpoint.memory</span> <span style="color:#e91e63;">import</span> MemorySaver
+
+<span style="color:#9e9e9e;"># ===== Define State =====</span>
+<span style="color:#e91e63;">class</span> <span style="color:#4fc3f7;">AgentState</span>(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+    next_action: <span style="color:#4fc3f7;">str</span>
+    tool_results: list[<span style="color:#4fc3f7;">dict</span>]
+    iteration: <span style="color:#4fc3f7;">int</span>
+    max_iterations: <span style="color:#4fc3f7;">int</span>
+
+<span style="color:#9e9e9e;"># ===== Define Nodes =====</span>
+<span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">think</span>(state: AgentState) -> <span style="color:#4fc3f7;">dict</span>:
+    <span style="color:#9e9e9e;">"""LLM decides next action"""</span>
+    response = llm.invoke(state[<span style="color:#4fc3f7;">"messages"</span>])
+    <span style="color:#e91e63;">return</span> {<span style="color:#4fc3f7;">"messages"</span>: [response], <span style="color:#4fc3f7;">"next_action"</span>: parse_action(response)}
+
+<span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">act</span>(state: AgentState) -> <span style="color:#4fc3f7;">dict</span>:
+    <span style="color:#9e9e9e;">"""Execute the selected tool"""</span>
+    tool_name = state[<span style="color:#4fc3f7;">"next_action"</span>]
+    tool_args = extract_tool_args(state[<span style="color:#4fc3f7;">"messages"</span>][-1])
+    result = tools[tool_name].invoke(tool_args)
+    <span style="color:#e91e63;">return</span> {<span style="color:#4fc3f7;">"tool_results"</span>: [result], <span style="color:#4fc3f7;">"iteration"</span>: state[<span style="color:#4fc3f7;">"iteration"</span>] + 1}
+
+<span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">should_continue</span>(state: AgentState) -> <span style="color:#4fc3f7;">str</span>:
+    <span style="color:#9e9e9e;">"""Decide whether to continue or end"""</span>
+    <span style="color:#e91e63;">if</span> state[<span style="color:#4fc3f7;">"iteration"</span>] >= state[<span style="color:#4fc3f7;">"max_iterations"</span>]:
+        <span style="color:#e91e63;">return</span> <span style="color:#4fc3f7;">"end"</span>
+    <span style="color:#e91e63;">if</span> state[<span style="color:#4fc3f7;">"next_action"</span>] == <span style="color:#4fc3f7;">"final_answer"</span>:
+        <span style="color:#e91e63;">return</span> <span style="color:#4fc3f7;">"end"</span>
+    <span style="color:#e91e63;">return</span> <span style="color:#4fc3f7;">"continue"</span>
+
+<span style="color:#9e9e9e;"># ===== Build Graph =====</span>
+graph = StateGraph(AgentState)
+graph.add_node(<span style="color:#4fc3f7;">"think"</span>, think)
+graph.add_node(<span style="color:#4fc3f7;">"act"</span>, act)
+
+graph.set_entry_point(<span style="color:#4fc3f7;">"think"</span>)
+graph.add_conditional_edges(
+    <span style="color:#4fc3f7;">"think"</span>,
+    should_continue,
+    {<span style="color:#4fc3f7;">"continue"</span>: <span style="color:#4fc3f7;">"act"</span>, <span style="color:#4fc3f7;">"end"</span>: END}
+)
+graph.add_edge(<span style="color:#4fc3f7;">"act"</span>, <span style="color:#4fc3f7;">"think"</span>)  <span style="color:#9e9e9e;"># Loop back</span>
+
+<span style="color:#9e9e9e;"># ===== Compile with Checkpointer =====</span>
+checkpointer = MemorySaver()
+app = graph.compile(checkpointer=checkpointer)
+
+<span style="color:#9e9e9e;"># ===== Execute =====</span>
+result = app.invoke(
+    {<span style="color:#4fc3f7;">"messages"</span>: [user_msg], <span style="color:#4fc3f7;">"iteration"</span>: 0, <span style="color:#4fc3f7;">"max_iterations"</span>: 10},
+    config={<span style="color:#4fc3f7;">"configurable"</span>: {<span style="color:#4fc3f7;">"thread_id"</span>: <span style="color:#4fc3f7;">"conversation-123"</span>}}
+)
+    </pre>
+  </div>
+</div>
+
+<h2>4. LANGGRAPH STATE MANAGEMENT</h2>
+<table>
+<tr><th style="width:18%">State Pattern</th><th style="width:24%">Implementation</th><th style="width:20%">When to Use</th><th style="width:18%">Performance</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>In-Memory State</strong></td><td>Python dict, typed with TypedDict</td><td>Single execution, no persistence needed</td><td>Fast, no I/O</td><td>State size tracking</td></tr>
+<tr><td><strong>Checkpointer</strong></td><td>MemorySaver / SqliteSaver / PostgresSaver</td><td>Multi-turn, resume, time-travel debugging</td><td>Disk I/O per checkpoint</td><td>Checkpoint frequency, storage growth</td></tr>
+<tr><td><strong>Message History</strong></td><td>Annotated list with add_messages reducer</td><td>Conversation management, append-only</td><td>List growth, context window limits</td><td>Message count, truncation events</td></tr>
+<tr><td><strong>Custom Reducers</strong></td><td><code>Annotated[list, operator.add]</code></td><td>Merge parallel results, accumulate data</td><td>Reducer complexity</td><td>Reducer execution time</td></tr>
+<tr><td><strong>External Store</strong></td><td>Redis / PostgreSQL for state persistence</td><td>Distributed execution, long-running</td><td>Network I/O, serialization</td><td>Read/write latency, consistency</td></tr>
+</table>
+
+<h2>5. GRAPH VISUALIZATION & DEBUGGING</h2>
+<table>
+<tr><th style="width:18%">Tool</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:18%">Output</th><th style="width:20%">Integration</th></tr>
+<tr><td><strong>LangGraph Studio</strong></td><td>Visual graph editor + debugger</td><td>Desktop app, connect to graph API</td><td>Interactive graph, step-through execution</td><td>LangGraph Cloud / local server</td></tr>
+<tr><td><strong>Graph Mermaid</strong></td><td>Export graph as Mermaid diagram</td><td><code>graph.get_graph().draw_mermaid()</code></td><td>Mermaid syntax for rendering</td><td>Documentation, README</td></tr>
+<tr><td><strong>LangSmith Traces</strong></td><td>Full execution trace with graph context</td><td>Automatic with LangSmith callback</td><td>Per-node traces, timing, state snapshots</td><td>LangSmith dashboard</td></tr>
+<tr><td><strong>Custom Visualization</strong></td><td>D3.js graph visualization in dashboard</td><td>Export graph structure as JSON, render</td><td>Interactive web-based graph view</td><td>React frontend dashboard</td></tr>
+</table>
+
+<h2>6. LANGGRAPH PERFORMANCE OPTIMIZATION</h2>
+<table>
+<tr><th style="width:18%">Optimization</th><th style="width:24%">Implementation</th><th style="width:20%">Impact</th><th style="width:18%">Trade-off</th><th style="width:20%">When to Apply</th></tr>
+<tr><td><strong>Node Caching</strong></td><td>Cache deterministic node results</td><td>Reduce redundant LLM calls by 30-50%</td><td>Stale results if inputs change</td><td>Expensive LLM nodes, repeated patterns</td></tr>
+<tr><td><strong>Parallel Execution</strong></td><td>asyncio.gather for independent nodes</td><td>Reduce total latency by 40-60%</td><td>More complex state management</td><td>Independent tool calls, multi-query</td></tr>
+<tr><td><strong>Early Termination</strong></td><td>Stop when goal achieved or quality sufficient</td><td>Reduce unnecessary iterations by 20-40%</td><td>May miss better solutions</td><td>REAct loops, quality-threshold tasks</td></tr>
+<tr><td><strong>State Pruning</strong></td><td>Remove unnecessary fields from state</td><td>Reduce memory and serialization cost</td><td>Potential data loss if over-pruned</td><td>Large state objects, long conversations</td></tr>
+<tr><td><strong>Streaming</strong></td><td>Stream intermediate results to frontend</td><td>Better UX, progressive results</td><td>More complex implementation</td><td>User-facing applications</td></tr>
+</table>
+
+<h2>7. CHECKPOINTING & TIME TRAVEL</h2>
+<table>
+<tr><th style="width:16%">Feature</th><th style="width:24%">Implementation</th><th style="width:22%">Use Case</th><th style="width:18%">Storage</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Auto-Checkpoint</strong></td><td>Checkpoint after every node execution</td><td>Resume on failure, audit trail</td><td>Memory/SQLite/PostgreSQL</td><td>Checkpoint count, write latency</td></tr>
+<tr><td><strong>Time Travel</strong></td><td>Replay from any checkpoint with different inputs</td><td>Debugging, A/B testing, what-if analysis</td><td>Checkpoint store</td><td>Replay frequency, storage usage</td></tr>
+<tr><td><strong>Branching</strong></td><td>Create parallel execution branches from checkpoint</td><td>Compare different paths, exploration</td><td>Checkpoint store + branch metadata</td><td>Branch count, exploration depth</td></tr>
+<tr><td><strong>State Rollback</strong></td><td>Restore previous state from checkpoint</td><td>Error recovery, undo agent actions</td><td>Checkpoint store</td><td>Rollback frequency, recovery success</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>07 - LangGraph / Workflow Graphs</strong> | StateGraph | Nodes | Edges | Checkpointing | Time Travel
+</p>
+
+</body>
+</html>

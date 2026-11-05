@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.next/
+build/
+dist/
+target/
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage/
+.nyc_output/
+nul

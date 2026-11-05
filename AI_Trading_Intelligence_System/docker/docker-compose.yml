@@ -1,0 +1,31 @@
+# AUTO-DOCUMENTATION: logical comments: docker/docker-compose.yml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+version: '3.8'
+
+services:
+  ai-trading-system:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8189:8189"
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GUARDRAILS_ENABLED=true
+      - LOG_LEVEL=INFO
+    volumes:
+      - app_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8189/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  app_data:

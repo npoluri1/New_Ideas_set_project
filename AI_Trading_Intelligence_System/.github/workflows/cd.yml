@@ -1,0 +1,140 @@
+# AUTO-DOCUMENTATION: logical comments: .github/workflows/cd.yml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+name: CD — Deploy to Production
+
+on:
+  workflow_run:
+    workflows: ["CI — AI Trading Intelligence System"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  ENVIRONMENT: production
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: ai-trading-api
+  ECS_SERVICE: ai-trading-api
+  ECS_CLUSTER: ai-trading
+
+jobs:
+  # ─── Deploy to AWS ECS Fargate ──────────────────────────────────────────
+  deploy-aws:
+    name: Deploy to AWS ECS
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    environment:
+      name: production
+      url: https://api.trading.example.com/health
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Download task definition
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition ai-trading-api \
+            --query taskDefinition > task-definition.json
+      - name: Render new task definition
+        id: taskdef
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: api
+          image: ${{ steps.ecr-image.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+      - name: Deploy to ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.taskdef.outputs.taskDefinition }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          service: ${{ env.ECS_SERVICE }}
+          wait-for-service-stability: true
+      - name: Smoke test
+        run: |
+          sleep 30
+          curl -fsS https://api.trading.example.com/health
+
+  # ─── Deploy to GCP Cloud Run ────────────────────────────────────────────
+  deploy-gcp:
+    name: Deploy to GCP Cloud Run
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Deploy
+        run: |
+          gcloud run deploy ai-trading-api \
+            --image ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT }}/ai-trading-api/api:${{ github.sha }} \
+            --region ${{ env.REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --min-instances 3 \
+            --max-instances 100 \
+            --cpu 2 \
+            --memory 4Gi \
+            --set-env-vars APP_ENV=production
+        env:
+          REGION: us-central1
+          PROJECT: ${{ secrets.GCP_PROJECT }}
+
+  # ─── Deploy to Azure AKS ────────────────────────────────────────────────
+  deploy-azure:
+    name: Deploy to Azure AKS
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - uses: azure/setup-kubectl@v4
+      - name: Get AKS credentials
+        run: az aks get-credentials -g ai-trading-rg-prod -n ai-trading-aks --overwrite-existing
+      - name: Update image + rollout
+        run: |
+          kubectl set image deployment/ai-trading-api api=${{ env.ACR_NAME }}.azurecr.io/ai-trading-api:${{ github.sha }} -n ai-trading
+          kubectl rollout status deployment/ai-trading-api -n ai-trading --timeout=300s
+        env:
+          ACR_NAME: aitradingprodacr
+
+  # ─── Terraform apply ───────────────────────────────────────────────────
+  terraform:
+    name: Terraform Apply
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.0
+      - name: AWS apply
+        working-directory: terraform/aws
+        run: |
+          terraform init
+          terraform apply -auto-approve
+        env:
+          AWS_ACCESS_KEY_ID:     ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - name: GCP apply
+        working-directory: terraform/gcp
+        run: |
+          terraform init
+          terraform apply -auto-approve
+      - name: Azure apply
+        working-directory: terraform/azure
+        run: |
+          terraform init
+          terraform apply -auto-approve
+        env:
+          ARM_CLIENT_ID:       ${{ secrets.AZURE_CLIENT_ID }}
+          ARM_CLIENT_SECRET:   ${{ secrets.AZURE_CLIENT_SECRET }}
+          ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          ARM_TENANT_ID:       ${{ secrets.AZURE_TENANT_ID }}

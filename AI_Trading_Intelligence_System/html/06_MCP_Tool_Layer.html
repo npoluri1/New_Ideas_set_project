@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/06_MCP_Tool_Layer.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>06 - MCP Tool Layer | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #1abc9c;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #1abc9c;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-mcp{background:#1abc9c}.b-tool{background:#e74c3c}.b-server{background:#3498db}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>06 - MCP TOOL LAYER</h1>
+<p style="text-align:center;color:#555">src/mcp/ | Model Context Protocol | Tool Registry | MCP Server/Client | Function Calling</p>
+
+<h2>1. MCP ARCHITECTURE</h2>
+<table>
+<tr><th style="width:14%">Component</th><th style="width:14%">Role</th><th style="width:22%">Implementation</th><th style="width:22%">Communication</th><th style="width:14%">Error Handling</th><th style="width:14%">Monitoring</th></tr>
+<tr><td class="cat"><strong>MCP Host</strong></td><td>Application that uses MCP</td><td>AI application (Claude, custom agent)</td><td>Initiates connections, sends requests</td><td>Connection failure, timeout</td><td>Connection count, request rate</td></tr>
+<tr><td class="cat"><strong>MCP Client</strong></td><td>Protocol client library</td><td>MCP SDK client</td><td>JSON-RPC over stdio/SSE/HTTP</td><td>Protocol errors, deserialization</td><td>Client latency, protocol errors</td></tr>
+<tr class="hi"><td class="cat"><strong>MCP Server</strong></td><td>Exposes tools/resources</td><td>Python/TypeScript MCP server</td><td>Serves tool definitions, executes calls</td><td>Tool execution failure, timeout</td><td>Server uptime, tool call success rate</td></tr>
+<tr><td class="cat"><strong>Tool Registry</strong></td><td>Directory of available tools</td><td>Static config + dynamic registration</td><td>Tool schema with JSON Schema</td><td>Schema validation errors</td><td>Tool count, schema compliance</td></tr>
+<tr><td class="cat"><strong>Resource Provider</strong></td><td>Exposes data/resources</td><td>File system, DB, API connectors</td><td>Resource URIs, content negotiation</td><td>Resource not found, permission denied</td><td>Resource access frequency</td></tr>
+</table>
+
+<h2>2. MCP PROTOCOL DETAILS</h2>
+<table>
+<tr><th style="width:16%">Feature</th><th style="width:24%">Details</th><th style="width:28%">Implementation</th><th style="width:16%">Transport</th><th style="width:16%">Monitoring</th></tr>
+<tr><td><strong>Tool Discovery</strong></td><td>List available tools and their schemas</td><td><code>tools/list</code> request returns JSON Schema definitions</td><td>All transports</td><td>Tool count changes, discovery latency</td></tr>
+<tr><td><strong>Tool Invocation</strong></td><td>Call a tool with arguments</td><td><code>tools/call</code> with name + arguments JSON</td><td>All transports</td><td>Call success rate, latency per tool</td></tr>
+<tr><td><strong>Resource Access</strong></td><td>Read resources by URI</td><td><code>resources/read</code> with URI</td><td>All transports</td><td>Access frequency, read latency</td></tr>
+<tr><td><strong>Prompt Templates</strong></td><td>Server-defined prompt templates</td><td><code>prompts/list</code> and <code>prompts/get</code></td><td>All transports</td><td>Template usage, version tracking</td></tr>
+<tr><td><strong>Stdio Transport</strong></td><td>Local process communication</td><td>stdin/stdout JSON-RPC</td><td>Local only</td><td>Process health, message throughput</td></tr>
+<tr><td><strong>SSE Transport</strong></td><td>HTTP Server-Sent Events</td><td>HTTP POST + SSE streaming</td><td>Remote capable</td><td>Connection stability, latency</td></tr>
+<tr><td><strong>Streamable HTTP</strong></td><td>Newest transport (2025)</td><td>HTTP with optional streaming</td><td>Remote capable</td><td>Request/response metrics</td></tr>
+</table>
+
+<h2>3. MCP SERVER IMPLEMENTATION</h2>
+<table>
+<tr><th style="width:16%">Tool Category</th><th style="width:22%">Tool Name</th><th style="width:22%">Schema</th><th style="width:20%">Implementation</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Database</strong></td><td><code>query_database</code></td><td><code>{sql: string, database: string}</code></td><td>AsyncPG connection pool, parameterized queries</td><td>Query time, rows returned, connection pool</td></tr>
+<tr><td><strong>Database</strong></td><td><code>list_tables</code></td><td><code>{database: string}</code></td><td>Information schema query</td><td>Schema cache hit rate</td></tr>
+<tr><td><strong>Search</strong></td><td><code>web_search</code></td><td><code>{query: string, num_results: int}</code></td><td>SerpAPI / Bing API integration</td><td>Search latency, result count, relevance</td></tr>
+<tr><td><strong>Search</strong></td><td><code>search_documents</code></td><td><code>{query: string, collection: string}</code></td><td>VectorDB semantic search</td><td>Retrieval latency, result quality</td></tr>
+<tr><td><strong>File System</strong></td><td><code>read_file</code></td><td><code>{path: string, encoding: string}</code></td><td>Sandboxed file read with path validation</td><td>Read latency, file size, permission errors</td></tr>
+<tr><td><strong>File System</strong></td><td><code>write_file</code></td><td><code>{path: string, content: string}</code></td><td>Sandboxed file write with validation</td><td>Write success, storage impact</td></tr>
+<tr><td><strong>API</strong></td><td><code>call_api</code></td><td><code>{url: string, method: string, body: object}</code></td><td>httpx client with auth, timeout</td><td>API latency, success rate, payload size</td></tr>
+<tr><td><strong>Calculation</strong></td><td><code>run_python</code></td><td><code>{code: string, timeout: int}</code></td><td>Sandboxed Python execution (E2B/Modal)</td><td>Execution time, output size, safety</td></tr>
+<tr><td><strong>Notification</strong></td><td><code>send_notification</code></td><td><code>{channel: string, message: string}</code></td><td>Slack/Teams/Email webhook</td><td>Delivery success, latency</td></tr>
+</table>
+
+<h2>4. MCP TOOL REGISTRY</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# src/mcp/registry.py - Tool Registry Pattern
+
+class ToolRegistry:
+    """Central registry for all MCP tools"""
+    
+    def __init__(self):
+        self._tools: dict[str, ToolDefinition] = {}
+        self._metrics: dict[str, ToolMetrics] = {}
+    
+    def register(self, tool: ToolDefinition):
+        """Register a new tool with its schema"""
+        self._tools[tool.name] = tool
+        self._metrics[tool.name] = ToolMetrics(
+            call_count=0, error_count=0, avg_latency=0
+        )
+    
+    def get_tool_schemas(self) -> list[dict]:
+        """Return JSON Schema for all tools (MCP tools/list)"""
+        return [tool.to_json_schema() for tool in self._tools.values()]
+    
+    async def execute(self, name: str, arguments: dict) -> ToolResult:
+        """Execute a tool with monitoring"""
+        tool = self._tools[name]
+        metrics = self._metrics[name]
+        
+        start = time.monotonic()
+        try:
+            # Validate arguments against schema
+            validate(arguments, tool.input_schema)
+            
+            # Execute with timeout
+            result = await asyncio.wait_for(
+                tool.handler(arguments),
+                timeout=tool.timeout
+            )
+            
+            metrics.call_count += 1
+            return ToolResult(success=True, data=result)
+            
+        except Exception as e:
+            metrics.error_count += 1
+            return ToolResult(success=False, error=str(e))
+            
+        finally:
+            latency = time.monotonic() - start
+            metrics.update_latency(latency)
+            # Emit trace span
+            tracer.record_span(f"mcp.tool.{name}", latency)
+
+# Tool definitions
+TOOLS = [
+    {
+        "name": "query_database",
+        "description": "Execute a SQL query against the database",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sql": {"type": "string", "description": "SQL query to execute"},
+                "database": {"type": "string", "default": "main"}
+            },
+            "required": ["sql"]
+        },
+        "handler": handle_database_query,
+        "timeout": 30
+    },
+    {
+        "name": "search_documents",
+        "description": "Search documents using semantic similarity",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "top_k": {"type": "integer", "default": 5},
+                "collection": {"type": "string", "default": "default"}
+            },
+            "required": ["query"]
+        },
+        "handler": handle_document_search,
+        "timeout": 10
+    }
+]
+</pre>
+</div>
+
+<h2>5. MCP CLIENT IMPLEMENTATION</h2>
+<table>
+<tr><th style="width:18%">Feature</th><th style="width:26%">Implementation</th><th style="width:20%">Configuration</th><th style="width:18%">Error Handling</th><th style="width:18%">Monitoring</th></tr>
+<tr><td><strong>Connection</strong></td><td>Auto-connect to MCP servers on startup</td><td>Server configs in settings.json</td><td>Retry with backoff, server health check</td><td>Connection count, reconnect frequency</td></tr>
+<tr><td><strong>Discovery</strong></td><td>List tools from all connected servers</td><td>Cache tool schemas for 5 min</td><td>Graceful degradation if server down</td><td>Tool count, discovery latency</td></tr>
+<tr><td><strong>Invocation</strong></td><td>Route tool calls to appropriate server</td><td>Load balancing across servers</td><td>Timeout, fallback to alternative tools</td><td>Per-server success rate, latency</td></tr>
+<tr><td><strong>Caching</strong></td><td>Cache tool results for idempotent calls</td><td>TTL per tool type, cache key strategy</td><td>Stale cache fallback</td><td>Cache hit rate, storage usage</td></tr>
+<tr><td><strong>Security</strong></td><td>Validate tool arguments, sandbox execution</td><td>Allowlist tools per user role</td><td>Block dangerous operations</td><td>Security violations, blocked calls</td></tr>
+</table>
+
+<h2>6. MCP SERVER TYPES</h2>
+<table>
+<tr><th style="width:16%">Server Type</th><th style="width:20%">Tools Provided</th><th style="width:22%">Transport</th><th style="width:18%">Deployment</th><th style="width:24%">Use Case</th></tr>
+<tr><td><strong>Database Server</strong></td><td>SQL query, schema, table info</td><td>Stdio (local)</td><td>Sidecar container</td><td>Agent access to databases</td></tr>
+<tr><td><strong>Filesystem Server</strong></td><td>Read/write/list files</td><td>Stdio (local)</td><td>Local process</td><td>Document processing</td></tr>
+<tr><td><strong>API Server</strong></td><td>REST API calls with auth</td><td>SSE/HTTP (remote)</td><td>Deployed service</td><td>External API integration</td></tr>
+<tr><td><strong>Search Server</strong></td><td>Web search, internal search</td><td>HTTP (remote)</td><td>Cloud function</td><td>Knowledge retrieval</td></tr>
+<tr><td><strong>Custom Server</strong></td><td>Domain-specific tools</td><td>Any</td><td>Application-specific</td><td>ERP2, fare systems, traffic data</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>06 - MCP Tool Layer</strong> | Model Context Protocol | Tool Registry | Server/Client | JSON-RPC
+</p>
+
+</body>
+</html>

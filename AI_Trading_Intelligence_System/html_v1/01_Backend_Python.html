@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/01_Backend_Python.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 - Backend / Python | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+</head>
+<body>
+
+<div class="hero-3d">
+  <h1 class="hero-title">01 - BACKEND / PYTHON LAYER</h1>
+  <p class="hero-subtitle">src/main.py | FastAPI | Python 3.11+ | Async | Production Architecture</p>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;padding:20px;">
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#b388ff;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect x="10" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="80" y="50" fill="#4fc3f7" font-size="12" text-anchor="middle" font-weight="bold">CLIENT</text>
+      <text x="80" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">React/Next.js</text>
+      <text x="80" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">WebSocket</text>
+      
+      <path d="M150 100 L200 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="200" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="270" y="50" fill="#b388ff" font-size="12" text-anchor="middle" font-weight="bold">FASTAPI</text>
+      <text x="270" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Middleware</text>
+      <text x="270" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Auth/RateLimit</text>
+      
+      <path d="M340 100 L390 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="390" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="460" y="50" fill="#ff80ab" font-size="12" text-anchor="middle" font-weight="bold">AI SERVICE</text>
+      <text x="460" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">LLM Router</text>
+      <text x="460" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Agent Orchestration</text>
+      
+      <path d="M530 100 L580 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="580" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="650" y="50" fill="#69f0ae" font-size="12" text-anchor="middle" font-weight="bold">DATA LAYER</text>
+      <text x="650" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">PostgreSQL</text>
+      <text x="650" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Redis/VectorDB</text>
+      
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#4fc3f7"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+    <a href="#arch" class="tech-tag tag-blue">Architecture</a>
+    <a href="#fastapi" class="tech-tag tag-purple">FastAPI</a>
+    <a href="#async" class="tech-tag tag-green">Async Patterns</a>
+    <a href="#pydantic" class="tech-tag tag-pink">Pydantic</a>
+    <a href="#db" class="tech-tag tag-orange">Database</a>
+    <a href="#auth" class="tech-tag tag-red">Auth</a>
+    <a href="#tasks" class="tech-tag tag-cyan">Task Queue</a>
+    <a href="#project" class="tech-tag tag-yellow">Project Structure</a>
+    <a href="#middleware" class="tech-tag tag-blue">Middleware</a>
+    <a href="#error" class="tech-tag tag-purple">Error Handling</a>
+    <a href="#config" class="tech-tag tag-green">Configuration</a>
+    <a href="#testing" class="tech-tag tag-pink">Testing</a>
+    <a href="#dep" class="tech-tag tag-orange">Dependency Injection</a>
+  </div>
+</div>
+
+<div class="metric-grid" style="max-width:1200px;margin:0 auto 30px;">
+  <div class="metric-card">
+    <div class="metric-value" data-count="13">0</div>
+    <div class="metric-label">Tables</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value" data-count="363">0</div>
+    <div class="metric-label">Lines of Code</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value" data-count="8">0</div>
+    <div class="metric-label">Architecture Layers</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value" data-count="12">0</div>
+    <div class="metric-label">Key Components</div>
+  </div>
+</div>
+
+<!-- ===== ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="arch">1. PYTHON BACKEND ARCHITECTURE</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:16%">Component</th><th style="width:14%">Technology</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:10%">Key Files</th><th style="width:11%">Monitoring</th></tr>
+    <tr class="row-info"><td>1</td><td class="cat">Entry Point</td><td><span class="tech-tag tag-blue">Core</span></td><td>Application bootstrap, lifespan events</td><td>ASGI app with startup/shutdown hooks, uvicorn runner</td><td><code>main.py</code></td><td>Startup time, memory baseline</td></tr>
+    <tr class="row-info"><td>2</td><td class="cat">API Layer</td><td><span class="tech-tag tag-green">FastAPI</span></td><td>HTTP/REST/WebSocket endpoints</td><td>Router-based organization, OpenAPI docs auto-gen</td><td><code>src/api/</code></td><td>Request latency, throughput, errors</td></tr>
+    <tr class="row-info"><td>3</td><td class="cat">Core Services</td><td><span class="tech-tag tag-blue">Core</span></td><td>Business logic, AI orchestration</td><td>Service classes with dependency injection</td><td><code>src/core/</code></td><td>Service health, response times</td></tr>
+    <tr class="row-info"><td>4</td><td class="cat">AI/LLM Layer</td><td><span class="tech-tag tag-purple">AI</span></td><td>LLM calls, chains, agents, RAG</td><td>LangChain/LlamaIndex integration with callbacks</td><td><code>src/ai/</code></td><td>Token usage, latency, cost</td></tr>
+    <tr class="row-info"><td>5</td><td class="cat">Data Layer</td><td><span class="tech-tag tag-orange">DB</span></td><td>Persistence, caching, sessions</td><td>SQLAlchemy async, Redis, session store</td><td><code>src/db/</code></td><td>Query time, connection pool, cache hit rate</td></tr>
+    <tr class="row-info"><td>6</td><td class="cat">Middleware</td><td><span class="tech-tag tag-cyan">Config</span></td><td>CORS, auth, logging, rate limiting</td><td>ASGI middleware stack, custom middleware classes</td><td><code>src/middleware/</code></td><td>Middleware overhead, auth latency</td></tr>
+    <tr class="row-info"><td>7</td><td class="cat">Tasks</td><td><span class="tech-tag tag-yellow">Queue</span></td><td>Background jobs, async processing</td><td>Celery/ARQ with Redis broker</td><td><code>src/tasks/</code></td><td>Queue depth, task success rate, duration</td></tr>
+    <tr class="row-info"><td>8</td><td class="cat">Config</td><td><span class="tech-tag tag-red">Config</span></td><td>Settings, secrets, env vars</td><td>Pydantic Settings with .env, vault integration</td><td><code>src/config/</code></td><td>Config reload events, secret rotation</td></tr>
+  </table>
+</div>
+
+<!-- ===== FASTAPI ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="fastapi">2. FASTAPI COMPLETE REFERENCE</h2>
+  <div class="flow-container">
+    <div class="flow-node">Client Request</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Middleware Stack</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Route Handler</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Dependency Injection</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">AI Service</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Response</div>
+  </div>
+  <table>
+    <tr><th style="width:15%">Feature</th><th style="width:20%">Implementation</th><th style="width:25%">Code Pattern</th><th style="width:20%">Best Practice</th><th style="width:20%">AI Observability Integration</th></tr>
+    <tr class="row-success"><td><strong>App Factory</strong></td><td>Lifespan-based init</td><td><code>@asynccontextmanager<br>async def lifespan(app):<br>&nbsp;&nbsp;yield<br>&nbsp;&nbsp;cleanup()</code></td><td>Use lifespan for DB connections, cache warmup</td><td>Initialize OpenTelemetry tracer, connect to Prometheus exporter</td></tr>
+    <tr class="row-success"><td><strong>Router Organization</strong></td><td>APIRouter per domain</td><td><code>router = APIRouter(<br>&nbsp;&nbsp;prefix="/api/v1",<br>&nbsp;&nbsp;tags=["ai"]<br>)</code></td><td>Separate routers: /ai, /agents, /rag, /health</td><td>Add request ID middleware for trace correlation</td></tr>
+    <tr class="row-success"><td><strong>Dependency Injection</strong></td><td>Depends() chain</td><td><code>def get_db():<br>&nbsp;&nbsp;yield Session()<br><br>@router.get("/")<br>async def list(db=Depends(get_db)):</code></td><td>Inject DB, auth, rate limiter, AI client per endpoint</td><td>Wrap dependencies with tracing decorators</td></tr>
+    <tr class="row-success"><td><strong>Request Validation</strong></td><td>Pydantic v2 models</td><td><code>class AIPrompt(BaseModel):<br>&nbsp;&nbsp;query: str<br>&nbsp;&nbsp;model: str = "gpt-4"<br>&nbsp;&nbsp;max_tokens: int = 1000</code></td><td>Strict validation, field constraints, model aliases</td><td>Log validated input (mask PII), track validation errors</td></tr>
+    <tr class="row-success"><td><strong>Background Tasks</strong></td><td>asyncio + task queue</td><td><code>await task_queue.enqueue(<br>&nbsp;&nbsp;process_ai_request,<br>&nbsp;&nbsp;prompt=data<br>)</code></td><td>Use task queue (not BackgroundTasks) for production</td><td>Track task enqueue/dequeue time, completion status</td></tr>
+    <tr class="row-success"><td><strong>Streaming Responses</strong></td><td>StreamingResponse</td><td><code>async def stream():<br>&nbsp;&nbsp;async for chunk in llm.astream():<br>&nbsp;&nbsp;&nbsp;&nbsp;yield f"data: {chunk}<br><br>"<br><br>return StreamingResponse(stream())</code></td><td>SSE for LLM streaming, proper backpressure handling</td><td>Track time-to-first-token, stream completion rate</td></tr>
+    <tr class="row-success"><td><strong>WebSocket</strong></td><td>Agent real-time</td><td><code>@ws_router.websocket("/ws")<br>async def agent_ws(ws):<br>&nbsp;&nbsp;while True:<br>&nbsp;&nbsp;&nbsp;&nbsp;msg = await ws.receive_text()</code></td><td>For agent progress updates, live dashboard feeds</td><td>Track WS connection count, message throughput</td></tr>
+    <tr class="row-success"><td><strong>Error Handling</strong></td><td>exception_handlers</td><td><code>app.add_exception_handler(<br>&nbsp;&nbsp;500, custom_handler<br>)</code></td><td>Global error handler, structured error responses</td><td>Log all errors with trace context, alert on spikes</td></tr>
+    <tr class="row-success"><td><strong>Health Checks</strong></td><td>Health endpoint</td><td><code>@router.get("/health")<br>async def health():<br>&nbsp;&nbsp;return {"status":"ok",<br>&nbsp;&nbsp;&nbsp;&nbsp;"db": check_db(),<br>&nbsp;&nbsp;&nbsp;&nbsp;"llm": check_llm()}</code></td><td>Deep health: check DB, Redis, LLM API, VectorDB</td><td>Expose as Prometheus health metric, k8s probe</td></tr>
+  </table>
+</div>
+
+<!-- ===== ASYNC ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="async">3. ASYNC PYTHON PATTERNS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">⚡</div>
+      <div><strong>async/await</strong> - I/O-bound operations</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">🔄</div>
+      <div><strong>asyncio.gather</strong> - Parallel execution</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">🚀</div>
+      <div><strong>asyncio.create_task</strong> - Background work</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">🚦</div>
+      <div><strong>Semaphore</strong> - Rate limiting</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🔗</div>
+      <div><strong>Connection Pools</strong> - Resource management</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">⚠️</div>
+      <div><strong>Event Loop Blocking</strong> - Avoid CPU-bound blocks</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Pattern</th><th style="width:22%">When to Use</th><th style="width:22%">Implementation</th><th style="width:18%">Pitfalls</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-success"><td><strong>async/await</strong></td><td>I/O-bound: API calls, DB queries, file ops</td><td><code>async def call_llm():<br>&nbsp;&nbsp;resp = await client.chat(...)<br>&nbsp;&nbsp;return resp</code></td><td>Don't use await in loops sequentially - gather them</td><td>Track event loop latency, coroutine count</td></tr>
+    <tr class="row-success"><td><strong>asyncio.gather</strong></td><td>Parallel independent I/O operations</td><td><code>results = await asyncio.gather(<br>&nbsp;&nbsp;call_llm(prompt),<br>&nbsp;&nbsp;search_rag(query),<br>&nbsp;&nbsp;check_guardrails(text)<br>)</code></td><td>Handle individual failures with return_exceptions</td><td>Monitor parallel execution, failure isolation</td></tr>
+    <tr class="row-success"><td><strong>asyncio.create_task</strong></td><td>Fire-and-forget background work</td><td><code>task = asyncio.create_task(<br>&nbsp;&nbsp;process_background(data)<br>)<br>return {"status": "processing"}</code></td><td>Always store task reference, handle exceptions</td><td>Track active tasks, task completion rate</td></tr>
+    <tr class="row-success"><td><strong>Semaphore</strong></td><td>Rate limiting concurrent operations</td><td><code>sem = asyncio.Semaphore(10)<br>async def limited():<br>&nbsp;&nbsp;async with sem:<br>&nbsp;&nbsp;&nbsp;&nbsp;return await call()</code></td><td>Prevent overwhelming LLM API rate limits</td><td>Monitor semaphore wait time, queue depth</td></tr>
+    <tr class="row-high"><td><strong>Connection Pools</strong></td><td>DB, HTTP, Redis connections</td><td><code>pool = asyncpg.create_pool(<br>&nbsp;&nbsp;min_size=5, max_size=20<br>)</code></td><td>Size pools correctly, handle pool exhaustion</td><td>Pool utilization, wait time, exhaustion events</td></tr>
+    <tr class="row-high"><td><strong>Event Loop Blocking</strong></td><td>Avoiding CPU-bound blocks in async</td><td><code>await asyncio.to_thread(<br>&nbsp;&nbsp;cpu_intensive_task<br>)</code></td><td>Never use time.sleep() or blocking I/O in async</td><td>Monitor thread pool usage, event loop block time</td></tr>
+  </table>
+</div>
+
+<!-- ===== PYDANTIC ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="pydantic">4. PYDANTIC V2 MODELS FOR AI</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="20" width="150" height="110" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="85" y="45" fill="#4fc3f7" font-size="11" text-anchor="middle" font-weight="bold">Request Model</text>
+      <text x="85" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">Validation</text>
+      <text x="85" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">Type Coercion</text>
+      <text x="85" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">Constraints</text>
+      
+      <path d="M160 75 L210 75" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="210" y="20" width="150" height="110" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="285" y="45" fill="#b388ff" font-size="11" text-anchor="middle" font-weight="bold">AI Service</text>
+      <text x="285" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">Processing</text>
+      <text x="285" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">LLM Calls</text>
+      <text x="285" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">Tool Execution</text>
+      
+      <path d="M360 75 L410 75" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="410" y="20" width="150" height="110" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="485" y="45" fill="#ff80ab" font-size="11" text-anchor="middle" font-weight="bold">Response Model</text>
+      <text x="485" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">Structured Output</text>
+      <text x="485" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">Typed Fields</text>
+      <text x="485" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">Metrics Extraction</text>
+      
+      <path d="M560 75 L610 75" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="610" y="20" width="150" height="110" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="685" y="45" fill="#69f0ae" font-size="11" text-anchor="middle" font-weight="bold">Observability</text>
+      <text x="685" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">Trace Storage</text>
+      <text x="685" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">Metrics</text>
+      <text x="685" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">Logging</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:18%">Model Type</th><th style="width:25%">Schema</th><th style="width:20%">Validation Rules</th><th style="width:20%">Usage in AI Stack</th><th style="width:17%">Observability</th></tr>
+    <tr class="row-info"><td><strong>Request Models</strong></td><td><code>class PromptRequest(BaseModel):<br>&nbsp;&nbsp;query: str = Field(min_length=1)<br>&nbsp;&nbsp;model: str<br>&nbsp;&nbsp;temperature: float = Field(ge=0,le=2)<br>&nbsp;&nbsp;max_tokens: int = Field(ge=1,le=4096)</code></td><td>Field constraints, type coercion, custom validators</td><td>Validate all AI API inputs, enforce token limits</td><td>Log rejected requests, validate model names</td></tr>
+    <tr class="row-info"><td><strong>Response Models</strong></td><td><code>class AIResponse(BaseModel):<br>&nbsp;&nbsp;answer: str<br>&nbsp;&nbsp;model: str<br>&nbsp;&nbsp;tokens_used: int<br>&nbsp;&nbsp;latency_ms: float<br>&nbsp;&nbsp;confidence: float</code></td><td>Structured output, typed fields</td><td>Standardize all AI responses for consistent monitoring</td><td>Auto-extract metrics from typed responses</td></tr>
+    <tr class="row-info"><td><strong>Agent State</strong></td><td><code>class AgentState(BaseModel):<br>&nbsp;&nbsp;agent_id: str<br>&nbsp;&nbsp;status: Literal["running","done","error"]<br>&nbsp;&nbsp;steps: list[AgentStep]<br>&nbsp;&nbsp;tools_used: list[str]<br>&nbsp;&nbsp;token_cost: int</code></td><td>State machine validation, nested models</td><td>Track agent state transitions for observability</td><td>Validate every state change, detect anomalies</td></tr>
+    <tr class="row-info"><td><strong>Trace Models</strong></td><td><code>class TraceSpan(BaseModel):<br>&nbsp;&nbsp;trace_id: str<br>&nbsp;&nbsp;span_id: str<br>&nbsp;&nbsp;operation: str<br>&nbsp;&nbsp;start_time: datetime<br>&nbsp;&nbsp;end_time: datetime<br>&nbsp;&nbsp;attributes: dict</code></td><td>Time validation, attribute schemas</td><td>Structured telemetry data for storage</td><td>Validate trace integrity before storage</td></tr>
+    <tr class="row-info"><td><strong>Config Models</strong></td><td><code>class LLMConfig(BaseSettings):<br>&nbsp;&nbsp;api_key: SecretStr<br>&nbsp;&nbsp;model: str = "gpt-4"<br>&nbsp;&nbsp;max_retries: int = 3<br>&nbsp;&nbsp;timeout: float = 30.0<br>&nbsp;&nbsp;class Config:<br>&nbsp;&nbsp;&nbsp;&nbsp;env_prefix = "LLM_"</code></td><td>SecretStr for keys, env loading</td><td>Centralized LLM configuration per environment</td><td>Log config changes, detect key rotation</td></tr>
+  </table>
+</div>
+
+<!-- ===== DATABASE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="db">5. DATABASE & ORM LAYER</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="70" y="35" fill="#4fc3f7" font-size="10" text-anchor="middle" font-weight="bold">SQLAlchemy</text>
+      <text x="70" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">ORM</text>
+      <text x="70" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Async Sessions</text>
+      
+      <path d="M130 60 L180 60" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="180" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="240" y="35" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">Alembic</text>
+      <text x="240" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Migrations</text>
+      <text x="240" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Version Control</text>
+      
+      <path d="M300 60 L350 60" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="350" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="410" y="35" fill="#ff80ab" font-size="10" text-anchor="middle" font-weight="bold">PostgreSQL</text>
+      <text x="410" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Conversations</text>
+      <text x="410" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Traces</text>
+      
+      <path d="M470 60 L520 60" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="580" y="35" fill="#69f0ae" font-size="10" text-anchor="middle" font-weight="bold">TimescaleDB</text>
+      <text x="580" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Time-series</text>
+      <text x="580" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Hypertables</text>
+      
+      <path d="M640 60 L690 60" stroke="#69f0ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="690" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#ffab40" stroke-width="2"/>
+      <text x="740" y="35" fill="#ffab40" font-size="10" text-anchor="middle" font-weight="bold">Redis</text>
+      <text x="740" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Cache</text>
+      <text x="740" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Sessions</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:14%">Component</th><th style="width:16%">Technology</th><th style="width:20%">Schema Design</th><th style="width:20%">AI Stack Tables</th><th style="width:15%">Performance</th><th style="width:15%">Monitoring</th></tr>
+    <tr class="row-success"><td><strong>ORM</strong></td><td>SQLAlchemy 2.0 async</td><td>Mapped columns, relationships, indexes</td><td><code>conversations, messages, traces, agent_sessions, prompt_templates</code></td><td>Async sessions, connection pooling, eager loading</td><td>Query time, N+1 detection, slow query log</td></tr>
+    <tr class="row-success"><td><strong>Migrations</strong></td><td>Alembic</td><td>Version-controlled schema changes</td><td>Track schema evolution for AI tables</td><td>Zero-downtime migrations, backfill scripts</td><td>Migration success rate, rollback frequency</td></tr>
+    <tr class="row-success"><td><strong>Conversations</strong></td><td>PostgreSQL</td><td><code>conversations(id, user_id, model, created_at, total_tokens, cost)</code></td><td>Store all chat sessions with metadata</td><td>Partition by date, index on user_id</td><td>Row count growth, storage usage, query time</td></tr>
+    <tr class="row-success"><td><strong>Traces</strong></td><td>PostgreSQL + TimescaleDB</td><td><code>traces(id, trace_id, span_id, operation, start, end, attributes)</code></td><td>Store all observability trace data</td><td>Hypertable partitioning, compression</td><td>Ingestion rate, retention, query performance</td></tr>
+    <tr class="row-success"><td><strong>Prompt Templates</strong></td><td>PostgreSQL</td><td><code>prompt_templates(id, name, version, template, variables, metrics)</code></td><td>Version control prompts with performance data</td><td>Cache frequently used templates</td><td>Version deployment count, performance per version</td></tr>
+    <tr class="row-success"><td><strong>Cache</strong></td><td>Redis</td><td>TTL-based keys, hash maps</td><td>Response cache, session store, rate limit counters</td><td>Memory limit, eviction policy, cluster mode</td><td>Hit rate, memory usage, eviction count</td></tr>
+  </table>
+</div>
+
+<!-- ===== AUTH ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="auth">6. AUTHENTICATION & SECURITY</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">🔑</div>
+      <div><strong>API Key Auth</strong> - Per-tenant access keys</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">🎫</div>
+      <div><strong>JWT Tokens</strong> - Short-lived access tokens</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">🔐</div>
+      <div><strong>OAuth 2.0</strong> - Singpass/Azure AD integration</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🚦</div>
+      <div><strong>Rate Limiting</strong> - Sliding window per user/key</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🛡️</div>
+      <div><strong>CORS</strong> - Origin whitelist</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🧹</div>
+      <div><strong>Input Sanitization</strong> - Injection detection</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Security Layer</th><th style="width:20%">Implementation</th><th style="width:25%">Details</th><th style="width:17%">AI-Specific Concerns</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-critical"><td><strong>API Key Auth</strong></td><td>FastAPI Security</td><td><code>APIKeyHeader(name="X-API-Key")</code><br>Hashed key storage, rotation policy</td><td>Per-tenant API keys for AI service access</td><td>Failed auth attempts, key usage per tenant</td></tr>
+    <tr class="row-critical"><td><strong>JWT Tokens</strong></td><td>python-jose</td><td>Access + refresh tokens, short TTL</td><td>Include model permissions in JWT claims</td><td>Token refresh rate, expired token attempts</td></tr>
+    <tr class="row-critical"><td><strong>OAuth 2.0</strong></td><td>Singpass / Azure AD</td><td>Authorization code flow, PKCE</td><td>GovTech Singpass integration for citizen access</td><td>OAuth flow completion rate, provider latency</td></tr>
+    <tr class="row-high"><td><strong>Rate Limiting</strong></td><td>Redis sliding window</td><td>Per-user, per-IP, per-API-key limits</td><td>Different limits for different model tiers</td><td>Rate limit hits, throttled requests, abuse patterns</td></tr>
+    <tr class="row-high"><td><strong>CORS</strong></td><td>FastAPI middleware</td><td>Whitelist origins, credentials handling</td><td>Restrict dashboard origins only</td><td>Blocked CORS requests, origin validation</td></tr>
+    <tr class="row-high"><td><strong>Input Sanitization</strong></td><td>Custom middleware</td><td>SQL injection, XSS, prompt injection</td><td>Prompt injection detection at gateway level</td><td>Blocked inputs, injection attempt count</td></tr>
+  </table>
+</div>
+
+<!-- ===== TASK QUEUE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="tasks">7. TASK QUEUE & BACKGROUND PROCESSING</h2>
+  <div class="flow-container">
+    <div class="flow-node">Task Producer</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Redis Broker</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Worker Pool</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Result Backend</div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Component</th><th style="width:16%">Technology</th><th style="width:22%">AI Use Cases</th><th style="width:22%">Pattern</th><th style="width:12%">Config</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Task Queue</strong></td><td>Celery / ARQ</td><td>Batch embedding, model training, report generation</td><td>Producer-consumer with Redis broker</td><td>Concurrency=4, max_tasks_per_child=100</td><td>Queue depth, task duration, failure rate</td></tr>
+    <tr class="row-info"><td><strong>Embedding Jobs</strong></td><td>Celery task</td><td>Batch embed documents into VectorDB</td><td>Chunked processing with progress tracking</td><td>Batch size=100, retry=3</td><td>Docs/minute, error rate, VectorDB latency</td></tr>
+    <tr class="row-info"><td><strong>Fine-Tuning</strong></td><td>Celery + GPU worker</td><td>LoRA/QLoRA training runs</td><td>Long-running with progress callbacks</td><td>GPU pool isolation, checkpointing</td><td>Training progress, GPU util, loss curves</td></tr>
+    <tr class="row-info"><td><strong>Report Generation</strong></td><td>ARQ async</td><td>Daily observability reports, cost summaries</td><td>Scheduled via cron expressions</td><td>Timezone-aware, retry on failure</td><td>Report completion, generation time</td></tr>
+    <tr class="row-info"><td><strong>Webhook Delivery</strong></td><td>Celery retry</td><td>Push alerts to external systems</td><td>Exponential backoff, dead letter queue</td><td>Max retries=5, timeout=30s</td><td>Delivery success rate, retry count</td></tr>
+  </table>
+</div>
+
+<!-- ===== PROJECT STRUCTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="project">8. PROJECT STRUCTURE</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#4fc3f7;">project-root/</span>
+├── <span style="color:#b388ff;">main.py</span>                          # Application entry point
+├── <span style="color:#b388ff;">pyproject.toml</span>                   # Dependencies & project config
+├── <span style="color:#b388ff;">.env</span>                             # Environment variables
+├── <span style="color:#b388ff;">Dockerfile</span>                       # Container build
+├── <span style="color:#b388ff;">docker-compose.yml</span>               # Local dev stack
+├── <span style="color:#b388ff;">alembic.ini</span>                      # DB migration config
+│
+├── <span style="color:#69f0ae;">src/</span>
+│   ├── <span style="color:#69f0ae;">api/</span>                         # API ROUTES (FastAPI)
+│   │   ├── <span style="color:#ff80ab;">v1/</span>
+│   │   │   ├── <span style="color:#ffab40;">chat.py</span>              # /api/v1/chat endpoints
+│   │   │   ├── <span style="color:#ffab40;">agents.py</span>            # /api/v1/agents endpoints
+│   │   │   ├── <span style="color:#ffab40;">rag.py</span>               # /api/v1/rag endpoints
+│   │   │   └── <span style="color:#ffab40;">health.py</span>            # /api/v1/health endpoint
+│   │
+│   ├── <span style="color:#69f0ae;">core/</span>                        # CORE BUSINESS LOGIC
+│   │   ├── <span style="color:#ff80ab;">gateway/</span>                 # AI Gateway
+│   │   ├── <span style="color:#ff80ab;">auth/</span>                    # Authentication
+│   │   └── <span style="color:#ff80ab;">config/</span>                  # Configuration
+│   │
+│   ├── <span style="color:#69f0ae;">ai/</span>                          # AI / LLM LAYER
+│   │   ├── <span style="color:#ff80ab;">llm/</span>                     # LLM Providers
+│   │   ├── <span style="color:#ff80ab;">chains/</span>                  # LangChain Chains
+│   │   ├── <span style="color:#ff80ab;">agents/</span>                  # AI Agents
+│   │   ├── <span style="color:#ff80ab;">memory/</span>                  # Memory Management
+│   │   └── <span style="color:#ff80ab;">embeddings/</span>              # Embedding Generation
+│   │
+│   ├── <span style="color:#69f0ae;">rag/</span>                         # RAG PIPELINE
+│   ├── <span style="color:#69f0ae;">mcp/</span>                         # MCP TOOL LAYER
+│   ├── <span style="color:#69f0ae;">guardrails/</span>                  # SAFETY & GUARDRAILS
+│   ├── <span style="color:#69f0ae;">observability/</span>               # OBSERVABILITY LAYER
+│   ├── <span style="color:#69f0ae;">evaluation/</span>                  # EVALUATION LAYER
+│   ├── <span style="color:#69f0ae;">db/</span>                          # DATABASE LAYER
+│   ├── <span style="color:#69f0ae;">middleware/</span>                   # MIDDLEWARE
+│   └── <span style="color:#69f0ae;">utils/</span>                       # UTILITIES
+│
+├── <span style="color:#ff5252;">tests/</span>                           # TEST SUITE
+├── <span style="color:#ffab40;">scripts/</span>                         # UTILITY SCRIPTS
+└── <span style="color:#4fc3f7;">infra/</span>                           # INFRASTRUCTURE
+    ├── <span style="color:#b388ff;">Dockerfile</span>
+    ├── <span style="color:#b388ff;">docker-compose.yml</span>
+    ├── <span style="color:#b388ff;">k8s/</span>
+    └── <span style="color:#b388ff;">terraform/</span>
+    </pre>
+  </div>
+</div>
+
+<!-- ===== MIDDLEWARE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="middleware">9. MIDDLEWARE STACK</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">1</div>
+      <div><strong>Request ID</strong> - Unique trace correlation</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">2</div>
+      <div><strong>CORS</strong> - Origin whitelist</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">3</div>
+      <div><strong>Rate Limiter</strong> - Abuse prevention</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">4</div>
+      <div><strong>Auth</strong> - Identity verification</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">5</div>
+      <div><strong>Prompt Injection</strong> - Security filtering</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">6</div>
+      <div><strong>Logging</strong> - Request/response capture</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,215,64,0.1);border-left-color:#ffd740;">
+      <div class="layer-icon" style="background:rgba(255,215,64,0.2);">7</div>
+      <div><strong>Tracing</strong> - Distributed context</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.1);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.2);">8</div>
+      <div><strong>Error Handler</strong> - Graceful responses</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:5%">Order</th><th style="width:16%">Middleware</th><th style="width:22%">Purpose</th><th style="width:25%">Implementation</th><th style="width:16%">AI-Specific Logic</th><th style="width:16%">Metrics</th></tr>
+    <tr class="row-info"><td>1</td><td><strong>Request ID</strong></td><td>Unique ID for every request</td><td>Generate UUID, inject into context, propagate in headers</td><td>Trace correlation across AI pipeline</td><td>Request throughput</td></tr>
+    <tr class="row-info"><td>2</td><td><strong>CORS</strong></td><td>Cross-origin resource sharing</td><td>Whitelist dashboard origins, allow credentials</td><td>Restrict to known frontend domains</td><td>Blocked origins</td></tr>
+    <tr class="row-info"><td>3</td><td><strong>Rate Limiter</strong></td><td>Prevent abuse, manage cost</td><td>Redis sliding window per user/key</td><td>Model-tier-based limits</td><td>Throttled requests</td></tr>
+    <tr class="row-info"><td>4</td><td><strong>Auth</strong></td><td>Identity verification</td><td>JWT validation, Singpass OAuth</td><td>Model access permissions per role</td><td>Auth failures</td></tr>
+    <tr class="row-info"><td>5</td><td><strong>Prompt Injection</strong></td><td>Security filtering</td><td>ML classifier + regex patterns</td><td>Detect and block injection attempts</td><td>Injection attempts</td></tr>
+    <tr class="row-info"><td>6</td><td><strong>Logging</strong></td><td>Request/response capture</td><td>Structured JSON logs, PII masking</td><td>Log prompt metadata (not full content)</td><td>Log volume</td></tr>
+    <tr class="row-info"><td>7</td><td><strong>Tracing</strong></td><td>Distributed trace context</td><td>OpenTelemetry context propagation</td><td>Create AI-specific span attributes</td><td>Trace ingestion</td></tr>
+    <tr class="row-info"><td>8</td><td><strong>Error Handler</strong></td><td>Graceful error responses</td><td>Structured error responses, stack traces in dev</td><td>LLM error classification (rate limit, timeout, content)</td><td>Error rate by type</td></tr>
+  </table>
+</div>
+
+<!-- ===== ERROR HANDLING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="error">10. ERROR HANDLING PATTERNS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff5252;">429</div>
+      <div class="metric-label">Rate Limit</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ffab40;">Timeout</div>
+      <div class="metric-label">LLM Timeout</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff80ab;">Filter</div>
+      <div class="metric-label">Content Policy</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#b388ff;">CB</div>
+      <div class="metric-label">Circuit Breaker</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Error Type</th><th style="width:20%">Example</th><th style="width:22%">Handling Strategy</th><th style="width:20%">Retry Logic</th><th style="width:20%">Observability</th></tr>
+    <tr class="row-critical"><td><strong>LLM Rate Limit</strong></td><td>429 Too Many Requests</td><td>Exponential backoff, model fallback</td><td>3 retries, 1s/2s/4s delay</td><td>Alert on sustained rate limits</td></tr>
+    <tr class="row-critical"><td><strong>LLM Timeout</strong></td><td>Request > 30s</td><td>Cancel, retry with smaller prompt, fallback model</td><td>2 retries, reduce max_tokens</td><td>Track timeout rate per model</td></tr>
+    <tr class="row-critical"><td><strong>Content Filter</strong></td><td>OpenAI content_policy_violation</td><td>Return safe response, log violation</td><td>No retry - content is blocked</td><td>Track blocked categories</td></tr>
+    <tr class="row-high"><td><strong>VectorDB Down</strong></td><td>Connection refused</td><td>Circuit breaker, cached responses, degrade gracefully</td><td>Circuit breaker: 5 failures -> open for 60s</td><td>Circuit breaker state transitions</td></tr>
+    <tr class="row-high"><td><strong>Token Limit</strong></td><td>Context window exceeded</td><td>Truncate context, split into chunks</td><td>No retry - restructure input</td><td>Track truncation frequency</td></tr>
+    <tr class="row-medium"><td><strong>Validation Error</strong></td><td>Invalid request body</td><td>Return 400 with details, log for monitoring</td><td>No retry - fix the request</td><td>Track invalid requests by field</td></tr>
+    <tr class="row-medium"><td><strong>Agent Loop</strong></td><td>Max iterations exceeded</td><td>Force terminate, return partial results</td><td>No retry - return what we have</td><td>Alert on loop exceeded</td></tr>
+  </table>
+</div>
+
+<!-- ===== CONFIGURATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="config">11. CONFIGURATION MANAGEMENT</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="100" height="80" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="60" y="35" fill="#4fc3f7" font-size="10" text-anchor="middle" font-weight="bold">.env</text>
+      <text x="60" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Environment</text>
+      
+      <path d="M110 50 L160 50" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="160" y="10" width="100" height="80" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="210" y="35" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">Pydantic</text>
+      <text x="210" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Settings</text>
+      
+      <path d="M260 50 L310 50" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="310" y="10" width="100" height="80" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="360" y="35" fill="#ff80ab" font-size="10" text-anchor="middle" font-weight="bold">SecretStr</text>
+      <text x="360" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">API Keys</text>
+      
+      <path d="M410 50 L460 50" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="460" y="10" width="100" height="80" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="510" y="35" fill="#69f0ae" font-size="10" text-anchor="middle" font-weight="bold">Vault</text>
+      <text x="510" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Production</text>
+      
+      <path d="M560 50 L610 50" stroke="#69f0ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="610" y="10" width="150" height="80" rx="8" fill="#1a1a3e" stroke="#ffab40" stroke-width="2"/>
+      <text x="685" y="35" fill="#ffab40" font-size="10" text-anchor="middle" font-weight="bold">Runtime Config</text>
+      <text x="685" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Per-environment</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Config Area</th><th style="width:20%">Settings Class</th><th style="width:24%">Fields</th><th style="width:20%">Environment Source</th><th style="width:20%">Security Notes</th></tr>
+    <tr class="row-info"><td><strong>LLM</strong></td><td><code>LLMConfig</code></td><td>api_key, model, temperature, max_tokens, timeout</td><td><code>LLM_API_KEY</code>, <code>LLM_MODEL</code></td><td>SecretStr, never log API keys</td></tr>
+    <tr class="row-info"><td><strong>Database</strong></td><td><code>DatabaseConfig</code></td><td>url, pool_size, max_overflow, pool_timeout</td><td><code>DATABASE_URL</code></td><td>Hide password in logs, use connection pooling</td></tr>
+    <tr class="row-info"><td><strong>Redis</strong></td><td><code>RedisConfig</code></td><td>url, max_connections, socket_timeout</td><td><code>REDIS_URL</code></td><td>Use TLS in production</td></tr>
+    <tr class="row-info"><td><strong>VectorDB</strong></td><td><code>VectorDBConfig</code></td><td>provider, api_key, index_name, dimension</td><td><code>VECTORDB_API_KEY</code></td><td>Per-environment indexes</td></tr>
+    <tr class="row-info"><td><strong>Observability</strong></td><td><code>ObservabilityConfig</code></td><td>otlp_endpoint, sample_rate, langsmith_api_key</td><td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td><td>Separate telemetry endpoint</td></tr>
+    <tr class="row-info"><td><strong>Guardrails</strong></td><td><code>GuardrailsConfig</code></td><td>enabled, toxicity_threshold, pii_detection, injection_filter</td><td><code>GUARDRAILS_ENABLED</code></td><td>Can't disable in production</td></tr>
+    <tr class="row-info"><td><strong>Cost</strong></td><td><code>CostConfig</code></td><td>daily_budget, alert_threshold, price_per_1k_tokens</td><td><code>DAILY_BUDGET_USD</code></td><td>Alert before limit hit</td></tr>
+  </table>
+</div>
+
+<!-- ===== TESTING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="testing">12. TESTING STRATEGY</h2>
+  <div class="flow-container">
+    <div class="flow-node">Unit Tests</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Integration</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">E2E Tests</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">AI Eval</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Load/Chaos</div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Test Type</th><th style="width:18%">Framework</th><th style="width:24%">What to Test</th><th style="width:22%">AI-Specific Tests</th><th style="width:22%">Mocking Strategy</th></tr>
+    <tr class="row-success"><td><strong>Unit Tests</strong></td><td>pytest + pytest-asyncio</td><td>Individual functions, models, validators</td><td>Prompt templates, token counting, cost calculation</td><td>Mock LLM responses, mock VectorDB</td></tr>
+    <tr class="row-success"><td><strong>Integration Tests</strong></td><td>pytest + testcontainers</td><td>API endpoints, DB queries, Redis operations</td><td>Full RAG pipeline with test VectorDB</td><td>Use testcontainers for real DB/Redis</td></tr>
+    <tr class="row-success"><td><strong>E2E Tests</strong></td><td>httpx + pytest</td><td>Complete user flows through API</td><td>Chat flow, agent execution, RAG query</td><td>Use recorded LLM responses (VCR)</td></tr>
+    <tr class="row-info"><td><strong>AI Eval Tests</strong></td><td>RAGAS + custom eval</td><td>Answer quality, faithfulness, relevance</td><td>Golden dataset evaluation, regression detection</td><td>Run against golden answers</td></tr>
+    <tr class="row-high"><td><strong>Load Tests</strong></td><td>Locust / k6</td><td>Throughput, latency under load</td><td>Concurrent LLM requests, connection pooling</td><td>Use mock LLM server</td></tr>
+    <tr class="row-critical"><td><strong>Chaos Tests</strong></td><td>Custom scripts</td><td>Failure scenarios, recovery</td><td>LLM API down, VectorDB unreachable, rate limit hit</td><td>Kill dependencies randomly</td></tr>
+  </table>
+</div>
+
+<!-- ===== DEPENDENCY INJECTION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2 id="dep">13. DEPENDENCY INJECTION PATTERNS</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="70" y="35" fill="#4fc3f7" font-size="10" text-anchor="middle" font-weight="bold">Request</text>
+      <text x="70" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">FastAPI</text>
+      
+      <path d="M130 60 L180 60" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="180" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="240" y="35" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">Depends()</text>
+      <text x="240" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Injection</text>
+      
+      <path d="M300 60 L350 60" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="350" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="410" y="35" fill="#ff80ab" font-size="10" text-anchor="middle" font-weight="bold">DB Session</text>
+      <text x="410" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Per-request</text>
+      
+      <path d="M470 60 L520 60" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="580" y="35" fill="#69f0ae" font-size="10" text-anchor="middle" font-weight="bold">LLM Client</text>
+      <text x="580" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Singleton</text>
+      
+      <path d="M640 60 L690 60" stroke="#69f0ae" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="690" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#ffab40" stroke-width="2"/>
+      <text x="740" y="35" fill="#ffab40" font-size="10" text-anchor="middle" font-weight="bold">Redis</text>
+      <text x="740" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Pool</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:18%">Dependency</th><th style="width:25%">Implementation</th><th style="width:25%">Scope</th><th style="width:17%">Lifecycle</th><th style="width:15%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Database Session</strong></td><td><code>async def get_db():<br>&nbsp;&nbsp;async with AsyncSession() as s:<br>&nbsp;&nbsp;&nbsp;&nbsp;yield s</code></td><td>Per-request session, auto-commit/rollback</td><td>Request scope, connection returned to pool</td><td>Session count, query time</td></tr>
+    <tr class="row-info"><td><strong>LLM Client</strong></td><td><code>@lru_cache<br>def get_llm():<br>&nbsp;&nbsp;return ChatOpenAI()</code></td><td>Singleton, shared across requests</td><td>App lifetime, connection reuse</td><td>Client pool utilization</td></tr>
+    <tr class="row-info"><td><strong>Redis</strong></td><td><code>async def get_redis():<br>&nbsp;&nbsp;yield Redis(connection_pool)</code></td><td>Connection pool, shared</td><td>App lifetime with pool management</td><td>Pool utilization, latency</td></tr>
+    <tr class="row-info"><td><strong>Auth</strong></td><td><code>async def get_current_user(<br>&nbsp;&nbsp;token: str = Depends(oauth2)<br>):</code></td><td>Per-request, JWT validation</td><td>Request scope</td><td>Auth latency, token refresh</td></tr>
+    <tr class="row-info"><td><strong>Rate Limiter</strong></td><td><code>async def check_rate_limit(<br>&nbsp;&nbsp;user=Depends(get_user)<br>):</code></td><td>Per-request check</td><td>Request scope, Redis-backed</td><td>Rate limit hit rate</td></tr>
+    <tr class="row-info"><td><strong>AI Service</strong></td><td><code>async def get_ai_service(<br>&nbsp;&nbsp;db=Depends(get_db),<br>&nbsp;&nbsp;llm=Depends(get_llm)<br>):<br>&nbsp;&nbsp;return AIService(db, llm)</code></td><td>Per-request with injected deps</td><td>Request scope, created fresh</td><td>Service method latency</td></tr>
+  </table>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:30px auto;text-align:center;">
+  <p style="font-size:14px;color:var(--text-secondary);">
+    <strong style="color:var(--accent-blue);">01 - Backend / Python Layer</strong> | 
+    <span class="tech-tag tag-green">FastAPI</span>
+    <span class="tech-tag tag-purple">SQLAlchemy</span>
+    <span class="tech-tag tag-orange">Celery</span>
+    <span class="tech-tag tag-red">Redis</span>
+    <span class="tech-tag tag-cyan">OpenTelemetry</span>
+  </p>
+</div>
+
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a3e);border-radius:16px;">
+  <h2 style="color:#4fc3f7;text-align:center;margin-bottom:20px;">PYTHON BACKEND ISOMETRIC VIEW</h2>
+  <div style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;align-items:flex-end;">
+    <div class="iso-cube" style="width:180px;height:180px;position:relative;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="isoTop1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:0.9"/>
+            <stop offset="100%" style="stop-color:#2196f3;stop-opacity:0.7"/>
+          </linearGradient>
+          <linearGradient id="isoLeft1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#1565c0;stop-opacity:0.8"/>
+            <stop offset="100%" style="stop-color:#0d47a1;stop-opacity:0.6"/>
+          </linearGradient>
+          <linearGradient id="isoRight1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#1e88e5;stop-opacity:0.6"/>
+            <stop offset="100%" style="stop-color:#1565c0;stop-opacity:0.4"/>
+          </linearGradient>
+        </defs>
+        <polygon points="100,20 180,60 100,100 20,60" fill="url(#isoTop1)" stroke="#4fc3f7" stroke-width="1.5"/>
+        <polygon points="20,60 100,100 100,170 20,130" fill="url(#isoLeft1)" stroke="#4fc3f7" stroke-width="1.5"/>
+        <polygon points="100,100 180,60 180,130 100,170" fill="url(#isoRight1)" stroke="#4fc3f7" stroke-width="1.5"/>
+        <text x="100" y="55" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">FastAPI</text>
+        <text x="60" y="95" fill="#b3e5fc" font-size="8" text-anchor="middle">Async</text>
+        <text x="140" y="95" fill="#b3e5fc" font-size="8" text-anchor="middle">REST</text>
+        <text x="60" y="155" fill="#b3e5fc" font-size="7" text-anchor="middle">ASGI</text>
+        <text x="140" y="155" fill="#b3e5fc" font-size="7" text-anchor="middle">uvicorn</text>
+      </svg>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:linear-gradient(135deg,#e74c3c33,#e74c3c11);border:1px solid #e74c3c;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="5" y="5" width="50" height="30" rx="4" fill="#e74c3c22" stroke="#e74c3c" stroke-width="1.5"/>
+          <circle cx="30" cy="15" r="6" fill="none" stroke="#e74c3c" stroke-width="1.2"/>
+          <line x1="22" y1="28" x2="38" y2="28" stroke="#e74c3c" stroke-width="1.2"/>
+          <line x1="26" y1="32" x2="34" y2="32" stroke="#e74c3c" stroke-width="1"/>
+        </svg>
+        <div style="color:#e74c3c;font-size:10px;font-weight:bold;">SQLAlchemy</div>
+        <div style="color:#9e9e9e;font-size:8px;">ORM + Migrations</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#ff980033,#ff980011);border:1px solid #ff9800;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="30" cy="20" r="14" fill="#ff980022" stroke="#ff9800" stroke-width="1.5"/>
+          <text x="30" y="24" fill="#ff9800" font-size="10" text-anchor="middle" font-weight="bold">R</text>
+        </svg>
+        <div style="color:#ff9800;font-size:10px;font-weight:bold;">Redis</div>
+        <div style="color:#9e9e9e;font-size:8px;">Cache + Sessions</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#4caf5033,#4caf5011);border:1px solid #4caf50;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <ellipse cx="30" cy="12" rx="18" ry="8" fill="#4caf5022" stroke="#4caf50" stroke-width="1.2"/>
+          <rect x="12" y="12" width="36" height="16" fill="#4caf5011" stroke="#4caf50" stroke-width="1.2"/>
+          <ellipse cx="30" cy="28" rx="18" ry="8" fill="#4caf5022" stroke="#4caf50" stroke-width="1.2"/>
+        </svg>
+        <div style="color:#4caf50;font-size:10px;font-weight:bold;">Celery</div>
+        <div style="color:#9e9e9e;font-size:8px;">Task Queue</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#b388ff33,#b388ff11);border:1px solid #b388ff;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <polygon points="30,4 56,16 56,32 30,40 4,32 4,16" fill="#b388ff22" stroke="#b388ff" stroke-width="1.2"/>
+          <circle cx="30" cy="20" r="6" fill="none" stroke="#b388ff" stroke-width="1"/>
+        </svg>
+        <div style="color:#b388ff;font-size:10px;font-weight:bold;">Pydantic</div>
+        <div style="color:#9e9e9e;font-size:8px;">Data Validation</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#2196f333,#2196f311);border:1px solid #2196f3;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <rect x="8" y="8" width="44" height="24" rx="4" fill="#2196f322" stroke="#2196f3" stroke-width="1.2"/>
+          <line x1="8" y1="16" x2="52" y2="16" stroke="#2196f3" stroke-width="0.8"/>
+          <line x1="8" y1="24" x2="52" y2="24" stroke="#2196f3" stroke-width="0.8"/>
+          <line x1="24" y1="8" x2="24" y2="32" stroke="#2196f3" stroke-width="0.8"/>
+        </svg>
+        <div style="color:#2196f3;font-size:10px;font-weight:bold;">Middleware</div>
+        <div style="color:#9e9e9e;font-size:8px;">Auth + CORS</div>
+      </div>
+      <div class="iso-block" style="background:linear-gradient(135deg,#00bcd433,#00bcd411);border:1px solid #00bcd4;border-radius:8px;padding:14px;text-align:center;">
+        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" style="width:50px;margin-bottom:6px;">
+          <circle cx="20" cy="20" r="10" fill="none" stroke="#00bcd4" stroke-width="1.2"/>
+          <circle cx="40" cy="20" r="10" fill="none" stroke="#00bcd4" stroke-width="1.2"/>
+          <line x1="30" y1="14" x2="30" y2="26" stroke="#00bcd4" stroke-width="1.2"/>
+        </svg>
+        <div style="color:#00bcd4;font-size:10px;font-weight:bold;">DI Container</div>
+        <div style="color:#9e9e9e;font-size:8px;">Dependencies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#1a1a3e,#0d1117);border-radius:16px;">
+  <h2 style="color:#b388ff;text-align:center;margin-bottom:20px;">4D PYTHON SERVICE DIMENSIONS</h2>
+  <div style="display:flex;justify-content:center;gap:50px;flex-wrap:wrap;align-items:center;">
+    <div class="hypercube-container" style="width:200px;height:200px;">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="animation:rotate3d 12s linear infinite;">
+        <defs>
+          <style>
+            @keyframes rotate3d{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+            @keyframes pulse4d{0%,100%{opacity:0.6}50%{opacity:1}}
+          </style>
+        </defs>
+        <polygon class="h-face" points="60,40 140,40 160,80 80,80" fill="#4fc3f711" stroke="#4fc3f7" stroke-width="1" style="animation:pulse4d 3s ease-in-out infinite;"/>
+        <polygon class="h-face" points="60,40 80,80 80,140 60,100" fill="#b388ff11" stroke="#b388ff" stroke-width="1" style="animation:pulse4d 3s ease-in-out 0.5s infinite;"/>
+        <polygon class="h-face" points="140,40 160,80 160,140 140,100" fill="#69f0ae11" stroke="#69f0ae" stroke-width="1" style="animation:pulse4d 3s ease-in-out 1s infinite;"/>
+        <polygon class="h-face" points="80,80 160,80 160,140 80,140" fill="#ff80ab11" stroke="#ff80ab" stroke-width="1" style="animation:pulse4d 3s ease-in-out 1.5s infinite;"/>
+        <polygon class="h-face" points="60,100 80,140 160,140 140,100" fill="#ffab4011" stroke="#ffab40" stroke-width="1" style="animation:pulse4d 3s ease-in-out 2s infinite;"/>
+        <polygon class="h-face" points="60,40 140,40 140,100 60,100" fill="#4fc3f708" stroke="#4fc3f7" stroke-width="0.5" style="animation:pulse4d 3s ease-in-out 2.5s infinite;"/>
+        <text x="100" y="105" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">FastAPI</text>
+        <text x="100" y="118" fill="#b388ff" font-size="8" text-anchor="middle">4D Service</text>
+      </svg>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#4fc3f711;border:1px solid #4fc3f7;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#4fc3f722" stroke="#4fc3f7" stroke-width="1.5"/>
+          <path d="M10,15 L14,19 L20,11" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+        </svg>
+        <div><div style="color:#4fc3f7;font-size:11px;font-weight:bold;">Dimension 1: Request Lifecycle</div><div style="color:#9e9e9e;font-size:9px;">Middleware &rarr; Auth &rarr; Handler &rarr; Response</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#b388ff11;border:1px solid #b388ff;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#b388ff22" stroke="#b388ff" stroke-width="1.5"/>
+          <rect x="10" y="10" width="10" height="10" fill="none" stroke="#b388ff" stroke-width="1.5"/>
+        </svg>
+        <div><div style="color:#b388ff;font-size:11px;font-weight:bold;">Dimension 2: Data Flow</div><div style="color:#9e9e9e;font-size:9px;">Pydantic &rarr; Service &rarr; DB &rarr; Cache</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#69f0ae11;border:1px solid #69f0ae;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#69f0ae22" stroke="#69f0ae" stroke-width="1.5"/>
+          <polygon points="15,8 22,22 8,22" fill="none" stroke="#69f0ae" stroke-width="1.5"/>
+        </svg>
+        <div><div style="color:#69f0ae;font-size:11px;font-weight:bold;">Dimension 3: Concurrency</div><div style="color:#9e9e9e;font-size:9px;">Event Loop &rarr; Coroutines &rarr; Tasks &rarr; Pools</div></div>
+      </div>
+      <div class="dim-node" style="display:flex;align-items:center;gap:12px;background:#ff80ab11;border:1px solid #ff80ab;border-radius:10px;padding:12px 20px;">
+        <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" style="width:30px;">
+          <circle cx="15" cy="15" r="12" fill="#ff80ab22" stroke="#ff80ab" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="5" fill="none" stroke="#ff80ab" stroke-width="1.5"/>
+          <circle cx="15" cy="15" r="9" fill="none" stroke="#ff80ab" stroke-width="0.8" stroke-dasharray="3,2"/>
+        </svg>
+        <div><div style="color:#ff80ab;font-size:11px;font-weight:bold;">Dimension 4: Observability</div><div style="color:#9e9e9e;font-size:9px;">Traces &rarr; Metrics &rarr; Logs &rarr; Alerts</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY / INNOVATION ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <h2 style="color:#4fc3f7;text-align:center;margin-bottom:20px;">PYTHON BACKEND SHOWCASE</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #4fc3f733;">
+      <div class="img-placeholder abstract-1" style="height:180px;background:linear-gradient(135deg,#4fc3f722,#b388ff22);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="10" y="10" width="50" height="35" rx="5" fill="#4fc3f722" stroke="#4fc3f7" stroke-width="1.5"/>
+          <text x="35" y="32" fill="#4fc3f7" font-size="8" text-anchor="middle">GET</text>
+          <rect x="75" y="10" width="50" height="35" rx="5" fill="#b388ff22" stroke="#b388ff" stroke-width="1.5"/>
+          <text x="100" y="32" fill="#b388ff" font-size="8" text-anchor="middle">POST</text>
+          <rect x="140" y="10" width="50" height="35" rx="5" fill="#69f0ae22" stroke="#69f0ae" stroke-width="1.5"/>
+          <text x="165" y="32" fill="#69f0ae" font-size="8" text-anchor="middle">WS</text>
+          <rect x="30" y="60" width="140" height="50" rx="6" fill="#ff80ab11" stroke="#ff80ab" stroke-width="1.5"/>
+          <text x="100" y="82" fill="#ff80ab" font-size="9" text-anchor="middle" font-weight="bold">FastAPI Router</text>
+          <text x="100" y="98" fill="#9e9e9e" font-size="7" text-anchor="middle">Auto-generated OpenAPI Docs</text>
+          <line x1="35" y1="45" x2="70" y2="65" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="100" y1="45" x2="100" y2="60" stroke="#b388ff" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="165" y1="45" x2="130" y2="65" stroke="#69f0ae" stroke-width="1" stroke-dasharray="3,2"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#4fc3f7;font-size:14px;margin:0 0 6px;">FastAPI Router Architecture</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Auto-registered APIRouter endpoints with dependency injection, middleware chains, and OpenAPI auto-documentation for every AI service endpoint.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#4fc3f7;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">CORE</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #b388ff33;">
+      <div class="img-placeholder abstract-2" style="height:180px;background:linear-gradient(135deg,#b388ff22,#ff80ab22);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <ellipse cx="100" cy="30" rx="70" ry="18" fill="#b388ff22" stroke="#b388ff" stroke-width="1.2"/>
+          <rect x="30" y="30" width="140" height="55" fill="#b388ff11" stroke="#b388ff" stroke-width="1.2"/>
+          <ellipse cx="100" cy="85" rx="70" ry="18" fill="#b388ff22" stroke="#b388ff" stroke-width="1.2"/>
+          <text x="100" y="55" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">PostgreSQL</text>
+          <text x="100" y="70" fill="#9e9e9e" font-size="7" text-anchor="middle">13 Tables | UUID PKs</text>
+          <circle cx="30" cy="105" r="8" fill="#e74c3c22" stroke="#e74c3c" stroke-width="1"/>
+          <circle cx="55" cy="105" r="8" fill="#ff980022" stroke="#ff9800" stroke-width="1"/>
+          <circle cx="80" cy="105" r="8" fill="#4caf5022" stroke="#4caf50" stroke-width="1"/>
+          <text x="100" y="108" fill="#9e9e9e" font-size="7">+ TimescaleDB + pgvector</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#b388ff;font-size:14px;margin:0 0 6px;">Database Layer</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">SQLAlchemy 2.0 async ORM with Alembic migrations, TimescaleDB hypertables for traces, and pgvector for semantic search capabilities.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#b388ff;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">DATA</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a3e;border:1px solid #69f0ae33;">
+      <div class="img-placeholder abstract-3" style="height:180px;background:linear-gradient(135deg,#69f0ae22,#ffab4022);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="15" y="15" width="60" height="90" rx="8" fill="#69f0ae11" stroke="#69f0ae" stroke-width="1.5"/>
+          <text x="45" y="35" fill="#69f0ae" font-size="8" text-anchor="middle" font-weight="bold">WORKER</text>
+          <circle cx="45" cy="55" r="8" fill="#69f0ae22" stroke="#69f0ae" stroke-width="1"/>
+          <circle cx="45" cy="75" r="8" fill="#69f0ae22" stroke="#69f0ae" stroke-width="1"/>
+          <rect x="80" y="15" width="50" height="90" rx="8" fill="#ffab4011" stroke="#ffab40" stroke-width="1.5"/>
+          <text x="105" y="35" fill="#ffab40" font-size="8" text-anchor="middle" font-weight="bold">BROKER</text>
+          <rect x="90" y="45" width="30" height="8" rx="3" fill="#ffab4022" stroke="#ffab40" stroke-width="0.8"/>
+          <rect x="90" y="58" width="30" height="8" rx="3" fill="#ffab4022" stroke="#ffab40" stroke-width="0.8"/>
+          <rect x="90" y="71" width="30" height="8" rx="3" fill="#ffab4022" stroke="#ffab40" stroke-width="0.8"/>
+          <rect x="140" y="15" width="50" height="90" rx="8" fill="#ff80ab11" stroke="#ff80ab" stroke-width="1.5"/>
+          <text x="165" y="35" fill="#ff80ab" font-size="8" text-anchor="middle" font-weight="bold">RESULTS</text>
+          <line x1="75" y1="50" x2="80" y2="50" stroke="#69f0ae" stroke-width="1" marker-end="url(#arrowhead)"/>
+          <line x1="130" y1="50" x2="140" y2="50" stroke="#ffab40" stroke-width="1" marker-end="url(#arrowhead)"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#69f0ae;font-size:14px;margin:0 0 6px;">Celery Task Pipeline</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Background job processing with Redis broker, exponential backoff retries, dead letter queues, and GPU-isolated worker pools for fine-tuning tasks.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#69f0ae;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">ASYNC</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <div class="concept-card" style="background:linear-gradient(135deg,#1a1a3e,#0d1117);border:1px solid #4fc3f744;border-radius:16px;padding:30px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;">
+    <div style="flex:0 0 80px;">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="5" width="70" height="70" rx="16" fill="#4fc3f711" stroke="#4fc3f7" stroke-width="2"/>
+        <text x="40" y="30" fill="#4fc3f7" font-size="18" text-anchor="middle">&#x03BB;</text>
+        <text x="40" y="50" fill="#b388ff" font-size="10" text-anchor="middle">async</text>
+        <text x="40" y="65" fill="#69f0ae" font-size="8" text-anchor="middle">def</text>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:250px;">
+      <h3 style="color:#4fc3f7;font-size:18px;margin:0 0 8px;">Async-First Python Architecture</h3>
+      <p style="color:#9e9e9e;font-size:13px;margin:0 0 12px;">Python's asyncio ecosystem enables high-concurrency AI backends. FastAPI's native async support, combined with connection pooling and semaphore-based rate limiting, delivers sub-100ms P95 latency for AI inference requests while handling thousands of concurrent WebSocket connections.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="tech-tag" style="background:#4fc3f722;color:#4fc3f7;border:1px solid #4fc3f744;font-size:10px;padding:4px 10px;border-radius:6px;">asyncio</span>
+        <span class="tech-tag" style="background:#b388ff22;color:#b388ff;border:1px solid #b388ff44;font-size:10px;padding:4px 10px;border-radius:6px;">uvicorn</span>
+        <span class="tech-tag" style="background:#69f0ae22;color:#69f0ae;border:1px solid #69f0ae44;font-size:10px;padding:4px 10px;border-radius:6px;">ASGI</span>
+        <span class="tech-tag" style="background:#ff80ab22;color:#ff80ab;border:1px solid #ff80ab44;font-size:10px;padding:4px 10px;border-radius:6px;">Connection Pools</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#4fc3f711,#b388ff11);border:1px solid #4fc3f733;border-radius:16px;">
+  <h2 style="color:#fff;text-align:center;margin-bottom:10px;">THE FUTURE OF PYTHON AI BACKENDS</h2>
+  <p style="color:#9e9e9e;text-align:center;font-size:13px;margin-bottom:24px;max-width:700px;margin-left:auto;margin-right:auto;">From FastAPI's async revolution to native GPU scheduling in Python 3.13+, the Python ecosystem continues to evolve for AI-native workloads.</p>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+    <div class="img-placeholder abstract-4" style="width:200px;height:120px;background:linear-gradient(135deg,#4fc3f722,#1a1a3e);border:1px solid #4fc3f733;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#4fc3f711" stroke="#4fc3f7" stroke-width="1"/>
+        <text x="60" y="35" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">Free-threaded</text>
+        <text x="60" y="50" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Python 3.13+</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">No-GIL Mode</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="width:200px;height:120px;background:linear-gradient(135deg,#b388ff22,#1a1a3e);border:1px solid #b388ff33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#b388ff11" stroke="#b388ff" stroke-width="1"/>
+        <text x="60" y="35" fill="#b388ff" font-size="9" text-anchor="middle" font-weight="bold">Rust-Python</text>
+        <text x="60" y="50" fill="#ff80ab" font-size="9" text-anchor="middle" font-weight="bold">PyO3 + Maturin</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Native Performance</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="width:200px;height:120px;background:linear-gradient(135deg,#69f0ae22,#1a1a3e);border:1px solid #69f0ae33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#69f0ae11" stroke="#69f0ae" stroke-width="1"/>
+        <text x="60" y="35" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">GPU Scheduling</text>
+        <text x="60" y="50" fill="#ffab40" font-size="9" text-anchor="middle" font-weight="bold">cuML / RAPIDS</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Direct GPU Access</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

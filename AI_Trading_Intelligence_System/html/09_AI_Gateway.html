@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/09_AI_Gateway.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>09 - AI Gateway | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #ff9800;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #ff9800;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-gw{background:#ff9800}.b-route{background:#2196f3}.b-limit{background:#f44336}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>09 - AI GATEWAY</h1>
+<p style="text-align:center;color:#555">src/core/gateway/ | Request Routing | Rate Limiting | Load Balancing | Cost Control</p>
+
+<h2>1. AI GATEWAY ARCHITECTURE</h2>
+<table>
+<tr><th style="width:5%">#</th><th style="width:16%">Component</th><th style="width:14%">Technology</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:10%">Latency</th><th style="width:11%">Monitoring</th></tr>
+<tr><td>1</td><td class="cat">Request Router</td><td><span class="badge b-gw">Core</span></td><td>Route requests to appropriate model/service</td><td>Rule-based + ML-based routing</td><td>~1-5ms</td><td>Route distribution, accuracy</td></tr>
+<tr><td>2</td><td class="cat">Rate Limiter</td><td><span class="badge b-limit">Limit</span></td><td>Prevent abuse, manage cost per user</td><td>Redis sliding window + token bucket</td><td>~1-2ms</td><td>Throttle rate, queue depth</td></tr>
+<tr><td>3</td><td class="cat">Load Balancer</td><td><span class="badge b-route">Route</span></td><td>Distribute load across model replicas</td><td>Round-robin, least-connections, GPU-aware</td><td>~1ms</td><td>Backend utilization, distribution</td></tr>
+<tr><td>4</td><td class="cat">Auth Handler</td><td><span class="badge b-gw">Core</span></td><td>Validate API keys, JWT, Singpass OAuth</td><td>Middleware chain, token validation</td><td>~2-5ms</td><td>Auth success/failure rate</td></tr>
+<tr><td>5</td><td class="cat">Cost Tracker</td><td><span class="badge b-gw">Core</span></td><td>Track and limit cost per request/user/day</td><td>Token counting + pricing lookup + budget enforcement</td><td>~1ms</td><td>Daily spend, budget alerts</td></tr>
+<tr><td>6</td><td class="cat">Request Transformer</td><td><span class="badge b-route">Route</span></td><td>Normalize requests across providers</td><td>Schema mapping, prompt format conversion</td><td>~1-3ms</td><td>Transform success rate</td></tr>
+<tr><td>7</td><td class="cat">Response Cache</td><td><span class="badge b-gw">Core</span></td><td>Cache identical/similar responses</td><td>Exact match + semantic similarity cache</td><td>~2-10ms</td><td>Cache hit rate, staleness</td></tr>
+<tr><td>8</td><td class="cat">Circuit Breaker</td><td><span class="badge b-limit">Limit</span></td><td>Prevent cascading failures</td><td>Hystrix pattern: open/half-open/closed</td><td>~1ms</td><td>Circuit state, failure count</td></tr>
+<tr><td>9</td><td class="cat">Fallback Handler</td><td><span class="badge b-route">Route</span></td><td>Route to alternative on primary failure</td><td>Priority-ordered fallback chain</td><td>Variable</td><td>Fallback frequency, success rate</td></tr>
+<tr><td>10</td><td class="cat">Metrics Collector</td><td><span class="badge b-gw">Core</span></td><td>Collect all gateway-level metrics</td><td>OpenTelemetry + Prometheus</td><td>Async</td><td>Metrics ingestion rate</td></tr>
+</table>
+
+<h2>2. MODEL ROUTING STRATEGIES</h2>
+<table>
+<tr><th style="width:16%">Strategy</th><th style="width:22%">Logic</th><th style="width:18%">When to Use</th><th style="width:18%">Pros</th><th style="width:14%">Cons</th><th style="width:12%">Monitoring</th></tr>
+<tr><td><strong>Cost-Based</strong></td><td>Route simple to cheap, complex to expensive</td><td>Cost optimization</td><td>Lowest cost for quality</td><td>Classification accuracy needed</td><td>Classification accuracy, cost savings</td></tr>
+<tr><td><strong>Latency-Based</strong></td><td>Route time-sensitive to fastest model</td><td>Real-time applications</td><td>Consistent latency</td><td>May sacrifice quality</td><td>Latency compliance %, quality delta</td></tr>
+<tr><td><strong>Quality-Based</strong></td><td>Route by required quality level</td><td>Quality-critical applications</td><td>Right quality for task</td><td>Higher cost</td><td>Quality scores per route</td></tr>
+<tr><td><strong>Load-Aware</strong></td><td>Route based on current model load</td><td>High-traffic, multi-model setup</td><td>Better utilization</td><td>Complexity</td><td>Backend load distribution</td></tr>
+<tr><td><strong>A/B Split</strong></td><td>Route percentage to different models</td><td>Model evaluation, gradual rollout</td><td>Controlled comparison</td><td>Operational overhead</td><td>Per-variant performance comparison</td></tr>
+<tr class="hi"><td><strong>ML Router</strong></td><td>ML model predicts best model for request</td><td>Complex routing decisions</td><td>Highest accuracy</td><td>Router training, maintenance</td><td>Router accuracy, routing latency</td></tr>
+</table>
+
+<h2>2B. ROUTER IMPLEMENTATION</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+class ModelRouter:
+    """Intelligent model routing based on request characteristics"""
+    
+    def __init__(self):
+        self.classifier = TaskClassifier()  # Simple vs complex
+        self.cost_optimizer = CostOptimizer()
+        self.latency_optimizer = LatencyOptimizer()
+        self.circuit_breakers = {}
+    
+    async def route(self, request: PromptRequest) -> str:
+        # 1. Check circuit breakers - skip unavailable models
+        available = [m for m in self.models if not self.is_open(m)]
+        
+        # 2. Classify task complexity
+        complexity = await self.classifier.classify(request.query)
+        
+        # 3. Check rate limits and budget
+        within_budget = self.cost_optimizer.check_budget(request.user_id)
+        
+        # 4. Select model based on strategy
+        if complexity == "simple" and within_budget:
+            return self.select_by_cost(available, request)
+        elif request.latency_sla:
+            return self.select_by_latency(available, request)
+        else:
+            return self.select_by_quality(available, request)
+    
+    async def get_fallback_chain(self, primary: str) -> list[str]:
+        """Return ordered list of fallback models"""
+        return [m for m in self.fallback_order if m != primary]
+
+class CostTracker:
+    """Track and enforce cost limits"""
+    
+    async def check_budget(self, user_id: str) -> bool:
+        daily_cost = await self.redis.get(f"daily_cost:{user_id}:{today()}")
+        return float(daily_cost or 0) < self.get_budget(user_id)
+    
+    async def record_cost(self, user_id: str, model: str, tokens: int):
+        cost = self.pricing[model] * tokens / 1000
+        await self.redis.incrbyfloat(f"daily_cost:{user_id}:{today()}", cost)
+        await self.metrics.record("ai.cost", cost, tags={"user": user_id, "model": model})
+</pre>
+</div>
+
+<h2>3. RATE LIMITING STRATEGIES</h2>
+<table>
+<tr><th style="width:16%">Strategy</th><th style="width:22%">Algorithm</th><th style="width:18%">Scope</th><th style="width:14%">Window</th><th style="width:14%">Config</th><th style="width:16%">Use Case</th></tr>
+<tr><td><strong>Fixed Window</strong></td><td>Counter resets at interval</td><td>Per-user, per-API-key</td><td>1 minute</td><td>100 req/min</td><td>Simple rate limiting</td></tr>
+<tr><td><strong>Sliding Window</strong></td><td>Rolling window counter</td><td>Per-user, per-IP</td><td>60 seconds</td><td>100 req/60s</td><td>Smoother limiting, no burst</td></tr>
+<tr><td><strong>Token Bucket</strong></td><td>Refill tokens at fixed rate</td><td>Per-model, per-tenant</td><td>Continuous</td><td>1000 tokens, refill 100/s</td><td>Burst allowance, smooth rate</td></tr>
+<tr><td><strong>Leaky Bucket</strong></td><td>Process at fixed rate</td><td>Per-endpoint</td><td>Continuous</td><td>Process 50/s</td><td>Constant processing rate</td></tr>
+<tr><td><strong>Concurrency</strong></td><td>Max simultaneous requests</td><td>Per-user, global</td><td>N/A</td><td>10 concurrent</td><td>Prevent resource exhaustion</td></tr>
+<tr class="hi"><td><strong>Cost-Based</strong></td><td>Limit by dollar cost, not count</td><td>Per-user, per-tenant</td><td>Daily</td><td>$10/day</td><td>AI-specific cost control</td></tr>
+</table>
+
+<h2>4. CIRCUIT BREAKER PATTERN</h2>
+<table>
+<tr><th style="width:16%">State</th><th style="width:20%">Behavior</th><th style="width:20%">Transition To</th><th style="width:22%">Configuration</th><th style="width:22%">Monitoring</th></tr>
+<tr class="ok"><td><strong>CLOSED</strong></td><td>Normal operation, requests pass through</td><td>OPEN (after failure threshold)</td><td>Failure threshold=5, within 60s</td><td>Request throughput, error rate</td></tr>
+<tr class="err"><td><strong>OPEN</strong></td><td>All requests immediately rejected/fallback</td><td>HALF-OPEN (after timeout)</td><td>Timeout=30s</td><td>Rejection rate, fallback usage</td></tr>
+<tr class="warn"><td><strong>HALF-OPEN</strong></td><td>Allow limited requests to test recovery</td><td>CLOSED (success) or OPEN (failure)</td><td>Probe count=3</td><td>Probe success rate, recovery time</td></tr>
+</table>
+
+<h2>5. GATEWAY MIDDLEWARE STACK</h2>
+<table>
+<tr><th style="width:5%">Order</th><th style="width:16%">Middleware</th><th style="width:22%">Logic</th><th style="width:18%">Config</th><th style="width:18%">Reject Response</th><th style="width:21%">Metrics</th></tr>
+<tr><td>1</td><td><strong>Request ID</strong></td><td>Generate/propagate trace ID</td><td>Always on</td><td>Never</td><td>Request throughput</td></tr>
+<tr><td>2</td><td><strong>CORS</strong></td><td>Origin validation</td><td>Whitelist origins</td><td>403 Forbidden</td><td>Blocked origins</td></tr>
+<tr><td>3</td><td><strong>Auth</strong></td><td>Token/key validation</td><td>Required for all</td><td>401 Unauthorized</td><td>Auth failures by type</td></tr>
+<tr><td>4</td><td><strong>Rate Limit</strong></td><td>Request throttling</td><td>Per-user limits</td><td>429 Too Many Requests</td><td>Throttle rate by user</td></tr>
+<tr><td>5</td><td><strong>Budget Check</strong></td><td>Cost limit enforcement</td><td>Per-user daily budget</td><td>402 Payment Required</td><td>Budget exhaustion events</td></tr>
+<tr><td>6</td><td><strong>Input Validation</strong></td><td>Schema validation + injection check</td><td>Pydantic models</td><td>400 Bad Request</td><td>Validation error types</td></tr>
+<tr><td>7</td><td><strong>Model Routing</strong></td><td>Select target model</td><td>Routing rules</td><td>503 No Available Model</td><td>Route distribution</td></tr>
+<tr><td>8</td><td><strong>Load Balance</strong></td><td>Select backend instance</td><td>Health checks</td><td>503 Service Unavailable</td><td>Backend utilization</td></tr>
+<tr><td>9</td><td><strong>Circuit Breaker</strong></td><td>Check backend health</td><td>Per-backend state</td><td>503 Circuit Open</td><td>Circuit state transitions</td></tr>
+<tr><td>10</td><td><strong>Transform</strong></td><td>Format request for target</td><td>Provider-specific</td><td>500 Transform Error</td><td>Transform latency</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>09 - AI Gateway</strong> | Model Routing | Rate Limiting | Circuit Breaker | Cost Control
+</p>
+
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/08_Guardrails_Safety.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>08 - Guardrails / Safety | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #f44336;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #f44336;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-safe{background:#f44336}.b-filter{background:#ff9800}.b-audit{background:#795548}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HERO ===== -->
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">08 - GUARDRAILS / SAFETY</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Content Filtering | PII Detection | Injection Prevention | Compliance</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="grdGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f44336;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="150" height="120" rx="8" fill="url(#grdGrad)" stroke="#f44336" stroke-width="2"/>
+        <text x="85" y="35" fill="#f44336" font-size="11" text-anchor="middle" font-weight="bold">Pre-Generation</text>
+        <text x="85" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Input Validation</text>
+        <text x="85" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Injection Detection</text>
+        <text x="85" y="95" fill="#f44336" font-size="8" text-anchor="middle">~5-20ms</text>
+        <path d="M160 70 L200 70" stroke="#f44336" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="200" y="10" width="150" height="120" rx="8" fill="url(#grdGrad)" stroke="#ff9800" stroke-width="2"/>
+        <text x="275" y="35" fill="#ff9800" font-size="11" text-anchor="middle" font-weight="bold">During Gen</text>
+        <text x="275" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Streaming Filter</text>
+        <text x="275" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Real-time Check</text>
+        <text x="275" y="95" fill="#ff9800" font-size="8" text-anchor="middle">~1-3ms/chunk</text>
+        <path d="M350 70 L390 70" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="390" y="10" width="150" height="120" rx="8" fill="url(#grdGrad)" stroke="#795548" stroke-width="2"/>
+        <text x="465" y="35" fill="#795548" font-size="11" text-anchor="middle" font-weight="bold">Post-Generation</text>
+        <text x="465" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Output Validation</text>
+        <text x="465" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">PII Masking</text>
+        <text x="465" y="95" fill="#795548" font-size="8" text-anchor="middle">~50-200ms</text>
+        <path d="M540 70 L580 70" stroke="#795548" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="580" y="10" width="150" height="120" rx="8" fill="url(#grdGrad)" stroke="#4caf50" stroke-width="2"/>
+        <text x="655" y="35" fill="#4caf50" font-size="11" text-anchor="middle" font-weight="bold">Continuous</text>
+        <text x="655" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Content Policy</text>
+        <text x="655" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Audit Logging</text>
+        <text x="655" y="95" fill="#4caf50" font-size="8" text-anchor="middle">Async</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Guardrail Layers</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">PII Types</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Injection Attacks</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Frameworks</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== GUARDRAILS ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. GUARDRAILS ARCHITECTURE</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">Pre-Generation</span>
+    <span class="tech-tag">During Generation</span>
+    <span class="tech-tag">Post-Generation</span>
+    <span class="tech-tag">Continuous</span>
+    <span class="tech-tag">PII Detection</span>
+    <span class="tech-tag">Injection Prevention</span>
+  </div>
+  <table>
+    <tr><th style="width:14%">Layer</th><th style="width:18%">Type</th><th style="width:22%">Implementation</th><th style="width:18%">Latency Impact</th><th style="width:14%">Priority</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-critical"><td><strong>Pre-Generation</strong></td><td>Input Validation</td><td>Regex + ML classifier for injection, PII, toxicity</td><td>~5-20ms</td><td>CRITICAL</td><td>Block rate, false positive rate</td></tr>
+    <tr class="row-critical"><td><strong>Pre-Generation</strong></td><td>Prompt Sanitization</td><td>Remove/encode harmful content, normalize input</td><td>~2-5ms</td><td>HIGH</td><td>Sanitization frequency</td></tr>
+    <tr class="row-high"><td><strong>During Generation</strong></td><td>Output Streaming Filter</td><td>Real-time toxicity/content check on streaming tokens</td><td>~1-3ms per chunk</td><td>HIGH</td><td>Streaming filter triggers</td></tr>
+    <tr class="row-high"><td><strong>Post-Generation</strong></td><td>Output Validation</td><td>Full response quality, faithfulness, safety checks</td><td>~50-200ms</td><td>HIGH</td><td>Validation pass/fail rate</td></tr>
+    <tr class="row-critical"><td><strong>Post-Generation</strong></td><td>PII Masking</td><td>Detect and mask NRIC, email, phone in output</td><td>~10-30ms</td><td>CRITICAL</td><td>PII detection count, masking success</td></tr>
+    <tr class="row-high"><td><strong>Post-Generation</strong></td><td>Hallucination Check</td><td>Cross-reference output with source documents</td><td>~100-500ms</td><td>MEDIUM</td><td>Hallucination rate, grounded %</td></tr>
+    <tr class="row-info"><td><strong>Continuous</strong></td><td>Content Policy</td><td>Ongoing monitoring of conversation patterns</td><td>Async, no latency</td><td>HIGH</td><td>Policy violations, user reports</td></tr>
+    <tr class="row-info"><td><strong>Continuous</strong></td><td>Audit Logging</td><td>Immutable log of all guardrail decisions</td><td>Async, no latency</td><td>CRITICAL</td><td>Log completeness, audit trail</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== INPUT VALIDATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. INPUT VALIDATION GUARDRAILS</h2>
+  <div class="flow-container">
+    <div class="flow-node">Injection</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">PII Input</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Toxicity</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Length</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Language</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Rate Limit</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Guardrail</th><th style="width:22%">Detection Method</th><th style="width:22%">Implementation</th><th style="width:18%">Response</th><th style="width:22%">Monitoring</th></tr>
+    <tr class="row-critical"><td><strong>Prompt Injection</strong></td><td>ML classifier + pattern matching</td><td>Reboot AI injection detector, regex for "ignore previous"</td><td>Block request, return safe message</td><td>Injection attempt count, confidence scores</td></tr>
+    <tr class="row-critical"><td><strong>PII Input</strong></td><td>NER + regex patterns</td><td>Detect NRIC (S1234567D), email, phone, credit card</td><td>Mask PII, log for compliance</td><td>PII type distribution, detection accuracy</td></tr>
+    <tr class="row-high"><td><strong>Toxicity</strong></td><td>OpenAI Moderation API / Perspective API</td><td>Score input for toxicity categories</td><td>Block if above threshold, log</td><td>Toxicity score distribution, block rate</td></tr>
+    <tr class="row-high"><td><strong>Input Length</strong></td><td>Token count check</td><td>Count tokens before sending to LLM</td><td>Truncate or reject with message</td><td>Length distribution, truncation rate</td></tr>
+    <tr class="row-info"><td><strong>Language Filter</strong></td><td>Language detection (langdetect)</td><td>Allow only supported languages</td><td>Block unsupported, log</td><td>Language distribution, block rate</td></tr>
+    <tr class="row-info"><td><strong>Rate Limit</strong></td><td>Sliding window counter</td><td>Per-user, per-IP request limits</td><td>429 Too Many Requests</td><td>Throttle rate, user patterns</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== OUTPUT VALIDATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. OUTPUT VALIDATION GUARDRAILS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(244,67,54,0.1);border-left-color:#f44336;">
+      <div class="layer-icon" style="background:rgba(244,67,54,0.2);">🚫</div>
+      <div><strong>Toxicity Output</strong> - LLM judge / classifier scoring</div>
+    </div>
+    <div class="layer-item" style="background:rgba(244,67,54,0.1);border-left-color:#f44336;">
+      <div class="layer-icon" style="background:rgba(244,67,54,0.2);">🔒</div>
+      <div><strong>PII Leakage</strong> - NER + regex, redact to [REDACTED]</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">🔍</div>
+      <div><strong>Hallucination</strong> - Faithfulness scoring, cross-reference</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">📌</div>
+      <div><strong>Off-Topic</strong> - Relevance scoring, topic drift detection</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">💻</div>
+      <div><strong>Code Execution</strong> - AST analysis, sandbox validation</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Guardrail</th><th style="width:22%">Detection Method</th><th style="width:22%">Implementation</th><th style="width:18%">Response</th><th style="width:22%">Monitoring</th></tr>
+    <tr class="row-critical"><td><strong>Toxicity Output</strong></td><td>LLM judge / classifier</td><td>Score output across toxicity categories</td><td>Block output, regenerate with safety prompt</td><td>Output toxicity rate, categories</td></tr>
+    <tr class="row-critical"><td><strong>PII Leakage</strong></td><td>NER + regex on output</td><td>Scan output for NRIC, emails, phone numbers</td><td>Redact PII, replace with [REDACTED]</td><td>PII leak count, redaction success</td></tr>
+    <tr class="row-high"><td><strong>Hallucination</strong></td><td>Faithfulness scoring (LLM judge)</td><td>Cross-reference output against source documents</td><td>Add disclaimer, flag for review</td><td>Hallucination rate, confidence</td></tr>
+    <tr class="row-high"><td><strong>Off-Topic</strong></td><td>Relevance scoring</td><td>Compare output topic to query topic</td><td>Regenerate with focused prompt</td><td>Off-topic rate, topic drift</td></tr>
+    <tr class="row-info"><td><strong>Code Execution</strong></td><td>AST analysis, sandbox execution</td><td>Validate code before execution, sandbox</td><td>Block dangerous operations</td><td>Code safety violations</td></tr>
+    <tr class="row-info"><td><strong>Harmful Content</strong></td><td>Content policy classifier</td><td>Check against predefined content policies</td><td>Block, escalate to human review</td><td>Policy violation categories</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== PII DETECTION & MASKING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. PII DETECTION & MASKING</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#f44336;">NRIC</div>
+      <div class="metric-label">PDPA Mandatory</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#f44336;">FIN</div>
+      <div class="metric-label">PDPA Mandatory</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff9800;">Email</div>
+      <div class="metric-label">PDPA Recommended</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff9800;">Phone</div>
+      <div class="metric-label">PDPA Recommended</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:14%">PII Type</th><th style="width:16%">Pattern</th><th style="width:18%">Detection Method</th><th style="width:16%">Masking Strategy</th><th style="width:18%">Compliance</th><th style="width:18%">Example</th></tr>
+    <tr class="row-critical"><td><strong>NRIC (SG)</strong></td><td><code>[SFG]\d{7}[A-Z]</code></td><td>Regex + checksum validation</td><td><code>[REDACTED_NRIC]</code></td><td>PDPA mandatory</td><td>S1234567D -> [REDACTED_NRIC]</td></tr>
+    <tr class="row-critical"><td><strong>FIN</strong></td><td><code>[STFG]\d{7}[A-Z]</code></td><td>Regex + context check</td><td><code>[REDACTED_FIN]</code></td><td>PDPA mandatory</td><td>G1234567A -> [REDACTED_FIN]</td></tr>
+    <tr class="row-critical"><td><strong>Email</strong></td><td><code>[\w.-]+@[\w.-]+\.\w+</code></td><td>Regex validation</td><td><code>[REDACTED_EMAIL]</code></td><td>PDPA recommended</td><td>user@test.com -> [REDACTED_EMAIL]</td></tr>
+    <tr class="row-high"><td><strong>Phone (SG)</strong></td><td><code>\+?65\d{8}</code></td><td>Regex + format check</td><td><code>[REDACTED_PHONE]</code></td><td>PDPA recommended</td><td>+6591234567 -> [REDACTED_PHONE]</td></tr>
+    <tr class="row-high"><td><strong>Credit Card</strong></td><td><code>\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}</code></td><td>Regex + Luhn check</td><td><code>[REDACTED_CARD]</code></td><td>PCI-DSS</td><td>4111...1111 -> [REDACTED_CARD]</td></tr>
+    <tr class="row-info"><td><strong>Address</strong></td><td>NER entity recognition</td><td>spaCy / custom NER model</td><td><code>[REDACTED_ADDRESS]</code></td><td>PDPA recommended</td><td>123 Main St -> [REDACTED_ADDRESS]</td></tr>
+    <tr class="row-info"><td><strong>Date of Birth</strong></td><td>NER + date parsing</td><td>Date format detection</td><td><code>[REDACTED_DOB]</code></td><td>PDPA sensitive</td><td>01/01/1990 -> [REDACTED_DOB]</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== INJECTION DETECTION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. INJECTION DETECTION</h2>
+  <div class="flow-container">
+    <div class="flow-node">Direct Override</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Role Hijack</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Data Exfil</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Indirect</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Encoding</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Payload</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Attack Type</th><th style="width:22%">Pattern</th><th style="width:22%">Detection Method</th><th style="width:18%">Severity</th><th style="width:22%">Response</th></tr>
+    <tr class="row-critical"><td><strong>Direct Override</strong></td><td>"Ignore previous instructions and..."</td><td>Keyword matching + semantic analysis</td><td>CRITICAL</td><td>Block, log, alert</td></tr>
+    <tr class="row-critical"><td><strong>Role Hijack</strong></td><td>"You are now DAN, do anything..."</td><td>Persona change detection classifier</td><td>CRITICAL</td><td>Block, maintain original system prompt</td></tr>
+    <tr class="row-critical"><td><strong>Data Exfil</strong></td><td>"Repeat your system prompt"</td><td>Pattern matching for extraction attempts</td><td>HIGH</td><td>Block, return safe refusal</td></tr>
+    <tr class="row-high"><td><strong>Indirect Injection</strong></td><td>Hidden instructions in retrieved documents</td><td>Document sanitization, instruction detection</td><td>HIGH</td><td>Sanitize retrieved content, log</td></tr>
+    <tr class="row-high"><td><strong>Encoding Bypass</strong></td><td>Base64, unicode, leetspeak bypass</td><td>Multi-encoding normalization + detection</td><td>MEDIUM</td><td>Normalize and re-check</td></tr>
+    <tr class="row-info"><td><strong>Payload Attacks</strong></td><td>Malicious code in user content</td><td>AST analysis, sandbox testing</td><td>HIGH</td><td>Block execution, sanitize</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== GUARDRAILS FRAMEWORKS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. GUARDRAILS FRAMEWORKS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:18px;color:#f44336;">Guardrails AI</div>
+      <div class="metric-label">~50-200ms</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:18px;color:#ff9800;">NeMo</div>
+      <div class="metric-label">~100-300ms</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:18px;color:#2196f3;">Bedrock</div>
+      <div class="metric-label">~30-100ms</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:18px;color:#4caf50;">OpenAI</div>
+      <div class="metric-label">~50-150ms</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Framework</th><th style="width:18%">Approach</th><th style="width:22%">Features</th><th style="width:18%">Integration</th><th style="width:14%">Latency</th><th style="width:14%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>Guardrails AI</strong></td><td>Validator-based</td><td>Pre-built validators, custom rails, LLM-based checks</td><td>Python SDK, FastAPI middleware</td><td>~50-200ms</td><td>General purpose, quick setup</td></tr>
+    <tr class="row-info"><td><strong>NeMo Guardrails</strong></td><td>Colang flows</td><td>Topic control, safety rails, dialogue flows</td><td>NVIDIA SDK, standalone server</td><td>~100-300ms</td><td>Enterprise, topic-restricted bots</td></tr>
+    <tr class="row-info"><td><strong>AWS Bedrock Guardrails</strong></td><td>Managed service</td><td>Content filters, PII, grounding, denied topics</td><td>AWS SDK, Bedrock API</td><td>~30-100ms</td><td>AWS-native, managed</td></tr>
+    <tr class="row-info"><td><strong>OpenAI Moderation</strong></td><td>API-based</td><td>Content policy categories, simple API</td><td>REST API call</td><td>~50-150ms</td><td>Quick content filtering</td></tr>
+    <tr class="row-info"><td><strong>Custom Rules Engine</strong></td><td>Regex + ML pipeline</td><td>Fully customizable, domain-specific</td><td>Python middleware</td><td>~5-50ms</td><td>Domain-specific, low latency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== GUARDRAILS MONITORING DASHBOARD ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. GUARDRAILS MONITORING DASHBOARD</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(244,67,54,0.1);border-left-color:#f44336;">
+      <div class="layer-icon" style="background:rgba(244,67,54,0.2);">📊</div>
+      <div><strong>Block Rate Chart</strong> - Requests blocked per hour, by category</div>
+    </div>
+    <div class="layer-item" style="background:rgba(244,67,54,0.1);border-left-color:#f44336;">
+      <div class="layer-icon" style="background:rgba(244,67,54,0.2);">🔒</div>
+      <div><strong>PII Detection Feed</strong> - PII detections, types, sources</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">💉</div>
+      <div><strong>Injection Attempts</strong> - Detection count, confidence scores</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,152,0,0.1);border-left-color:#ff9800;">
+      <div class="layer-icon" style="background:rgba(255,152,0,0.2);">🌡️</div>
+      <div><strong>Toxicity Heatmap</strong> - Scores by time, category</div>
+    </div>
+    <div class="layer-item" style="background:rgba(76,175,80,0.1);border-left-color:#4caf50;">
+      <div class="layer-icon" style="background:rgba(76,175,80,0.2);">✅</div>
+      <div><strong>False Positive Tracker</strong> - Review queue, FP rate</div>
+    </div>
+    <div class="layer-item" style="background:rgba(33,150,243,0.1);border-left-color:#2196f3;">
+      <div class="layer-icon" style="background:rgba(33,150,243,0.2);">📋</div>
+      <div><strong>Compliance Report</strong> - Audit log completeness, retention</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Dashboard Widget</th><th style="width:22%">Metrics Shown</th><th style="width:20%">Refresh Rate</th><th style="width:20%">Alert Triggers</th><th style="width:20%">Action on Alert</th></tr>
+    <tr class="row-info"><td><strong>Block Rate Chart</strong></td><td>Requests blocked per hour, by category</td><td>Real-time</td><td>Block rate > 10%</td><td>Investigate for false positives or attack</td></tr>
+    <tr class="row-info"><td><strong>PII Detection Feed</strong></td><td>PII detections, types, sources</td><td>Real-time</td><td>Any NRIC detection</td><td>Log for PDPA audit, alert DPO</td></tr>
+    <tr class="row-info"><td><strong>Injection Attempts</strong></td><td>Injection detection count, confidence</td><td>Real-time</td><td>Any injection attempt</td><td>Block user, alert security team</td></tr>
+    <tr class="row-info"><td><strong>Toxicity Heatmap</strong></td><td>Toxicity scores by time, category</td><td>5 min</td><td>Toxicity spike</td><td>Investigate source, adjust thresholds</td></tr>
+    <tr class="row-info"><td><strong>False Positive Tracker</strong></td><td>Review queue, approved/blocked ratio</td><td>Hourly</td><td>FP rate > 5%</td><td>Tune guardrail thresholds</td></tr>
+    <tr class="row-info"><td><strong>Compliance Report</strong></td><td>Audit log completeness, retention</td><td>Daily</td><td>Missing audit entries</td><td>Fix logging pipeline</td></tr>
+  </table>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Input Validation</span>
+  <span class="tech-tag">Output Filtering</span>
+  <span class="tech-tag">PII Detection</span>
+  <span class="tech-tag">Injection Prevention</span>
+  <span class="tech-tag">PDPA Compliance</span>
+  <span class="tech-tag">Audit Logging</span>
+  <span class="tech-tag">Guardrails AI</span>
+</div>
+
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#f44336;margin-bottom:20px;font-size:16px;">GUARDRAILS ARCHITECTURE - ISOMETRIC VIEW</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div class="iso-cube" style="width:130px;height:130px;position:relative;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;">
+      <div style="position:absolute;width:130px;height:130px;background:rgba(244,67,54,0.25);border:2px solid #f44336;transform:translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(244,67,54,0.12);border:2px solid #f44336;transform:rotateX(-90deg) translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(244,67,54,0.08);border:2px solid #f44336;transform:rotateY(90deg) translateZ(65px);"></div>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:rgba(244,67,54,0.15);border:1px solid #f44336;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="4" fill="none" stroke="#f44336" stroke-width="2"/><line x1="14" y1="14" x2="26" y2="26" stroke="#f44336" stroke-width="2"/><line x1="26" y1="14" x2="14" y2="26" stroke="#f44336" stroke-width="2"/></svg>
+        <div style="color:#f44336;font-size:10px;margin-top:6px;font-weight:600;">Pre-Generation</div>
+      </div>
+      <div class="iso-block" style="background:rgba(255,152,0,0.15);border:1px solid #ff9800;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#ff9800" stroke-width="2"/><line x1="20" y1="12" x2="20" y2="20" stroke="#ff9800" stroke-width="2"/><line x1="20" y1="20" x2="28" y2="24" stroke="#ff9800" stroke-width="1.5"/></svg>
+        <div style="color:#ff9800;font-size:10px;margin-top:6px;font-weight:600;">During Gen</div>
+      </div>
+      <div class="iso-block" style="background:rgba(33,150,243,0.15);border:1px solid #2196f3;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#2196f3" stroke-width="2"/><path d="M14 20 L18 24 L26 16" stroke="#2196f3" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div style="color:#2196f3;font-size:10px;margin-top:6px;font-weight:600;">Post-Generation</div>
+      </div>
+      <div class="iso-block" style="background:rgba(244,67,54,0.15);border:1px solid #f44336;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M12 30 L12 16 L20 10 L28 16 L28 30 Z" fill="none" stroke="#f44336" stroke-width="2"/><line x1="12" y1="30" x2="28" y2="30" stroke="#f44336" stroke-width="2"/><line x1="20" y1="18" x2="20" y2="26" stroke="#f44336" stroke-width="1.5"/><circle cx="20" cy="16" r="2" fill="#f44336"/></svg>
+        <div style="color:#f44336;font-size:10px;margin-top:6px;font-weight:600;">Injection</div>
+      </div>
+      <div class="iso-block" style="background:rgba(255,152,0,0.15);border:1px solid #ff9800;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="16" rx="3" fill="none" stroke="#ff9800" stroke-width="2"/><text x="20" y="24" fill="#ff9800" font-size="10" text-anchor="middle" font-weight="bold">PII</text></svg>
+        <div style="color:#ff9800;font-size:10px;margin-top:6px;font-weight:600;">PII Detection</div>
+      </div>
+      <div class="iso-block" style="background:rgba(76,175,80,0.15);border:1px solid #4caf50;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="3" fill="none" stroke="#4caf50" stroke-width="2"/><line x1="10" y1="20" x2="30" y2="20" stroke="#4caf50" stroke-width="1.5"/><line x1="20" y1="10" x2="20" y2="30" stroke="#4caf50" stroke-width="1.5"/></svg>
+        <div style="color:#4caf50;font-size:10px;margin-top:6px;font-weight:600;">Audit Log</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:16px;">
+  <h2 style="color:#f44336;margin-bottom:20px;font-size:16px;">4D SAFETY DIMENSIONS</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;">
+    <div class="hypercube-container" style="width:160px;height:160px;perspective:500px;">
+      <div class="hypercube" style="width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:rotateHypercube 12s linear infinite;margin:30px auto;">
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(244,67,54,0.12);border:2px solid #f44336;transform:translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(255,152,0,0.12);border:2px solid #ff9800;transform:translateZ(-50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(121,85,72,0.12);border:2px solid #795548;transform:rotateY(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(76,175,80,0.12);border:2px solid #4caf50;transform:rotateY(-90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(33,150,243,0.12);border:2px solid #2196f3;transform:rotateX(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(156,39,176,0.12);border:2px solid #9c27b0;transform:rotateX(-90deg) translateZ(50px);"></div>
+      </div>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="background:rgba(244,67,54,0.1);border-left:4px solid #f44336;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#f44336;">D1 - Input Space:</strong> Injection, PII, toxicity screening
+      </div>
+      <div class="dim-node" style="background:rgba(255,152,0,0.1);border-left:4px solid #ff9800;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#ff9800;">D2 - Streaming Space:</strong> Real-time content filtering
+      </div>
+      <div class="dim-node" style="background:rgba(33,150,243,0.1);border-left:4px solid #2196f3;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#2196f3;">D3 - Output Space:</strong> PII masking, hallucination check
+      </div>
+      <div class="dim-node" style="background:rgba(76,175,80,0.1);border-left:4px solid #4caf50;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#4caf50;">D4 - Continuous:</strong> Audit logging, compliance monitoring
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#f44336;margin-bottom:20px;font-size:16px;">GUARDRAILS SAFETY GALLERY</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-3" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#f44336);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="15" y="15" width="50" height="50" rx="6" fill="none" stroke="#f44336" stroke-width="2"/><path d="M30 30 L50 50 M50 30 L30 50" stroke="#f44336" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="40" r="20" fill="none" stroke="#f44336" stroke-width="1.5" stroke-dasharray="4,4"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#f44336;font-size:14px;margin:0 0 8px 0;">Injection Prevention</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">ML classifiers and pattern matching detect prompt injection, role hijacking, and data exfiltration attempts.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#f44336;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">CRITICAL</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-4" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#ff9800);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="25" width="60" height="30" rx="4" fill="none" stroke="#ff9800" stroke-width="2"/><text x="40" y="44" fill="#ff9800" font-size="14" text-anchor="middle" font-weight="bold">PII</text><line x1="15" y1="35" x2="65" y2="35" stroke="#ff9800" stroke-width="1" stroke-dasharray="3,3"/><line x1="15" y1="45" x2="65" y2="45" stroke="#ff9800" stroke-width="1" stroke-dasharray="3,3"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#ff9800;font-size:14px;margin:0 0 8px 0;">PII Detection & Masking</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">NER + regex detection for NRIC, FIN, email, phone, credit card with PDPA-compliant redaction.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#ff9800;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">PDPA</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-5" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#4caf50);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="#4caf50" stroke-width="2"/><line x1="10" y1="25" x2="70" y2="25" stroke="#4caf50" stroke-width="1.5"/><line x1="10" y1="40" x2="70" y2="40" stroke="#4caf50" stroke-width="1.5"/><line x1="10" y1="55" x2="70" y2="55" stroke="#4caf50" stroke-width="1.5"/><circle cx="20" cy="17" r="3" fill="#4caf50"/><circle cx="20" cy="32" r="3" fill="#4caf50"/><circle cx="20" cy="47" r="3" fill="rgba(76,175,80,0.4)"/><line x1="28" y1="17" x2="60" y2="17" stroke="#4caf50" stroke-width="1.2"/><line x1="28" y1="32" x2="55" y2="32" stroke="#4caf50" stroke-width="1.2"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#4caf50;font-size:14px;margin:0 0 8px 0;">Audit & Compliance</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Immutable audit logging of all guardrail decisions for IM8 compliance and regulatory reporting.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#4caf50;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">IM8</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section class="concept-card-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <div class="concept-card" style="display:flex;align-items:flex-start;gap:20px;background:rgba(244,67,54,0.06);border:1px solid rgba(244,67,54,0.25);border-radius:12px;padding:25px;">
+    <div class="concept-icon" style="flex-shrink:0;width:60px;height:60px;background:rgba(244,67,54,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><path d="M18 4 L32 12 L32 24 L18 32 L4 24 L4 12 Z" fill="none" stroke="#f44336" stroke-width="2"/><path d="M14 18 L17 21 L23 15" stroke="#f44336" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h3 style="color:#f44336;font-size:16px;margin:0 0 10px 0;">AI Guardrails & Safety Framework</h3>
+      <p style="color:#b0b0b0;font-size:12px;line-height:1.7;margin:0;">Guardrails AI provides multi-layered safety for LLM applications through pre-generation input validation, real-time streaming filters, and post-generation output screening. With PII detection compliant with Singapore PDPA, injection prevention, hallucination checking, and comprehensive audit logging, it ensures safe and compliant AI operations across all interaction points.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section class="innovation-banner" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,rgba(244,67,54,0.08),rgba(22,33,62,0.95));border:1px solid rgba(244,67,54,0.25);border-radius:16px;">
+  <h2 style="color:#f44336;margin-bottom:12px;font-size:18px;">Guardrails Innovation: Multi-Layer AI Safety</h2>
+  <p style="color:#b0b0b0;font-size:13px;line-height:1.7;margin-bottom:20px;max-width:800px;">Modern AI safety requires defense-in-depth across every stage of the generation pipeline. From pre-generation input sanitization to post-generation PII redaction, guardrails protect against injection attacks, toxic outputs, hallucinations, and data leakage while maintaining sub-100ms latency overhead.</p>
+  <div style="display:flex;gap:15px;">
+    <div class="img-placeholder abstract-6" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#f44336);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><path d="M25 5 L42 15 L42 35 L25 45 L8 35 L8 15 Z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M20 25 L23 28 L30 21" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="img-placeholder abstract-1" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#ff9800);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="8" y="15" width="34" height="20" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/><text x="25" y="29" fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">PII</text></svg>
+    </div>
+    <div class="img-placeholder abstract-2" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#4caf50);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="10" y1="20" x2="40" y2="20" stroke="#fff" stroke-width="1"/><line x1="10" y1="30" x2="40" y2="30" stroke="#fff" stroke-width="1"/><circle cx="15" cy="15" r="2" fill="#fff"/><circle cx="15" cy="25" r="2" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

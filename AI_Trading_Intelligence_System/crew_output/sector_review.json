@@ -1,0 +1,6 @@
+{
+  "Manager": "[Manager] processed: plan",
+  "Researcher": "[Researcher] processed: delegate: Research the regional banking sector",
+  "Analyst": "[Analyst] processed: delegate: Produce a fair-value recommendation",
+  "Critic": "[Critic] processed: delegate: Risk-review the recommendation"
+}

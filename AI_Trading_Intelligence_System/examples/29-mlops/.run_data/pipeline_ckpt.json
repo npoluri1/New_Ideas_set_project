@@ -1,0 +1,1 @@
+{"nightly": {"done": ["train", "evaluate"], "outputs": {"train": "model://artifacts/v4.pt", "evaluate": "run_8b5f27229e"}}}

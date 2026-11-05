@@ -143,3 +143,53 @@ python src/main.py
 
 ### All 19 Technologies
 AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Term Memory · Knowledge Graphs · RAG · AGI Concepts · LLMs · Robotics · Quantum Computing · Digital Twins · Edge AI · IoT · Computer Vision · Reinforcement Learning · Multi-Agent Systems
+
+---
+
+## Dashboard Frontend
+
+Full React + TypeScript + Tailwind CSS dashboard with real-time visualizations.
+
+### Pages
+| Page | Description |
+|------|-------------|
+| **Command Center** | Real-time metrics, technology radar, model distribution, request volume charts |
+| **Robotics Control** | Motion planning, perception, task decomposition, joint angle visualization |
+| **Swarm Coordination** | 10-robot swarm simulation with formation control (circle/line/V/grid) |
+| **AI Models** | Claude Opus 4.8 benchmarks, model registry, API testing, feature showcase |
+| **Knowledge & Memory** | Knowledge graph canvas, vector DB search, RAG pipeline, episodic/semantic/procedural memory |
+| **Digital Twin** | 3D robotic arm visualization, what-if analysis, real-time predictions |
+| **Quantum Computing** | Quantum circuit renderer, QAOA/Grover/VQE simulation, measurement histograms |
+| **System Health** | CPU/memory/network monitoring, dependency status, memory store stats |
+| **Prompt Manager** | 38 prompts across 10 categories with search and detail view |
+| **LLM Chat** | Chat with Claude Opus 4.8, Phi-3, or AI Agents with effort control |
+
+### Quick Start (with Dashboard)
+```bash
+# One-command start (builds frontend if needed)
+# Windows:
+start.bat
+# Linux/Mac:
+chmod +x start.sh && ./start.sh
+
+# Or manually:
+cd frontend && npm install && npm run build && cd ..
+python src/main.py
+```
+
+Dashboard: **http://localhost:9221**
+
+### Frontend Development
+```bash
+cd frontend
+npm install
+npm run dev    # Vite dev server on port 3000 (proxies API to 9221)
+```
+
+### Frontend Tech Stack
+- React 18 + TypeScript + Vite
+- Tailwind CSS (cyberpunk/neon theme)
+- Recharts (charts & visualizations)
+- Framer Motion (animations)
+- Lucide React (icons)
+- Canvas 2D (swarm simulation, knowledge graph, quantum circuits, digital twin)

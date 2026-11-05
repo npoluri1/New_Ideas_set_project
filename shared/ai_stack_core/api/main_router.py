@@ -2,15 +2,17 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
+import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 
 from .. import __version__
 from ..config import settings
 from .models import HealthStatus
+from shared.dashboard.enterprise_dashboard import register_dashboard_routes
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +109,7 @@ def create_app() -> FastAPI:
             "version": __version__,
             "documentation": "/docs",
             "health": "/health",
+            "dashboard": "/dashboard",
             "api_versions": {
                 "v1": {
                     "deep_learning": "/api/v1/deep-learning",
@@ -145,4 +148,51 @@ def create_app() -> FastAPI:
     app.include_router(pipeline_router)
     app.include_router(tech_router)
 
+    register_dashboard_routes(app, project_name=settings.project_name)
+
     return app
+
+
+def create_base_app(project_name: str = "AI Project", version: str = "1.0.0") -> FastAPI:
+    """Create a basic FastAPI app with enterprise dashboard pre-configured."""
+    app = FastAPI(
+        title=project_name,
+        description=f"Enterprise AI Platform - {project_name}",
+        version=version,
+        docs_url="/docs",
+        redoc_url="/redoc",
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    register_dashboard_routes(app, project_name=project_name)
+
+    return app
+
+
+def register_common_health(app: FastAPI, project_name: str = "AI Project"):
+    """Register common health check and root endpoints."""
+    @app.get("/health")
+    async def health_check():
+        return {
+            "status": "ok",
+            "project": project_name,
+            "version": __version__,
+            "timestamp": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        }
+
+    @app.get("/")
+    async def root():
+        import shared.dashboard.enterprise_dashboard as ed
+        return HTMLResponse(content=ed.generate_enterprise_html_dashboard())
+
+
+def run_app(app: FastAPI, host: str = "0.0.0.0", port: int = 8000, reload: bool = False):
+    """Run the FastAPI app with uvicorn."""
+    uvicorn.run(app, host=host, port=port, reload=reload)

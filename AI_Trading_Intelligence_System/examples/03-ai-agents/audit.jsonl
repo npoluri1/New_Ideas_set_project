@@ -1,0 +1,101 @@
+{"event": "agent_start", "run": "run_f9a935dcc4", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "run": "run_f9a935dcc4", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:01:53Z"}
+{"event": "approval_requested", "run": "run_f9a935dcc4", "tool": "transfer", "ts": "2026-08-09T11:01:53Z"}
+{"event": "approval_granted", "run": "run_f9a935dcc4", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "run": "run_f9a935dcc4", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:01:53Z"}
+{"event": "agent_start", "run": "run_b39f34f581", "task": "quote 500 JPY", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "run": "run_b39f34f581", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:01:53Z"}
+{"event": "approval_requested", "run": "run_b39f34f581", "tool": "transfer", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_failure", "user": "carol", "tool": "fx_convert", "error": "provider unavailable for pair", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:01:53Z"}
+{"event": "agent_start", "run": "run_b1539c9f78", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:06:09Z"}
+{"event": "agent_start", "run": "run_179237b686", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:06:26Z"}
+{"event": "tool_success", "run": "run_179237b686", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:06:26Z"}
+{"event": "approval_requested", "run": "run_179237b686", "tool": "transfer", "ts": "2026-08-09T11:06:26Z"}
+{"event": "approval_granted", "run": "run_179237b686", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:06:26Z"}
+{"event": "tool_success", "run": "run_179237b686", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:06:26Z"}
+{"event": "agent_start", "run": "run_61b884f035", "task": "quote 500 JPY", "ts": "2026-08-09T11:06:26Z"}
+{"event": "tool_failure", "run": "run_61b884f035", "tool": "fx_convert", "attempt": 1, "error": "provider unavailable for pair", "ts": "2026-08-09T11:06:26Z"}
+{"event": "tool_failure", "run": "run_61b884f035", "tool": "fx_convert", "attempt": 2, "error": "provider unavailable for pair", "ts": "2026-08-09T11:06:26Z"}
+{"event": "tool_failure", "run": "run_61b884f035", "tool": "fx_convert", "attempt": 3, "error": "provider unavailable for pair", "ts": "2026-08-09T11:06:26Z"}
+{"event": "agent_finish", "run": "run_61b884f035", "status": "completed", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "carol", "tool": "fx_convert", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "circuit_open", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:06:26Z"}
+{"event": "agent_start", "run": "run_0403d88f22", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "run": "run_0403d88f22", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:07:19Z"}
+{"event": "approval_requested", "run": "run_0403d88f22", "tool": "transfer", "ts": "2026-08-09T11:07:19Z"}
+{"event": "approval_granted", "run": "run_0403d88f22", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "run": "run_0403d88f22", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:07:19Z"}
+{"event": "agent_start", "run": "run_b2e799b57c", "task": "quote 500 JPY", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "run": "run_b2e799b57c", "tool": "fx_convert", "attempt": 1, "error": "provider unavailable for pair", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "run": "run_b2e799b57c", "tool": "fx_convert", "attempt": 2, "error": "provider unavailable for pair", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "run": "run_b2e799b57c", "tool": "fx_convert", "attempt": 3, "error": "provider unavailable for pair", "ts": "2026-08-09T11:07:19Z"}
+{"event": "agent_finish", "run": "run_b2e799b57c", "status": "completed", "ts": "2026-08-09T11:07:19Z"}
+{"event": "circuit_open", "user": "carol", "tool": "fx_convert", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "agent_start", "run": "run_2d7f656d9f", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:18:18Z"}
+{"event": "tool_success", "run": "run_2d7f656d9f", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:18:18Z"}
+{"event": "approval_requested", "run": "run_2d7f656d9f", "tool": "transfer", "ts": "2026-08-09T11:18:18Z"}
+{"event": "approval_granted", "run": "run_2d7f656d9f", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:18:18Z"}
+{"event": "tool_success", "run": "run_2d7f656d9f", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:18:18Z"}
+{"event": "agent_start", "run": "run_d1598cb4e4", "task": "quote 500 JPY", "ts": "2026-08-09T11:18:18Z"}
+{"event": "tool_failure", "run": "run_d1598cb4e4", "tool": "fx_convert", "attempt": 1, "error": "provider unavailable for pair", "ts": "2026-08-09T11:18:18Z"}
+{"event": "tool_failure", "run": "run_d1598cb4e4", "tool": "fx_convert", "attempt": 2, "error": "provider unavailable for pair", "ts": "2026-08-09T11:18:18Z"}
+{"event": "tool_failure", "run": "run_d1598cb4e4", "tool": "fx_convert", "attempt": 3, "error": "provider unavailable for pair", "ts": "2026-08-09T11:18:19Z"}
+{"event": "agent_finish", "run": "run_d1598cb4e4", "status": "completed", "ts": "2026-08-09T11:18:19Z"}
+{"event": "circuit_open", "user": "carol", "tool": "fx_convert", "ts": "2026-08-09T11:18:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:18:19Z"}
+{"event": "agent_start", "run": "run_5edeaf24da", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_success", "run": "run_5edeaf24da", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:19:36Z"}
+{"event": "approval_requested", "run": "run_5edeaf24da", "tool": "transfer", "ts": "2026-08-09T11:19:36Z"}
+{"event": "approval_granted", "run": "run_5edeaf24da", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_success", "run": "run_5edeaf24da", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:19:36Z"}
+{"event": "agent_start", "run": "run_63a6f4d656", "task": "quote 500 JPY", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_failure", "run": "run_63a6f4d656", "tool": "fx_convert", "attempt": 1, "error": "provider unavailable for pair", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_failure", "run": "run_63a6f4d656", "tool": "fx_convert", "attempt": 2, "error": "provider unavailable for pair", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_failure", "run": "run_63a6f4d656", "tool": "fx_convert", "attempt": 3, "error": "provider unavailable for pair", "ts": "2026-08-09T11:19:36Z"}
+{"event": "agent_finish", "run": "run_63a6f4d656", "status": "completed", "ts": "2026-08-09T11:19:36Z"}
+{"event": "circuit_open", "user": "carol", "tool": "fx_convert", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:19:36Z"}
+{"event": "agent_start", "run": "run_2ba8c835b8", "task": "price 1000 USD and settle the payment", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_success", "run": "run_2ba8c835b8", "tool": "fx_convert", "attempt": 1, "ts": "2026-08-09T11:21:20Z"}
+{"event": "approval_requested", "run": "run_2ba8c835b8", "tool": "transfer", "ts": "2026-08-09T11:21:20Z"}
+{"event": "approval_granted", "run": "run_2ba8c835b8", "tool": "transfer", "approver": "compliance-officer", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_success", "run": "run_2ba8c835b8", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:21:20Z"}
+{"event": "agent_start", "run": "run_e18daad7d9", "task": "quote 500 JPY", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_failure", "run": "run_e18daad7d9", "tool": "fx_convert", "attempt": 1, "error": "provider unavailable for pair", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_failure", "run": "run_e18daad7d9", "tool": "fx_convert", "attempt": 2, "error": "provider unavailable for pair", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_failure", "run": "run_e18daad7d9", "tool": "fx_convert", "attempt": 3, "error": "provider unavailable for pair", "ts": "2026-08-09T11:21:20Z"}
+{"event": "agent_finish", "run": "run_e18daad7d9", "status": "completed", "ts": "2026-08-09T11:21:20Z"}
+{"event": "circuit_open", "user": "carol", "tool": "fx_convert", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}
+{"event": "tool_success", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}
+{"event": "rate_limited", "user": "heavy", "tool": "market_quote", "ts": "2026-08-09T11:21:20Z"}

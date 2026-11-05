@@ -1,0 +1,53 @@
+{
+  "run_id": "run_179237b686",
+  "task": "price 1000 USD and settle the payment",
+  "user_ref": "alice",
+  "status": "completed",
+  "steps": [
+    {
+      "step": 0,
+      "thought": "First, convert the amount.",
+      "action": "fx_convert",
+      "outcome": {
+        "ok": true,
+        "data": {
+          "pair": "USD",
+          "rate": 1.35,
+          "amount": 1350.0
+        }
+      }
+    },
+    {
+      "step": 1,
+      "thought": "Now settle the payment to the counterparty."
+    },
+    {
+      "step": 1,
+      "action": "transfer",
+      "outcome": {
+        "ok": true,
+        "data": {
+          "deduped": false,
+          "entry": {
+            "key": "pay:acme-corp",
+            "counterparty": "Acme-Corp",
+            "amount_cents": 135000,
+            "ts": "2026-08-09T11:06:26Z"
+          }
+        }
+      },
+      "resumed": true
+    }
+  ],
+  "started_at": "2026-08-09T11:06:26Z",
+  "checkpoint": {
+    "step": 1,
+    "action": "transfer",
+    "args": {
+      "counterparty": "Acme-Corp",
+      "amount_cents": 135000
+    }
+  },
+  "answer": "Transfer settled once; ledger idempotent on replay.",
+  "finished_at": "2026-08-09T11:06:26Z"
+}

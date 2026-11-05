@@ -1,0 +1,64 @@
+/* AUTO-DOCUMENTATION: logical comments: frontend/src/app/globals.css */
+/* Purpose: Define the visual system, layout rules, and state styling for this surface. */
+/* Reading order: base rules come first, followed by component, responsive, and interaction overrides. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-card: #1f2937;
+  --border: #374151;
+  --text-primary: #e2e8f0;
+  --text-secondary: #9ca3af;
+  --accent: #60a5fa;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0e17;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111827; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+input, select, textarea {
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+button { font-family: inherit; }
+button:active { transform: scale(0.98); }
+button:hover { filter: brightness(1.08); }
+a { color: inherit; }
+
+@media (max-width: 900px) {
+  .domain-catalog-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .domain-filter-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (max-width: 640px) {
+  .domain-catalog-page { padding: 20px 14px 36px !important; }
+}
+
+table { font-variant-numeric: tabular-nums; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }

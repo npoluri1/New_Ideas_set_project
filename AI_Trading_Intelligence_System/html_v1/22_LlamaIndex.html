@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/22_LlamaIndex.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22 - LlamaIndex RAG Framework | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+  .hero-3d { background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0a1a2e 100%); position: relative; overflow: hidden; }
+  .hero-particles { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+  .hero-particles span { position:absolute; width:4px; height:4px; background:#b388ff; border-radius:50%; animation:particleFloat 8s infinite; opacity:0.3; }
+  .hero-particles span:nth-child(1) { left:10%; top:20%; animation-delay:0s; }
+  .hero-particles span:nth-child(2) { left:25%; top:60%; animation-delay:1s; width:6px;height:6px; }
+  .hero-particles span:nth-child(3) { left:45%; top:30%; animation-delay:2s; background:#4fc3f7; }
+  .hero-particles span:nth-child(4) { left:65%; top:70%; animation-delay:3s; width:5px;height:5px; }
+  .hero-particles span:nth-child(5) { left:80%; top:40%; animation-delay:4s; background:#69f0ae; }
+  .hero-particles span:nth-child(6) { left:90%; top:80%; animation-delay:5s; }
+  .hero-particles span:nth-child(7) { left:35%; top:85%; animation-delay:1.5s; width:3px;height:3px; background:#ff80ab; }
+  .hero-particles span:nth-child(8) { left:55%; top:15%; animation-delay:3.5s; }
+  @keyframes particleFloat { 0%,100% { transform:translateY(0) scale(1); opacity:0.3; } 50% { transform:translateY(-30px) scale(1.5); opacity:0.6; } }
+  .cat-llama { color:#b388ff; }
+  .llama-gradient { background: linear-gradient(135deg, #b388ff, #4fc3f7, #69f0ae); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .section-divider { height:1px; background:linear-gradient(90deg,transparent,#b388ff,transparent); margin:30px 0; opacity:0.3; }
+  .inline-code { font-family:'JetBrains Mono',monospace; background:rgba(179,136,255,0.1); padding:2px 6px; border-radius:4px; font-size:11px; color:#b388ff; }
+</style>
+</head>
+<body>
+
+<div class="hero-3d">
+  <div class="hero-particles">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <h1 class="hero-title">22 - LLAMAINDEX RAG FRAMEWORK</h1>
+  <p class="hero-subtitle">src/rag/llamaindex/ | Data Framework | Index Construction | Query Engines | Advanced RAG | LlamaParse</p>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;padding:20px;">
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lgLI" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#b388ff;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#4fc3f7;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#69f0ae;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect x="10" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="80" y="45" fill="#b388ff" font-size="11" text-anchor="middle" font-weight="bold">DATA LOADERS</text>
+      <text x="80" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">PDF / HTML / SQL</text>
+      <text x="80" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">Notion / Slack</text>
+      <text x="80" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">GitHub / S3</text>
+      <text x="80" y="115" fill="#9e9e9e" font-size="9" text-anchor="middle">Discord / APIs</text>
+
+      <path d="M150 100 L200 100" stroke="url(#lgLI)" stroke-width="3" marker-end="url(#arrowLI)"/>
+
+      <rect x="200" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="270" y="45" fill="#4fc3f7" font-size="11" text-anchor="middle" font-weight="bold">NODE PARSERS</text>
+      <text x="270" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">SentenceSplitter</text>
+      <text x="270" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">SemanticSplitter</text>
+      <text x="270" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">Metadata Extraction</text>
+      <text x="270" y="115" fill="#9e9e9e" font-size="9" text-anchor="middle">Chunking Strategy</text>
+
+      <path d="M340 100 L390 100" stroke="url(#lgLI)" stroke-width="3" marker-end="url(#arrowLI)"/>
+
+      <rect x="390" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="460" y="45" fill="#69f0ae" font-size="11" text-anchor="middle" font-weight="bold">INDEX TYPES</text>
+      <text x="460" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">VectorStoreIndex</text>
+      <text x="460" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">SummaryIndex</text>
+      <text x="460" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">KeywordTableIndex</text>
+      <text x="460" y="115" fill="#9e9e9e" font-size="9" text-anchor="middle">PropertyGraphIndex</text>
+
+      <path d="M530 100 L580 100" stroke="url(#lgLI)" stroke-width="3" marker-end="url(#arrowLI)"/>
+
+      <rect x="580" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="650" y="45" fill="#ff80ab" font-size="11" text-anchor="middle" font-weight="bold">QUERY ENGINE</text>
+      <text x="650" y="65" fill="#9e9e9e" font-size="9" text-anchor="middle">RetrieverQueryEngine</text>
+      <text x="650" y="80" fill="#9e9e9e" font-size="9" text-anchor="middle">RouterQueryEngine</text>
+      <text x="650" y="95" fill="#9e9e9e" font-size="9" text-anchor="middle">SubQuestionQueryEngine</text>
+      <text x="650" y="115" fill="#9e9e9e" font-size="9" text-anchor="middle">SQLQueryEngine</text>
+
+      <defs>
+        <marker id="arrowLI" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#b388ff"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== LLAMAINDEX OVERVIEW ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. LLAMAINDEX OVERVIEW</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" data-count="7">0</div>
+      <div class="metric-label">Index Types</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="30">0</div>
+      <div class="metric-label">Data Connectors</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="5">0</div>
+      <div class="metric-label">Query Engines</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="1500000">0</div>
+      <div class="metric-label">PyPI Downloads/Mo</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Attribute</th><th style="width:30%">Details</th><th style="width:18%">Version</th><th style="width:18%">Release Date</th><th style="width:20%">Highlights</th></tr>
+    <tr class="row-info"><td><strong>What It Is</strong></td><td>Data framework for building RAG applications with LLMs. Provides tools for ingesting, indexing, and querying external data sources.</td><td>v0.12.x</td><td>2024-2025</td><td>PropertyGraphIndex, agent framework, LlamaCloud</td></tr>
+    <tr class="row-info"><td><strong>Creator</strong></td><td>Jerry Liu (originally at UC Berkeley), backed by LlamaIndex, Inc.</td><td>v0.11.x</td><td>Q1 2024</td><td>Structured data extraction, async support</td></tr>
+    <tr class="row-info"><td><strong>Language</strong></td><td>Python (primary), TypeScript (secondary)</td><td>v0.10.x</td><td>Late 2023</td><td>Modular package structure, new API surface</td></tr>
+    <tr class="row-info"><td><strong>License</strong></td><td>MIT License — fully open source</td><td>v0.9.x</td><td>Mid 2023</td><td>RouterQueryEngine, SubQuestionQueryEngine</td></tr>
+    <tr class="row-info"><td><strong>GitHub</strong></td><td>github.com/run-llama/llama_index — 38k+ stars</td><td>v0.8.x</td><td>Early 2023</td><td>Structured data, SQL integration</td></tr>
+    <tr class="row-high"><td><strong>Key Features</strong></td><td>Multi-modal RAG, agentic retrieval, structured analytics, 40+ data connectors, managed parsing with LlamaParse, advanced indexing strategies</td><td>v0.7.x</td><td>Late 2022</td><td>Initial public release, basic indexing</td></tr>
+  </table>
+</div>
+
+<!-- ===== CORE COMPONENTS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. CORE COMPONENTS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.15);">📥</div>
+      <div><strong>Data Connectors</strong> — 40+ readers for PDF, HTML, Notion, SQL, S3, Slack, Discord, GitHub, and more</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.15);">✂️</div>
+      <div><strong>Node Parsers</strong> — SentenceSplitter, SemanticSplitter, Hierarchical parser, CodeSplitter, MarkdownNodeParser</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.15);">📊</div>
+      <div><strong>Indexes</strong> — VectorStoreIndex, SummaryIndex, TreeIndex, KeywordTableIndex, PropertyGraphIndex, DocumentSummaryIndex</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.08);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.15);">🔍</div>
+      <div><strong>Retrievers</strong> — VectorIndexRetriever, SummaryRetriever, BM25Retriever, HybridRetriever, GraphRetriever</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.15);">⚡</div>
+      <div><strong>Query Engines</strong> — RetrieverQueryEngine, RouterQueryEngine, SubQuestionQueryEngine, SQLQueryEngine, MultiModalQueryEngine</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.08);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.15);">🔄</div>
+      <div><strong>Response Synthesizers</strong> — compact, refine, tree_summarize, simple, accumulative, custom</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Component</th><th style="width:20%">Description</th><th style="width:20%">Key Methods</th><th style="width:22%">Integration</th><th style="width:22%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>Document</strong></td><td>Base data unit with text + metadata</td><td><code>from_file()</code>, <code>from_text()</code></td><td>Loaded by readers from any source</td><td>Raw data representation</td></tr>
+    <tr class="row-info"><td><strong>Node</strong></td><td>Chunked document with relationships</td><td><code>get_text()</code>, <code>get_embedding()</code></td><td>Output of NodeParser, input to Index</td><td>Granular retrieval unit</td></tr>
+    <tr class="row-info"><td><strong>Index</strong></td><td>Data structure for efficient retrieval</td><td><code>from_documents()</code>, <code>as_retriever()</code></td><td>Backed by VectorStore or in-memory</td><td>Organized knowledge base</td></tr>
+    <tr class="row-info"><td><strong>Retriever</strong></td><td>Fetches relevant Nodes given query</td><td><code>retrieve()</code>, <code>aretrieve()</code></td><td>Plug-and-play with any index</td><td>Finding relevant context</td></tr>
+    <tr class="row-info"><td><strong>QueryEngine</strong></td><td>End-to-end query interface</td><td><code>query()</code>, <code>aquery()</code></td><td>Retrieval + synthesis pipeline</td><td>Answering user queries</td></tr>
+    <tr class="row-high"><td><strong>Postprocessor</strong></td><td>Reranks/filters retrieved nodes</td><td><code>postprocess_nodes()</code></td><td>CohereRerank, LLMRerank, SentenceTransformerRerank</td><td>Improving relevance</td></tr>
+  </table>
+</div>
+
+<!-- ===== DATA CONNECTORS / READERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. DATA CONNECTORS / READERS</h2>
+  <div class="flow-container">
+    <div class="flow-node" style="border-color:#b388ff;">PDF</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#4fc3f7;">HTML</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#69f0ae;">SQL</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ff80ab;">Notion</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ffab40;">S3</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#00e5ff;">API</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Reader</th><th style="width:16%">Source</th><th style="width:22%">Installation</th><th style="width:16%">Output Format</th><th style="width:16%">Key Config</th><th style="width:14%">Auth</th></tr>
+    <tr class="row-info"><td><strong>PDFReader</strong></td><td>Local PDF files</td><td>llama-index-readers-file</td><td>Text + metadata (page #)</td><td>Extract text per page, OCR option</td><td>None</td></tr>
+    <tr class="row-info"><td><strong>HTMLReader</strong></td><td>Web pages / HTML files</td><td>llama-index-readers-file</td><td>Parsed HTML → Text</td><td>Tag stripping, link extraction</td><td>None</td></tr>
+    <tr class="row-info"><td><strong>NotionPageReader</strong></td><td>Notion workspaces</td><td>llama-index-readers-notion</td><td>Markdown blocks</td><td>Page ID, database ID</td><td>Notion API token</td></tr>
+    <tr class="row-info"><td><strong>DatabaseReader</strong></td><td>PostgreSQL, MySQL, SQLite</td><td>llama-index-readers-database</td><td>Row-based text</td><td>SQL query, table name</td><td>DB credentials</td></tr>
+    <tr class="row-info"><td><strong>S3Reader</strong></td><td>AWS S3 buckets</td><td>llama-index-readers-s3</td><td>File objects as Documents</td><td>Bucket, key prefix, file types</td><td>AWS credentials</td></tr>
+    <tr class="row-info"><td><strong>DiscordReader</strong></td><td>Discord channels</td><td>llama-index-readers-discord</td><td>Chat messages + metadata</td><td>Channel IDs, message limit</td><td>Discord bot token</td></tr>
+    <tr class="row-info"><td><strong>SlackReader</strong></td><td>Slack channels</td><td>llama-index-readers-slack</td><td>Channel messages</td><td>Channel list, date range</td><td>Slack API token</td></tr>
+    <tr class="row-high"><td><strong>GitHubReader</strong></td><td>GitHub repos</td><td>llama-index-readers-github</td><td>File contents + metadata</td><td>Repo, branch, file filter</td><td>GitHub token</td></tr>
+  </table>
+</div>
+
+<!-- ===== DOCUMENT PROCESSING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. DOCUMENT PROCESSING & NODE PARSING</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="10" width="110" height="70" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="60" y="32" fill="#b388ff" font-size="9" text-anchor="middle" font-weight="bold">Raw Doc</text>
+      <text x="60" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">PDF / HTML</text>
+
+      <path d="M115 45 L155 45" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="155" y="10" width="110" height="70" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="210" y="32" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">Parse</text>
+      <text x="210" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">NodeParser</text>
+
+      <path d="M265 45 L305 45" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="305" y="10" width="110" height="70" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="360" y="32" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Chunk</text>
+      <text x="360" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">256-2048 tokens</text>
+
+      <path d="M415 45 L455 45" stroke="#69f0ae" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="455" y="10" width="110" height="70" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="510" y="32" fill="#ff80ab" font-size="9" text-anchor="middle" font-weight="bold">Metadata</text>
+      <text x="510" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">Extraction</text>
+
+      <path d="M565 45 L605 45" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="605" y="10" width="110" height="70" rx="8" fill="#1a1a3e" stroke="#ffab40" stroke-width="2"/>
+      <text x="660" y="32" fill="#ffab40" font-size="9" text-anchor="middle" font-weight="bold">Index</text>
+      <text x="660" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">Store Nodes</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Parser</th><th style="width:22%">Algorithm</th><th style="width:14%">Chunk Size</th><th style="width:14%">Overlap</th><th style="width:18%">Best For</th><th style="width:16%">Trade-off</th></tr>
+    <tr class="row-info"><td><strong>SentenceSplitter</strong></td><td>Split on sentence boundaries with buffer</td><td>256-1024 tokens</td><td>10-20%</td><td>General text, blogs, articles</td><td>Good balance of quality/speed</td></tr>
+    <tr class="row-info"><td><strong>TokenTextSplitter</strong></td><td>Split on token count threshold</td><td>Fixed tokens</td><td>Configurable</td><td>Uniform chunking</td><td>May cut mid-sentence</td></tr>
+    <tr class="row-info"><td><strong>SemanticSplitterNodeParser</strong></td><td>Embeddings-based semantic boundaries</td><td>Variable</td><td>N/A</td><td>Coherent topic preservation</td><td>Higher compute cost</td></tr>
+    <tr class="row-info"><td><strong>HierarchicalNodeParser</strong></td><td>Multi-level chunk hierarchy</td><td>Parent: 2048, Child: 256</td><td>Embedded</td><td>Parent-Child retrieval patterns</td><td>Dual indexing complexity</td></tr>
+    <tr class="row-info"><td><strong>CodeSplitter</strong></td><td>AST-based function/class splitting</td><td>Function-level</td><td>N/A</td><td>Source code repositories</td><td>Language-specific parser</td></tr>
+    <tr class="row-high"><td><strong>MarkdownNodeParser</strong></td><td>Split on markdown headers (#, ##, ###)</td><td>Section-level</td><td>N/A</td><td>Documentation, README, markdown</td><td>Header-dependent structure</td></tr>
+  </table>
+</div>
+
+<!-- ===== INDEX TYPES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. INDEX TYPES</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.15);">🧠</div>
+      <div><strong>VectorStoreIndex</strong> — Embed chunks, store in vector DB, retrieve by similarity (most common)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.15);">📝</div>
+      <div><strong>SummaryIndex</strong> — Store summary per chunk, retrieve by summary relevance</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.15);">🌳</div>
+      <div><strong>TreeIndex</strong> — Build hierarchical tree from text, traverse for answers</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.08);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.15);">🔑</div>
+      <div><strong>KeywordTableIndex</strong> — Extract keywords per chunk, match query keywords for retrieval</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.15);">🕸️</div>
+      <div><strong>PropertyGraphIndex</strong> — Knowledge graph + vector retrieval for entity-rich domains</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.08);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.15);">📄</div>
+      <div><strong>DocumentSummaryIndex</strong> — Summarize each document, retrieve by summary relevance</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Index Type</th><th style="width:20%">Storage Backend</th><th style="width:20%">Retrieval Method</th><th style="width:22%">Best Use Case</th><th style="width:22%">Performance</th></tr>
+    <tr class="row-info"><td><strong>VectorStoreIndex</strong></td><td>Pinecone, Weaviate, Qdrant, Chroma, FAISS</td><td>Top-K vector similarity</td><td>General RAG, semantic search</td><td>Fast (~10ms), scales to billions</td></tr>
+    <tr class="row-info"><td><strong>SummaryIndex</strong></td><td>In-memory, docstore</td><td>Summary relevance match</td><td>Document-level Q&A</td><td>Moderate, depends on summary quality</td></tr>
+    <tr class="row-info"><td><strong>TreeIndex</strong></td><td>In-memory</td><td>Hierarchical traversal</td><td>Narrative, hierarchical docs</td><td>Slower, O(log n) tree depth</td></tr>
+    <tr class="row-info"><td><strong>KeywordTableIndex</strong></td><td>In-memory, KV store</td><td>Keyword matching</td><td>Factual lookup, exact match</td><td>Fast, O(1) keyword lookup</td></tr>
+    <tr class="row-info"><td><strong>PropertyGraphIndex</strong></td><td>Neo4j, NebulaGraph, in-memory</td><td>Graph traversal + vector search</td><td>Entity relationships, multi-hop</td><td>Moderate, graph complexity</td></tr>
+    <tr class="row-high"><td><strong>DocumentSummaryIndex</strong></td><td>In-memory, docstore</td><td>Summary + optional vector</td><td>Large document collections</td><td>Fast summary retrieval</td></tr>
+  </table>
+</div>
+
+<!-- ===== RETRIEVERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. RETRIEVERS</h2>
+  <div class="flow-container">
+    <div class="flow-node" style="border-color:#b388ff;">VectorIndex<br>Retriever</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#4fc3f7;">Summary<br>Retriever</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#69f0ae;">BM25<br>Retriever</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ff80ab;">Hybrid<br>Retriever</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ffab40;">Graph<br>Retriever</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#00e5ff;">Auto<br>Retriever</div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Retriever</th><th style="width:22%">Method</th><th style="width:22%">Pros</th><th style="width:18%">Cons</th><th style="width:20%">When To Use</th></tr>
+    <tr class="row-info"><td><strong>VectorIndexRetriever</strong></td><td>Cosine / dot product similarity on embeddings</td><td>Semantic understanding, fast</td><td>Misses exact keyword matches</td><td>Semantic search, conceptual queries</td></tr>
+    <tr class="row-info"><td><strong>SummaryRetriever</strong></td><td>Match query to node summaries</td><td>High-level relevance filtering</td><td>Loss of granular detail</td><td>Document-level retrieval</td></tr>
+    <tr class="row-info"><td><strong>BM25Retriever</strong></td><td>Sparse keyword retrieval (TF-IDF variant)</td><td>Exact match, no embeddings needed</td><td>No semantic matching</td><td>Factual lookups, code search</td></tr>
+    <tr class="row-info"><td><strong>HybridRetriever</strong></td><td>Vector + BM25 combined with fusion</td><td>Best of both, robust</td><td>More complex, dual indexing</td><td>Production systems, mixed queries</td></tr>
+    <tr class="row-info"><td><strong>GraphRetriever</strong></td><td>Knowledge graph traversal + vector</td><td>Relationship-aware results</td><td>Graph setup overhead</td><td>Entity-rich / relational domains</td></tr>
+    <tr class="row-high"><td><strong>AutoRetriever</strong></td><td>LLM picks best retriever dynamically</td><td>Adaptive, flexible</td><td>LLM call overhead, latency</td><td>Complex multi-domain systems</td></tr>
+  </table>
+</div>
+
+<!-- ===== QUERY ENGINES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. QUERY ENGINES</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.15);">⚡</div>
+      <div><strong>RetrieverQueryEngine</strong> — Retrieve + synthesize in one step (most common)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.15);">🗺️</div>
+      <div><strong>RouterQueryEngine</strong> — Route queries to sub-engines based on intent</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.15);">🧩</div>
+      <div><strong>SubQuestionQueryEngine</strong> — Decompose complex questions into sub-queries</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.08);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.15);">🗄️</div>
+      <div><strong>SQLQueryEngine</strong> — Natural language to SQL on structured databases</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.15);">🎨</div>
+      <div><strong>MultiModalQueryEngine</strong> — Query across text + image + table modalities</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Query Engine</th><th style="width:24%">Architecture</th><th style="width:20%">Input</th><th style="width:18%">Output</th><th style="width:20%">Latency</th></tr>
+    <tr class="row-info"><td><strong>RetrieverQueryEngine</strong></td><td>Single retriever → response synthesizer</td><td>Text query</td><td>Answer + source nodes</td><td>~200-500ms</td></tr>
+    <tr class="row-info"><td><strong>RouterQueryEngine</strong></td><td>Router selector → sub-engine pool → synthesis</td><td>Text query</td><td>Routed answer</td><td>~300-800ms</td></tr>
+    <tr class="row-info"><td><strong>SubQuestionQueryEngine</strong></td><td>Question decomposer → parallel sub-queries → aggregator</td><td>Complex query</td><td>Composite answer</td><td>~500-2000ms</td></tr>
+    <tr class="row-info"><td><strong>SQLQueryEngine</strong></td><td>NL → SQL generator → SQL executor → response</td><td>NL question</td><td>SQL result + interpretation</td><td>~500-1500ms</td></tr>
+    <tr class="row-high"><td><strong>MultiModalQueryEngine</strong></td><td>Multi-modal retriever (text + image) → fusion synthesizer</td><td>Text + optional image</td><td>Multi-modal answer</td><td>~500-2000ms</td></tr>
+  </table>
+</div>
+
+<!-- ===== ADVANCED RAG PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>8. ADVANCED RAG PATTERNS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.15);">🎯</div>
+      <div><strong>Reranking</strong> — CohereRerank / LLMRerank / SentenceTransformerRerank improves retrieval precision</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.15);">🔀</div>
+      <div><strong>Hybrid Search</strong> — Vector + BM25 fusion with reciprocal rank fusion (RRF)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.15);">🔄</div>
+      <div><strong>Recursive Retrieval</strong> — Retrieve → refine query → retrieve again for deeper context</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.08);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.15);">🤖</div>
+      <div><strong>Agentic RAG</strong> — LLM agent decides retrieval tools, synthesis strategy, and follow-ups</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.15);">🛡️</div>
+      <div><strong>Self-RAG</strong> — Self-critique retrieval quality, reflect on answers, cite sources</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.08);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.15);">👨‍👧</div>
+      <div><strong>Parent-Child Retrieval</strong> — Retrieve small child chunks, return parent context for LLM</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Pattern</th><th style="width:22%">Implementation</th><th style="width:22%">Quality Impact</th><th style="width:20%">Cost/Latency</th><th style="width:20%">Best For</th></tr>
+    <tr class="row-info"><td><strong>Reranking</strong></td><td>Cohere Rerank, BGE Reranker, LLM Reranker</td><td>+15-30% precision@k</td><td>+50-200ms, low cost</td><td>Improving top-k relevance</td></tr>
+    <tr class="row-info"><td><strong>Hybrid Search</strong></td><td>VectorIndexRetriever + BM25Retriever via FusionRetriever</td><td>+10-25% recall</td><td>+100ms, dual index</td><td>Mixed semantic+exact queries</td></tr>
+    <tr class="row-info"><td><strong>Recursive Retrieval</strong></td><td>QueryTransform → Retrieve → Refine → Re-retrieve</td><td>+20-40% completeness</td><td>+2-5x LLM calls</td><td>Complex multi-turn questions</td></tr>
+    <tr class="row-info"><td><strong>Agentic RAG</strong></td><td>ReAct agent with retrieval tools + tool selection</td><td>+30-50% task success</td><td>+3-10x LLM calls</td><td>Open-ended research tasks</td></tr>
+    <tr class="row-high"><td><strong>Self-RAG</strong></td><td>Retrieval critic + answer grounding + citation</td><td>+40% faithfulness</td><td>+2-3x LLM calls</td><td>High-stakes, fact-critical domains</td></tr>
+  </table>
+</div>
+
+<!-- ===== RESPONSE SYNTHESIS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>9. RESPONSE SYNTHESIS</h2>
+  <div class="flow-container">
+    <div class="flow-node" style="border-color:#b388ff;">compact</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#4fc3f7;">refine</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#69f0ae;">tree_summarize</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ff80ab;">simple</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ffab40;">accumulative</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Mode</th><th style="width:28%">How It Works</th><th style="width:18%">Token Usage</th><th style="width:18%">Latency</th><th style="width:20%">When To Use</th></tr>
+    <tr class="row-info"><td><strong>compact</strong></td><td>Pack as many nodes as possible into prompt, single LLM call</td><td>Low (1 call)</td><td>Fast</td><td>Short contexts that fit in window</td></tr>
+    <tr class="row-info"><td><strong>refine</strong></td><td>Iterate over nodes, refine answer with each chunk</td><td>High (N calls)</td><td>Slow</td><td>Large contexts beyond window</td></tr>
+    <tr class="row-info"><td><strong>tree_summarize</strong></td><td>Hierarchical summarization: pair chunks, summarize, recurse</td><td>Medium (log N calls)</td><td>Moderate</td><td>Very large document sets</td></tr>
+    <tr class="row-info"><td><strong>simple</strong></td><td>Concatenate all nodes, single LLM call (may truncate)</td><td>Lowest (1 call)</td><td>Fastest</td><td>Small contexts, simple answers</td></tr>
+    <tr class="row-high"><td><strong>accumulative</strong></td><td>Build answer cumulatively across chunks with source attribution</td><td>High (N calls)</td><td>Slow</td><td>Requires per-chunk citations</td></tr>
+  </table>
+</div>
+
+<!-- ===== EMBEDDING MODELS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>10. EMBEDDING MODEL INTEGRATIONS</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="10" width="120" height="70" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="65" y="32" fill="#b388ff" font-size="9" text-anchor="middle" font-weight="bold">Documents</text>
+      <text x="65" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">Source Text</text>
+
+      <path d="M125 45 L175 45" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="175" y="10" width="150" height="70" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="250" y="32" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">Embedding Model</text>
+      <text x="250" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">OpenAI / Cohere / HF / BGE</text>
+
+      <path d="M325 45 L375 45" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="375" y="10" width="130" height="70" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="440" y="32" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Vector Store</text>
+      <text x="440" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">768-3072 dim</text>
+
+      <path d="M505 45 L555 45" stroke="#69f0ae" stroke-width="2" marker-end="url(#arrowLI)"/>
+
+      <rect x="555" y="10" width="130" height="70" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="620" y="32" fill="#ff80ab" font-size="9" text-anchor="middle" font-weight="bold">Query Engine</text>
+      <text x="620" y="50" fill="#9e9e9e" font-size="8" text-anchor="middle">Similarity Search</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Model</th><th style="width:12%">Provider</th><th style="width:8%">Dims</th><th style="width:12%">Max Tokens</th><th style="width:10%">Speed</th><th style="width:12%">MTEB</th><th style="width:14%">Cost</th><th style="width:16%">LlamaIndex Integration</th></tr>
+    <tr class="row-info"><td><strong>text-embedding-3-large</strong></td><td>OpenAI</td><td>3072</td><td>8191</td><td>~100ms</td><td>64.6</td><td>$0.13/1M</td><td><code>OpenAIEmbedding(model="text-embedding-3-large")</code></td></tr>
+    <tr class="row-info"><td><strong>embed-english-v3.0</strong></td><td>Cohere</td><td>1024</td><td>512</td><td>~60ms</td><td>64.5</td><td>$0.10/1M</td><td><code>CohereEmbedding(model="embed-english-v3.0")</code></td></tr>
+    <tr class="row-info"><td><strong>BAAI/bge-large-en-v1.5</strong></td><td>BAAI</td><td>1024</td><td>512</td><td>~35ms GPU</td><td>64.2</td><td>Free (self-host)</td><td><code>HuggingFaceEmbedding(model_name="BAAI/bge-large-en-v1.5")</code></td></tr>
+    <tr class="row-info"><td><strong>voyage-large-2-instruct</strong></td><td>VoyageAI</td><td>1536</td><td>16000</td><td>~80ms</td><td>65.1</td><td>$0.12/1M</td><td><code>VoyageEmbedding(model="voyage-large-2-instruct")</code></td></tr>
+    <tr class="row-success"><td><strong>all-MiniLM-L6-v2</strong></td><td>HuggingFace</td><td>384</td><td>256</td><td>~10ms GPU</td><td>58.8</td><td>Free (local)</td><td><code>HuggingFaceEmbedding(model_name="all-MiniLM-L6-v2")</code></td></tr>
+    <tr class="row-success"><td><strong>nomic-embed-text-v1.5</strong></td><td>Nomic</td><td>768</td><td>8192</td><td>~40ms</td><td>62.1</td><td>Free (Ollama)</td><td><code>OllamaEmbedding(model_name="nomic-embed-text")</code></td></tr>
+  </table>
+</div>
+
+<!-- ===== LLM INTEGRATIONS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>11. LLM INTEGRATIONS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" data-count="15">0</div>
+      <div class="metric-label">LLM Providers</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="2000000">0</div>
+      <div class="metric-label">Max Context</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="30">0</div>
+      <div class="metric-label">Ms TTFT (self-host)</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="100">0</div>
+      <div class="metric-label">Function Calling</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:15%">Provider</th><th style="width:18%">LLM Class</th><th style="width:15%">Context Window</th><th style="width:14%">Cost (Input/Output)</th><th style="width:18%">Strengths</th><th style="width:20%">LlamaIndex Init</th></tr>
+    <tr class="row-info"><td><strong>OpenAI</strong></td><td>GPT-4o / GPT-4o-mini</td><td>128K</td><td>$2.50/$10 per 1M</td><td>Best function calling, structured output</td><td><code>OpenAI(model="gpt-4o")</code></td></tr>
+    <tr class="row-info"><td><strong>Anthropic</strong></td><td>Claude 3.5 Sonnet / Haiku</td><td>200K</td><td>$3/$15 per 1M</td><td>Long context, safety, nuanced reasoning</td><td><code>Anthropic(model="claude-3-5-sonnet-20241022")</code></td></tr>
+    <tr class="row-info"><td><strong>TogetherAI</strong></td><td>Llama 3.1 / Mixtral / Qwen</td><td>128K</td><td>$0.10-$0.90 per 1M</td><td>Many open models, fast inference</td><td><code>TogetherAI(model="meta-llama/Llama-3.1-70B")</code></td></tr>
+    <tr class="row-info"><td><strong>Replicate</strong></td><td>Llama 3 / Mistral / various</td><td>Varies</td><td>Pay-per-prediction</td><td>Easy API for open-source models</td><td><code>Replicate(model="meta/meta-llama-3-70b")</code></td></tr>
+    <tr class="row-success"><td><strong>LlamaCPP</strong></td><td>GGUF quantized models</td><td>Varies by model</td><td>Free (local GPU/CPU)</td><td>Local inference, privacy, offline</td><td><code>LlamaCPP(model_path="/models/llama-3.1-8b.Q4_K_M.gguf")</code></td></tr>
+    <tr class="row-success"><td><strong>Ollama</strong></td><td>Any Ollama-hosted model</td><td>Varies</td><td>Free (local)</td><td>Easiest local setup, model management</td><td><code>Ollama(model="llama3.1", request_timeout=120.0)</code></td></tr>
+  </table>
+</div>
+
+<!-- ===== STORAGE LAYER ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>12. STORAGE LAYER</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="170" height="100" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="95" y="35" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">DocumentStore</text>
+      <text x="95" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Stores raw documents</text>
+      <text x="95" y="70" fill="#9e9e9e" font-size="9" text-anchor="middle">Backed by Mongo/FS</text>
+
+      <rect x="210" y="10" width="170" height="100" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="295" y="35" fill="#4fc3f7" font-size="10" text-anchor="middle" font-weight="bold">IndexStore</text>
+      <text x="295" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Stores index metadata</text>
+      <text x="295" y="70" fill="#9e9e9e" font-size="9" text-anchor="middle">Node relationships</text>
+
+      <rect x="410" y="10" width="170" height="100" rx="8" fill="#1a1a3e" stroke="#69f0ae" stroke-width="2"/>
+      <text x="495" y="35" fill="#69f0ae" font-size="10" text-anchor="middle" font-weight="bold">VectorStore</text>
+      <text x="495" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Embedding vectors</text>
+      <text x="495" y="70" fill="#9e9e9e" font-size="9" text-anchor="middle">Pinecone / Qdrant / FAISS</text>
+
+      <rect x="610" y="10" width="170" height="100" rx="8" fill="#1a1a3e" stroke="#ff80ab" stroke-width="2"/>
+      <text x="695" y="35" fill="#ff80ab" font-size="10" text-anchor="middle" font-weight="bold">KVStore</text>
+      <text x="695" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Key-value metadata</text>
+      <text x="695" y="70" fill="#9e9e9e" font-size="9" text-anchor="middle">Redis / MongoDB / Dict</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Store</th><th style="width:22%">Purpose</th><th style="width:22%">Backends</th><th style="width:20%">Persistence</th><th style="width:20%">Usage</th></tr>
+    <tr class="row-info"><td><strong>DocumentStore</strong></td><td>Store raw Document objects with metadata</td><td>SimpleDocumentStore, MongoDocumentStore</td><td>JSON on disk / MongoDB</td><td>Keep original sources for reprocessing</td></tr>
+    <tr class="row-info"><td><strong>IndexStore</strong></td><td>Store index metadata and node relationships</td><td>SimpleIndexStore, MongoIndexStore</td><td>JSON / MongoDB</td><td>Track index structure for persistence</td></tr>
+    <tr class="row-info"><td><strong>VectorStore</strong></td><td>Store and query vector embeddings</td><td>Pinecone, Weaviate, Qdrant, Chroma, FAISS, pgvector</td><td>External DB</td><td>Core similarity search</td></tr>
+    <tr class="row-high"><td><strong>KVStore</strong></td><td>Generic key-value metadata storage</td><td>SimpleKVStore, MongoKVStore, RedisKVStore</td><td>Dict / MongoDB / Redis</td><td>Fast metadata lookups, caching</td></tr>
+  </table>
+</div>
+
+<!-- ===== LLAMAINDEX + LANGCHAIN INTEGRATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>13. LLAMAINDEX + LANGCHAIN INTEGRATION</h2>
+  <table>
+    <tr><th style="width:16%">Integration Point</th><th style="width:28%">LlamaIndex Side</th><th style="width:28%">LangChain Side</th><th style="width:28%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>Documents</strong></td><td><code>llama_index.Document</code> → convert to LangChain format via <code>to_langchain_format()</code></td><td>LangChain Document objects from LlamaIndex loaders</td><td>Use LlamaIndex readers in LangChain chains</td></tr>
+    <tr class="row-info"><td><strong>Index / Retriever</strong></td><td>LlamaIndex index created → <code>as_retriever()</code> → wrap as LangChain retriever</td><td><code>LlamaIndexRetriever</code> wrapper for LangChain</td><td>Use LlamaIndex's advanced indexing in LangChain</td></tr>
+    <tr class="row-info"><td><strong>Query Engine</strong></td><td>LlamaIndex QueryEngine → wrap as LangChain Tool</td><td><code>QueryEngineTool</code> from llama-index-tools</td><td>Use LlamaIndex QE as LangChain agent tool</td></tr>
+    <tr class="row-info"><td><strong>Embeddings</strong></td><td>LlamaIndex embedding models → <code>to_langchain()</code> method</td><td>LangChain embedding interface from LlamaIndex models</td><td>Shared embedding models across frameworks</td></tr>
+    <tr class="row-high"><td><strong>LLMs</strong></td><td>LlamaIndex LLM wrapper → <code>to_langchain()</code> method</td><td>LangChain LLM interface from LlamaIndex LLMs</td><td>Shared LLM configuration across frameworks</td></tr>
+  </table>
+</div>
+
+<!-- ===== LLAMACLOUD / LLAMAPARSE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>14. LLAMACLOUD / LLAMAPARSE</h2>
+  <div class="flow-container">
+    <div class="flow-node" style="border-color:#b388ff;">Upload PDF</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#4fc3f7;">LlamaParse<br>AI Parsing</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#69f0ae;">Markdown<br>Output</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ff80ab;">LlamaCloud<br>Managed Index</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node" style="border-color:#ffab40;">Query API</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Service</th><th style="width:22%">Description</th><th style="width:20%">Pricing</th><th style="width:22%">Features</th><th style="width:20%">Considerations</th></tr>
+    <tr class="row-info"><td><strong>LlamaParse</strong></td><td>AI-native document parsing — PDFs, PPTX, DOCX → clean markdown with tables, images, formulas preserved</td><td>Free tier: 1K pages/day, Paid: from $10/7K pages</td><td>Table extraction, image captioning, multi-modal parsing, structured output schema</td><td>Best quality parser for complex PDFs, higher latency than naive parsing</td></tr>
+    <tr class="row-high"><td><strong>LlamaCloud</strong></td><td>Managed RAG platform — hosted indexing, parsing, retrieval, monitoring</td><td>Usage-based pricing</td><td>Auto-sync data sources, managed vector store, eval framework, query analytics</td><td>Reduces ops overhead, controlled data handling, early stage</td></tr>
+  </table>
+</div>
+
+<!-- ===== PRODUCTION BEST PRACTICES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>15. PRODUCTION BEST PRACTICES</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(179,136,255,0.08);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.15);">⚡</div>
+      <div><strong>Async Pipelines</strong> — Use <code>aquery()</code>, <code>aretrieve()</code>, <code>async ingest</code> for concurrent throughput</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.08);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.15);">💾</div>
+      <div><strong>Persistent Indexing</strong> — Persist index to disk, load from <code>storage_context.persist()</code></div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.08);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.15);">🔀</div>
+      <div><strong>Hybrid Strategy</strong> — Combine vector + keyword retrieval with RRF fusion for robustness</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.08);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.15);">🎯</div>
+      <div><strong>Metadata Filtering</strong> — Pre-filter by date, source, author before vector search</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.08);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.15);">📊</div>
+      <div><strong>Evaluation</strong> — Use LlamaIndex eval with RAGAS, DeepEval, or custom metrics</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.08);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.15);">🔍</div>
+      <div><strong>Observability</strong> — Integrate with LangFuse, Arize, Phoenix Arize for tracing</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Practice</th><th style="width:22%">Implementation</th><th style="width:22%">Impact</th><th style="width:18%">Complexity</th><th style="width:20%">Tooling</th></tr>
+    <tr class="row-info"><td><strong>Chunking Strategy</strong></td><td>SemanticSplitter + overlap 10-20%</td><td>+15% retrieval quality</td><td>Low</td><td>SentenceSplitter, SemanticSplitterNodeParser</td></tr>
+    <tr class="row-info"><td><strong>Reranking</strong></td><td>Cohere Rerank after initial retrieval</td><td>+20% precision@k</td><td>Low</td><td><code>CohereRerank</code>, <code>LLMRerank</code></td></tr>
+    <tr class="row-info"><td><strong>Caching</strong></td><td>Cache embeddings + LLM responses</td><td>-70% latency on repeated queries</td><td>Medium</td><td>Redis, in-memory cache</td></tr>
+    <tr class="row-info"><td><strong>Rate Limiting</strong></td><td>Token bucket for API calls, retry logic</td><td>Prevents 429 errors</td><td>Low</td><td>tenacity, backoff</td></tr>
+    <tr class="row-high"><td><strong>Monitoring</strong></td><td>Trace retrieval steps, track latency per stage</td><td>Identifies bottlenecks</td><td>Medium</td><td>LangFuse, Arize, OpenTelemetry</td></tr>
+  </table>
+</div>
+
+<!-- ===== COMPARISON WITH LANGCHAIN ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>16. LLAMAINDEX vs LANGCHAIN</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="180" height="100" rx="8" fill="#1a1a3e" stroke="#b388ff" stroke-width="2"/>
+      <text x="100" y="35" fill="#b388ff" font-size="10" text-anchor="middle" font-weight="bold">LLAMAINDEX</text>
+      <text x="100" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Data-centric RAG framework</text>
+      <text x="100" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Index construction focus</text>
+      <text x="100" y="85" fill="#9e9e9e" font-size="8" text-anchor="middle">40+ data connectors</text>
+
+      <rect x="610" y="10" width="180" height="100" rx="8" fill="#1a1a3e" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="700" y="35" fill="#4fc3f7" font-size="10" text-anchor="middle" font-weight="bold">LANGCHAIN</text>
+      <text x="700" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Chain / Agent framework</text>
+      <text x="700" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">LLM orchestration focus</text>
+      <text x="700" y="85" fill="#9e9e9e" font-size="8" text-anchor="middle">700+ integrations</text>
+
+      <rect x="250" y="35" width="300" height="50" rx="6" fill="#b388ff11" stroke="#b388ff" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="400" y="58" fill="#b388ff" font-size="11" text-anchor="middle" font-weight="bold">COMPLEMENTARY — CAN BE USED TOGETHER</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Dimension</th><th style="width:28%">LlamaIndex</th><th style="width:28%">LangChain</th><th style="width:28%">Recommendation</th></tr>
+    <tr class="row-info"><td><strong>Core Focus</strong></td><td>Data indexing & retrieval for RAG</td><td>LLM chaining & agent orchestration</td><td>LlamaIndex for RAG, LangChain for agents</td></tr>
+    <tr class="row-info"><td><strong>Index Types</strong></td><td>Rich: Vector, Summary, Tree, Keyword, Graph, DocumentSummary</td><td>Basic: VectorStore-backed only (docarray)</td><td>LlamaIndex for advanced indexing strategies</td></tr>
+    <tr class="row-info"><td><strong>Data Connectors</strong></td><td>40+ dedicated data readers</td><td>100+ document loaders</td><td>Either — both have strong coverage</td></tr>
+    <tr class="row-info"><td><strong>Query Strategies</strong></td><td>Sub-query, router, SQL, multi-modal, agentic</td><td>Chain-of-thought, ReAct, multi-agent, tools</td><td>LlamaIndex for RAG queries, LangChain for chains</td></tr>
+    <tr class="row-info"><td><strong>Storage Persistence</strong></td><td>First-class: persist/load with 4 store types</td><td>Manual: save/load VectorStore externally</td><td>LlamaIndex has better built-in persistence</td></tr>
+    <tr class="row-info"><td><strong>Agent Framework</strong></td><td>Basic agent support via query engine tools</td><td>Mature: multi-agent, LangGraph, supervisor</td><td>LangChain for complex agent workflows</td></tr>
+    <tr class="row-high"><td><strong>Best Together</strong></td><td>Use LlamaIndex index as LangChain retriever tool</td><td>Use LangChain agent with LlamaIndex tools</td><td>Combine: LlamaIndex for data → LangChain for orchestration</td></tr>
+  </table>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:30px auto;text-align:center;">
+  <p style="font-size:14px;color:var(--text-secondary);">
+    <strong style="color:var(--accent-purple);">22 - LlamaIndex RAG Framework</strong> |
+    <span class="tech-tag tag-purple">LlamaIndex</span>
+    <span class="tech-tag tag-blue">LlamaParse</span>
+    <span class="tech-tag tag-green">LlamaCloud</span>
+    <span class="tech-tag tag-pink">RAG</span>
+    <span class="tech-tag tag-orange">VectorStoreIndex</span>
+    <span class="tech-tag tag-cyan">PropertyGraphIndex</span>
+  </p>
+</div>
+
+<!-- 3D Isometric Diagram: LlamaIndex RAG Architecture -->
+<section class="diagram-section">
+  <h2 class="diagram-title">LlamaIndex RAG Architecture — 3D Isometric View</h2>
+  <div class="iso-diagram">
+    <div class="iso-cube">
+      <div class="iso-face front"></div>
+      <div class="iso-face side"></div>
+      <div class="iso-face top"></div>
+    </div>
+    <div class="iso-block block-1" style="--block-color:#b388ff">
+      <svg width="60" height="60" viewBox="0 0 60 60"><rect x="5" y="5" width="50" height="50" rx="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M15,20 L35,20 M15,30 L30,30 M15,40 L35,40" stroke="#ddd" stroke-width="1.5"/></svg>
+      <span>Data Connectors</span>
+    </div>
+    <div class="iso-block block-2" style="--block-color:#9b59b6">
+      <svg width="60" height="60" viewBox="0 0 60 60"><polygon points="30,5 55,30 30,55 5,30" fill="none" stroke="#fff" stroke-width="2"/><circle cx="30" cy="30" r="8" fill="none" stroke="#ddd" stroke-width="1.5"/></svg>
+      <span>Node Parsing</span>
+    </div>
+    <div class="iso-block block-3" style="--block-color:#8e44ad">
+      <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#fff" stroke-width="2"/><circle cx="30" cy="30" r="8" fill="none" stroke="#ddd" stroke-width="1.5"/><line x1="8" y1="30" x2="52" y2="30" stroke="#ddd" stroke-width="1"/></svg>
+      <span>Index Construction</span>
+    </div>
+    <div class="iso-block block-4" style="--block-color:#7d3c98">
+      <svg width="60" height="60" viewBox="0 0 60 60"><rect x="10" y="8" width="40" height="44" rx="4" fill="none" stroke="#fff" stroke-width="2"/><line x1="10" y1="22" x2="50" y2="22" stroke="#ddd" stroke-width="1"/><circle cx="20" cy="14" r="3" fill="#fff"/></svg>
+      <span>Vector Store</span>
+    </div>
+    <div class="iso-block block-5" style="--block-color:#a569bd">
+      <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2"/><circle cx="40" cy="40" r="10" fill="none" stroke="#ddd" stroke-width="2"/><line x1="20" y1="20" x2="40" y2="40" stroke="#fff" stroke-width="1.5" stroke-dasharray="3"/></svg>
+      <span>Query Engine</span>
+    </div>
+    <div class="iso-block block-6" style="--block-color:#b388ff">
+      <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="25" rx="20" ry="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M10,25 L10,40 Q10,52 30,52 Q50,52 50,40 L50,25" fill="none" stroke="#ddd" stroke-width="1.5"/></svg>
+      <span>Response Synthesis</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4D Animated Diagram: LlamaIndex Query Flow -->
+<section class="four-d-section">
+  <h2 class="four-d-title">4D LlamaIndex Query Flow — Multi-Dimensional Processing</h2>
+  <div class="four-d-diagram">
+    <div class="hypercube">
+      <div class="h-face front">Load</div>
+      <div class="h-face back">Parse</div>
+      <div class="h-face left">Index</div>
+      <div class="h-face right">Retrieve</div>
+      <div class="h-face top">Synthesize</div>
+      <div class="h-face bottom">Answer</div>
+    </div>
+    <div class="dim-flow">
+      <div class="dim-node" style="--node-color:#b388ff">0D<br><small>Raw Data</small></div>
+      <div class="dim-node" style="--node-color:#9b59b6">1D<br><small>Chunked Nodes</small></div>
+      <div class="dim-node" style="--node-color:#8e44ad">2D<br><small>Embedded Vectors</small></div>
+      <div class="dim-node" style="--node-color:#7d3c98">3D<br><small>Indexed Store</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Innovation Banner -->
+<section class="innovation-banner">
+  <h2>LlamaIndex & the Future of RAG</h2>
+  <p>LlamaIndex pioneered the structured data framework approach to RAG, introducing advanced index types (PropertyGraphIndex, DocumentSummaryIndex), managed parsing (LlamaParse), and agentic retrieval patterns. The framework continues to evolve with multi-modal RAG, structured analytics, and deep integration with the broader AI ecosystem including LangChain, LlamaCloud, and observability platforms.</p>
+  <div class="img-placeholder" style="background:#b388ff"></div>
+  <div class="img-placeholder" style="background:#9b59b6"></div>
+  <div class="img-placeholder" style="background:#7d3c98"></div>
+</section>
+
+<!-- ===== GALLERY: LlamaIndex Concepts ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <h2 class="diagram-title">LlamaIndex Implementation Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <div class="img-placeholder abstract-3" style="height:180px;background:linear-gradient(135deg,#b388ff22,#1a1a3e);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="15" y="10" width="170" height="100" rx="10" fill="#b388ff11" stroke="#b388ff" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#b388ff" font-size="9" text-anchor="middle" font-weight="bold">RAG Pipeline</text>
+          <rect x="25" y="38" width="40" height="22" rx="4" fill="#b388ff22" stroke="#b388ff" stroke-width="1"/>
+          <text x="45" y="52" fill="#b388ff" font-size="7" text-anchor="middle">Load</text>
+          <path d="M65,49 L80,49" stroke="#b388ff" stroke-width="1.5"/>
+          <rect x="80" y="38" width="40" height="22" rx="4" fill="#4fc3f722" stroke="#4fc3f7" stroke-width="1"/>
+          <text x="100" y="52" fill="#4fc3f7" font-size="7" text-anchor="middle">Index</text>
+          <path d="M120,49 L135,49" stroke="#4fc3f7" stroke-width="1.5"/>
+          <rect x="135" y="38" width="40" height="22" rx="4" fill="#69f0ae22" stroke="#69f0ae" stroke-width="1"/>
+          <text x="155" y="52" fill="#69f0ae" font-size="7" text-anchor="middle">Query</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#b388ff;font-size:14px;margin:0 0 6px;">RAG Pipeline</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">End-to-end LlamaIndex RAG pipeline: load documents, parse into nodes, index with embeddings, and query with response synthesis.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#b388ff;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">RAG</div>
+    </div>
+    <div class="gallery-card">
+      <div class="img-placeholder abstract-5" style="height:180px;background:linear-gradient(135deg,#4fc3f722,#1a1a3e);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="15" y="10" width="170" height="100" rx="10" fill="#4fc3f711" stroke="#4fc3f7" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">Agentic RAG</text>
+          <rect x="25" y="40" width="45" height="18" rx="3" fill="#e74c3c22" stroke="#e74c3c" stroke-width="0.8"/>
+          <text x="47" y="53" fill="#e74c3c" font-size="6" text-anchor="middle">Reason</text>
+          <path d="M70,49 L85,49" stroke="#4fc3f7" stroke-width="1"/>
+          <rect x="85" y="40" width="45" height="18" rx="3" fill="#27ae6022" stroke="#27ae60" stroke-width="0.8"/>
+          <text x="107" y="53" fill="#27ae60" font-size="6" text-anchor="middle">Act</text>
+          <path d="M130,49 L145,49" stroke="#4fc3f7" stroke-width="1"/>
+          <rect x="145" y="40" width="45" height="18" rx="3" fill="#f39c1222" stroke="#f39c12" stroke-width="0.8"/>
+          <text x="167" y="53" fill="#f39c12" font-size="6" text-anchor="middle">Observe</text>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#4fc3f7;font-size:14px;margin:0 0 6px;">Agentic Retrieval</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">LLM agents using LlamaIndex tools for dynamic retrieval strategies with reasoning loops and self-correction.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#4fc3f7;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">AGENTS</div>
+    </div>
+    <div class="gallery-card">
+      <div class="img-placeholder abstract-6" style="height:180px;background:linear-gradient(135deg,#69f0ae22,#1a1a3e);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+          <rect x="15" y="10" width="170" height="100" rx="10" fill="#69f0ae11" stroke="#69f0ae" stroke-width="1.2"/>
+          <text x="100" y="28" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Property Graph Index</text>
+          <circle cx="40" cy="45" r="12" fill="#b388ff22" stroke="#b388ff" stroke-width="1"/>
+          <text x="40" y="49" fill="#b388ff" font-size="6" text-anchor="middle">Entity</text>
+          <circle cx="80" cy="70" r="12" fill="#4fc3f722" stroke="#4fc3f7" stroke-width="1"/>
+          <text x="80" y="74" fill="#4fc3f7" font-size="6" text-anchor="middle">Entity</text>
+          <circle cx="130" cy="45" r="12" fill="#ff80ab22" stroke="#ff80ab" stroke-width="1"/>
+          <text x="130" y="49" fill="#ff80ab" font-size="6" text-anchor="middle">Entity</text>
+          <circle cx="100" cy="90" r="10" fill="#ffab4022" stroke="#ffab40" stroke-width="1"/>
+          <text x="100" y="94" fill="#ffab40" font-size="5" text-anchor="middle">Rel</text>
+          <line x1="52" y1="45" x2="68" y2="70" stroke="#69f0ae" stroke-width="0.8"/>
+          <line x1="92" y1="70" x2="118" y2="45" stroke="#69f0ae" stroke-width="0.8"/>
+          <line x1="40" y1="57" x2="100" y2="80" stroke="#69f0ae" stroke-width="0.8" stroke-dasharray="2"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay" style="padding:16px;">
+        <h3 style="color:#69f0ae;font-size:14px;margin:0 0 6px;">Property Graph Index</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;">Knowledge graph integration with vector retrieval for entity-rich domains. Combines graph traversal with semantic similarity.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:12px;right:12px;background:#69f0ae;color:#000;font-size:9px;font-weight:bold;padding:4px 10px;border-radius:12px;">GRAPH</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:0 20px;">
+  <div class="concept-card" style="background:linear-gradient(135deg,#1a1a3e,#0d1117);border:1px solid #b388ff44;border-radius:16px;padding:30px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;">
+    <div style="flex:0 0 80px;">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="35" fill="#b388ff11" stroke="#b388ff" stroke-width="2"/>
+        <text x="40" y="28" fill="#b388ff" font-size="16" text-anchor="middle" font-weight="bold">LI</text>
+        <text x="40" y="55" fill="#4fc3f7" font-size="8" text-anchor="middle">v0.12</text>
+      </svg>
+    </div>
+    <div style="flex:1;min-width:250px;">
+      <h3 style="color:#b388ff;font-size:18px;margin:0 0 8px;">The LlamaIndex Advantage — Data-Centric RAG</h3>
+      <p style="color:#9e9e9e;font-size:13px;margin:0 0 12px;">Unlike general-purpose frameworks, LlamaIndex is purpose-built for data indexing and retrieval. Its architecture separates concerns across Document → Node → Index → Retriever → QueryEngine layers, each with pluggable implementations. With 40+ data connectors, 6 index types, and managed parsing via LlamaParse, it offers the most complete RAG toolkit in the open-source ecosystem — driving over 1.5M monthly PyPI downloads.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="tech-tag" style="background:#b388ff22;color:#b388ff;border:1px solid #b388ff44;font-size:10px;padding:4px 10px;border-radius:6px;">VectorStoreIndex</span>
+        <span class="tech-tag" style="background:#4fc3f722;color:#4fc3f7;border:1px solid #4fc3f744;font-size:10px;padding:4px 10px;border-radius:6px;">PropertyGraphIndex</span>
+        <span class="tech-tag" style="background:#69f0ae22;color:#69f0ae;border:1px solid #69f0ae44;font-size:10px;padding:4px 10px;border-radius:6px;">LlamaParse</span>
+        <span class="tech-tag" style="background:#ff80ab22;color:#ff80ab;border:1px solid #ff80ab44;font-size:10px;padding:4px 10px;border-radius:6px;">Hybrid RAG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section style="max-width:1200px;margin:40px auto;padding:30px;background:linear-gradient(135deg,#b388ff11,#4fc3f711);border:1px solid #b388ff33;border-radius:16px;">
+  <h2 style="color:#fff;text-align:center;margin-bottom:10px;">LLAMAINDEX ECOSYSTEM & INNOVATIONS</h2>
+  <p style="color:#9e9e9e;text-align:center;font-size:13px;margin-bottom:24px;max-width:700px;margin-left:auto;margin-right:auto;">From structured data indexing to agentic retrieval and managed cloud services, LlamaIndex continues to define the cutting edge of production RAG systems.</p>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+    <div class="img-placeholder abstract-1" style="width:200px;height:120px;background:linear-gradient(135deg,#b388ff22,#1a1a3e);border:1px solid #b388ff33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#b388ff11" stroke="#b388ff" stroke-width="1"/>
+        <text x="60" y="35" fill="#b388ff" font-size="9" text-anchor="middle" font-weight="bold">LlamaParse</text>
+        <text x="60" y="50" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">AI Document Parsing</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">PDF → Markdown with structure</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-2" style="width:200px;height:120px;background:linear-gradient(135deg,#4fc3f722,#1a1a3e);border:1px solid #4fc3f733;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#4fc3f711" stroke="#4fc3f7" stroke-width="1"/>
+        <text x="60" y="35" fill="#4fc3f7" font-size="9" text-anchor="middle" font-weight="bold">LlamaCloud</text>
+        <text x="60" y="50" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Managed RAG Platform</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Auto-sync + hosted retrieval</text>
+      </svg>
+    </div>
+    <div class="img-placeholder abstract-3" style="width:200px;height:120px;background:linear-gradient(135deg,#69f0ae22,#1a1a3e);border:1px solid #69f0ae33;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="width:80%;">
+        <rect x="10" y="10" width="100" height="60" rx="8" fill="#69f0ae11" stroke="#69f0ae" stroke-width="1"/>
+        <text x="60" y="35" fill="#69f0ae" font-size="9" text-anchor="middle" font-weight="bold">Agentic RAG</text>
+        <text x="60" y="50" fill="#ff80ab" font-size="9" text-anchor="middle" font-weight="bold">Autonomous Retrieval</text>
+        <text x="60" y="65" fill="#9e9e9e" font-size="7" text-anchor="middle">Self-guided research agents</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER TECH TAGS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:40px auto;">
+  <h2 style="margin-bottom:16px;">LlamaIndex Tech Stack</h2>
+  <div class="footer-tech-tags">
+    <span class="tech-tag tag-purple">LlamaIndex</span>
+    <span class="tech-tag tag-blue">LlamaParse</span>
+    <span class="tech-tag tag-green">LlamaCloud</span>
+    <span class="tech-tag tag-pink">VectorStoreIndex</span>
+    <span class="tech-tag tag-orange">PropertyGraphIndex</span>
+    <span class="tech-tag tag-cyan">SummaryIndex</span>
+    <span class="tech-tag tag-purple">BM25Retriever</span>
+    <span class="tech-tag tag-blue">HybridRetriever</span>
+    <span class="tech-tag tag-green">RouterQueryEngine</span>
+    <span class="tech-tag tag-pink">SubQuestionQueryEngine</span>
+    <span class="tech-tag tag-orange">SentenceSplitter</span>
+    <span class="tech-tag tag-cyan">SemanticSplitter</span>
+    <span class="tech-tag tag-purple">CohereRerank</span>
+    <span class="tech-tag tag-blue">OpenAI</span>
+    <span class="tech-tag tag-green">Anthropic</span>
+    <span class="tech-tag tag-pink">LlamaCPP</span>
+    <span class="tech-tag tag-orange">Pinecone</span>
+    <span class="tech-tag tag-cyan">ChromaDB</span>
+    <span class="tech-tag tag-purple">Weaviate</span>
+    <span class="tech-tag tag-blue">Qdrant</span>
+    <span class="tech-tag tag-green">FAISS</span>
+    <span class="tech-tag tag-pink">pgvector</span>
+    <span class="tech-tag tag-orange">LangChain</span>
+    <span class="tech-tag tag-cyan">Llama Hub</span>
+    <span class="tech-tag tag-purple">RAG</span>
+    <span class="tech-tag tag-blue">Graph RAG</span>
+    <span class="tech-tag tag-green">Agentic RAG</span>
+    <span class="tech-tag tag-pink">Self-RAG</span>
+  </div>
+</div>
+
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

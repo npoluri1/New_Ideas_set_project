@@ -1,0 +1,15 @@
+{"event": "memory_write", "user": "alice", "preview": "Q1 earnings beat estimates by 8%", "importance": 0.95, "ts": "2026-08-09T11:09:52Z"}
+{"event": "memory_write", "user": "alice", "preview": "NRIC [NRIC_REDACTED] referenced in onboarding notes", "importance": 0.9, "ts": "2026-08-09T11:09:52Z"}
+{"event": "memory_write", "user": "alice", "preview": "executed bond rebalance of 40k", "importance": 0.8, "ts": "2026-08-09T11:09:52Z"}
+{"event": "memory_write", "user": "bob", "preview": "prefers aggressive growth funds", "importance": 0.7, "ts": "2026-08-09T11:09:53Z"}
+{"event": "consolidate", "count": 3, "ts": "2026-08-09T11:09:53Z"}
+{"event": "memory_write", "user": "alice", "preview": "Q1 earnings beat estimates by 8%", "importance": 0.95, "ts": "2026-08-09T11:18:25Z"}
+{"event": "memory_write", "user": "alice", "preview": "NRIC [NRIC_REDACTED] referenced in onboarding notes", "importance": 0.9, "ts": "2026-08-09T11:18:25Z"}
+{"event": "memory_write", "user": "alice", "preview": "executed bond rebalance of 40k", "importance": 0.8, "ts": "2026-08-09T11:18:25Z"}
+{"event": "memory_write", "user": "bob", "preview": "prefers aggressive growth funds", "importance": 0.7, "ts": "2026-08-09T11:18:25Z"}
+{"event": "consolidate", "count": 3, "ts": "2026-08-09T11:18:26Z"}
+{"event": "memory_write", "user": "alice", "preview": "Q1 earnings beat estimates by 8%", "importance": 0.95, "ts": "2026-08-09T11:21:25Z"}
+{"event": "memory_write", "user": "alice", "preview": "NRIC [NRIC_REDACTED] referenced in onboarding notes", "importance": 0.9, "ts": "2026-08-09T11:21:25Z"}
+{"event": "memory_write", "user": "alice", "preview": "executed bond rebalance of 40k", "importance": 0.8, "ts": "2026-08-09T11:21:25Z"}
+{"event": "memory_write", "user": "bob", "preview": "prefers aggressive growth funds", "importance": 0.7, "ts": "2026-08-09T11:21:26Z"}
+{"event": "consolidate", "count": 3, "ts": "2026-08-09T11:21:26Z"}

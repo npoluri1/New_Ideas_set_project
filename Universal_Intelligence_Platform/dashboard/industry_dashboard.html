@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Industry Command Center v4.0.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--card:#111827;--border:#1e293b;--accent:#3b82f6;--accent2:#8b5cf6;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--cyan:#06b6d4;--pink:#ec4899;--text:#e2e8f0;--muted:#64748b;--glass:rgba(17,24,39,0.8)}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,14,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:16px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.topbar-right{display:flex;align-items:center;gap:14px;font-size:12px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.main-layout{display:flex;height:calc(100vh - 48px)}
+.sidebar{width:260px;min-width:260px;background:rgba(17,24,39,0.6);border-right:1px solid var(--border);overflow-y:auto;padding:12px}
+.sidebar-title{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:1px;margin:12px 0 8px;padding:0 8px}
+.industry-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--muted);transition:.2s;border:1px solid transparent;margin-bottom:2px}
+.industry-item:hover{color:var(--text);background:var(--card);border-color:var(--border)}
+.industry-item.active{color:var(--accent);background:rgba(59,130,246,0.1);border-color:var(--accent)}
+.industry-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.industry-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.industry-count{font-size:10px;color:var(--muted);background:var(--bg);padding:1px 6px;border-radius:10px}
+.content{flex:1;overflow-y:auto;padding:16px 20px}
+.content-header{margin-bottom:16px}
+.content-header h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.content-header p{font-size:12px;color:var(--muted)}
+.stats-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.stat-chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;min-width:100px}
+.stat-chip .val{font-size:18px;font-weight:700;color:var(--accent)}
+.stat-chip .lbl{font-size:10px;color:var(--muted);text-transform:uppercase}
+.category-section{margin-bottom:20px}
+.category-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.category-header h3{font-size:14px;font-weight:600}
+.category-header .badge{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(59,130,246,0.15);color:var(--accent)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:12px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;transition:.3s;cursor:pointer}
+.feature-card:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(59,130,246,0.1)}
+.feature-card .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.feature-card .name{font-size:12px;font-weight:600;flex:1}
+.feature-type-badge{font-size:9px;padding:2px 6px;border-radius:4px;text-transform:uppercase;font-weight:600}
+.type-metric{background:rgba(16,185,129,0.15);color:var(--green)}
+.type-chart{background:rgba(59,130,246,0.15);color:var(--accent)}
+.type-stream{background:rgba(6,182,212,0.15);color:var(--cyan)}
+.type-table{background:rgba(139,92,246,0.15);color:var(--accent2)}
+.type-alert{background:rgba(239,68,68,0.15);color:var(--red)}
+.type-action{background:rgba(245,158,11,0.15);color:var(--yellow)}
+.type-toggle{background:rgba(168,85,247,0.15);color:#a855f7}
+.type-workflow{background:rgba(236,72,153,0.15);color:var(--pink)}
+.type-dashboard{background:rgba(20,184,166,0.15);color:#14b8a6}
+.type-gauge{background:rgba(99,102,241,0.15);color:#6366f1}
+.type-editor{background:rgba(251,191,36,0.15);color:#fbbf24}
+.type-calendar{background:rgba(34,197,94,0.15);color:#22c55e}
+.type-report{background:rgba(168,85,247,0.15);color:#a855f7}
+.type-test{background:rgba(59,130,246,0.15);color:var(--accent)}
+.type-diff{background:rgba(100,116,139,0.15);color:var(--muted)}
+.realtime-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite;margin-left:4px}
+.feature-value{font-size:20px;font-weight:700;margin:4px 0}
+.feature-value .unit{font-size:11px;color:var(--muted);font-weight:400}
+.feature-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.mini-chart{height:32px;display:flex;align-items:flex-end;gap:1px;margin-top:6px}
+.mini-bar{flex:1;border-radius:1px 1px 0 0;transition:.3s;min-width:2px}
+.mini-table{font-size:10px;width:100%;margin-top:6px}
+.mini-table th,.mini-table td{padding:3px 6px;text-align:left;border-bottom:1px solid var(--border)}
+.mini-table th{color:var(--muted);font-weight:500}
+.alert-item{padding:6px 8px;border-radius:6px;font-size:11px;margin-top:4px;display:flex;align-items:center;gap:6px}
+.alert-critical{background:rgba(239,68,68,0.1);border-left:3px solid var(--red)}
+.alert-warning{background:rgba(245,158,11,0.1);border-left:3px solid var(--yellow)}
+.alert-info{background:rgba(59,130,246,0.1);border-left:3px solid var(--accent)}
+.alert-success{background:rgba(16,185,129,0.1);border-left:3px solid var(--green)}
+.workflow-bar{height:4px;background:var(--bg);border-radius:2px;margin-top:6px;overflow:hidden}
+.workflow-bar-fill{height:100%;border-radius:2px;transition:width .5s}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.toggle-switch{width:36px;height:20px;border-radius:10px;background:var(--border);position:relative;cursor:pointer;transition:.2s}
+.toggle-switch.on{background:var(--green)}
+.toggle-switch::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.toggle-switch.on::after{left:18px}
+.event-stream{max-height:200px;overflow-y:auto;font-family:'Fira Code',monospace;font-size:10px;background:var(--bg);border-radius:6px;padding:8px;border:1px solid var(--border);margin-top:8px}
+.event-entry{padding:2px 0;border-bottom:1px solid rgba(30,41,59,0.3)}
+.event-time{color:var(--muted)}
+.ws-status{display:flex;align-items:center;gap:4px;font-size:11px}
+.ws-connected{color:var(--green)}
+.ws-disconnected{color:var(--red)}
+.search-box{width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px;outline:none;margin-bottom:8px}
+.search-box:focus{border-color:var(--accent)}
+@media(max-width:900px){.sidebar{width:60px;min-width:60px}.industry-name,.industry-count,.sidebar-title{display:none}.industry-item{justify-content:center;padding:6px}.content{padding:12px}.features-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>Universal Industry Command Center v4.0.0</h1>
+  <div class="topbar-right">
+    <span class="ws-status" id="ws-status"><span class="ws-disconnected">&#9679;</span> Connecting...</span>
+    <span><span class="status-dot"></span> <span id="global-features">0</span> Features Active</span>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<div class="main-layout">
+  <div class="sidebar" id="sidebar">
+    <input class="search-box" id="industry-search" placeholder="Search industries...">
+    <div class="sidebar-title">Industries (30)</div>
+    <div id="industry-list"></div>
+  </div>
+
+  <div class="content" id="content">
+    <div id="content-area">
+      <div style="text-align:center;padding:60px 20px">
+        <div style="font-size:48px;margin-bottom:16px">&#127759;</div>
+        <h2 style="margin-bottom:8px">Universal Industry Command Center</h2>
+        <p style="color:var(--muted);font-size:13px;max-width:500px;margin:0 auto">30 Industry Verticals &bull; 3,000+ Real-Time Features &bull; WebSocket Streaming &bull; Dynamic Dashboard</p>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap" id="quick-stats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = window.location.origin;
+const API = '/api/v1/industries';
+const WS_BASE = `ws://${window.location.host}/ws/industries`;
+
+let allIndustries = [];
+let currentIndustry = null;
+let ws = null;
+let featureCache = {};
+let eventLog = [];
+
+// === Init ===
+async function init() {
+  try {
+    const resp = await fetch(`${BASE}${API}`);
+    const data = await resp.json();
+    allIndustries = data.industries || [];
+    document.getElementById('global-features').textContent = data.total_features || 0;
+    renderSidebar();
+    renderQuickStats(data);
+  } catch(e) {
+    console.error('Failed to load industries:', e);
+    document.getElementById('industry-list').innerHTML = '<div style="padding:12px;color:var(--red);font-size:12px">Failed to load industries. Is the server running?</div>';
+  }
+}
+
+// === Sidebar ===
+function renderSidebar() {
+  const list = document.getElementById('industry-list');
+  list.innerHTML = allIndustries.map(ind => `
+    <div class="industry-item" data-id="${ind.id}" onclick="selectIndustry('${ind.id}')">
+      <div class="industry-icon" style="background:${ind.color}">${ind.icon}</div>
+      <div class="industry-name">${ind.name}</div>
+      <div class="industry-count">${ind.features}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('industry-search').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.industry-item').forEach(el => {
+    const name = el.querySelector('.industry-name').textContent.toLowerCase();
+    el.style.display = name.includes(q) ? 'flex' : 'none';
+  });
+});
+
+// === Select Industry ===
+async function selectIndustry(id) {
+  document.querySelectorAll('.industry-item').forEach(el => el.classList.remove('active'));
+  document.querySelector(`.industry-item[data-id="${id}"]`)?.classList.add('active');
+  currentIndustry = id;
+
+  const area = document.getElementById('content-area');
+  area.innerHTML = '<div style="text-align:center;padding:40px"><div style="font-size:24px;animation:pulse 1s infinite">&#8987;</div><div style="color:var(--muted);font-size:12px;margin-top:8px">Loading industry data...</div></div>';
+
+  try {
+    const [indResp, featuresResp] = await Promise.all([
+      fetch(`${BASE}${API}/${id}`),
+      fetch(`${BASE}${API}/${id}/features`)
+    ]);
+    const indData = await indResp.json();
+    const featData = await featuresResp.json();
+    renderIndustry(indData.industry, featData);
+    connectWebSocket(id);
+  } catch(e) {
+    area.innerHTML = `<div style="padding:20px;color:var(--red)">Error loading industry: ${e.message}</div>`;
+  }
+}
+
+// === Render Industry ===
+function renderIndustry(industry, featData) {
+  const area = document.getElementById('content-area');
+  const categories = industry.categories;
+  const catKeys = Object.keys(categories);
+  const totalFeatures = featData.total;
+
+  let html = `
+    <div class="content-header">
+      <h2><span style="color:${industry.color}">${industry.icon}</span> ${industry.name}</h2>
+      <p>${catKeys.length} categories &bull; ${totalFeatures} features &bull; Real-time streaming</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-chip"><div class="val" style="color:${industry.color}">${catKeys.length}</div><div class="lbl">Categories</div></div>
+      <div class="stat-chip"><div class="val">${totalFeatures}</div><div class="lbl">Features</div></div>
+      <div class="stat-chip"><div class="val" id="rt-count">--</div><div class="lbl">Real-Time</div></div>
+      <div class="stat-chip"><div class="val" id="event-count">0</div><div class="lbl">Events</div></div>
+    </div>
+    <div class="event-stream" id="event-stream"></div>
+  `;
+
+  catKeys.forEach(catId => {
+    const cat = categories[catId];
+    const featIds = Object.keys(cat.features);
+    const rtCount = featIds.filter(f => cat.features[f].realtime).length;
+
+    html += `
+      <div class="category-section" id="cat-${catId}">
+        <div class="category-header" onclick="toggleCategory('${catId}')">
+          <h3>${cat.name}</h3>
+          <div><span class="badge">${featIds.length} features</span> <span class="badge" style="background:rgba(16,185,129,0.15);color:var(--green)">${rtCount} realtime</span></div>
+        </div>
+        <div class="features-grid" id="grid-${catId}">
+          ${featIds.map(featId => renderFeatureCard(catId, featId, cat.features[featId])).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  area.innerHTML = html;
+
+  // Load data for first 3 categories
+  catKeys.slice(0, 3).forEach(catId => loadCategoryData(industry.id, catId, categories[catId]));
+}
+
+function renderFeatureCard(catId, featId, feat) {
+  const typeClass = `type-${feat.type}`;
+  const rtDot = feat.realtime ? '<span class="realtime-dot"></span>' : '';
+  return `
+    <div class="feature-card" id="feat-${catId}-${featId}" onclick="loadFeatureDetail('${catId}','${featId}')">
+      <div class="header">
+        <span class="name">${feat.name}${rtDot}</span>
+        <span class="feature-type-badge ${typeClass}">${feat.type}</span>
+      </div>
+      <div class="feature-value" id="val-${catId}-${featId}">--</div>
+      <div class="feature-meta" id="meta-${catId}-${featId}">Loading...</div>
+      <div id="viz-${catId}-${featId}"></div>
+    </div>
+  `;
+}
+
+// === Load Category Data ===
+async function loadCategoryData(industryId, catId, cat) {
+  const featIds = Object.keys(cat.features);
+  // Load first 5 features in parallel
+  const batch = featIds.slice(0, 5);
+  const promises = batch.map(featId =>
+    fetch(`${BASE}${API}/${industryId}/${catId}/${featId}/data`, {method: 'POST'})
+      .then(r => r.json()).then(d => ({featId, data: d.data}))
+      .catch(() => ({featId, data: null}))
+  );
+  const results = await Promise.all(promises);
+  results.forEach(({featId, data}) => {
+    if (data) updateFeatureCard(catId, featId, data);
+  });
+
+  // Update realtime count
+  const rtEl = document.getElementById('rt-count');
+  if (rtEl) {
+    const allFeats = Object.values(cat.features);
+    rtEl.textContent = allFeats.filter(f => f.realtime).length;
+  }
+}
+
+// === Update Feature Card with Data ===
+function updateFeatureCard(catId, featId, data) {
+  const valEl = document.getElementById(`val-${catId}-${featId}`);
+  const metaEl = document.getElementById(`meta-${catId}-${featId}`);
+  const vizEl = document.getElementById(`viz-${catId}-${featId}`);
+  if (!valEl) return;
+
+  const ftype = data.feature_type || 'metric';
+
+  switch(ftype) {
+    case 'metric':
+      valEl.innerHTML = `${data.value ?? '--'} <span class="unit">${data.unit || ''}</span>`;
+      metaEl.textContent = `Target: ${data.target ?? '--'} | Trend: ${data.trend ?? '--'}`;
+      break;
+    case 'chart':
+      valEl.textContent = data.summary ? `${data.summary.current}` : '--';
+      metaEl.textContent = data.summary ? `Avg: ${data.summary.average} | Min: ${data.summary.min} | Max: ${data.summary.max}` : '';
+      if (data.datasets && data.datasets[0]) renderMiniChart(vizEl, data.datasets[0].data, data.datasets[0].color);
+      break;
+    case 'gauge':
+      const status = data.status || 'healthy';
+      valEl.innerHTML = `${data.value ?? '--'} <span class="unit">/ ${data.max || 100}</span>`;
+      metaEl.innerHTML = `<span style="color:${status==='healthy'?'var(--green)':status==='warning'?'var(--yellow)':'var(--red)'}">${status.toUpperCase()}</span>`;
+      renderGauge(vizEl, data.value, data.status);
+      break;
+    case 'alert':
+      valEl.textContent = data.level ? data.level.toUpperCase() : '--';
+      metaEl.textContent = data.message || '';
+      vizEl.innerHTML = `<div class="alert-item alert-${data.level || 'info'}">${data.message || 'No alerts'}</div>`;
+      break;
+    case 'table':
+      valEl.textContent = `${data.total || 0} records`;
+      metaEl.textContent = `Page ${data.page || 1} | ${data.per_page || 10}/page`;
+      if (data.rows && data.rows.length > 0) renderMiniTable(vizEl, data.columns, data.rows.slice(0, 3));
+      break;
+    case 'stream':
+      valEl.textContent = data.event ? data.event.replace(/_/g, ' ').toUpperCase() : '--';
+      metaEl.textContent = data.message || '';
+      break;
+    case 'workflow':
+      valEl.textContent = data.current_stage || '--';
+      metaEl.textContent = `${data.stages ? data.stages.length : 0} stages`;
+      renderWorkflowBar(vizEl, data.progress || 0);
+      break;
+    case 'toggle':
+      valEl.textContent = data.enabled ? 'ENABLED' : 'DISABLED';
+      metaEl.textContent = `Rollout: ${data.rollout_percentage || 0}% | Audience: ${data.target_audience || 'all'}`;
+      renderToggle(vizEl, data.enabled);
+      break;
+    case 'dashboard':
+      if (data.widgets) {
+        valEl.textContent = `${data.widgets.length} widgets`;
+        metaEl.textContent = `${data.charts ? data.charts.length : 0} charts | ${data.alerts ? data.alerts.length : 0} alerts`;
+      }
+      break;
+    default:
+      valEl.textContent = data.value ?? '--';
+      metaEl.textContent = JSON.stringify(data).substring(0, 80);
+  }
+}
+
+// === Visualization Renderers ===
+function renderMiniChart(el, data, color) {
+  if (!data || !data.length) return;
+  const max = Math.max(...data);
+  const min = Math.min(...data);
+  const range = max - min || 1;
+  el.innerHTML = `<div class="mini-chart">${data.map(v =>
+    `<div class="mini-bar" style="height:${((v-min)/range)*100}%;background:${color || 'var(--accent)'}"></div>`
+  ).join('')}</div>`;
+}
+
+function renderGauge(el, value, status) {
+  const color = status === 'healthy' ? 'var(--green)' : status === 'warning' ? 'var(--yellow)' : 'var(--red)';
+  el.innerHTML = `<div class="workflow-bar"><div class="workflow-bar-fill" style="width:${value || 0}%;background:${color}"></div></div>`;
+}
+
+function renderMiniTable(el, columns, rows) {
+  if (!rows || !rows.length) return;
+  const cols = (columns || []).slice(0, 4);
+  el.innerHTML = `<table class="mini-table"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td>${String(r[c] || '').substring(0, 20)}</td>`).join('')}</tr>`).join('')
+  }</tbody></table>`;
+}
+
+function renderWorkflowBar(el, progress) {
+  const color = progress > 75 ? 'var(--green)' : progress > 40 ? 'var(--accent)' : 'var(--yellow)';
+  el.innerHTML = `<div class="workflow-bar"><div class="workflow-bar-fill" style="width:${progress}%;background:${color}"></div></div>`;
+}
+
+function renderToggle(el, enabled) {
+  el.innerHTML = `<div class="toggle-row"><span style="font-size:10px;color:var(--muted)">Feature Flag</span><div class="toggle-switch ${enabled ? 'on' : ''}"></div></div>`;
+}
+
+// === Feature Detail Modal ===
+async function loadFeatureDetail(catId, featId) {
+  if (!currentIndustry) return;
+  try {
+    const resp = await fetch(`${BASE}${API}/${currentIndustry}/${catId}/${featId}/data`, {method: 'POST'});
+    const data = await resp.json();
+    const el = document.getElementById(`viz-${catId}-${featId}`);
+    if (el && data.data) {
+      if (data.data.feature_type === 'table' && data.data.rows) {
+        renderMiniTable(el, data.data.columns, data.data.rows.slice(0, 5));
+      } else if (data.data.feature_type === 'chart' && data.data.datasets) {
+        renderMiniChart(el, data.data.datasets[0].data, data.data.datasets[0].color);
+      }
+    }
+  } catch(e) {}
+}
+
+function toggleCategory(catId) {
+  const grid = document.getElementById(`grid-${catId}`);
+  if (grid) grid.style.display = grid.style.display === 'none' ? 'grid' : 'none';
+}
+
+// === WebSocket ===
+function connectWebSocket(industryId) {
+  if (ws) { ws.close(); ws = null; }
+  const statusEl = document.getElementById('ws-status');
+  try {
+    ws = new WebSocket(`${WS_BASE}/${industryId}`);
+    ws.onopen = () => {
+      statusEl.innerHTML = '<span class="ws-connected">&#9679;</span> Live Streaming';
+    };
+    ws.onmessage = (evt) => {
+      try {
+        const msg = JSON.parse(evt.data);
+        handleWsMessage(msg);
+      } catch(e) {}
+    };
+    ws.onclose = () => {
+      statusEl.innerHTML = '<span class="ws-disconnected">&#9679;</span> Disconnected';
+      // Auto-reconnect after 3s
+      setTimeout(() => { if (currentIndustry === industryId) connectWebSocket(industryId); }, 3000);
+    };
+    ws.onerror = () => {
+      statusEl.innerHTML = '<span class="ws-disconnected">&#9679;</span> Error';
+    };
+  } catch(e) {
+    statusEl.innerHTML = '<span class="ws-disconnected">&#9679;</span> Failed';
+  }
+}
+
+function handleWsMessage(msg) {
+  const stream = document.getElementById('event-stream');
+  const countEl = document.getElementById('event-count');
+
+  if (msg.type === 'events' && msg.events) {
+    msg.events.forEach(evt => {
+      eventLog.push(evt);
+      if (stream) {
+        const time = new Date(evt.timestamp).toLocaleTimeString();
+        const severity = evt.severity || 'info';
+        stream.innerHTML += `<div class="event-entry"><span class="event-time">[${time}]</span> <span style="color:var(--cyan)">[${evt.event}]</span> ${evt.message}</div>`;
+        stream.scrollTop = stream.scrollHeight;
+      }
+    });
+  }
+
+  if (msg.type === 'metric_update' && msg.data) {
+    updateFeatureCard(msg.category, msg.feature, msg.data);
+  }
+
+  if (countEl) countEl.textContent = eventLog.length;
+}
+
+// === Quick Stats (Landing Page) ===
+function renderQuickStats(data) {
+  const el = document.getElementById('quick-stats');
+  if (!el) return;
+  el.innerHTML = data.industries.slice(0, 10).map(ind => `
+    <div style="background:var(--card);border:1px solid ${ind.color}30;border-radius:8px;padding:8px 12px;cursor:pointer;text-align:center;min-width:80px" onclick="selectIndustry('${ind.id}')">
+      <div style="font-size:16px;font-weight:700;color:${ind.color}">${ind.features}</div>
+      <div style="font-size:9px;color:var(--muted)">${ind.icon}</div>
+    </div>
+  `).join('') + `<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:center">
+    <div style="font-size:16px;font-weight:700;color:var(--accent)">+${data.industries.length - 10}</div>
+    <div style="font-size:9px;color:var(--muted)">more</div>
+  </div>`;
+}
+
+// === Clock ===
+setInterval(() => { document.getElementById('clock').textContent = new Date().toLocaleTimeString(); }, 1000);
+
+// === Init ===
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "loan_id": "loan_12452908",
+  "status": "rejected",
+  "reason": "fraud bureau unavailable (circuit open)"
+}

@@ -1,0 +1,85 @@
+# AUTO-DOCUMENTATION: logical comments: observability/alerts.yml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+# Prometheus alerting rules for AI Trading Intelligence System
+# Drop-in for: ./observability/alerts.yml  -> mounted into Prometheus as /etc/prometheus/rules/
+
+groups:
+  - name: ai-trading-slo
+    interval: 30s
+    rules:
+      - alert: HighRequestLatency_p95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_ms_bucket[5m])) by (le, route)) > 800
+        for: 5m
+        labels:
+          severity: warning
+          service: ai-trading-intelligence
+        annotations:
+          summary: "p95 latency > 800ms on {{ $labels.route }}"
+          description: "Possible symptom: LLM provider slowdown, DB lock, or fallback path."
+          runbook_url: "https://internal.example.com/runbooks/latency"
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          service: ai-trading-intelligence
+        annotations:
+          summary: "5xx error ratio > 5%"
+          description: "Page on-call immediately. Check downstream LLM gateway & KV cache."
+
+      - alert: LLMBudgetBurnRate
+        expr: sum(increase(llm_cost_usd_total[1h])) > 200
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM spend > $200/hour"
+          description: "Confirm traffic spike vs prompt regression. Check guardrail bypass."
+
+  - name: ai-trading-subsystems
+    interval: 30s
+    rules:
+      - alert: SubsystemDown
+        expr: up{job="ai-trading-intelligence-subsystem"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "Subsystem {{ $labels.instance }} is DOWN for >2m"
+
+      - alert: GuardrailSpike
+        expr: sum(rate(guardrails_rejected_total[5m])) > 0.5
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "Guardrail spike — possible prompt-injection campaign in flight"
+
+      - alert: RAGCacheMissRatioHigh
+        expr: sum(rate(rag_cache_misses_total[10m])) / sum(rate(rag_cache_requests_total[10m])) > 0.8
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "RAG cache miss ratio > 80% (likely new KB change)"
+
+  - name: ai-trading-mlops
+    interval: 5m
+    rules:
+      - alert: NightlyRetrainFailed
+        expr: increase(experiment_runs_total{status="failed"}[24h]) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: "Nightly retrain failed at least once in last 24h"
+
+      - alert: ModelStaleByDays
+        expr: (time() - max(model_last_trained_timestamp_seconds)) / 86400 > 7
+        labels: { severity: warning }
+        annotations:
+          summary: "Production model older than 7 days — check retrain pipeline"
+
+      - alert: HallucinationRateHigh
+        expr: sum(rate(eval_hallucination_detected_total[1d])) / sum(rate(eval_samples_total[1d])) > 0.04
+        for: 30m
+        labels: { severity: warning }
+        annotations:
+          summary: "RAG hallucination rate > 4% sustained"

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/13_Spring_AI_Compatibility.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>13 - Spring AI Compatibility | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #6db33f;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #6db33f;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-spring{background:#6db33f}.b-java{background:#f89820}.b-boot{background:#6db33f}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>13 - SPRING AI COMPATIBILITY</h1>
+<p style="text-align:center;color:#555">Java/Kotlin | Spring Boot 3 | Spring AI | Micrometer | Enterprise AI Integration</p>
+
+<h2>1. SPRING AI ECOSYSTEM</h2>
+<table>
+<tr><th style="width:16%">Component</th><th style="width:14%">Module</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:12%">Status</th><th style="width:14%">Monitoring</th></tr>
+<tr><td><strong>Chat Models</strong></td><td>spring-ai-openai</td><td>LLM integration (OpenAI, Anthropic, Ollama)</td><td>ChatClient, ChatModel interfaces</td><td>GA</td><td>Micrometer metrics</td></tr>
+<tr><td><strong>Embeddings</strong></td><td>spring-ai-embedding</td><td>Vector embeddings generation</td><td>EmbeddingModel interface</td><td>GA</td><td>Latency, token usage</td></tr>
+<tr><td><strong>Vector DB</strong></td><td>spring-ai-vectorstore</td><td>Vector store abstraction</td><td>VectorStore interface (Pinecone, PG, Redis)</td><td>GA</td><td>Query latency, index size</td></tr>
+<tr><td><strong>RAG</strong></td><td>spring-ai-rag</td><td>Retrieval-Augmented Generation</td><td>RetrievalAugmentationAdvisor</td><td>GA</td><td>Retrieval quality, faithfulness</td></tr>
+<tr><td><strong>Function Calling</strong></td><td>spring-ai-function</td><td>Tool/function calling for LLMs</td><td>@Bean FunctionCallback</td><td>GA</td><td>Call success rate, latency</td></tr>
+<tr><td><strong>Prompt Templates</strong></td><td>spring-ai-prompt</td><td>Prompt management</td><td>PromptTemplate, Resource-based</td><td>GA</td><td>Template version performance</td></tr>
+<tr><td><strong>MCP</strong></td><td>spring-ai-mcp</td><td>Model Context Protocol support</td><td>McpClient, McpServer</td><td>Experimental</td><td>Tool call metrics</td></tr>
+<tr><td><strong>Evaluators</strong></td><td>spring-ai-eval</td><td>AI output evaluation</td><td>Evaluator interface</td><td>Experimental</td><td>Evaluation scores</td></tr>
+</table>
+
+<h2>2. SPRING BOOT + SPRING AI ARCHITECTURE</h2>
+<table>
+<tr><th style="width:16%">Layer</th><th style="width:22%">Technology</th><th style="width:28%">Implementation</th><th style="width:18%">Config</th><th style="width:16%">Monitoring</th></tr>
+<tr><td><strong>Web Layer</strong></td><td>Spring Web MVC / WebFlux</td><td>REST controllers, reactive streams</td><td>server.port, spring.ai.openai.api-key</td><td>Spring Actuator metrics</td></tr>
+<tr><td><strong>AI Layer</strong></td><td>Spring AI</td><td>ChatClient, EmbeddingModel, VectorStore</td><td>spring.ai.* properties</td><td>Micrometer custom metrics</td></tr>
+<tr><td><strong>Data Layer</strong></td><td>Spring Data JPA / R2DBC</td><td>Repositories, entities, migrations</td><td>spring.datasource.*</td><td>HikariCP pool metrics</td></tr>
+<tr><td><strong>Cache</strong></td><td>Spring Cache + Redis</td><td>@Cacheable, @CacheEvict</td><td>spring.data.redis.*</td><td>Cache hit rate, Redis metrics</td></tr>
+<tr><td><strong>Messaging</strong></td><td>Spring AMQP / Kafka</td><td>Event-driven AI processing</td><td>spring.rabbitmq.*</td><td>Queue depth, consumer lag</td></tr>
+<tr><td><strong>Observability</strong></td><td>Micrometer + OTel</td><td>Traces, metrics, logs</td><td>management.* properties</td><td>Prometheus, Grafana, Jaeger</td></tr>
+<tr><td><strong>Security</strong></td><td>Spring Security</td><td>OAuth2, JWT, RBAC</td><td>spring.security.*</td><td>Auth metrics, audit logs</td></tr>
+</table>
+
+<h2>3. SPRING AI CODE PATTERNS</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+// ===== Chat Model =====
+@Service
+public class AiChatService {
+    private final ChatModel chatModel;
+    
+    public AiChatService(ChatModel chatModel) {
+        this.chatModel = chatModel;
+    }
+    
+    public String chat(String userMessage) {
+        return chatModel.call(Prompt.of(
+            new UserMessage(userMessage)
+        )).getResult().getOutput().getText();
+    }
+    
+    // Streaming
+    public Flux&lt;String&gt; chatStream(String userMessage) {
+        return chatModel.stream(Prompt.of(
+            new UserMessage(userMessage)
+        )).map(r -&gt; r.getResult().getOutput().getText());
+    }
+}
+
+// ===== RAG with VectorStore =====
+@Service
+public class RagService {
+    private final VectorStore vectorStore;
+    private final ChatModel chatModel;
+    
+    public String query(String question) {
+        // Retrieve relevant documents
+        var advisor = new RetrievalAugmentationAdvisor(
+            new SimpleRetrievalAugmentor(
+                new QuestionAnswerAdvisor(vectorStore)
+            )
+        );
+        
+        return chatModel.call(
+            Prompt.of(new UserMessage(question)),
+            advisor
+        ).getResult().getOutput().getText();
+    }
+}
+
+// ===== Function Calling =====
+@Component
+public class ToolConfig {
+    @Bean
+    @Description("Get current traffic data from ERP2 system")
+    public Function&lt;TrafficRequest, TrafficResponse&gt; getTrafficData() {
+        return request -&gt; trafficService.getIncidents(
+            request.getRoad(), request.getSeverity()
+        );
+    }
+}
+
+// ===== Spring Boot Actuator Health =====
+@Component
+public class AiHealthIndicator implements HealthIndicator {
+    private final ChatModel chatModel;
+    
+    @Override
+    public Health health() {
+        try {
+            chatModel.call(Prompt.of(new UserMessage("ping")));
+            return Health.up()
+                .withDetail("model", "available")
+                .build();
+        } catch (Exception e) {
+            return Health.down()
+                .withDetail("error", e.getMessage())
+                .build();
+        }
+    }
+}
+
+// ===== Custom Micrometer Metrics =====
+@Service
+public class AiMetricsService {
+    private final MeterRegistry registry;
+    
+    public void recordChatLatency(String model, double latencyMs) {
+        Timer.builder("ai.chat.latency")
+            .tag("model", model)
+            .register(registry)
+            .record(Duration.ofMillis((long) latencyMs));
+    }
+    
+    public void recordTokenUsage(String model, String type, int tokens) {
+        registry.gauge("ai.tokens.used", 
+            Tags.of("model", model, "type", type), tokens);
+    }
+}
+</pre>
+</div>
+
+<h2>4. SPRING AI CONFIGURATION</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# application.yml
+
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.7
+          max-tokens: 2000
+      embedding:
+        options:
+          model: text-embedding-3-small
+    
+    vectorstore:
+      pinecone:
+        api-key: ${PINECONE_API_KEY}
+        index-name: ai-documents
+        namespace: production
+    
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.1:70b
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ai-platform
+  tracing:
+    sampling:
+      probability: 1.0
+
+spring.ai.micrometer:
+  enabled: true
+</pre>
+</div>
+
+<h2>5. JAVA/KOTLIN VS PYTHON AI COMPARISON</h2>
+<table>
+<tr><th style="width:18%">Aspect</th><th style="width:26%">Spring AI (Java/Kotlin)</th><th style="width:26%">LangChain (Python)</th><th style="width:15%">When Java</th><th style="width:15%">When Python</th></tr>
+<tr><td><strong>LLM Integration</strong></td><td>Spring AI ChatModel</td><td>LangChain ChatModel</td><td>Existing Java backend</td><td>New AI-first project</td></tr>
+<tr><td><strong>RAG</strong></td><td>VectorStore + Advisors</td><td>LlamaIndex / LangChain RAG</td><td>Enterprise Java ecosystem</td><td>Complex RAG pipelines</td></tr>
+<tr><td><strong>Agents</strong></td><td>Spring AI Advisors + Function Calling</td><td>LangGraph, CrewAI</td><td>Simple tool-calling agents</td><td>Complex multi-agent systems</td></tr>
+<tr><td><strong>Performance</strong></td><td>JVM optimization, GraalVM native</td><td>GIL limitations, asyncio</td><td>High-throughput services</td><td>ML-heavy workloads</td></tr>
+<tr><td><strong>Enterprise</strong></td><td>Spring ecosystem (Security, Data, Batch)</td><td>Limited enterprise features</td><td>IM8 compliance, existing Spring</td><td>Rapid prototyping, ML research</td></tr>
+<tr><td><strong>Observability</strong></td><td>Micrometer + Actuator</td><td>OpenTelemetry + LangSmith</td><td>Integrated Spring monitoring</td><td>AI-specific observability</td></tr>
+<tr><td><strong>Deployment</strong></td><td>JAR/Docker, GraalVM native</td><td>Python containers</td><td>Spring Cloud, existing infra</td><td>ML pipelines, GPU workloads</td></tr>
+</table>
+
+<h2>6. SPRING AI OBSERVABILITY</h2>
+<table>
+<tr><th style="width:18%">Metric</th><th style="width:24%">Implementation</th><th style="width:18%">Tags</th><th style="width:20%">Dashboard</th><th style="width:20%">Alert</th></tr>
+<tr><td><strong>ai.chat.duration</strong></td><td>Micrometer Timer</td><td>model, status</td><td>Grafana panel</td><td>p99 > 5s</td></tr>
+<tr><td><strong>ai.chat.tokens</strong></td><td>Micrometer Counter</td><td>model, type (input/output)</td><td>Cost dashboard</td><td>Daily budget exceeded</td></tr>
+<tr><td><strong>ai.embedding.duration</strong></td><td>Micrometer Timer</td><td>model</td><td>Performance dashboard</td><td>p99 > 1s</td></tr>
+<tr><td><strong>ai.vectorstore.query</strong></td><td>Micrometer Timer</td><td>store, operation</td><td>RAG dashboard</td><td>p99 > 100ms</td></tr>
+<tr><td><strong>ai.function.calls</strong></td><td>Micrometer Counter</td><td>function, status</td><td>Tool usage dashboard</td><td>Error rate > 5%</td></tr>
+<tr><td><strong>ai.rag.retrieval</strong></td><td>Micrometer Timer</td><td>strategy</td><td>RAG quality dashboard</td><td>Latency anomaly</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>13 - Spring AI Compatibility</strong> | Spring Boot 3 | Micrometer | VectorStore | Function Calling | Actuator
+</p>
+
+</body>
+</html>

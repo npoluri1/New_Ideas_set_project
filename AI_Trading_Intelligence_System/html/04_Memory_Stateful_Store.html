@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/04_Memory_Stateful_Store.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>04 - Memory / Stateful Store | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #e67e22;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #e67e22;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-redis{background:#dc382d}.b-pg{background:#336791}.b-mem{background:#e67e22}.b-vector{background:#9b59b6}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>04 - MEMORY / STATEFUL STORE LAYER</h1>
+<p style="text-align:center;color:#555">src/core/memory/ | Redis | PostgreSQL | In-Memory | Session Management for AI Agents</p>
+
+<h2>1. MEMORY ARCHITECTURE OVERVIEW</h2>
+<table>
+<tr><th style="width:14%">Memory Type</th><th style="width:12%">Scope</th><th style="width:14%">Storage</th><th style="width:16%">Latency</th><th style="width:16%">Persistence</th><th style="width:14%">Capacity</th><th style="width:14%">Use Case</th></tr>
+<tr><td class="cat"><strong>Working Memory</strong></td><td>Current turn</td><td>In-process RAM</td><td>&lt;1ms</td><td>None</td><td>Context window</td><td>Immediate reasoning context</td></tr>
+<tr><td class="cat"><strong>Short-term Buffer</strong></td><td>Current session</td><td>In-memory list</td><td>&lt;1ms</td><td>Session only</td><td>Last N messages</td><td>Conversation history</td></tr>
+<tr><td class="cat"><strong>Session Store</strong></td><td>Across requests</td><td><span class="badge b-redis">Redis</span></td><td>~2-5ms</td><td>TTL-based</td><td>1MB per session</td><td>Persistent conversations</td></tr>
+<tr><td class="cat"><strong>Semantic Memory</strong></td><td>Long-term facts</td><td><span class="badge b-vector">VectorDB</span></td><td>~10-50ms</td><td>Permanent</td><td>Unlimited</td><td>Past conversations, user preferences</td></tr>
+<tr><td class="cat"><strong>Entity Memory</strong></td><td>Structured facts</td><td><span class="badge b-pg">PostgreSQL</span></td><td>~5-20ms</td><td>Permanent</td><td>Unlimited</td><td>User profiles, relationships</td></tr>
+<tr><td class="cat"><strong>Episodic Memory</strong></td><td>Past experiences</td><td><span class="badge b-vector">VectorDB</span></td><td>~10-50ms</td><td>Permanent</td><td>Unlimited</td><td>"Remember when..." queries</td></tr>
+<tr><td class="cat"><strong>Procedural Memory</strong></td><td>Learned patterns</td><td>Model weights / rules</td><td>Inference time</td><td>Permanent</td><td>Model capacity</td><td>Learned behaviors, fine-tuned patterns</td></tr>
+</table>
+
+<h2>2. REDIS IMPLEMENTATION</h2>
+<table>
+<tr><th style="width:16%">Feature</th><th style="width:22%">Implementation</th><th style="width:22%">Key Pattern</th><th style="width:20%">Config</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Session Store</strong></td><td>Hash per session, JSON serialized</td><td><code>SESSION:{session_id}</code> -> Hash</td><td>TTL=3600, maxmemory=2gb</td><td>Key count, memory usage, eviction</td></tr>
+<tr><td><strong>Conversation Cache</strong></td><td>List of messages per conversation</td><td><code>CONVO:{convo_id}</code> -> List</td><td>TTL=86400, max 50 messages</td><td>List length, push/pop rate</td></tr>
+<tr><td><strong>Rate Limiter</strong></td><td>Sliding window counter</td><td><code>RL:{user_id}:{window}</code> -> Counter</td><td>Window=60s, limit=100</td><td>Rate limit hit rate, rejection count</td></tr>
+<tr><td><strong>Token Bucket</strong></td><td>Per-model rate limiting</td><td><code>TOKEN_BKT:{model}</code> -> Hash</td><td>Capacity=1000, refill=100/s</td><td>Bucket utilization, wait time</td></tr>
+<tr><td><strong>Cache Layer</strong></td><td>LLM response caching</td><td><code>LLM_CACHE:{hash(prompt)}</code> -> Response</td><td>TTL=3600, max 10k entries</td><td>Hit rate, memory usage</td></tr>
+<tr><td><strong>Agent State</strong></td><td>Current agent execution state</td><td><code>AGENT:{agent_id}:STATE</code> -> Hash</td><td>TTL=1800 (in-flight only)</td><td>Active state count, transition rate</td></tr>
+<tr><td><strong>Pub/Sub</strong></td><td>Real-time agent communication</td><td><code>AGENT_EVENTS</code> channel</td><td>No persistence, fire-and-forget</td><td>Message throughput, subscriber count</td></tr>
+<tr><td><strong>Sorted Sets</strong></td><td>Priority queues for tasks</td><td><code>TASK_QUEUE:{type}</code> -> SortedSet</td><td>Score = priority timestamp</td><td>Queue depth, processing rate</td></tr>
+</table>
+
+<h2>2B. REDIS DATA STRUCTURES FOR AI</h2>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# ===== Session Management =====
+SET session:abc123 '{"user_id":"u1","model":"gpt-4","created":"2024-01-15T10:00:00Z"}'
+EXPIRE session:abc123 3600
+
+# ===== Conversation History =====
+RPUSH convo:abc123 '{"role":"user","content":"Hello"}'
+RPUSH convo:abc123 '{"role":"assistant","content":"Hi there!"}'
+LRANGE convo:abc123 -20 -1   # Last 20 messages
+EXPIRE convo:abc123 86400
+
+# ===== Semantic Cache =====
+HSET llm_cache:sha256hash response "..." model "gpt-4" tokens 150 created_at "..."
+EXPIRE llm_cache:sha256hash 3600
+
+# ===== Rate Limiting (Sliding Window) =====
+MULTI
+INCR ratelimit:user123:1705312800
+EXPIRE ratelimit:user123:1705312800 60
+EXEC
+
+# ===== Agent State =====
+HSET agent:agent42:state status "executing" step 3 tools '["search","calculator"]' started_at "..."
+EXPIRE agent:agent42:state 1800
+
+# ===== Task Queue =====
+ZADD task_queue:high 1705312800 '{"task_id":"t1","type":"embedding","priority":"high"}'
+ZRANGEBYSCORE task_queue:high 0 1705312900 LIMIT 0 10
+
+# ===== Cost Tracking =====
+INCRBYFLOAT daily_cost:2024-01-15 0.0023
+HSET daily_cost:2024-01-15:by_model gpt4 0.45 gpt35 0.12 claude 0.33
+</pre>
+</div>
+
+<h2>3. POSTGRESQL MEMORY SCHEMA</h2>
+<table>
+<tr><th style="width:16%">Table</th><th style="width:30%">Schema</th><th style="width:18%">Indexes</th><th style="width:18%">Partitioning</th><th style="width:18%">Monitoring</th></tr>
+<tr><td><strong>conversations</strong></td><td><code>id UUID PK, user_id FK, title, model VARCHAR, created_at TIMESTAMPTZ, total_tokens INT, total_cost DECIMAL</code></td><td>idx_user_created, idx_model</td><td>By created_at (monthly)</td><td>Row count growth, storage</td></tr>
+<tr><td><strong>messages</strong></td><td><code>id UUID PK, conversation_id FK, role ENUM, content TEXT, tokens_used INT, latency_ms FLOAT, metadata JSONB</code></td><td>idx_conversation_created</td><td>By conversation_id hash</td><td>Message rate, content size</td></tr>
+<tr><td><strong>agent_sessions</strong></td><td><code>id UUID PK, agent_type VARCHAR, status ENUM, goal TEXT, steps JSONB, tools_used TEXT[], started_at, completed_at, total_tokens INT, total_cost DECIMAL</code></td><td>idx_agent_status, idx_started</td><td>By started_at (weekly)</td><td>Session count, completion rate</td></tr>
+<tr><td><strong>memory_entries</strong></td><td><code>id UUID PK, user_id FK, type ENUM, content TEXT, embedding VECTOR(1536), importance FLOAT, access_count INT, last_accessed_at, created_at</code></td><td>idx_user_type, ivfflat_embedding</td><td>By user_id hash</td><td>Entry count, storage, access pattern</td></tr>
+<tr><td><strong>audit_log</strong></td><td><code>id BIGSERIAL PK, timestamp TIMESTAMPTZ, user_id, action, resource, details JSONB, ip_address INET</code></td><td>idx_timestamp, idx_user_action</td><td>By timestamp (daily)</td><td>Audit completeness, volume</td></tr>
+</table>
+
+<h2>4. MEMORY RETRIEVAL STRATEGIES</h2>
+<table>
+<tr><th style="width:16%">Strategy</th><th style="width:22%">Algorithm</th><th style="width:18%">Speed</th><th style="width:18%">Accuracy</th><th style="width:14%">Use Case</th><th style="width:12%">Tuning</th></tr>
+<tr><td><strong>Recency</strong></td><td>Return most recent N items</td><td>O(1)</td><td>High for recent context</td><td>Conversation continuation</td><td>N value (5-20)</td></tr>
+<tr><td><strong>Relevance</strong></td><td>Vector similarity search</td><td>O(log n)</td><td>High for semantic match</td><td>Recall related facts</td><td>Similarity threshold (0.7-0.85)</td></tr>
+<tr><td><strong>Importance</strong></td><td>Score-based ranking</td><td>O(n)</td><td>Depends on scoring</td><td>Prioritize critical information</td><td>Importance weights</td></tr>
+<tr><td><strong>Hybrid</strong></td><td>Recency + Relevance + Importance</td><td>O(n log n)</td><td>Best overall</td><td>General memory retrieval</td><td>Weight balance (0.3/0.5/0.2)</td></tr>
+<tr><td><strong>Temporal</strong></td><td>Time-decay scoring</td><td>O(log n)</td><td>Good for time-sensitive</td><td>Recent events priority</td><td>Decay rate, half-life</td></tr>
+<tr><td><strong>Frequency</strong></td><td>Access count ranking</td><td>O(n)</td><td>Good for popular items</td><td>Frequently recalled facts</td><td>Frequency threshold</td></tr>
+</table>
+
+<h2>5. SESSION MANAGEMENT</h2>
+<table>
+<tr><th style="width:18%">Component</th><th style="width:22%">Implementation</th><th style="width:22%">Configuration</th><th style="width:18%">Edge Cases</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Session Creation</strong></td><td>UUID generation, Redis SET with TTL</td><td>TTL=1hr, max sessions per user=5</td><td>Concurrent session limit</td><td>Creation rate, active sessions</td></tr>
+<tr><td><strong>Session Resume</strong></td><td>Load state from Redis, restore context</td><td>Lazy load on first request</td><td>Stale session, memory overflow</td><td>Resume success rate, load time</td></tr>
+<tr><td><strong>Session Cleanup</strong></td><td>TTL expiry, cron job for orphans</td><td>Check every 5 min, archive to PG</td><td>Partial writes, crash recovery</td><td>Cleanup rate, orphan count</td></tr>
+<tr><td><strong>Session Migration</strong></td><td>Move between Redis instances</td><td>On memory pressure, consistent hashing</td><td>Data loss during migration</td><td>Migration success, data integrity</td></tr>
+</table>
+
+<h2>6. MEMORY OPTIMIZATION</h2>
+<table>
+<tr><th style="width:18%">Optimization</th><th style="width:24%">Implementation</th><th style="width:20%">Impact</th><th style="width:18%">Trade-off</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Compression</strong></td><td>Message summarization, content dedup</td><td>50-70% storage reduction</td><td>Information loss, compute cost</td><td>Compression ratio, info loss score</td></tr>
+<tr><td><strong>Eviction</strong></td><td>LRU, importance-based, time-based</td><td>Control memory growth</td><td>Potential loss of relevant data</td><td>Eviction rate, recall accuracy delta</td></tr>
+<tr><td><strong>Archival</strong></td><td>Move old sessions to cold storage (PG/S3)</td><td>Reduce hot storage cost</td><td>Slower retrieval for archived data</td><td>Archive rate, retrieval latency delta</td></tr>
+<tr><td><strong>Consolidation</strong></td><td>Merge similar memory entries</td><td>Reduce redundancy, improve quality</td><td>Compute cost, merge accuracy</td><td>Merge frequency, dedup ratio</td></tr>
+<tr><td><strong>Prefetching</strong></td><td>Predict and load likely memory</td><td>Reduce retrieval latency</td><td>Memory overhead, prefetch accuracy</td><td>Prefetch hit rate, wasted loading</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>04 - Memory / Stateful Store Layer</strong> | Redis | PostgreSQL | Session Management | Memory Strategies
+</p>
+
+</body>
+</html>

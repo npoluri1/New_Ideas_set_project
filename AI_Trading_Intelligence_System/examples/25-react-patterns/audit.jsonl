@@ -1,0 +1,68 @@
+{"event": "react_start", "run": "react_db802f9b", "task": "price SPY, apply tax, settle", "ts": "2026-08-09T11:07:18Z"}
+{"event": "tool_success", "run": "react_db802f9b", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:07:18Z"}
+{"event": "tool_success", "run": "react_db802f9b", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:07:18Z"}
+{"event": "tool_success", "run": "react_db802f9b", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:07:18Z"}
+{"event": "rate_limited", "run": "react_db802f9b", "tool": "price_of", "ts": "2026-08-09T11:07:18Z"}
+{"event": "rate_limited", "run": "react_db802f9b", "tool": "price_of", "ts": "2026-08-09T11:07:18Z"}
+{"event": "rate_limited", "run": "react_db802f9b", "tool": "price_of", "ts": "2026-08-09T11:07:18Z"}
+{"event": "rate_limited", "run": "react_db802f9b", "tool": "price_of", "ts": "2026-08-09T11:07:18Z"}
+{"event": "rate_limited", "run": "react_db802f9b", "tool": "price_of", "ts": "2026-08-09T11:07:18Z"}
+{"event": "react_finish", "run": "react_db802f9b", "status": "budget_exceeded", "ts": "2026-08-09T11:07:18Z"}
+{"event": "react_start", "run": "react_5181f06a", "task": "price SPY, apply tax, settle", "ts": "2026-08-09T11:08:05Z"}
+{"event": "tool_success", "run": "react_5181f06a", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:08:05Z"}
+{"event": "tool_success", "run": "react_5181f06a", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:08:05Z"}
+{"event": "tool_success", "run": "react_5181f06a", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:08:05Z"}
+{"event": "rate_limited", "run": "react_5181f06a", "tool": "price_of", "ts": "2026-08-09T11:08:05Z"}
+{"event": "rate_limited", "run": "react_5181f06a", "tool": "price_of", "ts": "2026-08-09T11:08:05Z"}
+{"event": "rate_limited", "run": "react_5181f06a", "tool": "price_of", "ts": "2026-08-09T11:08:05Z"}
+{"event": "rate_limited", "run": "react_5181f06a", "tool": "price_of", "ts": "2026-08-09T11:08:05Z"}
+{"event": "rate_limited", "run": "react_5181f06a", "tool": "price_of", "ts": "2026-08-09T11:08:05Z"}
+{"event": "react_finish", "run": "react_5181f06a", "status": "budget_exceeded", "ts": "2026-08-09T11:08:05Z"}
+{"event": "react_start", "run": "react_26509b91", "task": "price SPY, apply tax, settle", "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_success", "run": "react_26509b91", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_success", "run": "react_26509b91", "tool": "apply_tax", "attempt": 1, "ts": "2026-08-09T11:09:33Z"}
+{"event": "approval_requested", "run": "react_26509b91", "tool": "transfer", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_finish", "run": "react_26509b91", "status": "awaiting_approval", "ts": "2026-08-09T11:09:33Z"}
+{"event": "approval_granted", "run": "react_26509b91", "tool": "transfer", "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_success", "run": "react_26509b91", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_finish", "run": "react_26509b91", "status": "completed", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_start", "run": "react_b3e13303", "task": "check EURUSD spot", "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_failure", "run": "react_b3e13303", "tool": "fx_spot", "attempt": 1, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_failure", "run": "react_b3e13303", "tool": "fx_spot", "attempt": 2, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:09:33Z"}
+{"event": "tool_failure", "run": "react_b3e13303", "tool": "fx_spot", "attempt": 3, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_finish", "run": "react_b3e13303", "status": "failed", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_start", "run": "react_cdd4422e", "task": "check GBPAUD spot", "ts": "2026-08-09T11:09:33Z"}
+{"event": "circuit_open", "run": "react_cdd4422e", "tool": "fx_spot", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_finish", "run": "react_cdd4422e", "status": "failed", "ts": "2026-08-09T11:09:33Z"}
+{"event": "react_start", "run": "react_5ff6cd91", "task": "price SPY, apply tax, settle", "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_success", "run": "react_5ff6cd91", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_success", "run": "react_5ff6cd91", "tool": "apply_tax", "attempt": 1, "ts": "2026-08-09T11:18:21Z"}
+{"event": "approval_requested", "run": "react_5ff6cd91", "tool": "transfer", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_finish", "run": "react_5ff6cd91", "status": "awaiting_approval", "ts": "2026-08-09T11:18:21Z"}
+{"event": "approval_granted", "run": "react_5ff6cd91", "tool": "transfer", "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_success", "run": "react_5ff6cd91", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_finish", "run": "react_5ff6cd91", "status": "completed", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_start", "run": "react_8e8e981e", "task": "check EURUSD spot", "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_failure", "run": "react_8e8e981e", "tool": "fx_spot", "attempt": 1, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_failure", "run": "react_8e8e981e", "tool": "fx_spot", "attempt": 2, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:18:21Z"}
+{"event": "tool_failure", "run": "react_8e8e981e", "tool": "fx_spot", "attempt": 3, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_finish", "run": "react_8e8e981e", "status": "failed", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_start", "run": "react_90e576eb", "task": "check GBPAUD spot", "ts": "2026-08-09T11:18:21Z"}
+{"event": "circuit_open", "run": "react_90e576eb", "tool": "fx_spot", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_finish", "run": "react_90e576eb", "status": "failed", "ts": "2026-08-09T11:18:21Z"}
+{"event": "react_start", "run": "react_b664ed70", "task": "price SPY, apply tax, settle", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_success", "run": "react_b664ed70", "tool": "price_of", "attempt": 1, "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_success", "run": "react_b664ed70", "tool": "apply_tax", "attempt": 1, "ts": "2026-08-09T11:21:22Z"}
+{"event": "approval_requested", "run": "react_b664ed70", "tool": "transfer", "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_finish", "run": "react_b664ed70", "status": "awaiting_approval", "ts": "2026-08-09T11:21:22Z"}
+{"event": "approval_granted", "run": "react_b664ed70", "tool": "transfer", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_success", "run": "react_b664ed70", "tool": "transfer", "attempt": 1, "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_finish", "run": "react_b664ed70", "status": "completed", "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_start", "run": "react_f07342ff", "task": "check EURUSD spot", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "run": "react_f07342ff", "tool": "fx_spot", "attempt": 1, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "run": "react_f07342ff", "tool": "fx_spot", "attempt": 2, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "run": "react_f07342ff", "tool": "fx_spot", "attempt": 3, "error": "spot feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_finish", "run": "react_f07342ff", "status": "failed", "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_start", "run": "react_4f14580e", "task": "check GBPAUD spot", "ts": "2026-08-09T11:21:22Z"}
+{"event": "circuit_open", "run": "react_4f14580e", "tool": "fx_spot", "ts": "2026-08-09T11:21:22Z"}
+{"event": "react_finish", "run": "react_4f14580e", "status": "failed", "ts": "2026-08-09T11:21:22Z"}

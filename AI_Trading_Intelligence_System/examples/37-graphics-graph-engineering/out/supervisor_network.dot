@@ -1,0 +1,14 @@
+digraph supervisor_network {
+    rankdir=LR;
+    splines=true;
+    "coordinator" [shape=box, style=filled, fillcolor="#bbf7d0"];
+    "research" [shape=box, style=filled, fillcolor="#bbf7d0"];
+    "analyst" [shape=box, style=filled, fillcolor="#bbf7d0"];
+    "execution" [shape=box, style=filled, fillcolor="#bbf7d0"];
+    "review" [shape=box, style=filled, fillcolor="#bbf7d0"];
+    "coordinator" -> "research";
+    "coordinator" -> "analyst";
+    "coordinator" -> "execution";
+    "research" -> "review";
+    "analyst" -> "review";
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/DASHBOARD.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Intelligence System | Real-Time Trading Platform</title>
+<link rel="stylesheet" href="/dashboard/css/dashboard_app.css">
+<link rel="stylesheet" href="/dashboard/css/AI_TechStack_Styles.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+</head>
+<body>
+
+<!-- ════ APP LAYOUT ═════════════════════════════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- ════ SIDEBAR ══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo" onclick="switchSection('trading')" title="AI Trading System">🤖</div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-btn active" data-section="trading" onclick="switchSection('trading')" title="Live Trading Dashboard">
+        📊
+        <span class="tooltip">Live Trading</span>
+      </button>
+      <button class="sidebar-btn" data-section="agents" onclick="switchSection('agents')" title="AI Agents Hub">
+        🧠
+        <span class="tooltip">AI Agents</span>
+      </button>
+      <button class="sidebar-btn" data-section="docs" onclick="switchSection('docs')" title="Technical Documentation">
+        📚
+        <span class="tooltip">Tech Docs</span>
+      </button>
+      <button class="sidebar-btn" data-section="guide" onclick="switchSection('guide')" title="Trading &amp; Markets Guide">
+        📖
+        <span class="tooltip">Learn Guide</span>
+      </button>
+      <button class="sidebar-btn" data-section="system" onclick="switchSection('system')" title="System Settings & MLOps">
+        ⚙️
+        <span class="tooltip">System</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ════ MAIN AREA ════════════════════════════════════════════════════ -->
+  <div class="main-area">
+
+    <!-- ════ NAVBAR ═════════════════════════════════════════════════════ -->
+    <header class="navbar" id="navbar">
+      <div class="navbar-title">🤖 <span>AI Trading</span></div>
+      <div class="navbar-section-title" id="sectionTitle">📊 Live Trading Dashboard</div>
+      <div class="navbar-right">
+        <div class="conn-status">
+          <span class="conn-dot" id="connDot"></span>
+          <span id="connLabel">connecting…</span>
+        </div>
+        <span class="navbar-clock" id="navClock">⏱ 00:00:00</span>
+      </div>
+    </header>
+
+    <!-- ════ TICKER BAR ═════════════════════════════════════════════════ -->
+    <div class="ticker-bar" id="tickerBar">
+      <div class="ticker-track" id="tickerTrack">
+        <span style="color:var(--text-muted);padding:0 20px;font-size:11px;">⟳ Connecting to market data feed…</span>
+      </div>
+    </div>
+
+    <!-- ════ CONTENT AREA ══════════════════════════════════════════════ -->
+    <main class="content-area" id="contentArea">
+
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <!-- SECTION 1: LIVE TRADING DASHBOARD                            -->
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <section class="section-page active" id="section-trading">
+        <div class="section-header">
+          <h1>📊 Live Trading Dashboard</h1>
+          <p>Real-time portfolio, market pulse, top movers &amp; live data feeds</p>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="grid-4" id="kpiStrip" style="margin-bottom:16px;">
+          <div class="card"><div class="card-title">⚙ Modules</div><div class="card-value blue" id="kpi-modules">—</div><div class="card-label">HTML modules loaded</div></div>
+          <div class="card"><div class="card-title">🤖 Agents</div><div class="card-value purple" id="kpi-agents">—</div><div class="card-label">AI agents live</div></div>
+          <div class="card"><div class="card-title">🔧 MCP Tools</div><div class="card-value orange" id="kpi-mcp">—</div><div class="card-label">Tools registered</div></div>
+          <div class="card"><div class="card-title">☁ Cloud Services</div><div class="card-value pink" id="kpi-cloud">—</div><div class="card-label">AWS · Azure · GCP</div></div>
+        </div>
+
+        <!-- Market Pulse Row -->
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="card" id="fearGreedCard">
+            <div class="card-title">😱 Fear &amp; Greed Index</div>
+            <div class="gauge-container">
+              <div class="gauge-bg" style="background:linear-gradient(90deg,var(--red),var(--orange),var(--yellow),var(--green),var(--blue));"></div>
+              <div class="gauge-fill" id="fgFill" style="width:0%;background:rgba(255,255,255,0.12);"></div>
+              <div class="gauge-marker" id="fgMarker" style="left:0%;"></div>
+            </div>
+            <div class="card-value blue" id="fgValue" style="font-size:36px;">—</div>
+            <div class="card-label" id="fgLabel">awaiting data…</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌊 VIX Volatility Index</div>
+            <div class="card-value orange" id="vixValue" style="font-size:36px;">—</div>
+            <div class="card-label" id="vixLabel">awaiting data…</div>
+          </div>
+          <div class="card">
+            <div class="card-title">🏛 Market Status</div>
+            <div class="card-value green" id="marketStatus" style="font-size:36px;">—</div>
+            <div class="card-label">NYSE · NASDAQ · Crypto · Forex</div>
+          </div>
+        </div>
+
+        <!-- Sectors + Live Charts Row -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">🧭 Sector Performance</div>
+            <div id="sectorsContainer" style="max-height:240px;overflow-y:auto;"><span class="loading-pulse">Loading sectors</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 Live Metrics</div>
+            <div class="grid-2" style="gap:14px;">
+              <div>
+                <div class="card-label" style="margin-bottom:4px;">Request Rate</div>
+                <canvas id="reqChart" width="300" height="50" style="width:100%;height:50px;border-radius:4px;"></canvas>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:2px;"><span id="reqRateBadge">0</span> req/s</div>
+              </div>
+              <div>
+                <div class="card-label" style="margin-bottom:4px;">🛡 Guardrail Events</div>
+                <canvas id="guardChart" width="300" height="50" style="width:100%;height:50px;border-radius:4px;"></canvas>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:2px;"><span id="guardBadge">0</span> blocked</div>
+              </div>
+              <div>
+                <div class="card-label" style="margin-bottom:4px;">💰 Daily Cost</div>
+                <canvas id="costChart" width="300" height="50" style="width:100%;height:50px;border-radius:4px;"></canvas>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">$<span id="costBadge">0.00</span> today</div>
+              </div>
+              <div>
+                <div class="card-label" style="margin-bottom:4px;">⚡ Latency p95</div>
+                <canvas id="latencyChart" width="300" height="50" style="width:100%;height:50px;border-radius:4px;"></canvas>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:2px;"><span id="latencyBadge">—</span>ms · <span id="uptimeBadge">—</span>% uptime</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio OMS + Top Movers Row -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">💼 Portfolio OMS</div>
+            <div class="grid-4" style="gap:8px;margin-top:4px;">
+              <div class="card" style="padding:10px;"><div class="card-value blue" id="oms-portVal" style="font-size:18px;">$—</div><div class="card-label">Portfolio Value</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value green" id="oms-dayPnl" style="font-size:18px;">$—</div><div class="card-label">Day P&amp;L</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value green" id="oms-totalPnl" style="font-size:18px;">$—</div><div class="card-label">Total P&amp;L</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value purple" id="oms-positions" style="font-size:18px;">—</div><div class="card-label">Open Positions</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value orange" id="oms-orders" style="font-size:18px;">—</div><div class="card-label">Open Orders</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value yellow" id="oms-cash" style="font-size:18px;">$—</div><div class="card-label">Available Cash</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value cyan" id="oms-equity" style="font-size:18px;">$—</div><div class="card-label">Latest Equity</div></div>
+              <div class="card" style="padding:10px;"><div class="card-value muted" id="oms-status" style="font-size:13px;">—</div><div class="card-label">Source</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🚀 Top Market Movers</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px;">🟢 Gainers</div>
+                <div class="data-list" id="gainersList"><span class="loading-pulse">Scanning market</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px;">🔴 Losers</div>
+                <div class="data-list" id="losersList"><span class="loading-pulse">Scanning market</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Currency Ticker (Extended) -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">💱 Live Forex &amp; Crypto Ticker</div>
+          <div class="forex-grid" id="forexGrid" style="grid-template-columns:repeat(8,1fr);">
+            <div class="fx-card"><div class="fx-pair">USD</div><div class="fx-rate" id="fx-USD">$—</div></div>
+            <div class="fx-card"><div class="fx-pair">EUR</div><div class="fx-rate" id="fx-EUR">€—</div></div>
+            <div class="fx-card"><div class="fx-pair">GBP</div><div class="fx-rate" id="fx-GBP">£—</div></div>
+            <div class="fx-card"><div class="fx-pair">JPY</div><div class="fx-rate" id="fx-JPY">¥—</div></div>
+            <div class="fx-card"><div class="fx-pair">CHF</div><div class="fx-rate" id="fx-CHF">₣—</div></div>
+            <div class="fx-card"><div class="fx-pair">SGD</div><div class="fx-rate" id="fx-SGD">S$—</div></div>
+            <div class="fx-card"><div class="fx-pair">BTC</div><div class="fx-rate" id="fx-BTC">₿—</div></div>
+            <div class="fx-card"><div class="fx-pair">ETH</div><div class="fx-rate" id="fx-ETH">Ξ—</div></div>
+          </div>
+        </div>
+
+        <!-- 🌍 GLOBAL MARKETS — Switzerland · Europe · Singapore -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">🇨🇭 Switzerland — SIX Swiss Exchange &amp; Banking</div>
+            <div class="grid-3" style="gap:8px;margin-top:4px;">
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">SMI Index</div>
+                <div class="card-value blue" id="swiss-smi" style="font-size:20px;">—</div>
+                <div class="card-label" id="swiss-smi-chg" style="font-size:10px;">Loading…</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">🇨🇭 USD/CHF</div>
+                <div class="card-value orange" id="swiss-chf" style="font-size:20px;">—</div>
+                <div class="card-label" id="swiss-chf-chg" style="font-size:10px;">Swiss Franc</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">🏦 SNB Rate</div>
+                <div class="card-value green" id="swiss-rate" style="font-size:20px;">—</div>
+                <div class="card-label">Swiss National Bank</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">UBS Group</div>
+                <div class="card-value purple" id="swiss-ubs" style="font-size:20px;">—</div>
+                <div class="card-label" id="swiss-ubs-chg">SIX: UBSN</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">Swissquote</div>
+                <div class="card-value pink" id="swiss-sq" style="font-size:20px;">—</div>
+                <div class="card-label" id="swiss-sq-chg">SIX: SQN</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">📊 Swiss Volatility</div>
+                <div class="card-value yellow" id="swiss-vol" style="font-size:20px;">—</div>
+                <div class="card-label">VSMI Index</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🇪🇺 European Markets — EU Finance &amp; Banking</div>
+            <div class="grid-3" style="gap:8px;margin-top:4px;">
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">EuroStoxx 50</div>
+                <div class="card-value blue" id="eu-stoxx" style="font-size:20px;">—</div>
+                <div class="card-label" id="eu-stoxx-chg">Loading…</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">DAX 40</div>
+                <div class="card-value orange" id="eu-dax" style="font-size:20px;">—</div>
+                <div class="card-label" id="eu-dax-chg">Frankfurt</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">CAC 40</div>
+                <div class="card-value purple" id="eu-cac" style="font-size:20px;">—</div>
+                <div class="card-label" id="eu-cac-chg">Paris</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">FTSE 100</div>
+                <div class="card-value pink" id="eu-ftse" style="font-size:20px;">—</div>
+                <div class="card-label" id="eu-ftse-chg">London</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">🏛 ECB Rate</div>
+                <div class="card-value green" id="eu-ecb" style="font-size:20px;">—</div>
+                <div class="card-label">European Central Bank</div>
+              </div>
+              <div class="card" style="padding:10px;text-align:center;">
+                <div style="font-size:10px;color:var(--text-muted);">EUR/USD</div>
+                <div class="card-value green" id="eu-eurusd" style="font-size:20px;">—</div>
+                <div class="card-label" id="eu-eurusd-chg">Euro FX Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🌏 Singapore Banking & Finance -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">🇸🇬 Singapore — MAS Banking, SGX &amp; Finance Hub</div>
+          <div class="grid-3" style="gap:8px;margin-top:8px;">
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">🇸🇬 STI Index</div>
+              <div class="card-value blue" id="sg-sti" style="font-size:22px;">—</div>
+              <div class="card-label" id="sg-sti-chg">Straits Times Index · SGX</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">USD/SGD</div>
+              <div class="card-value orange" id="sg-usdsgd" style="font-size:22px;">—</div>
+              <div class="card-label" id="sg-usdsgd-chg">Singapore Dollar</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">🏦 MAS Rate</div>
+              <div class="card-value green" id="sg-mas" style="font-size:22px;">—</div>
+              <div class="card-label">Monetary Authority of SG</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">DBS Bank</div>
+              <div class="card-value green" id="sg-dbs" style="font-size:22px;">—</div>
+              <div class="card-label" id="sg-dbs-chg">SGX: DBS</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">OCBC Bank</div>
+              <div class="card-value purple" id="sg-ocbc" style="font-size:22px;">—</div>
+              <div class="card-label" id="sg-ocbc-chg">SGX: OCBC</div>
+            </div>
+            <div class="card" style="padding:12px;text-align:center;">
+              <div style="font-size:10px;color:var(--text-muted);">UOB Bank</div>
+              <div class="card-value pink" id="sg-uob" style="font-size:22px;">—</div>
+              <div class="card-label" id="sg-uob-chg">SGX: UOB</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <!-- SECTION 2: AI AGENTS HUB                                     -->
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <section class="section-page" id="section-agents">
+        <div class="section-header">
+          <h1>🧠 AI Agents Hub</h1>
+          <p>Multi-agent trading system — real-time performance, consensus signals &amp; 3D visualization</p>
+        </div>
+
+        <!-- Agent Stats Summary -->
+        <div class="stats-row" id="agentStats">
+          <div class="stat-box"><div class="num" id="agentCount">—</div><div class="lbl">Active Agents</div></div>
+          <div class="stat-box"><div class="num green" id="agentBest">—</div><div class="lbl">Best Performer</div></div>
+          <div class="stat-box"><div class="num red" id="agentWorst">—</div><div class="lbl">Worst Performer</div></div>
+          <div class="stat-box"><div class="num" id="agentSignals">—</div><div class="lbl">Total Signals</div></div>
+        </div>
+
+        <!-- Agent Cards + 3D Sphere Row -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">🤖 Agent Performance Leaderboard</div>
+            <div class="data-list" id="agentsGrid" style="max-height:400px;"><span class="loading-pulse">Loading agent performance data</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title">🌐 Agent Constellation — 3D Orbital View</div>
+            <div class="orbit-container" id="agentsOrbitContainer"></div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:6px;text-align:center;">Drag to rotate · Scroll to zoom · Hover for details</div>
+          </div>
+        </div>
+
+        <!-- Agent Details Tabs -->
+        <div class="card">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-agent-tab="signals" onclick="switchAgentTab('signals')">📡 Signal History</button>
+            <button class="tab-btn" data-agent-tab="consensus" onclick="switchAgentTab('consensus')">🤝 Consensus Engine</button>
+            <button class="tab-btn" data-agent-tab="topology" onclick="switchAgentTab('topology')">🔗 Agent Topology</button>
+          </div>
+          <div id="agentTab-signals" class="agent-tab-content">
+            <div id="signalHistory" style="max-height:300px;overflow-y:auto;"><span class="loading-pulse">Loading signal history</span></div>
+          </div>
+          <div id="agentTab-consensus" class="agent-tab-content" style="display:none;">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <div class="stat-box" style="flex:0 1 auto;"><div class="num blue" id="consensusBuy">0</div><div class="lbl">BUY Signals</div></div>
+              <div class="stat-box" style="flex:0 1 auto;"><div class="num red" id="consensusSell">0</div><div class="lbl">SELL Signals</div></div>
+              <div class="stat-box" style="flex:0 1 auto;"><div class="num muted" id="consensusHold">0</div><div class="lbl">HOLD Signals</div></div>
+              <div class="stat-box" style="flex:0 1 auto;"><div class="num green" id="consensusAccuracy">0%</div><div class="lbl">Accuracy</div></div>
+            </div>
+            <p style="color:var(--text-muted);font-size:12px;">Consensus signals are generated by aggregating agent voting. Run <code>/api/v1/trading/ai/consensus/{symbol}</code> for a specific asset.</p>
+          </div>
+          <div id="agentTab-topology" class="agent-tab-content" style="display:none;">
+            <div class="kg-container">
+              <svg id="agentTopologySvg" viewBox="0 0 600 280" width="100%" height="260" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="atCyan" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.9"/><stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="atPurple" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b388ff" stop-opacity="0.9"/><stop offset="100%" stop-color="#b388ff" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="atPink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff80ab" stop-opacity="0.9"/><stop offset="100%" stop-color="#ff80ab" stop-opacity="0"/></radialGradient>
+                </defs>
+                <g id="agentEdges"></g>
+                <g id="agentNodes"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <!-- SECTION 3: TECHNICAL DOCS (All AI Tech Stack)                -->
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <section class="section-page" id="section-docs">
+        <div class="section-header">
+          <h1>📚 Technical Documentation</h1>
+          <p>Browse all 23+ AI technology modules — architecture, code examples, implementation guides</p>
+        </div>
+
+        <div class="docs-layout">
+          <!-- Left: Category + Module List -->
+          <div class="docs-sidebar" id="docsSidebar">
+            <input type="text" class="docs-search" id="docsSearch" placeholder="🔍 Search modules…" oninput="filterDocs()">
+            <div id="docsCategories">
+              <span class="loading-pulse">Loading modules…</span>
+            </div>
+          </div>
+
+          <!-- Right: Viewer -->
+          <div class="docs-viewer" id="docsViewer">
+            <div class="docs-viewer-header">
+              <span class="docs-viewer-title" id="docsViewerTitle">📄 Select a module</span>
+              <div class="docs-viewer-actions">
+                <button class="btn btn-sm" onclick="openDocInTab()" id="docsOpenBtn" style="display:none;">↗ Open in Tab</button>
+              </div>
+            </div>
+            <div class="docs-viewer-placeholder" id="docsPlaceholder">
+              <div class="icon">📚</div>
+              <div class="text">Choose a module from the left panel</div>
+              <div class="sub">Browse AI technologies, architectures, and implementation guides</div>
+            </div>
+            <!--
+              IMPORTANT: Do NOT add loading="lazy" on this iframe.
+              Chrome's native lazy-loading algorithm defers loading until the
+              iframe enters the viewport. Initial display:none + loading=lazy
+              meant the iframe never loaded — onload never fired — content
+              was permanently stuck at "(loading…)". The openDoc() function
+              flips display to 'block' immediately on click, so eager loading
+              is exactly what we want.
+            -->
+            <iframe class="docs-viewer-iframe" id="docsIframe" style="display:none;"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <!-- SECTION 4: LEARN GUIDE — Trading vs Shares & Global Markets  -->
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <section class="section-page" id="section-guide">
+        <div class="section-header">
+          <h1>📖 Trading vs Shares &amp; Global Markets — Guide</h1>
+          <p>Comprehensive 25-section reference covering trading, investing, brokers, ETFs, funds, crypto &amp; apps across 🇸🇬 Singapore · 🇺🇸 USA · 🇮🇳 India — with column-wise colored tables.</p>
+        </div>
+
+        <div class="docs-viewer" id="guideViewer">
+          <div class="docs-viewer-header">
+            <span class="docs-viewer-title" id="guideViewerTitle">⟳ Loading TRADING_GUIDE.html …</span>
+            <div class="docs-viewer-actions">
+              <button class="btn btn-sm" onclick="openGuideInTab()" id="guideOpenBtn" style="display:none;">↗ Open in Tab</button>
+            </div>
+          </div>
+          <div class="docs-viewer-placeholder" id="guidePlaceholder">
+            <div class="icon">📖</div>
+            <div class="text">Loading the comprehensive guide…</div>
+            <div class="sub">25 sections · 70+ tables · 3 countries · column-wise tinted for instant readability</div>
+          </div>
+          <!--
+            Same visibility contract as #docsIframe in section-docs:
+            eager loading (NO loading="lazy") + display set to 'block'
+            before assigning src. The iframe is fully revealed by
+            openGuide() on section switch, not on viewport entry.
+          -->
+          <iframe class="docs-viewer-iframe" id="guideIframe" style="display:none;"></iframe>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <!-- SECTION 5: SYSTEM SETTINGS                                    -->
+      <!-- ══════════════════════════════════════════════════════════════ -->
+      <section class="section-page" id="section-system">
+        <div class="section-header">
+          <h1>⚙️ System &amp; MLOps</h1>
+          <p>Infrastructure monitoring, cost calculator, health checks &amp; pipeline status</p>
+        </div>
+
+        <!-- MLOps + Health Row -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">🚀 MLOps Pipeline</div>
+            <div class="grid-4" style="gap:8px;">
+              <div class="card" style="padding:10px;text-align:center;"><div class="card-value blue" id="mlops-experiments" style="font-size:22px;">—</div><div class="card-label">Experiments</div></div>
+              <div class="card" style="padding:10px;text-align:center;"><div class="card-value purple" id="mlops-models" style="font-size:22px;">—</div><div class="card-label">Models</div></div>
+              <div class="card" style="padding:10px;text-align:center;"><div class="card-value green" id="mlops-pipelines" style="font-size:22px;">—</div><div class="card-label">Pipelines</div></div>
+              <div class="card" style="padding:10px;text-align:center;"><div class="card-value orange" id="mlops-deployments" style="font-size:22px;">—</div><div class="card-label">Deployments</div></div>
+            </div>
+            <div style="margin-top:8px;padding:8px 12px;background:var(--bg-input);border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;color:var(--text-muted);">🏆 Best Run</span>
+              <span style="font-size:13px;font-weight:700;font-family:var(--font-mono);color:var(--yellow);" id="mlops-best">—</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">❤️ Subsystem Health</div>
+            <div class="health-grid" id="healthGrid"><span class="loading-pulse">Probing subsystems…</span></div>
+          </div>
+        </div>
+
+        <!-- Architecture Stack + Knowledge Graph Row -->
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-title">🏛 Architecture Stack</div>
+            <div class="arch-cake" id="archCake">
+              <div class="layer l-gateway"><span>🔵 AI Gateway</span><span class="glow" id="glow-gateway"></span></div>
+              <div class="layer l-agents"><span>🟣 Agent Mesh</span><span class="glow" id="glow-agents"></span></div>
+              <div class="layer l-mcp"><span>🟢 MCP Tools</span><span class="glow" id="glow-mcp"></span></div>
+              <div class="layer l-rag"><span>🟠 RAG Pipeline</span><span class="glow" id="glow-rag"></span></div>
+              <div class="layer l-memory"><span>🩷 Memory Store</span><span class="glow" id="glow-memory"></span></div>
+              <div class="layer l-guard"><span>🔴 Guardrails</span><span class="glow" id="glow-guard"></span></div>
+              <div class="layer l-storage"><span>🟡 Storage</span><span class="glow" id="glow-storage"></span></div>
+              <div class="layer l-obs"><span>🔵 Observability</span><span class="glow" id="glow-obs"></span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">🧠 Knowledge Graph</div>
+            <div class="kg-container">
+              <svg id="kgSvg" viewBox="0 0 600 260" width="100%" height="240" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="kgCyan" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.9"/><stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="kgPurple" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b388ff" stop-opacity="0.9"/><stop offset="100%" stop-color="#b388ff" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="kgPink" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff80ab" stop-opacity="0.9"/><stop offset="100%" stop-color="#ff80ab" stop-opacity="0"/></radialGradient>
+                </defs>
+                <g id="kgEdges"></g>
+                <g id="kgNodes"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloud Cost Calculator -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">☁️ Cloud Cost Calculator</div>
+          <div class="cost-grid">
+            <label class="cost-label">Requests/day
+              <input type="number" id="costReqs" value="1000000" min="1000" step="1000" oninput="recalcCost()">
+            </label>
+            <label class="cost-label">Tokens/req
+              <input type="number" id="costTokens" value="500" min="50" step="50" oninput="recalcCost()">
+            </label>
+            <label class="cost-label">Storage (GB)
+              <input type="number" id="costStorage" value="100" min="1" step="10" oninput="recalcCost()">
+            </label>
+            <label class="cost-label">GPU hours/day
+              <input type="number" id="costGPU" value="8" min="0" step="1" oninput="recalcCost()">
+            </label>
+          </div>
+          <div class="cost-results" id="costResult"></div>
+        </div>
+
+        <!-- Live News -->
+        <div class="card">
+          <div class="card-title">📰 Live Market News &amp; Sentiment</div>
+          <div class="news-list" id="newsList"><span class="loading-pulse">Fetching latest market news…</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ════ Scripts ══════════════════════════════════════════════════════════ -->
+<script src="/dashboard/js/dashboard_app.js"></script>
+</body>
+</html>

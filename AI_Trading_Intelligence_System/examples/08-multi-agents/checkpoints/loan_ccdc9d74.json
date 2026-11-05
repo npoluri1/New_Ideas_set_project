@@ -1,0 +1,8 @@
+{
+  "loan_id": "loan_ccdc9d74",
+  "applicant": "alice",
+  "amount": 10000,
+  "status": "settled",
+  "decision": "approved",
+  "disbursed": true
+}

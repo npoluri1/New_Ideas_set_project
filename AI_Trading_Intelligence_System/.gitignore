@@ -1,0 +1,41 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.next/
+build/
+dist/
+target/
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage/
+.nyc_output/
+nul
+
+# IDE / editor caches (intentionally NOT *.bak — project policy)
+.idea/
+.vscode/
+.benchmarks/
+.qodo/
+
+# SQLite database — keep schema, ignore runtime DB
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Terraform run-state / downloaded providers / lock files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+
+# Helm packaged charts
+*.tgz

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/05_VectorDB_RAG_Embeddings.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 - VectorDB / RAG / Embeddings | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+</head>
+<body>
+
+<div class="hero-3d">
+  <h1 class="hero-title">05 - VECTORDB / RAG / EMBEDDINGS LAYER</h1>
+  <p class="hero-subtitle">src/rag/ | Vector Databases | Embedding Models | RAG Pipeline | Retrieval Strategies</p>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;padding:20px;">
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#9b59b6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#3498db;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect x="10" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="80" y="50" fill="#9b59b6" font-size="12" text-anchor="middle" font-weight="bold">DOCUMENTS</text>
+      <text x="80" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">PDF / HTML / DB</text>
+      <text x="80" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Text Splitting</text>
+      <text x="80" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Chunking</text>
+      
+      <path d="M150 100 L200 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="200" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="270" y="50" fill="#3498db" font-size="12" text-anchor="middle" font-weight="bold">EMBEDDINGS</text>
+      <text x="270" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">OpenAI / Cohere</text>
+      <text x="270" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">HuggingFace</text>
+      <text x="270" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Local Models</text>
+      
+      <path d="M340 100 L390 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="390" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="460" y="50" fill="#27ae60" font-size="12" text-anchor="middle" font-weight="bold">VECTORDB</text>
+      <text x="460" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Pinecone</text>
+      <text x="460" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Weaviate</text>
+      <text x="460" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Qdrant</text>
+      
+      <path d="M530 100 L580 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="580" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="650" y="50" fill="#e74c3c" font-size="12" text-anchor="middle" font-weight="bold">RAG PIPELINE</text>
+      <text x="650" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Retrieval</text>
+      <text x="650" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Reranking</text>
+      <text x="650" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Generation</text>
+      
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#9b59b6"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== VECTOR DATABASE COMPARISON ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. VECTOR DATABASE COMPARISON</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" data-count="8">0</div>
+      <div class="metric-label">Databases</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="2">0</div>
+      <div class="metric-label">Ms FAISS</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="10">0</div>
+      <div class="metric-label">Ms Pinecone</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="30">0</div>
+      <div class="metric-label">Ms pgvector</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:12%">Database</th><th style="width:10%">Type</th><th style="width:12%">Performance</th><th style="width:12%">Scalability</th><th style="width:14%">Features</th><th style="width:12%">Cost</th><th style="width:14%">Best For</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Pinecone</strong></td><td>Managed</td><td>~10ms p99</td><td>Auto-scale, serverless</td><td>Metadata filtering, hybrid search, namespaces</td><td>Pay-per-use</td><td>Production, no ops overhead</td><td>Pinecone metrics API</td></tr>
+    <tr class="row-info"><td><strong>Weaviate</strong></td><td>Open-source</td><td>~15ms p99</td><td>Horizontal, sharding</td><td>GraphQL API, BM25+vector hybrid, multi-tenancy</td><td>Self-host or cloud</td><td>Hybrid search needs</td><td>Weaviate Prometheus exporter</td></tr>
+    <tr class="row-info"><td><strong>ChromaDB</strong></td><td>Open-source</td><td>~20ms p99</td><td>Single-node or client</td><td>Simple API, in-memory option, embedding functions</td><td>Free</td><td>Prototyping, small datasets</td><td>Custom metrics, limited</td></tr>
+    <tr class="row-info"><td><strong>Qdrant</strong></td><td>Open-source</td><td>~10ms p99</td><td>Distributed, sharding</td><td>Advanced filtering, quantization, payload indexes</td><td>Self-host or cloud</td><td>High-perf with complex filters</td><td>Qdrant Prometheus metrics</td></tr>
+    <tr class="row-info"><td><strong>Milvus</strong></td><td>Open-source</td><td>~8ms p99</td><td>Massive scale, K8s</td><td>GPU acceleration, partition keys, multi-vector</td><td>Self-host</td><td>Large-scale (billions of vectors)</td><td>Milvus built-in metrics</td></tr>
+    <tr class="row-success"><td><strong>FAISS</strong></td><td>Library</td><td>~2ms (local)</td><td>Single machine, GPU</td><td>In-memory, multiple index types, GPU support</td><td>Free</td><td>Research, local, fast prototyping</td><td>Custom instrumentation</td></tr>
+    <tr class="row-success"><td><strong>pgvector</strong></td><td>Extension</td><td>~30ms p99</td><td>PostgreSQL scale</td><td>SQL interface, joins with relational data</td><td>Free (with PG)</td><td>Simple use cases, existing PG</td><td>PG query stats, pg_stat</td></tr>
+    <tr class="row-success"><td><strong>LanceDB</strong></td><td>Open-source</td><td>~12ms p99</td><td>Embedded, serverless</td><td>Columnar storage, zero-copy, multi-modal</td><td>Free</td><td>Embedded AI apps, multi-modal</td><td>Custom metrics</td></tr>
+  </table>
+</div>
+
+<!-- ===== EMBEDDING MODELS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. EMBEDDING MODELS COMPARISON</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="70" y="35" fill="#9b59b6" font-size="10" text-anchor="middle" font-weight="bold">Text Input</text>
+      <text x="70" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Documents</text>
+      <text x="70" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Queries</text>
+      
+      <path d="M130 60 L180 60" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="180" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="240" y="35" fill="#3498db" font-size="10" text-anchor="middle" font-weight="bold">Embedding</text>
+      <text x="240" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Model</text>
+      <text x="240" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">API/Local</text>
+      
+      <path d="M300 60 L350 60" stroke="#3498db" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="350" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="410" y="35" fill="#27ae60" font-size="10" text-anchor="middle" font-weight="bold">Vectors</text>
+      <text x="410" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">768-3072 dim</text>
+      <text x="410" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Float arrays</text>
+      
+      <path d="M470 60 L520 60" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="580" y="35" fill="#e74c3c" font-size="10" text-anchor="middle" font-weight="bold">VectorDB</text>
+      <text x="580" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Storage</text>
+      <text x="580" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Indexing</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:14%">Model</th><th style="width:10%">Provider</th><th style="width:8%">Dimensions</th><th style="width:10%">Max Tokens</th><th style="width:10%">Speed</th><th style="width:12%">Quality (MTEB)</th><th style="width:12%">Cost/1M tokens</th><th style="width:12%">Use Case</th><th style="width:12%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>text-embedding-3-large</strong></td><td>OpenAI</td><td>3072</td><td>8191</td><td>~100ms</td><td>64.6</td><td>$0.13</td><td>Best quality, production RAG</td><td>OpenAI usage API</td></tr>
+    <tr class="row-info"><td><strong>text-embedding-3-small</strong></td><td>OpenAI</td><td>1536</td><td>8191</td><td>~80ms</td><td>62.3</td><td>$0.02</td><td>Cost-effective production</td><td>OpenAI usage API</td></tr>
+    <tr class="row-info"><td><strong>embed-english-v3.0</strong></td><td>Cohere</td><td>1024</td><td>512</td><td>~60ms</td><td>64.5</td><td>$0.10</td><td>Document classification + search</td><td>Cohere usage API</td></tr>
+    <tr class="row-success"><td><strong>e5-large-v2</strong></td><td>HuggingFace</td><td>1024</td><td>512</td><td>~30ms (GPU)</td><td>62.8</td><td>Self-hosted</td><td>On-premise, data sovereignty</td><td>Self-hosted metrics</td></tr>
+    <tr class="row-success"><td><strong>bge-large-en-v1.5</strong></td><td>BAAI</td><td>1024</td><td>512</td><td>~35ms (GPU)</td><td>64.2</td><td>Self-hosted</td><td>Open-source best quality</td><td>Self-hosted metrics</td></tr>
+    <tr class="row-success"><td><strong>nomic-embed-text</strong></td><td>Nomic</td><td>768</td><td>8192</td><td>~40ms (GPU)</td><td>61.4</td><td>Free (Ollama)</td><td>Local development, no cost</td><td>Ollama metrics</td></tr>
+  </table>
+</div>
+
+<!-- ===== RAG PIPELINE ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. RAG PIPELINE ARCHITECTURE</h2>
+  <div class="flow-container">
+    <div class="flow-node">Loading</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Splitting</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Embedding</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Indexing</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Retrieval</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Reranking</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Generation</div>
+  </div>
+  <table>
+    <tr><th style="width:5%">Step</th><th style="width:16%">Phase</th><th style="width:24%">Implementation</th><th style="width:20%">Components</th><th style="width:15%">Config</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td>1</td><td class="cat">Document Loading</td><td>Load from multiple sources (PDF, HTML, DB, API)</td><td>LlamaIndex loaders, Unstructured, custom parsers</td><td>Batch size, timeout</td><td>Doc count, format distribution, load errors</td></tr>
+    <tr class="row-info"><td>2</td><td class="cat">Text Splitting</td><td>Chunk documents with overlap</td><td>RecursiveCharacterSplitter, SemanticSplitter</td><td>Chunk size=512, overlap=50</td><td>Chunk count, size distribution, split quality</td></tr>
+    <tr class="row-info"><td>3</td><td class="cat">Embedding</td><td>Convert chunks to vectors</td><td>OpenAI embedding API, local model</td><td>Batch size=100, model selection</td><td>Embedding latency, batch throughput, errors</td></tr>
+    <tr class="row-info"><td>4</td><td class="cat">Indexing</td><td>Store vectors in VectorDB</td><td>Pinecone upsert, Weaviate batch</td><td>Namespace/collection, metadata schema</td><td>Index size, ingestion rate, index health</td></tr>
+    <tr class="row-info"><td>5</td><td class="cat">Query Embedding</td><td>Embed user query</td><td>Same model as indexing</td><td>-</td><td>Query embedding latency</td></tr>
+    <tr class="row-info"><td>6</td><td class="cat">Retrieval</td><td>Find top-K similar chunks</td><td>Vector search, hybrid search, metadata filter</td><td>K=5, threshold=0.7</td><td>Retrieval latency, result quality, precision@k</td></tr>
+    <tr class="row-info"><td>7</td><td class="cat">Reranking</td><td>Re-score retrieved chunks</td><td>Cohere reranker, cross-encoder</td><td>Top-N=3 after rerank</td><td>Reranking latency, score improvement</td></tr>
+    <tr class="row-info"><td>8</td><td class="cat">Context Assembly</td><td>Build prompt with retrieved context</td><td>Template-based, dynamic context sizing</td><td>Max context tokens, truncation strategy</td><td>Context utilization, truncation frequency</td></tr>
+    <tr class="row-info"><td>9</td><td class="cat">Generation</td><td>LLM generates answer with context</td><td>LangChain RAG chain, LlamaIndex query engine</td><td>Model, temperature, max_tokens</td><td>Generation latency, faithfulness, hallucination</td></tr>
+    <tr class="row-info"><td>10</td><td class="cat">Post-processing</td><td>Citation extraction, answer formatting</td><td>Output parsers, citation validator</td><td>-</td><td>Citation accuracy, format compliance</td></tr>
+  </table>
+</div>
+
+<!-- ===== RAG RETRIEVAL STRATEGIES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. RAG RETRIEVAL STRATEGIES</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(155,89,182,0.1);border-left-color:#9b59b6;">
+      <div class="layer-icon" style="background:rgba(155,89,182,0.2);">🔍</div>
+      <div><strong>Naive RAG</strong> - Simple vector similarity search</div>
+    </div>
+    <div class="layer-item" style="background:rgba(52,152,219,0.1);border-left-color:#3498db;">
+      <div class="layer-icon" style="background:rgba(52,152,219,0.2);">🎯</div>
+      <div><strong>Advanced RAG</strong> - Pre/post-retrieval optimization</div>
+    </div>
+    <div class="layer-item" style="background:rgba(39,174,96,0.1);border-left-color:#27ae60;">
+      <div class="layer-icon" style="background:rgba(39,174,96,0.2);">🔀</div>
+      <div><strong>Hybrid Search</strong> - Vector + keyword combined</div>
+    </div>
+    <div class="layer-item" style="background:rgba(231,76,60,0.1);border-left-color:#e74c3c;">
+      <div class="layer-icon" style="background:rgba(231,76,60,0.2);">📝</div>
+      <div><strong>Multi-Query</strong> - Multiple query variations</div>
+    </div>
+    <div class="layer-item" style="background:rgba(243,156,18,0.1);border-left-color:#f39c12;">
+      <div class="layer-icon" style="background:rgba(243,156,18,0.2);">💡</div>
+      <div><strong>HyDE</strong> - Hypothetical Document Embedding</div>
+    </div>
+    <div class="layer-item" style="background:rgba(142,68,173,0.1);border-left-color:#8e44ad;">
+      <div class="layer-icon" style="background:rgba(142,68,173,0.2);">👨‍👧</div>
+      <div><strong>Parent-Child</strong> - Small chunks, parent context</div>
+    </div>
+    <div class="layer-item" style="background:rgba(41,128,185,0.1);border-left-color:#2980b9;">
+      <div class="layer-icon" style="background:rgba(41,128,185,0.2);">🤖</div>
+      <div><strong>Agentic RAG</strong> - Agent decides strategy</div>
+    </div>
+    <div class="layer-item" style="background:rgba(22,160,133,0.1);border-left-color:#16a085;">
+      <div class="layer-icon" style="background:rgba(22,160,133,0.2);">🕸️</div>
+      <div><strong>Graph RAG</strong> - Knowledge graph + vectors</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Strategy</th><th style="width:22%">Description</th><th style="width:18%">Pros</th><th style="width:18%">Cons</th><th style="width:14%">Best For</th><th style="width:12%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Naive RAG</strong></td><td>Simple vector similarity search</td><td>Easy to implement, fast</td><td>No relevance filtering, hallucination risk</td><td>Prototyping, simple Q&A</td><td>Basic precision metrics</td></tr>
+    <tr class="row-info"><td><strong>Advanced RAG</strong></td><td>Pre-retrieval + post-retrieval optimization</td><td>Better quality, fewer hallucinations</td><td>More complex, more latency</td><td>Production RAG systems</td><td>Full RAGAS evaluation</td></tr>
+    <tr class="row-info"><td><strong>Hybrid Search</strong></td><td>Vector + keyword (BM25) combined</td><td>Best of both worlds, handles exact matches</td><td>Index maintenance, complexity</td><td>Enterprise search, mixed queries</td><td>Per-strategy contribution</td></tr>
+    <tr class="row-info"><td><strong>Multi-Query</strong></td><td>Generate multiple query variations</td><td>Higher recall, diverse perspectives</td><td>More LLM calls, higher cost</td><td>Ambiguous or complex queries</td><td>Query generation quality</td></tr>
+    <tr class="row-info"><td><strong>HyDE</strong></td><td>Hypothetical Document Embedding</td><td>Better semantic matching</td><td>Extra LLM call, potential drift</td><td>Conceptual/abstract queries</td><td>Hypothetical doc quality</td></tr>
+    <tr class="row-info"><td><strong>Parent-Child</strong></td><td>Retrieve small chunks, return parent context</td><td>Precise retrieval + full context</td><td>Dual index, complexity</td><td>Detailed answers from large docs</td><td>Parent-child hit rate</td></tr>
+    <tr class="row-info"><td><strong>Agentic RAG</strong></td><td>Agent decides retrieval strategy</td><td>Dynamic, adaptive, tool-using</td><td>Higher latency, more complex</td><td>Complex multi-step reasoning</td><td>Agent decision quality</td></tr>
+    <tr class="row-high"><td><strong>Graph RAG</strong></td><td>Knowledge graph + vector retrieval</td><td>Relationship-aware, structured</td><td>Graph maintenance, complexity</td><td>Entity-rich domains</td><td>Graph traversal quality</td></tr>
+  </table>
+</div>
+
+<!-- ===== RAG EVALUATION METRICS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. RAG EVALUATION METRICS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#9b59b6;">Precision</div>
+      <div class="metric-label">Context Precision</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#3498db;">Recall</div>
+      <div class="metric-label">Context Recall</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#27ae60;">Faithfulness</div>
+      <div class="metric-label">Answer Grounding</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#e74c3c;">Hallucination</div>
+      <div class="metric-label">Rate</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Metric</th><th style="width:20%">What It Measures</th><th style="width:16%">Tool</th><th style="width:16%">Range</th><th style="width:16%">Alert Threshold</th><th style="width:16%">Optimization</th></tr>
+    <tr class="row-info"><td><strong>Context Precision</strong></td><td>How many retrieved chunks are relevant</td><td>RAGAS</td><td>0-1</td><td>&lt; 0.6</td><td>Improve retrieval, filter chunks</td></tr>
+    <tr class="row-info"><td><strong>Context Recall</strong></td><td>How much of the answer is in the context</td><td>RAGAS</td><td>0-1</td><td>&lt; 0.7</td><td>Increase K, improve chunking</td></tr>
+    <tr class="row-info"><td><strong>Faithfulness</strong></td><td>Answer is grounded in retrieved context</td><td>RAGAS</td><td>0-1</td><td>&lt; 0.8</td><td>Improve prompt, add citations</td></tr>
+    <tr class="row-info"><td><strong>Answer Relevance</strong></td><td>Answer addresses the query</td><td>RAGAS</td><td>0-1</td><td>&lt; 0.7</td><td>Improve prompt, better retrieval</td></tr>
+    <tr class="row-critical"><td><strong>Hallucination Rate</strong></td><td>% of answer not in context</td><td>Custom judge</td><td>0-100%</td><td>&gt; 5%</td><td>Grounding improvements, guardrails</td></tr>
+    <tr class="row-high"><td><strong>Latency</strong></td><td>End-to-end query time</td><td>Tracing</td><td>ms</td><td>&gt; 3000ms</td><td>Optimize retrieval, cache</td></tr>
+    <tr class="row-medium"><td><strong>User Satisfaction</strong></td><td>Thumbs up/down ratio</td><td>Feedback API</td><td>0-100%</td><td>&lt; 70% positive</td><td>Improve based on feedback</td></tr>
+  </table>
+</div>
+
+<!-- ===== TEXT SPLITTING STRATEGIES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. TEXT SPLITTING STRATEGIES</h2>
+  <div class="flow-container">
+    <div class="flow-node">Recursive</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Semantic</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Markdown</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Code</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Fixed</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Agentic</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Strategy</th><th style="width:22%">Algorithm</th><th style="width:18%">Chunk Size</th><th style="width:14%">Overlap</th><th style="width:16%">Best For</th><th style="width:14%">Trade-off</th></tr>
+    <tr class="row-info"><td><strong>Recursive Character</strong></td><td>Split by separators in order: \n\n, \n, ., space</td><td>500-1000 chars</td><td>50-200 chars</td><td>General text, most documents</td><td>May split mid-sentence</td></tr>
+    <tr class="row-info"><td><strong>Semantic Splitting</strong></td><td>Embed sentences, split at semantic boundaries</td><td>Variable</td><td>N/A</td><td>Narrative text, articles</td><td>More compute, better quality</td></tr>
+    <tr class="row-info"><td><strong>Markdown Header</strong></td><td>Split on markdown headers, preserve hierarchy</td><td>Variable by section</td><td>N/A</td><td>Documentation, technical docs</td><td>Markdown-specific</td></tr>
+    <tr class="row-info"><td><strong>Code Splitting</strong></td><td>Split on function/class boundaries</td><td>Function-level</td><td>N/A</td><td>Source code</td><td>Language-specific parsers needed</td></tr>
+    <tr class="row-info"><td><strong>Fixed Size</strong></td><td>Split every N characters</td><td>Fixed</td><td>Configurable</td><td>Structured data, uniform docs</td><td>Context loss at boundaries</td></tr>
+    <tr class="row-info"><td><strong>HTML Splitting</strong></td><td>Split on HTML elements</td><td>Element-level</td><td>N/A</td><td>Web pages, emails</td><td>HTML parser dependency</td></tr>
+    <tr class="row-high"><td><strong>Agentic Splitting</strong></td><td>LLM decides optimal split points</td><td>Variable</td><td>N/A</td><td>Complex, heterogeneous docs</td><td>LLM cost, latency</td></tr>
+  </table>
+</div>
+
+<!-- ===== EMBEDDING PIPELINE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. EMBEDDING PIPELINE</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="120" height="80" rx="8" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="70" y="35" fill="#9b59b6" font-size="10" text-anchor="middle" font-weight="bold">Service</text>
+      <text x="70" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Unified API</text>
+      
+      <path d="M130 50 L180 50" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="180" y="10" width="120" height="80" rx="8" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="240" y="35" fill="#3498db" font-size="10" text-anchor="middle" font-weight="bold">Batch</text>
+      <text x="240" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Processor</text>
+      
+      <path d="M300 50 L350 50" stroke="#3498db" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="350" y="10" width="120" height="80" rx="8" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="410" y="35" fill="#27ae60" font-size="10" text-anchor="middle" font-weight="bold">Dimension</text>
+      <text x="410" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Manager</text>
+      
+      <path d="M470 50 L520 50" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="120" height="80" rx="8" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="580" y="35" fill="#e74c3c" font-size="10" text-anchor="middle" font-weight="bold">Cache</text>
+      <text x="580" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">TTL=7 days</text>
+      
+      <path d="M640 50 L690 50" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="690" y="10" width="100" height="80" rx="8" fill="#1a1a3e" stroke="#f39c12" stroke-width="2"/>
+      <text x="740" y="35" fill="#f39c12" font-size="10" text-anchor="middle" font-weight="bold">Quality</text>
+      <text x="740" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Checker</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Component</th><th style="width:24%">Implementation</th><th style="width:20%">Config</th><th style="width:20%">Error Handling</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Embedding Service</strong></td><td>Unified interface for multiple providers</td><td>Provider priority, fallback chain</td><td>Rate limit handling, API errors, timeout</td><td>Provider usage, latency, error rate</td></tr>
+    <tr class="row-info"><td><strong>Batch Processor</strong></td><td>Batch embedding requests for efficiency</td><td>Batch size=100, concurrent batches=5</td><td>Partial batch failure handling</td><td>Batch throughput, queue depth</td></tr>
+    <tr class="row-info"><td><strong>Dimension Manager</strong></td><td>Handle different embedding dimensions</td><td>Target dimension, truncation/padding</td><td>Dimension mismatch detection</td><td>Dimension consistency</td></tr>
+    <tr class="row-info"><td><strong>Cache</strong></td><td>Cache embeddings for repeated content</td><td>TTL=7 days, max entries=1M</td><td>Cache invalidation on content change</td><td>Cache hit rate, storage usage</td></tr>
+    <tr class="row-info"><td><strong>Quality Checker</strong></td><td>Validate embedding quality</td><td>Min similarity threshold, anomaly detection</td><td>Flag low-quality embeddings</td><td>Average similarity, anomaly rate</td></tr>
+  </table>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:30px auto;text-align:center;">
+  <p style="font-size:14px;color:var(--text-secondary);">
+    <strong style="color:var(--accent-blue);">05 - VectorDB / RAG / Embeddings</strong> | 
+    <span class="tech-tag tag-purple">Pinecone</span>
+    <span class="tech-tag tag-green">Weaviate</span>
+    <span class="tech-tag tag-orange">ChromaDB</span>
+    <span class="tech-tag tag-red">RAGAS</span>
+    <span class="tech-tag tag-cyan">LlamaIndex</span>
+  </p>
+</div>
+
+  <!-- 3D Isometric Diagram: VectorDB Architecture -->
+  <section class="diagram-section">
+    <h2 class="diagram-title">Vector Database Architecture — 3D Isometric View</h2>
+    <div class="iso-diagram">
+      <div class="iso-cube">
+        <div class="iso-face front"></div>
+        <div class="iso-face side"></div>
+        <div class="iso-face top"></div>
+      </div>
+      <div class="iso-block block-1" style="--block-color:#9b59b6">
+        <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="none" stroke="#fff" stroke-width="2"/><path d="M10,30 Q30,10 50,30 Q30,50 10,30" fill="none" stroke="#ddd" stroke-width="1.5"/><circle cx="30" cy="30" r="4" fill="#fff"/></svg>
+        <span>Embedding Space</span>
+      </div>
+      <div class="iso-block block-2" style="--block-color:#8e44ad">
+        <svg width="60" height="60" viewBox="0 0 60 60"><rect x="5" y="5" width="50" height="50" rx="6" fill="none" stroke="#fff" stroke-width="2"/><line x1="5" y1="30" x2="55" y2="30" stroke="#ddd" stroke-width="1"/><line x1="30" y1="5" x2="30" y2="55" stroke="#ddd" stroke-width="1"/></svg>
+        <span>ANN Index</span>
+      </div>
+      <div class="iso-block block-3" style="--block-color:#9b59b6">
+        <svg width="60" height="60" viewBox="0 0 60 60"><polygon points="30,5 55,45 5,45" fill="none" stroke="#fff" stroke-width="2"/><circle cx="30" cy="30" r="6" fill="none" stroke="#ddd" stroke-width="1.5"/></svg>
+        <span>Similarity Search</span>
+      </div>
+      <div class="iso-block block-4" style="--block-color:#7d3c98">
+        <svg width="60" height="60" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="25" ry="12" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="30" cy="30" rx="12" ry="25" fill="none" stroke="#ddd" stroke-width="1.5"/></svg>
+        <span>HNSW / IVF</span>
+      </div>
+      <div class="iso-block block-5" style="--block-color:#a569bd">
+        <svg width="60" height="60" viewBox="0 0 60 60"><rect x="8" y="15" width="44" height="30" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M8,22 L30,35 L52,22" fill="none" stroke="#ddd" stroke-width="1.5"/></svg>
+        <span>Metadata Store</span>
+      </div>
+      <div class="iso-block block-6" style="--block-color:#9b59b6">
+        <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="20" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="40" cy="40" r="8" fill="none" stroke="#ddd" stroke-width="2"/><line x1="20" y1="20" x2="40" y2="40" stroke="#fff" stroke-width="1.5" stroke-dasharray="4"/></svg>
+        <span>Query Router</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4D Animated Diagram: Embedding Dimensions -->
+  <section class="four-d-section">
+    <h2 class="four-d-title">4D Embedding Pipeline — Multi-Dimensional Flow</h2>
+    <div class="four-d-diagram">
+      <div class="hypercube">
+        <div class="h-face front">Text Input</div>
+        <div class="h-face back">Tokenize</div>
+        <div class="h-face left">Embed</div>
+        <div class="h-face right">Index</div>
+        <div class="h-face top">Search</div>
+        <div class="h-face bottom">Retrieve</div>
+      </div>
+      <div class="dim-flow">
+        <div class="dim-node" style="--node-color:#9b59b6">0D<br><small>Raw Text</small></div>
+        <div class="dim-node" style="--node-color:#8e44ad">1D<br><small>Token Seq</small></div>
+        <div class="dim-node" style="--node-color:#9b59b6">2D<br><small>Embed Vec</small></div>
+        <div class="dim-node" style="--node-color:#7d3c98">3D<br><small>Indexed</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innovation Banner -->
+  <section class="innovation-banner">
+    <h2>RAG & Vector Search Innovations</h2>
+    <p>Next-generation retrieval augmented generation combines dense vector embeddings with sparse lexical matching. Techniques like hybrid search, re-ranking, and multi-vector retrieval (ColBERT, SPLADE) push the boundaries of semantic search quality.</p>
+    <div class="img-placeholder" style="background:#9b59b6"></div>
+    <div class="img-placeholder" style="background:#8e44ad"></div>
+    <div class="img-placeholder" style="background:#7d3c98"></div>
+  </section>
+
+<!-- ===== DATA EXTRACTION TOOLS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>8. DATA EXTRACTION TOOLS</h2>
+  <table>
+    <tr><th style="width:20%">Tool</th><th style="width:80%">Description</th></tr>
+    <tr class="row-info"><td><strong>Crawl4AI</strong></td><td>Web scraping for AI data</td></tr>
+    <tr class="row-info"><td><strong>Firecrawl</strong></td><td>Website to markdown conversion</td></tr>
+    <tr class="row-info"><td><strong>MegaParser</strong></td><td>Document parsing</td></tr>
+    <tr class="row-info"><td><strong>LlamaParse</strong></td><td>LlamaIndex parsing (PDF, DOCX, etc.)</td></tr>
+  </table>
+</div>
+
+<!-- ===== EMBEDDINGS PROVIDERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>9. EMBEDDINGS PROVIDERS</h2>
+  <table>
+    <tr><th style="width:18%">Tool</th><th style="width:14%">Provider</th><th style="width:38%">Description</th><th style="width:30%">Dimensions</th></tr>
+    <tr class="row-info"><td><strong>OpenAI Embeddings</strong></td><td>OpenAI</td><td>text-embedding-3-small/large</td><td>512-3072</td></tr>
+    <tr class="row-info"><td><strong>SBERT</strong></td><td>HuggingFace</td><td>all-MiniLM-L6-v2, all-mpnet-base-v2</td><td>384-768</td></tr>
+    <tr class="row-info"><td><strong>Voyage AI</strong></td><td>Voyage</td><td>voyage-2, voyage-code-2</td><td>1024-1536</td></tr>
+    <tr class="row-info"><td><strong>Cohere Embed</strong></td><td>Cohere</td><td>embed-english-v3.0, embed-multilingual-v3.0</td><td>1024</td></tr>
+    <tr class="row-info"><td><strong>Nomic Embed</strong></td><td>Nomic</td><td>nomic-embed-text-v1</td><td>768</td></tr>
+    <tr class="row-info"><td><strong>BGE</strong></td><td>BAAI</td><td>bge-base-en-v1.5, bge-large-en-v1.5</td><td>768-1024</td></tr>
+    <tr class="row-info"><td><strong>Jina Embeddings</strong></td><td>Jina AI</td><td>jina-embeddings-v2</td><td>768</td></tr>
+  </table>
+</div>
+
+<!-- ===== ADVANCED RAG PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>10. ADVANCED RAG PATTERNS</h2>
+  <table>
+    <tr><th style="width:18%">Pattern</th><th style="width:52%">Description</th><th style="width:30%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>Naive RAG</strong></td><td>Basic retrieve-then-generate</td><td>Simple Q&A</td></tr>
+    <tr class="row-info"><td><strong>Advanced RAG</strong></td><td>Pre/Post-retrieval optimization</td><td>Production RAG</td></tr>
+    <tr class="row-info"><td><strong>Hybrid RAG</strong></td><td>Dense + Sparse retrieval</td><td>Better recall</td></tr>
+    <tr class="row-info"><td><strong>Agentic RAG</strong></td><td>Agent decides when/how to retrieve</td><td>Complex queries</td></tr>
+    <tr class="row-info"><td><strong>Self-RAG</strong></td><td>Self-critique retrieved chunks</td><td>Quality assurance</td></tr>
+    <tr class="row-info"><td><strong>Corrective RAG (CRAG)</strong></td><td>Correct retrieval errors</td><td>Accuracy critical</td></tr>
+    <tr class="row-info"><td><strong>Speculative RAG</strong></td><td>Parallel retrieval + generation</td><td>Speed optimization</td></tr>
+    <tr class="row-info"><td><strong>Graph RAG</strong></td><td>Knowledge graph integration</td><td>Multi-hop reasoning</td></tr>
+  </table>
+</div>
+
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

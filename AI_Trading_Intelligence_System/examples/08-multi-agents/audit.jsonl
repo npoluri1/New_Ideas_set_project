@@ -1,0 +1,96 @@
+{"loan": "loan_420632e1", "event": "submitted", "applicant": "alice", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_420632e1", "stage": "decision", "event": "passed", "note": "auto-approved", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "event": "submitted", "applicant": "bob", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "decision", "event": "approval_requested", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "approval", "event": "approved_by_human", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6cb31f2f", "stage": "decision", "event": "passed", "note": "approved by human", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6e728c8f", "event": "submitted", "applicant": "blocked-applicant", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6e728c8f", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6e728c8f", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6e728c8f", "stage": "fraud", "event": "retry", "attempt": 2, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:06:09Z"}
+{"loan": "loan_6e728c8f", "stage": "fraud", "event": "retry", "attempt": 3, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:06:10Z"}
+{"loan": "loan_12452908", "event": "submitted", "applicant": "carol", "ts": "2026-08-09T11:06:10Z"}
+{"loan": "loan_12452908", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:06:10Z"}
+{"loan": "loan_12452908", "stage": "fraud", "event": "circuit_open", "ts": "2026-08-09T11:06:10Z"}
+{"loan": "loan_51492109", "event": "submitted", "applicant": "alice", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_51492109", "stage": "decision", "event": "passed", "note": "auto-approved", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "event": "submitted", "applicant": "bob", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "decision", "event": "approval_requested", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "approval", "event": "approved_by_human", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_13d98218", "stage": "decision", "event": "passed", "note": "approved by human", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_872f2bce", "event": "submitted", "applicant": "blocked-applicant", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_872f2bce", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_872f2bce", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:10:49Z"}
+{"loan": "loan_872f2bce", "stage": "fraud", "event": "retry", "attempt": 2, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:10:50Z"}
+{"loan": "loan_872f2bce", "stage": "fraud", "event": "retry", "attempt": 3, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:10:50Z"}
+{"loan": "loan_8fe75e51", "event": "submitted", "applicant": "carol", "ts": "2026-08-09T11:10:50Z"}
+{"loan": "loan_8fe75e51", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:10:50Z"}
+{"loan": "loan_8fe75e51", "stage": "fraud", "event": "circuit_open", "ts": "2026-08-09T11:10:50Z"}
+{"loan": "loan_c2b0387e", "event": "submitted", "applicant": "alice", "ts": "2026-08-09T11:18:19Z"}
+{"loan": "loan_c2b0387e", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:18:19Z"}
+{"loan": "loan_c2b0387e", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:18:19Z"}
+{"loan": "loan_c2b0387e", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_c2b0387e", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_c2b0387e", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_c2b0387e", "stage": "decision", "event": "passed", "note": "auto-approved", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "event": "submitted", "applicant": "bob", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "decision", "event": "approval_requested", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "approval", "event": "approved_by_human", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5d6832a0", "stage": "decision", "event": "passed", "note": "approved by human", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5614007a", "event": "submitted", "applicant": "blocked-applicant", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5614007a", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5614007a", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5614007a", "stage": "fraud", "event": "retry", "attempt": 2, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_5614007a", "stage": "fraud", "event": "retry", "attempt": 3, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_6a706d59", "event": "submitted", "applicant": "carol", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_6a706d59", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_6a706d59", "stage": "fraud", "event": "circuit_open", "ts": "2026-08-09T11:18:20Z"}
+{"loan": "loan_ccdc9d74", "event": "submitted", "applicant": "alice", "ts": "2026-08-09T11:21:20Z"}
+{"loan": "loan_ccdc9d74", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:21:20Z"}
+{"loan": "loan_ccdc9d74", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:21:20Z"}
+{"loan": "loan_ccdc9d74", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_ccdc9d74", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_ccdc9d74", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_ccdc9d74", "stage": "decision", "event": "passed", "note": "auto-approved", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "event": "submitted", "applicant": "bob", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau timeout (transient)", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "fraud", "event": "passed", "note": "no adverse flags", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "credit", "event": "passed", "note": "score=620", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "compliance", "event": "passed", "note": "policy ok", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "decision", "event": "approval_requested", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "approval", "event": "approved_by_human", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_a5ba87c6", "stage": "decision", "event": "passed", "note": "approved by human", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_8b8c24ec", "event": "submitted", "applicant": "blocked-applicant", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_8b8c24ec", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_8b8c24ec", "stage": "fraud", "event": "retry", "attempt": 1, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_8b8c24ec", "stage": "fraud", "event": "retry", "attempt": 2, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_8b8c24ec", "stage": "fraud", "event": "retry", "attempt": 3, "error": "bureau unreachable (persistent)", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_9f5bdf9e", "event": "submitted", "applicant": "carol", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_9f5bdf9e", "stage": "intake", "event": "passed", "note": "validated", "ts": "2026-08-09T11:21:21Z"}
+{"loan": "loan_9f5bdf9e", "stage": "fraud", "event": "circuit_open", "ts": "2026-08-09T11:21:21Z"}

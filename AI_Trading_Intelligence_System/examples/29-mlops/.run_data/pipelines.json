@@ -1,0 +1,65 @@
+{
+  "pipe_59f4840f": {
+    "id": "pipe_59f4840f",
+    "name": "nightly_retrain",
+    "steps": [
+      {
+        "name": "extract",
+        "kind": "extract",
+        "params": {},
+        "depends_on": []
+      },
+      {
+        "name": "transform",
+        "kind": "transform",
+        "params": {},
+        "depends_on": [
+          "extract"
+        ]
+      },
+      {
+        "name": "train",
+        "kind": "train",
+        "params": {
+          "lr": 0.001
+        },
+        "depends_on": [
+          "transform"
+        ]
+      },
+      {
+        "name": "evaluate",
+        "kind": "evaluate",
+        "params": {},
+        "depends_on": [
+          "train"
+        ]
+      },
+      {
+        "name": "register",
+        "kind": "deploy",
+        "params": {},
+        "depends_on": [
+          "evaluate"
+        ]
+      }
+    ],
+    "status": "completed",
+    "created_at": 1786274001.4181714,
+    "step_status": {
+      "extract": "completed",
+      "transform": "completed",
+      "train": "completed",
+      "evaluate": "completed",
+      "register": "completed"
+    },
+    "outputs": {
+      "extract": "extract done",
+      "transform": "transform done",
+      "train": "run_0e0625e5ee",
+      "evaluate": "evaluate done",
+      "register": "v1"
+    },
+    "finished_at": 1786274001.4221807
+  }
+}

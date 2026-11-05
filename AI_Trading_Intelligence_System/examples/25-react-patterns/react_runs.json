@@ -1,0 +1,10 @@
+[
+  {
+    "run_id": "react_f46b5952",
+    "task": "What is the taxed price of AAPL?",
+    "answer": "taxed price is 194.4",
+    "status": "completed",
+    "reason": "",
+    "steps": 3
+  }
+]

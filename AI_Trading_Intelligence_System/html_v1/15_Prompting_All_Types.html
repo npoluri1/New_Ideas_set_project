@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/15_Prompting_All_Types.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>15 - Prompting (All Types) | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #ff5722;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #ff5722;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-prompt{background:#ff5722}.b-technique{background:#e91e63}.b-pattern{background:#9c27b0}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">15 - PROMPTING / ALL TYPES</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Prompt Engineering | Zero-Shot to Complex Patterns | Prompt Templates | Version Management</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff5722;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#ff5722" stroke-width="2"/>
+        <text x="95" y="40" fill="#ff5722" font-size="12" text-anchor="middle" font-weight="bold">Zero-Shot / Few-Shot</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Basic | Examples</text>
+        <path d="M180 70 L230 70" stroke="#ff5722" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#ff5722" stroke-width="2"/>
+        <text x="315" y="40" fill="#ff5722" font-size="12" text-anchor="middle" font-weight="bold">CoT / ToT / ReAct</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Reasoning Patterns</text>
+        <path d="M400 70 L450 70" stroke="#ff5722" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#ff5722" stroke-width="2"/>
+        <text x="535" y="40" fill="#ff5722" font-size="12" text-anchor="middle" font-weight="bold">Meta / Evolution</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Self-Optimizing Prompts</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="14">0</span><span class="stat-label">Prompting Techniques</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Engineering Patterns</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">CoT Variants</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Version Mgmt Aspects</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. PROMPTING TECHNIQUES COMPLETE GUIDE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Zero-Shot</span><span class="tech-tag">Few-Shot</span><span class="tech-tag">Chain-of-Thought</span><span class="tech-tag">ReAct</span><span class="tech-tag">Self-Consistency</span><span class="tech-tag">Meta-Prompting</span></div>
+<div class="layer-stack">
+<table>
+<tr><th style="width:14%">Technique</th><th style="width:24%">Description</th><th style="width:22%">Example Pattern</th><th style="width:14%">When to Use</th><th style="width:14%">Token Cost</th><th style="width:12%">Quality</th></tr>
+<tr class="row-info"><td class="cat"><strong>Zero-Shot</strong></td><td>No examples, just the instruction</td><td><code>Classify: "Great product" -> </code></td><td>Simple, clear tasks</td><td>Lowest</td><td>Good for simple tasks</td></tr>
+<tr class="row-info"><td class="cat"><strong>One-Shot</strong></td><td>One example provided</td><td><code>Classify: "Great" -> Positive<br>Classify: "Bad" -> </code></td><td>Need format guidance</td><td>Low</td><td>Better format compliance</td></tr>
+<tr class="row-critical"><td class="cat"><strong>Few-Shot</strong></td><td>Multiple examples (2-10)</td><td>3-5 input/output examples</td><td>Complex classification, format</td><td>Medium</td><td>Significantly better</td></tr>
+<tr class="row-info"><td class="cat"><strong>Chain-of-Thought</strong></td><td>Ask LLM to think step by step</td><td><code>"Let's think step by step..."</code></td><td>Reasoning, math, logic</td><td>Medium-High</td><td>Much better for reasoning</td></tr>
+<tr class="row-critical"><td class="cat"><strong>Zero-Shot CoT</strong></td><td>Just add "think step by step"</td><td><code>"Solve: {problem}. Let's think step by step."</code></td><td>Quick reasoning boost</td><td>Medium</td><td>Good reasoning improvement</td></tr>
+<tr class="row-info"><td class="cat"><strong>Tree-of-Thought</strong></td><td>Explore multiple reasoning paths</td><td>"Consider 3 approaches, evaluate each, pick best"</td><td>Complex decision making</td><td>High (3x CoT)</td><td>Best for complex problems</td></tr>
+<tr class="row-info"><td class="cat"><strong>Self-Consistency</strong></td><td>Generate multiple answers, take majority vote</td><td>Sample N times, majority vote</td><td>Critical accuracy needed</td><td>Nx cost</td><td>Highest accuracy</td></tr>
+<tr class="row-critical"><td class="cat"><strong>ReAct</strong></td><td>Reasoning + Acting with tools</td><td>Thought -> Action -> Observation loop</td><td>Tool-using tasks</td><td>Variable</td><td>Best for agentic tasks</td></tr>
+<tr class="row-info"><td class="cat"><strong>Self-Reflection</strong></td><td>LLM evaluates its own output</td><td>"Review your answer, identify errors, improve"</td><td>Quality improvement</td><td>2x cost</td><td>Consistently better</td></tr>
+<tr class="row-info"><td class="cat"><strong>Role Prompting</strong></td><td>Assign a role/persona to LLM</td><td><code>"You are a senior data engineer..."</code></td><td>Domain expertise needed</td><td>Low</td><td>Better domain accuracy</td></tr>
+<tr class="row-info"><td class="cat"><strong>Structured Output</strong></td><td>Request JSON/XML/structured format</td><td><code>"Return JSON with fields: {schema}"</code></td><td>API responses, parsing</td><td>Low-Medium</td><td>Reliable parsing</td></tr>
+<tr class="row-info"><td class="cat"><strong>Prompt Chaining</strong></td><td>Break task into sequential prompts</td><td>Step 1: Analyze -> Step 2: Generate -> Step 3: Validate</td><td>Complex multi-step tasks</td><td>Medium-High</td><td>Better per-step quality</td></tr>
+<tr class="row-critical"><td class="cat"><strong>Meta-Prompting</strong></td><td>LLM generates its own prompts</td><td>"Create a prompt that would best solve this task"</td><td>Prompt optimization</td><td>Medium</td><td>Can find better prompts</td></tr>
+<tr class="row-info"><td class="cat"><strong>Decomposed Prompting</strong></td><td>Break complex task into sub-prompts</td><td>Route different parts to specialized prompts</td><td>Multi-aspect tasks</td><td>Medium</td><td>Better specialization</td></tr>
+<tr class="row-info"><td class="cat"><strong>Generated Knowledge</strong></td><td>Generate relevant knowledge first, then answer</td><td>"What do we know about X? Based on this, answer..."</td><td>Knowledge-intensive tasks</td><td>High</td><td>Better grounded answers</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. PROMPT ENGINEERING PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">System + User</span><span class="tech-tag">Template + Variables</span><span class="tech-tag">Multi-Modal</span><span class="tech-tag">Dynamic Prompt</span><span class="tech-tag">Prompt Evolution</span></div>
+<table>
+<tr><th style="width:16%">Pattern</th><th style="width:24%">Structure</th><th style="width:22%">Example</th><th style="width:18%">Best For</th><th style="width:20%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>System + User</strong></td><td>System instruction + user query</td><td>System: "You are..." + User: "Answer..."</td><td>Chat applications</td><td>System prompt version tracking</td></tr>
+<tr class="row-info"><td><strong>Template + Variables</strong></td><td>Parameterized prompt template</td><td><code>"Analyze {document} for {criteria}"</code></td><td>Reusable prompts</td><td>Variable fill rate, template performance</td></tr>
+<tr class="row-info"><td><strong>Multi-Modal</strong></td><td>Text + images + audio</td><td>Vision models with image + text prompts</td><td>Image analysis, VQA</td><td>Per-modality performance</td></tr>
+<tr class="row-info"><td><strong>Dynamic Prompt</strong></td><td>Build prompt based on context</td><td>Include relevant docs, user history, tool results</td><td>RAG, context-aware systems</td><td>Context utilization, prompt length</td></tr>
+<tr class="row-info"><td><strong>Competing Prompts</strong></td><td>Multiple prompts in parallel</td><td>Run 3 prompts, pick best result</td><td>Critical accuracy</td><td>Per-prompt success rate, cost comparison</td></tr>
+<tr class="row-critical"><td><strong>Prompt Evolution</strong></td><td>LLM optimizes prompts over time</td><td>OPRO: LLM suggests prompt improvements</td><td>Continuous optimization</td><td>Evolution progress, score improvement</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2B. PROMPT TEMPLATES WITH VARIABLES</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">LangChain</span><span class="tech-tag">ChatPromptTemplate</span><span class="tech-tag">Dynamic Builder</span><span class="tech-tag">Version Management</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# LangChain Prompt Template Example
+from langchain_core.prompts import ChatPromptTemplate
+
+# Few-Shot with Chain-of-Thought
+prompt = ChatPromptTemplate.from_messages([
+    ("system", """You are an expert at {domain}. 
+Always think step by step before answering.
+Use the provided context when available."""),
+
+    # Few-shot examples
+    ("human", "{example_input_1}"),
+    ("ai", "{example_output_1}"),
+    ("human", "{example_input_2}"),
+    ("ai", "{example_output_2}"),
+    
+    # Actual query
+    ("system", "Context: {context}"),
+    ("human", "{query}")
+])
+
+# Dynamic Prompt Builder
+class DynamicPromptBuilder:
+    def build(self, query: str, context: str, history: list) -> str:
+        # Select few-shot examples based on query type
+        examples = self.select_examples(query)
+        
+        # Build prompt with relevant context
+        return f"""Based on the following context, answer the question.
+If the context doesn't contain enough information, say so.
+
+Context: {context}
+
+Examples:
+{self.format_examples(examples)}
+
+Question: {query}
+Let me think step by step:"""
+
+# Version-managed prompts with metrics
+class PromptManager:
+    def __init__(self):
+        self.prompts = {}  # name -> {template, version, metrics}
+    
+    def get_prompt(self, name: str) -> str:
+        prompt = self.prompts[name]
+        self.record_usage(name)  # Track which version is used
+        return prompt["template"]
+    
+    def record_usage(self, name: str):
+        # Track: usage count, latency, quality scores
+        pass
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. CHAIN-OF-THOUGHT VARIANTS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Standard CoT</span><span class="tech-tag">Expert CoT</span><span class="tech-tag">Decomposed CoT</span><span class="tech-tag">Self-Ask</span><span class="tech-tag">Plan-and-Solve</span><span class="tech-tag">Tree-of-Thought</span></div>
+<table>
+<tr><th style="width:16%">Variant</th><th style="width:24%">How It Works</th><th style="width:18%">Cost vs Basic</th><th style="width:18%">Quality Gain</th><th style="width:24%">Implementation</th></tr>
+<tr class="row-info"><td><strong>Standard CoT</strong></td><td>Add "think step by step"</td><td>1.5x</td><td>+20-40% on reasoning</td><td>Add to prompt template</td></tr>
+<tr class="row-info"><td><strong>Structured CoT</strong></td><td>Force numbered steps</td><td>1.5x</td><td>+25-45% on reasoning</td><td><code>"Step 1: ... Step 2: ..."</code></td></tr>
+<tr class="row-info"><td><strong>Expert CoT</strong></td><td>Role + CoT combined</td><td>1.5x</td><td>+30-50% with domain</td><td><code>"As an expert in X, think step by step..."</code></td></tr>
+<tr class="row-info"><td><strong>Decomposed CoT</strong></td><td>Break into sub-questions first</td><td>2-3x</td><td>+40-60% on complex</td><td>First prompt decomposes, second solves each</td></tr>
+<tr class="row-info"><td><strong>Self-Ask</strong></td><td>LLM asks itself sub-questions</td><td>2x</td><td>+35-55% on multi-hop</td><td>Loop: sub-question -> answer -> next</td></tr>
+<tr class="row-info"><td><strong>Plan-and-Solve</strong></td><td>First plan, then execute plan</td><td>2x</td><td>+30-50% on planning</td><td>Prompt 1: make plan. Prompt 2: execute plan.</td></tr>
+<tr class="row-critical"><td><strong>Tree-of-Thought</strong></td><td>3 branches, evaluate, backtrack</td><td>5-10x</td><td>+50-70% on complex</td><td>3 parallel calls + evaluation + selection</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. PROMPT VERSION MANAGEMENT</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Git Versioning</span><span class="tech-tag">Template Registry</span><span class="tech-tag">A/B Testing</span><span class="tech-tag">LangSmith</span><span class="tech-tag">Rollback</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:16%">Aspect</th><th style="width:24%">Implementation</th><th style="width:18%">Best Practice</th><th style="width:20%">Tool</th><th style="width:22%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Version Control</strong></td><td>Git-based prompt files, semantic versioning</td><td>v1.2.3 with changelog</td><td>Git + LangSmith</td><td>Version deployment frequency</td></tr>
+<tr class="row-info"><td><strong>Template Registry</strong></td><td>Central repository of prompt templates</td><td>Searchable, tagged, documented</td><td>LangSmith Prompt Hub</td><td>Template usage across services</td></tr>
+<tr class="row-info"><td><strong>A/B Testing</strong></td><td>Route % of traffic to different versions</td><td>Statistical significance before promote</td><td>Custom router + eval</td><td>Per-version quality, latency, cost</td></tr>
+<tr class="row-info"><td><strong>Performance Tracking</strong></td><td>Quality metrics per prompt version</td><td>Automated eval on every change</td><td>LangSmith + RAGAS</td><td>Quality trend, regression detection</td></tr>
+<tr class="row-info"><td><strong>Rollback</strong></td><td>Instant switch to previous version</td><td>Keep last 5 versions deployable</td><td>Feature flags + registry</td><td>Rollback frequency, recovery time</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Zero-Shot</span>
+  <span class="tech-tag">Few-Shot</span>
+  <span class="tech-tag">CoT</span>
+  <span class="tech-tag">ToT</span>
+  <span class="tech-tag">ReAct</span>
+  <span class="tech-tag">Self-Consistency</span>
+  <span class="tech-tag">Meta-Prompting</span>
+</div>
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

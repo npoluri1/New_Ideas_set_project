@@ -1,0 +1,102 @@
+# AUTO-DOCUMENTATION: logical comments: .gitlab-ci.yml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+# ─── GitLab CI/CD: AI Trading Intelligence System ─────────────────────────
+stages:
+  - lint
+  - test
+  - build
+  - deploy-staging
+  - deploy-prod
+
+variables:
+  PYTHON_VERSION: "3.11"
+  DOCKER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+  DOCKER_LATEST: $CI_REGISTRY_IMAGE:latest
+
+# ─── Reusable cache ────────────────────────────────────────────────────────
+.cache_pip:
+  key: { files: ["requirements.txt"] }
+  paths: [.cache/pip]
+
+# ─── 1. Lint ────────────────────────────────────────────────────────────────
+ruff:
+  stage: lint
+  image: python:3.11-slim
+  before_script: [pip install ruff]
+  script: ruff check src/ main.py tests/
+
+mypy:
+  stage: lint
+  image: python:3.11-slim
+  before_script: [pip install mypy]
+  script: mypy --ignore-missing-imports src/ main.py
+
+# ─── 2. Tests ───────────────────────────────────────────────────────────────
+unit-tests:
+  stage: test
+  image: python:3.11
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+    - name: redis:7-alpine
+      alias: redis
+  variables:
+    POSTGRES_DB: aitrading_test
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    REDIS_URL: redis://redis:6379/0
+    DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/aitrading_test
+  before_script:
+    - pip install -U pip
+    - pip install -r requirements.txt
+    - pip install pytest pytest-asyncio pytest-cov httpx
+  script:
+    - pytest tests/ -v --cov=src --junitxml=report.xml --cov-report=term
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    expire_in: 7 days
+
+# ─── 3. Build ───────────────────────────────────────────────────────────────
+build-image:
+  stage: build
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -f docker/Dockerfile.prod -t $DOCKER_IMAGE -t $DOCKER_LATEST .
+    - docker push $DOCKER_IMAGE
+    - docker push $DOCKER_LATEST
+
+# ─── 4. Deploy staging ────────────────────────────────────────────────────
+deploy-staging:
+  stage: deploy-staging
+  image: bitnami/kubectl:latest
+  script:
+    - kubectl config use-context $KUBE_CONTEXT_STAGING
+    - kubectl set image deployment/ai-trading-api api=$DOCKER_IMAGE -n ai-trading-staging
+    - kubectl rollout status deployment/ai-trading-api -n ai-trading-staging
+    - sleep 30
+    - curl -fsS https://staging.trading.example.com/health
+  environment:
+    name: staging
+    url: https://staging.trading.example.com
+  only: [develop]
+
+# ─── 5. Deploy production ─────────────────────────────────────────────────
+deploy-prod:
+  stage: deploy-prod
+  image: bitnami/kubectl:latest
+  script:
+    - kubectl config use-context $KUBE_CONTEXT_PROD
+    - kubectl set image deployment/ai-trading-api api=$DOCKER_IMAGE -n ai-trading
+    - kubectl rollout status deployment/ai-trading-api -n ai-trading --timeout=600s
+    - sleep 30
+    - curl -fsS https://api.trading.example.com/health
+  environment:
+    name: production
+    url: https://api.trading.example.com
+  when: manual
+  only: [main]

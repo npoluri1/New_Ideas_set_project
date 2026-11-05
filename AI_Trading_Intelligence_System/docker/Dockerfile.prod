@@ -1,0 +1,39 @@
+# AUTO-DOCUMENTATION: logical comments: docker/Dockerfile.prod
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+# Production Dockerfile - multi-stage, slim runtime, non-root, healthcheck
+# ── Stage 1: builder ────────────────────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential gcc && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -U pip && \
+    pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# ── Stage 2: slim runtime (distroless-like, still python) ────────────────────
+FROM python:3.11-slim AS runtime
+
+RUN groupadd -r ai && useradd -r -g ai -u 1001 aiuser && \
+    apt-get update && apt-get install -y --no-install-recommends curl tini && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY --chown=aiuser:ai . .
+
+RUN mkdir -p /app/data && chown -R aiuser:ai /app
+USER aiuser
+
+ENV APP_ENV=production LOG_LEVEL=INFO PYTHONUNBUFFERED=1 SCHEDULER_ENABLED=true
+EXPOSE 8189
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+  CMD curl -fsS http://localhost:8189/health || exit 1
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8189", \
+     "--workers", "4", "--proxy-headers", "--forwarded-allow-ips", "*"]

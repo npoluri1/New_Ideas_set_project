@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/14_Agents_MultiAgents_React_Loops_Awareness.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>14 - Agents / Multi-Agents / REAct / Agent Loops / Awareness | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #9c27b0;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #9c27b0;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-agent{background:#9c27b0}.b-react{background:#e91e63}.b-multi{background:#3f51b5}.b-aware{background:#00bcd4}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">14 - AGENTS / MULTI-AGENTS / REACT LOOPS</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">src/ai/agents/ | REAct Pattern | Agent Loops | Multi-Agent Systems | Agent Awareness</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e91e63;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#e91e63" stroke-width="2"/>
+        <text x="95" y="40" fill="#e91e63" font-size="12" text-anchor="middle" font-weight="bold">REAct Loop</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Thought | Action | Observe</text>
+        <path d="M180 70 L230 70" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#e91e63" stroke-width="2"/>
+        <text x="315" y="40" fill="#e91e63" font-size="12" text-anchor="middle" font-weight="bold">Multi-Agent</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">CrewAI | AutoGen | LangGraph</text>
+        <path d="M400 70 L450 70" stroke="#e91e63" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#e91e63" stroke-width="2"/>
+        <text x="535" y="40" fill="#e91e63" font-size="12" text-anchor="middle" font-weight="bold">Awareness</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Self | Context | Goal | Risk</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="4">0</span><span class="stat-label">REAct Steps</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Loop Phases</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Multi-Agent Patterns</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Awareness Types</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. REAct PATTERN COMPLETE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Thought</span><span class="tech-tag">Action</span><span class="tech-tag">Observation</span><span class="tech-tag">Decision</span><span class="tech-tag">Tool Calling</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:14%">Step</th><th style="width:16%">Name</th><th style="width:24%">What Happens</th><th style="width:20%">LLM Prompt</th><th style="width:12%">Output</th><th style="width:14%">Monitoring</th></tr>
+<tr class="row-info"><td>1</td><td class="cat"><strong>Thought</strong></td><td>LLM analyzes current state, decides what to do next</td><td>"Based on the context, I need to..."</td><td>Reasoning text</td><td>Thought quality, reasoning depth</td></tr>
+<tr class="row-info"><td>2</td><td class="cat"><strong>Action</strong></td><td>LLM selects and calls a tool with parameters</td><td>Tool call: search("ERP2 rate table")</td><td>Tool name + args</td><td>Tool selection accuracy, param quality</td></tr>
+<tr class="row-info"><td>3</td><td class="cat"><strong>Observation</strong></td><td>System executes tool, returns result to LLM</td><td>Tool result: "Rate $5.50 for..."</td><td>Tool output</td><td>Tool success rate, result quality</td></tr>
+<tr class="row-info"><td>4</td><td class="cat"><strong>Decision</strong></td><td>LLM decides: continue reasoning or give final answer</td><td>"Based on this, I now know..."</td><td>Continue / Final Answer</td><td>Convergence, decision quality</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1B. REAct IMPLEMENTATION</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Python</span><span class="tech-tag">LangChain</span><span class="tech-tag">Async Agent</span><span class="tech-tag">Tool Parsing</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+# REAct Agent Prompt Template
+REACT_PROMPT = """You are a helpful AI assistant that uses tools to answer questions.
+
+You have access to the following tools:
+{tools}
+
+Use the following format:
+
+Question: the input question
+Thought: your reasoning about what to do next
+Action: the tool name to use
+Action Input: the input to the tool (JSON)
+Observation: the result from the tool
+... (repeat Thought/Action/Action Input/Observation as needed)
+Thought: I now have enough information
+Final Answer: your complete answer
+
+Question: {input}
+Thought:"""
+
+# REAct Loop Implementation
+class ReActAgent:
+    def __init__(self, llm, tools, max_iterations=10):
+        self.llm = llm
+        self.tools = {t.name: t for t in tools}
+        self.max_iterations = max_iterations
+    
+    async def run(self, query: str) -> str:
+        messages = [{"role": "user", "content": REACT_PROMPT.format(
+            tools=self._format_tools(), input=query
+        )}]
+        
+        for i in range(self.max_iterations):
+            # Step 1: Thought (LLM reasoning)
+            response = await self.llm.ainvoke(messages)
+            
+            # Step 2: Parse action
+            action = self._parse_action(response.content)
+            
+            if action.type == "final_answer":
+                return action.answer  # Done!
+            
+            # Step 3: Execute tool (Action)
+            tool_result = await self.tools[action.name].ainvoke(action.input)
+            
+            # Step 4: Add observation
+            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "user", "content": f"Observation: {tool_result}"})
+            
+            # Observability: record this step
+            self._record_step(i, action, tool_result)
+        
+        return "Max iterations reached"
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. AGENT LOOP ARCHITECTURE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Initialize</span><span class="tech-tag">Perceive</span><span class="tech-tag">Reason</span><span class="tech-tag">Plan</span><span class="tech-tag">Act</span><span class="tech-tag">Observe</span><span class="tech-tag">Evaluate</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:16%">Loop Phase</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:18%">Termination</th><th style="width:22%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Initialize</strong></td><td>Set up context, load memory</td><td>Load session, retrieve relevant memories</td><td>Session valid</td><td>Init time, memory load count</td></tr>
+<tr class="row-info"><td><strong>Perceive</strong></td><td>Gather input and environment state</td><td>Parse query, check tools, assess context</td><td>Input validated</td><td>Perception time, context size</td></tr>
+<tr class="row-info"><td><strong>Reason</strong></td><td>LLM thinks about next step</td><td>Call LLM with reasoning prompt</td><td>-</td><td>Reasoning tokens, quality, latency</td></tr>
+<tr class="row-info"><td><strong>Plan</strong></td><td>Decide sequence of actions</td><td>LLM outputs plan or tool call</td><td>Plan complete</td><td>Plan quality, complexity</td></tr>
+<tr class="row-info"><td><strong>Act</strong></td><td>Execute the chosen action</td><td>Tool execution, API call, computation</td><td>Action completed</td><td>Action success, latency, errors</td></tr>
+<tr class="row-info"><td><strong>Observe</strong></td><td>Process action results</td><td>Parse output, validate, store</td><td>-</td><td>Observation quality, size</td></tr>
+<tr class="row-info"><td><strong>Evaluate</strong></td><td>Check if goal is achieved</td><td>LLM evaluates progress, checks termination</td><td>Goal achieved / max iterations</td><td>Evaluation accuracy, iterations</td></tr>
+<tr class="row-info"><td><strong>Finalize</strong></td><td>Produce final output</td><td>Generate response, update memory</td><td>Output delivered</td><td>Output quality, user satisfaction</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. MULTI-AGENT PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Supervisor</span><span class="tech-tag">Crew</span><span class="tech-tag">Debate</span><span class="tech-tag">Pipeline</span><span class="tech-tag">Consensus</span><span class="tech-tag">Dynamic Swarm</span></div>
+<table>
+<tr><th style="width:14%">Pattern</th><th style="width:18%">Structure</th><th style="width:18%">Communication</th><th style="width:16%">Use Case</th><th style="width:16%">Framework</th><th style="width:18%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Supervisor</strong></td><td>1 manager + N workers</td><td>Delegation + report-back</td><td>Task decomposition</td><td>LangGraph</td><td>Delegation efficiency, worker utilization</td></tr>
+<tr class="row-info"><td><strong>Crew</strong></td><td>Role-based team</td><td>Shared context + handoffs</td><td>Research, content creation</td><td>CrewAI</td><td>Crew completion time, role metrics</td></tr>
+<tr class="row-info"><td><strong>Debate</strong></td><td>Adversarial agents</td><td>Turn-based arguments</td><td>Decision quality, analysis</td><td>AutoGen</td><td>Argument quality, final decision</td></tr>
+<tr class="row-info"><td><strong>Pipeline</strong></td><td>Sequential chain</td><td>Output = next input</td><td>Data processing</td><td>LangGraph</td><td>Stage throughput, bottleneck</td></tr>
+<tr class="row-info"><td><strong>Hierarchical</strong></td><td>Tree structure</td><td>Top-down delegation</td><td>Complex org workflows</td><td>Custom</td><td>Tree depth, delegation accuracy</td></tr>
+<tr class="row-info"><td><strong>Consensus</strong></td><td>Peer-to-peer</td><td>Voting / agreement protocol</td><td>Group decisions</td><td>AutoGen</td><td>Consensus speed, agreement rate</td></tr>
+<tr class="row-critical"><td><strong>Dynamic Swarm</strong></td><td>On-demand agent creation</td><td>Ephemeral channels</td><td>Variable workloads</td><td>LangGraph + tools</td><td>Spawn rate, lifecycle, cost</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. CREWAI PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">CrewAI</span><span class="tech-tag">Agent Roles</span><span class="tech-tag">Task Chaining</span><span class="tech-tag">Sequential Process</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+from crewai import Agent, Task, Crew, Process
+
+# Define Agents with roles
+researcher = Agent(
+    role="Senior Research Analyst",
+    goal="Find comprehensive information about AI observability",
+    backstory="Expert in monitoring and observability systems",
+    tools=[search_tool, web_scraper],
+    llm=llm,
+    verbose=True,
+    max_iter=10
+)
+
+writer = Agent(
+    role="Technical Writer",
+    goal="Create clear, comprehensive documentation",
+    backstory="Expert at explaining complex technical concepts",
+    tools=[file_writer],
+    llm=llm
+)
+
+reviewer = Agent(
+    role="Quality Reviewer",
+    goal="Ensure accuracy and completeness",
+    backstory="Meticulous reviewer with domain expertise",
+    llm=llm
+)
+
+# Define Tasks
+research_task = Task(
+    description="Research all aspects of AI observability platforms",
+    expected_output="Comprehensive research report with key findings",
+    agent=researcher
+)
+
+writing_task = Task(
+    description="Write detailed documentation based on research",
+    expected_output="Complete technical documentation",
+    agent=writer,
+    context=[research_task]  # Depends on research
+)
+
+review_task = Task(
+    description="Review documentation for accuracy",
+    expected_output="Review report with suggestions",
+    agent=reviewer,
+    context=[writing_task]
+)
+
+# Create and run Crew
+crew = Crew(
+    agents=[researcher, writer, reviewer],
+    tasks=[research_task, writing_task, review_task],
+    process=Process.sequential,  # or Process.hierarchical
+    verbose=True
+)
+
+result = crew.kickoff()
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. AGENT AWARENESS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Self-Awareness</span><span class="tech-tag">Context Awareness</span><span class="tech-tag">Goal Awareness</span><span class="tech-tag">Tool Awareness</span><span class="tech-tag">Risk Awareness</span><span class="tech-tag">Meta-Cognition</span></div>
+<table>
+<tr><th style="width:16%">Awareness Type</th><th style="width:22%">Description</th><th style="width:22%">Implementation</th><th style="width:18%">Benefits</th><th style="width:22%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Self-Awareness</strong></td><td>Agent knows its own capabilities and limitations</td><td>System prompt with capability list, tool descriptions</td><td>Better tool selection, fewer failures</td><td>Capability match rate, tool selection accuracy</td></tr>
+<tr class="row-info"><td><strong>Context Awareness</strong></td><td>Agent understands current situation and history</td><td>Memory retrieval, conversation context, environment state</td><td>More relevant responses, better decisions</td><td>Context utilization rate, memory hit quality</td></tr>
+<tr class="row-info"><td><strong>Goal Awareness</strong></td><td>Agent tracks progress toward objectives</td><td>Goal state tracking, progress evaluation at each step</td><td>Focused execution, fewer wasted steps</td><td>Goal completion rate, steps to completion</td></tr>
+<tr class="row-info"><td><strong>Tool Awareness</strong></td><td>Agent knows available tools and their capabilities</td><td>Dynamic tool descriptions, capability metadata</td><td>Better tool selection, fewer invalid calls</td><td>Tool selection accuracy, invalid call rate</td></tr>
+<tr class="row-info"><td><strong>Social Awareness</strong></td><td>Multi-agent: aware of other agents and their status</td><td>Shared state, message passing, coordination protocol</td><td>Efficient collaboration, no duplicate work</td><td>Coordination efficiency, overlap detection</td></tr>
+<tr class="row-info"><td><strong>Risk Awareness</strong></td><td>Agent understands potential consequences</td><td>Risk scoring, human-in-the-loop for high-risk actions</td><td>Safer operations, fewer errors</td><td>Risk escalation rate, safety incident count</td></tr>
+<tr class="row-critical"><td><strong>Meta-Cognition</strong></td><td>Agent reflects on its own reasoning</td><td>Self-evaluation step, reasoning critique</td><td>Better quality, self-correction</td><td>Self-correction frequency, quality improvement</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>6. AGENT OBSERVABILITY DASHBOARD</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Agent Status</span><span class="tech-tag">Tool Usage</span><span class="tech-tag">Reasoning Chain</span><span class="tech-tag">Cost Tracker</span><span class="tech-tag">Error Analysis</span><span class="tech-tag">Collaboration</span></div>
+<div class="metric-grid">
+<table>
+<tr><th style="width:18%">Dashboard Section</th><th style="width:22%">Metrics</th><th style="width:18%">Visualization</th><th style="width:20%">Alerts</th><th style="width:22%">Action</th></tr>
+<tr class="row-info"><td><strong>Agent Status</strong></td><td>Active agents, status, current task</td><td>Status cards with real-time updates</td><td>Agent stuck > 5 min</td><td>Investigate, force terminate</td></tr>
+<tr class="row-info"><td><strong>Tool Usage</strong></td><td>Calls per tool, success rate, latency</td><td>Bar chart + heatmap</td><td>Tool failure > 10%</td><td>Check tool health, update</td></tr>
+<tr class="row-info"><td><strong>Reasoning Chain</strong></td><td>Steps per task, thought quality</td><td>Waterfall / timeline view</td><td>Loop > max iterations</td><td>Analyze loop, add termination</td></tr>
+<tr class="row-info"><td><strong>Cost Tracker</strong></td><td>Tokens, cost per agent, per task</td><td>Stacked bar chart</td><td>Cost > budget threshold</td><td>Optimize prompts, use cheaper model</td></tr>
+<tr class="row-info"><td><strong>Error Analysis</strong></td><td>Error types, frequency, affected agents</td><td>Error distribution + timeline</td><td>New error type detected</td><td>Investigate, add handling</td></tr>
+<tr class="row-info"><td><strong>Collaboration</strong></td><td>Inter-agent messages, delegation graph</td><td>Network graph visualization</td><td>Communication breakdown</td><td>Fix protocol, add retry</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>7. AGENT LOOPING PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Simple Loop</span><span class="tech-tag">ReAct Loop</span><span class="tech-tag">Plan-Execute</span><span class="tech-tag">Reflection</span><span class="tech-tag">Debate</span><span class="tech-tag">Supervisor</span><span class="tech-tag">Feedback</span><span class="tech-tag">Human-in-Loop</span></div>
+<table>
+<tr><th style="width:18%">Pattern</th><th style="width:28%">Description</th><th style="width:22%">Framework</th><th style="width:32%">Best For</th></tr>
+<tr class="row-info"><td><strong>Simple Loop</strong></td><td>Agent repeatedly calls tools until done</td><td>LangGraph</td><td>Single task completion</td></tr>
+<tr class="row-info"><td><strong>ReAct Loop</strong></td><td>Think → Act → Observe → Think...</td><td>LangGraph, OpenAI SDK</td><td>Reasoning tasks</td></tr>
+<tr class="row-info"><td><strong>Plan-Execute Loop</strong></td><td>Create plan → Execute steps → Verify</td><td>LangGraph, AutoGen</td><td>Complex multi-step</td></tr>
+<tr class="row-info"><td><strong>Reflection Loop</strong></td><td>Generate → Self-critique → Improve</td><td>LangGraph</td><td>Quality improvement</td></tr>
+<tr class="row-info"><td><strong>Debate Loop</strong></td><td>Multiple agents argue → Consensus</td><td>AutoGen</td><td>Decision making</td></tr>
+<tr class="row-info"><td><strong>Supervisor Loop</strong></td><td>Orchestrator routes → Sub-agents report</td><td>LangGraph, CrewAI</td><td>Task delegation</td></tr>
+<tr class="row-info"><td><strong>Feedback Loop</strong></td><td>Output → Evaluate → Retry</td><td>Custom</td><td>Quality gates</td></tr>
+<tr class="row-info"><td><strong>Human-in-Loop</strong></td><td>Agent pauses → Human approves → Continue</td><td>LangGraph</td><td>Sensitive operations</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>8. AGENT AWARENESS CAPABILITIES</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Self</span><span class="tech-tag">Context</span><span class="tech-tag">Tool</span><span class="tech-tag">Environment</span><span class="tech-tag">Social</span><span class="tech-tag">Temporal</span><span class="tech-tag">Error</span><span class="tech-tag">Cost</span></div>
+<table>
+<tr><th style="width:18%">Awareness Type</th><th style="width:38%">Description</th><th style="width:44%">Implementation</th></tr>
+<tr class="row-info"><td><strong>Self-Awareness</strong></td><td>Agent knows its own capabilities/goals</td><td>System prompts, capability registry</td></tr>
+<tr class="row-info"><td><strong>Context Awareness</strong></td><td>Agent understands conversation context</td><td>Memory management, window</td></tr>
+<tr class="row-info"><td><strong>Tool Awareness</strong></td><td>Agent knows available tools and their effects</td><td>Tool descriptions, MCP</td></tr>
+<tr class="row-info"><td><strong>Environment Awareness</strong></td><td>Agent understands current environment state</td><td>State management</td></tr>
+<tr class="row-info"><td><strong>Social Awareness</strong></td><td>Agent understands other agents in system</td><td>Multi-agent communication</td></tr>
+<tr class="row-info"><td><strong>Temporal Awareness</strong></td><td>Agent understands time/ordering</td><td>Timeline tracking</td></tr>
+<tr class="row-info"><td><strong>Error Awareness</strong></td><td>Agent detects and recovers from errors</td><td>Error handlers, fallbacks</td></tr>
+<tr class="row-info"><td><strong>Cost Awareness</strong></td><td>Agent tracks resource/token usage</td><td>Cost tracking, budgeting</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>9. MULTI-AGENT COMMUNICATION PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Direct Message</span><span class="tech-tag">Broadcast</span><span class="tech-tag">Shared Memory</span><span class="tech-tag">Blackboard</span><span class="tech-tag">Tool-based</span><span class="tech-tag">Event-driven</span><span class="tech-tag">Sequential Handoff</span></div>
+<table>
+<tr><th style="width:22%">Pattern</th><th style="width:38%">Description</th><th style="width:40%">Framework</th></tr>
+<tr class="row-info"><td><strong>Direct Message</strong></td><td>Agent sends message to specific agent</td><td>AutoGen, LangGraph</td></tr>
+<tr class="row-info"><td><strong>Broadcast</strong></td><td>Agent sends to all agents</td><td>Custom</td></tr>
+<tr class="row-info"><td><strong>Shared Memory</strong></td><td>Agents read/write common memory</td><td>LangGraph, Memory</td></tr>
+<tr class="row-info"><td><strong>Blackboard</strong></td><td>Centralized message board</td><td>Custom, JADE</td></tr>
+<tr class="row-info"><td><strong>Tool-based</strong></td><td>Agents use tools to exchange data</td><td>LangGraph, MCP</td></tr>
+<tr class="row-info"><td><strong>Event-driven</strong></td><td>Agents react to events</td><td>LangGraph, event bus</td></tr>
+<tr class="row-info"><td><strong>Sequential Handoff</strong></td><td>Agent passes to next in chain</td><td>LangGraph, CrewAI</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">CrewAI</span>
+  <span class="tech-tag">AutoGen</span>
+  <span class="tech-tag">LangGraph</span>
+  <span class="tech-tag">Agent Observability</span>
+</div>
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

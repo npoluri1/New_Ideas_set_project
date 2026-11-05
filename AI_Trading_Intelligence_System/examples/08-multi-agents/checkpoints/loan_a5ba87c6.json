@@ -1,0 +1,8 @@
+{
+  "loan_id": "loan_a5ba87c6",
+  "applicant": "bob",
+  "amount": 250000,
+  "status": "settled",
+  "decision": "approved",
+  "disbursed": true
+}

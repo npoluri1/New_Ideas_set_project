@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/16_AI_Design_Patterns.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>16 - AI Design Patterns | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #3f51b5;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #3f51b5;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-pattern{background:#3f51b5}.b-arch{background:#009688}.b-opt{background:#ff9800}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">16 - AI DESIGN PATTERNS</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Enterprise AI Patterns | Architecture Patterns | Optimization Patterns | Anti-Patterns</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3f51b5;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#3f51b5" stroke-width="2"/>
+        <text x="95" y="40" fill="#3f51b5" font-size="12" text-anchor="middle" font-weight="bold">Architecture</text>
+        <text x="95" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Gateway | Chain | Router</text>
+        <path d="M180 70 L230 70" stroke="#3f51b5" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="230" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#3f51b5" stroke-width="2"/>
+        <text x="315" y="40" fill="#3f51b5" font-size="12" text-anchor="middle" font-weight="bold">Optimization</text>
+        <text x="315" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Caching | Routing | Batch</text>
+        <path d="M400 70 L450 70" stroke="#3f51b5" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="450" y="10" width="170" height="120" rx="8" fill="url(#hg)" stroke="#3f51b5" stroke-width="2"/>
+        <text x="535" y="40" fill="#3f51b5" font-size="12" text-anchor="middle" font-weight="bold">Safety</text>
+        <text x="535" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Guardrails | HITL | Sandbox</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="8">0</span><span class="stat-label">Architecture Patterns</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Optimization Patterns</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Safety Patterns</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Anti-Patterns</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>1. AI ARCHITECTURE PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Gateway</span><span class="tech-tag">Chain</span><span class="tech-tag">Router</span><span class="tech-tag">Orchestrator</span><span class="tech-tag">Evaluator-Optimizer</span><span class="tech-tag">Retrieval</span><span class="tech-tag">Agentic RAG</span></div>
+<table>
+<tr><th style="width:16%">Pattern</th><th style="width:22%">Description</th><th style="width:22%">Components</th><th style="width:18%">When to Use</th><th style="width:22%">Observability</th></tr>
+<tr class="row-info"><td><strong>Gateway Pattern</strong></td><td>Single entry point for all AI requests</td><td>API Gateway + Auth + Rate Limit + Router</td><td>Always (production)</td><td>Request/response logging, cost tracking</td></tr>
+<tr class="row-info"><td><strong>Chain Pattern</strong></td><td>Sequential processing through multiple steps</td><td>Prompt1 -> LLM -> Transform -> Prompt2 -> LLM</td><td>Multi-step reasoning, pipelines</td><td>Step-by-step tracing, latency per step</td></tr>
+<tr class="row-info"><td><strong>Router Pattern</strong></td><td>Dynamic routing to different models/agents</td><td>Classifier -> Model Router -> Fallback Chain</td><td>Multi-model setups, cost optimization</td><td>Route distribution, routing accuracy</td></tr>
+<tr class="row-critical"><td><strong>Orchestrator Pattern</strong></td><td>Central coordinator managing multiple workers</td><td>Supervisor + Worker Agents + Task Queue</td><td>Complex workflows, multi-agent</td><td>Delegation graph, worker utilization</td></tr>
+<tr class="row-info"><td><strong>Evaluator-Optimizer</strong></td><td>Generate -> Evaluate -> Optimize loop</td><td>Generator LLM + Evaluator LLM + Optimizer</td><td>Writing, code, quality-critical output</td><td>Improvement per iteration, convergence</td></tr>
+<tr class="row-info"><td><strong>Retrieval Pattern</strong></td><td>Fetch context before generation</td><td>VectorDB + Retriever + LLM + Context Assembly</td><td>Knowledge-grounded applications</td><td>Retrieval quality, faithfulness score</td></tr>
+<tr class="row-critical"><td><strong>Agentic RAG</strong></td><td>Agent decides retrieval strategy dynamically</td><td>Agent + Multiple Retrievers + Tools + LLM</td><td>Complex queries, multi-source</td><td>Agent decisions, retrieval strategy effectiveness</td></tr>
+<tr class="row-info"><td><strong>Caching Pattern</strong></td><td>Cache LLM responses for repeated queries</td><td>Cache store (exact + semantic) + Invalidation</td><td>High traffic, repeated patterns</td><td>Cache hit rate, staleness, cost savings</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>2. AI OPTIMIZATION PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Model Routing</span><span class="tech-tag">Prompt Caching</span><span class="tech-tag">Semantic Caching</span><span class="tech-tag">Batch Processing</span><span class="tech-tag">Prompt Compression</span><span class="tech-tag">Model Distillation</span></div>
+<table>
+<tr><th style="width:16%">Pattern</th><th style="width:22%">How It Works</th><th style="width:18%">Savings</th><th style="width:18%">Trade-off</th><th style="width:28%">Implementation</th></tr>
+<tr class="row-info"><td><strong>Model Routing</strong></td><td>Route simple tasks to cheap models</td><td>40-60% cost</td><td>Classification accuracy</td><td>Task classifier -> model selector -> fallback</td></tr>
+<tr class="row-info"><td><strong>Prompt Caching</strong></td><td>Cache identical prompt-response pairs</td><td>20-50% cost</td><td>Staleness risk</td><td>Hash(prompt) -> cached response, TTL</td></tr>
+<tr class="row-info"><td><strong>Semantic Caching</strong></td><td>Cache similar queries, retrieve cached answer</td><td>30-60% cost</td><td>Similarity threshold tuning</td><td>Embed query -> find similar -> serve or generate</td></tr>
+<tr class="row-info"><td><strong>Batch Processing</strong></td><td>Group similar requests for batch API</td><td>50% cost (OpenAI batch API)</td><td>5-24hr delay</td><td>Queue -> batch -> submit -> poll results</td></tr>
+<tr class="row-info"><td><strong>Prompt Compression</strong></td><td>Reduce prompt token count</td><td>15-30% cost</td><td>Potential quality loss</td><td>LLMLingua, shorter instructions, remove filler</td></tr>
+<tr class="row-info"><td><strong>Context Window Mgmt</strong></td><td>Smart truncation, importance ranking</td><td>20-40% tokens</td><td>May lose relevant context</td><td>Rank by relevance, truncate least relevant</td></tr>
+<tr class="row-critical"><td><strong>Model Distillation</strong></td><td>Train small model on large model outputs</td><td>90%+ inference cost</td><td>Quality reduction, training cost</td><td>Generate dataset with GPT-4, fine-tune GPT-3.5</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>3. AI SAFETY PATTERNS</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Guardrails</span><span class="tech-tag">Human-in-the-Loop</span><span class="tech-tag">Circuit Breaker</span><span class="tech-tag">Grounding</span><span class="tech-tag">Sandboxing</span><span class="tech-tag">Audit Trail</span></div>
+<table>
+<tr><th style="width:16%">Pattern</th><th style="width:22%">Description</th><th style="width:22%">Implementation</th><th style="width:18%">Priority</th><th style="width:22%">Monitoring</th></tr>
+<tr class="row-critical"><td><strong>Guardrails Pattern</strong></td><td>Input/output validation pipeline</td><td>Pre-check -> LLM -> Post-check -> Output</td><td>CRITICAL</td><td>Block rates, false positive/negative</td></tr>
+<tr class="row-critical"><td><strong>Human-in-the-Loop</strong></td><td>Human review for high-risk actions</td><td>Agent pauses for approval before critical actions</td><td>HIGH</td><td>Approval rate, review latency</td></tr>
+<tr class="row-info"><td><strong>Circuit Breaker</strong></td><td>Stop execution on safety violations</td><td>Monitor safety score per step, break if threshold</td><td>HIGH</td><td>Break frequency, safety violations</td></tr>
+<tr class="row-info"><td><strong>Grounding</strong></td><td>Verify output against source documents</td><td>Cite sources, cross-reference claims</td><td>HIGH</td><td>Citation accuracy, grounding score</td></tr>
+<tr class="row-critical"><td><strong>Sandboxing</strong></td><td>Isolate code execution</td><td>Docker container / E2B for code execution</td><td>CRITICAL</td><td>Execution attempts, security violations</td></tr>
+<tr class="row-critical"><td><strong>Audit Trail</strong></td><td>Log every AI decision for compliance</td><td>Immutable log of inputs, outputs, decisions</td><td>CRITICAL</td><td>Log completeness, retention compliance</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>4. AI ANTI-PATTERNS TO AVOID</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Prompt Over-Engineering</span><span class="tech-tag">No Fallback</span><span class="tech-tag">Hallucination</span><span class="tech-tag">Token Budget Blindness</span><span class="tech-tag">No Eval Pipeline</span><span class="tech-tag">Monolithic Agent</span></div>
+<table>
+<tr><th style="width:16%">Anti-Pattern</th><th style="width:22%">Problem</th><th style="width:22%">Impact</th><th style="width:20%">Solution</th><th style="width:20%">Detection</th></tr>
+<tr class="row-info"><td><strong>Prompt Over-Engineering</strong></td><td>Excessively long, complex prompts</td><td>High cost, fragile, hard to maintain</td><td>Keep prompts simple, test iteratively</td><td>Prompt length tracking, token usage</td></tr>
+<tr class="row-info"><td><strong>No Fallback Strategy</strong></td><td>Single point of failure on LLM API</td><td>Downtime when API is down</td><td>Fallback chain: GPT-4 -> Claude -> Llama</td><td>Uptime monitoring, fallback usage</td></tr>
+<tr class="row-info"><td><strong>Ignoring Hallucination</strong></td><td>Trusting LLM output without verification</td><td>Incorrect decisions, data corruption</td><td>Grounding, fact-checking, human review</td><td>Hallucination rate monitoring</td></tr>
+<tr class="row-info"><td><strong>Token Budget Blindness</strong></td><td>Not tracking token usage per request</td><td>Runaway costs</td><td>Token counting, budget alerts</td><td>Cost dashboards, per-user tracking</td></tr>
+<tr class="row-info"><td><strong>No Evaluation Pipeline</strong></td><td>Deploying without quality measurement</td><td>Quality regressions in production</td><td>Automated evals, golden datasets</td><td>Eval scores, regression alerts</td></tr>
+<tr class="row-info"><td><strong>Prompt Injection Ignorance</strong></td><td>Not protecting against injection attacks</td><td>System prompt leaks, misuse</td><td>Input validation, injection detection</td><td>Injection attempt monitoring</td></tr>
+<tr class="row-critical"><td><strong>Monolithic Agent</strong></td><td>One agent doing everything</td><td>Unreliable, hard to debug, slow</td><td>Decompose into specialized agents</td><td>Agent performance per task type</td></tr>
+</table>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+<h2>5. DESIGN PATTERN SELECTION GUIDE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">RAG + Cache</span><span class="tech-tag">Chain + CoT</span><span class="tech-tag">Orchestrator + Agentic RAG</span><span class="tech-tag">Gateway + Guardrails</span></div>
+<div class="flow-container">
+<table>
+<tr><th style="width:22%">Use Case</th><th style="width:26%">Recommended Pattern(s)</th><th style="width:26%">Why</th><th style="width:26%">Stack</th></tr>
+<tr class="row-info"><td>Simple Q&A</td><td>Retrieval Pattern + Caching</td><td>Grounded answers, cost optimization</td><td>RAG + Redis cache</td></tr>
+<tr class="row-info"><td>Complex Analysis</td><td>Chain Pattern + CoT Prompting</td><td>Multi-step reasoning needed</td><td>LangChain chain + GPT-4</td></tr>
+<tr class="row-info"><td>Multi-Source Research</td><td>Orchestrator + Agentic RAG</td><td>Dynamic retrieval, multiple sources</td><td>LangGraph + multiple retrievers</td></tr>
+<tr class="row-info"><td>Code Generation</td><td>Evaluator-Optimizer + Sandbox</td><td>Quality loop + safe execution</td><td>Self-reflection + Docker sandbox</td></tr>
+<tr class="row-info"><td>Content Creation</td><td>Evaluator-Optimizer + Human-in-the-Loop</td><td>Quality improvement + review</td><td>Generator + Critic + approval flow</td></tr>
+<tr class="row-info"><td>Enterprise Deployment</td><td>Gateway + Guardrails + Audit Trail</td><td>Security, compliance, monitoring</td><td>FastAPI + Guardrails + LangSmith</td></tr>
+<tr class="row-info"><td>High Traffic</td><td>Caching + Model Routing + Batch</td><td>Cost optimization at scale</td><td>Semantic cache + router + batch API</td></tr>
+</table>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Architecture</span>
+  <span class="tech-tag">Optimization</span>
+  <span class="tech-tag">Safety</span>
+  <span class="tech-tag">Anti-Patterns</span>
+  <span class="tech-tag">Selection Guide</span>
+</div>
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

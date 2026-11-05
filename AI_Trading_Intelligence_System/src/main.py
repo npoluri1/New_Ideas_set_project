@@ -1,3 +1,6 @@
+# AUTO-DOCUMENTATION: logical comments: src/main.py
+# Purpose: Explain the module's responsibility without changing runtime behavior.
+# Execution guide: imports/configuration load first, declarations define reusable behavior, and entry points expose it.
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 import uvicorn, random, json
@@ -12,21 +15,31 @@ app = FastAPI(
 )
 app.include_router(tech_router)
 
+# Purpose: Define the class `QueryRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class QueryRequest(BaseModel):
     query: str
     parameters: Optional[Dict[str, Any]] = None
 
+# Purpose: Define the class `ExecuteRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class ExecuteRequest(BaseModel):
     action: str
     payload: Optional[Dict[str, Any]] = None
 
+# Purpose: Define the class `ConfigUpdate` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class ConfigUpdate(BaseModel):
     settings: Dict[str, Any]
 
+# Purpose: Define the class `BatchRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class BatchRequest(BaseModel):
     items: List[QueryRequest]
     batch_id: Optional[str] = None
 
+# Purpose: Define the async function `health_check` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.get("/health")
 async def health_check():
     return {
@@ -37,6 +50,8 @@ async def health_check():
     }
 
 
+# Purpose: Define the async function `process` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.post("/api/v1/ai-trading-intelligence-system/process")
 async def process(req: QueryRequest):
     return {
@@ -59,6 +74,8 @@ async def process(req: QueryRequest):
         },
         "timestamp": datetime.now().isoformat()
     }
+# Purpose: Define the async function `analyze` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.post("/api/v1/ai-trading-intelligence-system/analyze")
 async def analyze(req: QueryRequest):
     return {
@@ -81,6 +98,8 @@ async def analyze(req: QueryRequest):
         },
         "timestamp": datetime.now().isoformat()
     }
+# Purpose: Define the async function `status` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.get("/api/v1/ai-trading-intelligence-system/status")
 async def status(query: Optional[str] = None):
     return {
@@ -101,6 +120,8 @@ async def status(query: Optional[str] = None):
             "region": random.choice(["us-east", "eu-west", "ap-southeast"])
         }
     }
+# Purpose: Define the async function `configure` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.put("/api/v1/ai-trading-intelligence-system/configure")
 async def configure(config: ConfigUpdate):
     return {
@@ -111,6 +132,8 @@ async def configure(config: ConfigUpdate):
         "restart_required": random.choice([True, False]),
         "timestamp": datetime.now().isoformat()
     }
+# Purpose: Define the async function `predict` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.post("/api/v1/ai-trading-intelligence-system/predict")
 async def predict(req: QueryRequest):
     return {
@@ -133,6 +156,8 @@ async def predict(req: QueryRequest):
         },
         "timestamp": datetime.now().isoformat()
     }
+# Purpose: Define the async function `report` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.get("/api/v1/ai-trading-intelligence-system/report")
 async def report(query: Optional[str] = None):
     return {
@@ -153,6 +178,8 @@ async def report(query: Optional[str] = None):
             "region": random.choice(["us-east", "eu-west", "ap-southeast"])
         }
     }
+# Purpose: Define the async function `optimize` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @app.post("/api/v1/ai-trading-intelligence-system/optimize")
 async def optimize(req: QueryRequest):
     return {

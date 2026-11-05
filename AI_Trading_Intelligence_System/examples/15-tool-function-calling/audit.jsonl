@@ -1,0 +1,66 @@
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "unknown argument 'extra' for tool 'market_quote'", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "risk_check", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_5e92214b", "attempt": 1, "error": "feed timeout (transient)", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_success", "tool": "fetch_quote", "request": "req_5e92214b", "attempt": 2, "ts": "2026-08-09T11:07:19Z"}
+{"event": "approval_requested", "tool": "place_order", "request": "req_c6eaaf86", "user": "bob", "ts": "2026-08-09T11:07:19Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_c6eaaf86", "user": "bob", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "tool": "place_order", "request": "req_c6eaaf86", "attempt": 1, "error": "OrderBook.place() missing 1 required positional argument: 'key'", "ts": "2026-08-09T11:07:19Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_c6eaaf86", "user": "bob", "ts": "2026-08-09T11:07:19Z"}
+{"event": "rate_limited", "tool": "place_order", "user": "bob", "request": "req_c6eaaf86", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_3c851214", "attempt": 1, "error": "feed down (persistent)", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_3c851214", "attempt": 2, "error": "feed down (persistent)", "ts": "2026-08-09T11:07:19Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_3c851214", "attempt": 3, "error": "feed down (persistent)", "ts": "2026-08-09T11:07:19Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:07:19Z"}
+{"event": "rate_limited", "tool": "fetch_quote", "user": "eve", "request": "req_60c91b9c", "ts": "2026-08-09T11:07:19Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "unknown argument 'extra' for tool 'market_quote'", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "risk_check", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_68d99ee4", "attempt": 1, "error": "feed timeout (transient)", "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_success", "tool": "fetch_quote", "request": "req_68d99ee4", "attempt": 2, "ts": "2026-08-09T11:18:22Z"}
+{"event": "approval_requested", "tool": "place_order", "request": "req_4d0dbf49", "user": "bob", "ts": "2026-08-09T11:18:22Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_4d0dbf49", "user": "bob", "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_failure", "tool": "place_order", "request": "req_4d0dbf49", "attempt": 1, "error": "OrderBook.place() missing 1 required positional argument: 'key'", "ts": "2026-08-09T11:18:22Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_4d0dbf49", "user": "bob", "ts": "2026-08-09T11:18:22Z"}
+{"event": "rate_limited", "tool": "place_order", "user": "bob", "request": "req_4d0dbf49", "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_037149cc", "attempt": 1, "error": "feed down (persistent)", "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_037149cc", "attempt": 2, "error": "feed down (persistent)", "ts": "2026-08-09T11:18:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_037149cc", "attempt": 3, "error": "feed down (persistent)", "ts": "2026-08-09T11:18:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:18:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:18:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:18:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:18:22Z"}
+{"event": "rate_limited", "tool": "fetch_quote", "user": "eve", "request": "req_108861dc", "ts": "2026-08-09T11:18:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "unknown argument 'extra' for tool 'market_quote'", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "risk_check", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": true, "error": "", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"tool": "market_quote", "user_ref": "alice", "ok": false, "error": "rate limit exceeded", "duration_ms": 0.0, "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_4ffe6baa", "attempt": 1, "error": "feed timeout (transient)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_success", "tool": "fetch_quote", "request": "req_4ffe6baa", "attempt": 2, "ts": "2026-08-09T11:21:22Z"}
+{"event": "approval_requested", "tool": "place_order", "request": "req_679c28da", "user": "bob", "ts": "2026-08-09T11:21:22Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_679c28da", "user": "bob", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "tool": "place_order", "request": "req_679c28da", "attempt": 1, "error": "OrderBook.place() missing 1 required positional argument: 'key'", "ts": "2026-08-09T11:21:22Z"}
+{"event": "approval_granted", "tool": "place_order", "request": "req_679c28da", "user": "bob", "ts": "2026-08-09T11:21:22Z"}
+{"event": "rate_limited", "tool": "place_order", "user": "bob", "request": "req_679c28da", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_efeb676c", "attempt": 1, "error": "feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_efeb676c", "attempt": 2, "error": "feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "tool_failure", "tool": "fetch_quote", "request": "req_efeb676c", "attempt": 3, "error": "feed down (persistent)", "ts": "2026-08-09T11:21:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:21:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:21:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:21:22Z"}
+{"event": "circuit_open", "tool": "fetch_quote", "ts": "2026-08-09T11:21:22Z"}
+{"event": "rate_limited", "tool": "fetch_quote", "user": "eve", "request": "req_9071618a", "ts": "2026-08-09T11:21:22Z"}

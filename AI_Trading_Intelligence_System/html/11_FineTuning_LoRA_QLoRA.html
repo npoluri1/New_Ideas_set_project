@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/11_FineTuning_LoRA_QLoRA.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>11 - Fine-Tuning LoRA/QLoRA | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #795548;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #795548;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-train{background:#795548}.b-lora{background:#9c27b0}.b-mlops{background:#2196f3}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>11 - FINE-TUNING / LORA / QLORA</h1>
+<p style="text-align:center;color:#555">src/ai/finetuning/ | LoRA | QLoRA | PEFT | Training Pipeline | Model Management</p>
+
+<h2>1. FINE-TUNING APPROACHES COMPARISON</h2>
+<table>
+<tr><th style="width:14%">Approach</th><th style="width:14%">Params Trained</th><th style="width:12%">GPU Memory</th><th style="width:12%">Quality</th><th style="width:12%">Speed</th><th style="width:14%">Cost</th><th style="width:12%">Best For</th><th style="width:10%">Monitoring</th></tr>
+<tr><td><strong>Full Fine-Tuning</strong></td><td>100% of weights</td><td>~80GB (7B model)</td><td>Best</td><td>Slow</td><td>$$$</td><td>Largest datasets, max quality</td><td>Full training metrics</td></tr>
+<tr><td><strong>LoRA</strong></td><td>~0.1-1% of weights</td><td>~16GB (7B model)</td><td>Near full FT</td><td>Fast</td><td>$</td><td>Most use cases, good balance</td><td>Adapter metrics</td></tr>
+<tr class="hi"><td><strong>QLoRA</strong></td><td>~0.1-1% + 4-bit quantization</td><td>~6GB (7B model)</td><td>Good</td><td>Fast</td><td>$</td><td>Limited GPU, large models</td><td>Quantization + adapter</td></tr>
+<tr><td><strong>Prefix Tuning</strong></td><td>Virtual prefix tokens</td><td>~8GB (7B model)</td><td>Good for NLG</td><td>Fast</td><td>$</td><td>Generation tasks</td><td>Prefix quality metrics</td></tr>
+<tr><td><strong>Prompt Tuning</strong></td><td>Soft prompt embeddings</td><td>~8GB (7B model)</td><td>Moderate</td><td>Fastest</td><td>$</td><td>Simple tasks, quick iteration</td><td>Prompt effectiveness</td></tr>
+<tr><td><strong>Adapter Layers</strong></td><td>Small adapter networks</td><td>~12GB (7B model)</td><td>Good</td><td>Medium</td><td>$$</td><td>Multi-task, task switching</td><td>Per-task adapter perf</td></tr>
+</table>
+
+<h2>2. LoRA / QLoRA DEEP DIVE</h2>
+<table>
+<tr><th style="width:16%">Parameter</th><th style="width:22%">Description</th><th style="width:20%">Recommended Values</th><th style="width:22%">Impact</th><th style="width:20%">Tuning Guide</th></tr>
+<tr><td><strong>Rank (r)</strong></td><td>Dimension of low-rank matrices</td><td>8-64 (common: 16, 32)</td><td>Higher = more capacity, more VRAM</td><td>Start with 16, increase if underfitting</td></tr>
+<tr><td><strong>Alpha (a)</strong></td><td>Scaling factor (a/r)</td><td>16-128 (common: 32, 64)</td><td>Higher = stronger adaptation</td><td>Set equal to rank or 2x rank</td></tr>
+<tr><td><strong>Target Modules</strong></td><td>Which layers to apply LoRA</td><td>q_proj, v_proj, k_proj, o_proj, gate, up, down</td><td>More modules = more params, more quality</td><td>All linear layers for best quality</td></tr>
+<tr><td><strong>Dropout</strong></td><td>LoRA dropout rate</td><td>0.05-0.1</td><td>Prevents overfitting</td><td>0.05 for large datasets, 0.1 for small</td></tr>
+<tr><td><strong>Learning Rate</strong></td><td>Training learning rate</td><td>1e-4 to 5e-4 (LoRA), 1e-4 (QLoRA)</td><td>Critical for convergence</td><td>Use cosine scheduler with warmup</td></tr>
+<tr><td><strong>Batch Size</strong></td><td>Training batch size</td><td>4-16 (effective with grad accumulation)</td><td>Affects stability and speed</td><td>Larger is better, adjust with VRAM</td></tr>
+<tr><td><strong>Epochs</strong></td><td>Training passes over data</td><td>3-5 for most tasks</td><td>More may overfit</td><td>Monitor validation loss, early stop</td></tr>
+<tr><td><strong>Quantization (QLoRA)</strong></td><td>Weight precision</td><td>4-bit NF4 (QLoRA), 8-bit (optional)</td><td>4-bit: 75% VRAM reduction</td><td>NF4 > FP4 for quality</td></tr>
+</table>
+
+<h2>3. TRAINING PIPELINE</h2>
+<table>
+<tr><th style="width:5%">Step</th><th style="width:16%">Phase</th><th style="width:24%">Implementation</th><th style="width:20%">Tools</th><th style="width:15%">Config</th><th style="width:20%">Monitoring</th></tr>
+<tr><td>1</td><td class="cat">Data Prep</td><td>Collect, clean, format training data</td><td>Python scripts, Pandas</td><td>Format: instruction/input/output</td><td>Dataset size, quality, distribution</td></tr>
+<tr><td>2</td><td class="cat">Data Validation</td><td>Check data quality, format, dedup</td><td>Great Expectations, custom checks</td><td>Min/ max length, dedup threshold</td><td>Validation pass rate, issues found</td></tr>
+<tr><td>3</td><td class="cat">Tokenization</td><td>Convert text to tokens</td><td>HuggingFace Tokenizers</td><td>Max length, padding, truncation</td><td>Token distribution, length stats</td></tr>
+<tr><td>4</td><td class="cat">Model Loading</td><td>Load base model with quantization</td><td>transformers, bitsandbytes</td><td>4-bit NF4, device map auto</td><td>VRAM usage, model size</td></tr>
+<tr><td>5</td><td class="cat">LoRA Config</td><td>Configure and apply LoRA adapters</td><td>PEFT library</td><td>Rank, alpha, target modules</td><td>Trainable params count</td></tr>
+<tr><td>6</td><td class="cat">Training</td><td>Fine-tune with SFT trainer</td><td>TRL SFTTrainer / Axolotl</td><td>LR, epochs, batch size, scheduler</td><td>Loss curves, GPU util, grad norms</td></tr>
+<tr><td>7</td><td class="cat">Evaluation</td><td>Evaluate on validation set</td><td>Custom eval + benchmark</td><td>Metrics: accuracy, loss, perplexity</td><td>Val loss, quality delta vs base</td></tr>
+<tr><td>8</td><td class="cat">Merge</td><td>Merge LoRA into base model (optional)</td><td>PEFT merge_and_unload()</td><td>Save merged or adapter-only</td><td>Merge success, model size</td></tr>
+<tr><td>9</td><td class="cat">Register</td><td>Register in model registry</td><td>MLflow, W&B, HuggingFace Hub</td><td>Tags, description, metrics</td><td>Registry version, promotion</td></tr>
+<tr><td>10</td><td class="cat">Deploy</td><td>Deploy to inference serving</td><td>vLLM, TGI, Ray Serve</td><td>Canary, A/B test config</td><td>Inference latency, quality in prod</td></tr>
+</table>
+
+<h2>4. TRAINING MONITORING</h2>
+<table>
+<tr><th style="width:16%">Metric</th><th style="width:20%">What It Shows</th><th style="width:20%">Healthy Range</th><th style="width:22%">Alert Threshold</th><th style="width:22%">Action on Alert</th></tr>
+<tr><td><strong>Training Loss</strong></td><td>Model learning progress</td><td>Decreasing steadily</td><td>Plateau for > 500 steps</td><td>Adjust LR, check data</td></tr>
+<tr><td><strong>Validation Loss</strong></td><td>Generalization quality</td><td>Decreasing, close to train loss</td><td>Starts increasing (overfitting)</td><td>Early stopping, add dropout</td></tr>
+<tr><td><strong>Learning Rate</strong></td><td>Current LR in scheduler</td><td>Warmup -> cosine decay</td><td>LR not decreasing as expected</td><td>Check scheduler config</td></tr>
+<tr><td><strong>GPU Utilization</strong></td><td>Hardware efficiency</td><td>80-95%</td><td>&lt; 60% (underutilized)</td><td>Increase batch size, check data loading</td></tr>
+<tr><td><strong>VRAM Usage</strong></td><td>GPU memory consumption</td><td>Stable throughout training</td><td>OOM or near max</td><td>Reduce batch size, enable grad checkpointing</td></tr>
+<tr><td><strong>Gradient Norm</strong></td><td>Training stability</td><td>Stable, not exploding</td><td>Sudden spike > 10x</td><td>Add gradient clipping, reduce LR</td></tr>
+<tr><td><strong>Epoch Time</strong></td><td>Training speed</td><td>Consistent across epochs</td><td>Increasing significantly</td><td>Check for data issues, hardware throttling</td></tr>
+<tr class="hi"><td><strong>Perplexity</strong></td><td>Language model quality</td><td>Decreasing, task-appropriate range</td><td>Higher than baseline</td><td>Check data quality, adjust hyperparams</td></tr>
+</table>
+
+<h2>5. TOOLS & LIBRARIES</h2>
+<table>
+<tr><th style="width:14%">Tool</th><th style="width:18%">Purpose</th><th style="width:22%">Features</th><th style="width:18%">Integration</th><th style="width:14%">Ease of Use</th><th style="width:14%">Best For</th></tr>
+<tr><td><strong>PEFT</strong></td><td>Parameter-efficient fine-tuning</td><td>LoRA, QLoRA, prefix tuning, prompt tuning</td><td>HuggingFace ecosystem</td><td>Easy</td><td>All PEFT methods</td></tr>
+<tr><td><strong>TRL</strong></td><td>Transformer reinforcement learning</td><td>SFT, RLHF, DPO trainer</td><td>HuggingFace ecosystem</td><td>Medium</td><td>SFT + alignment</td></tr>
+<tr><td><strong>Axolotl</strong></td><td>All-in-one fine-tuning</td><td>YAML config, multiple methods</td><td>Standalone + HuggingFace</td><td>Easy</td><td>Quick experiments</td></tr>
+<tr><td><strong>Unsloth</strong></td><td>2x faster fine-tuning</td><td>Optimized kernels, QLoRA</td><td>Drop-in replacement</td><td>Easy</td><td>Speed optimization</td></tr>
+<tr><td><strong>bitsandbytes</strong></td><td>Quantization library</td><td>4-bit, 8-bit quantization</td><td>HuggingFace + PEFT</td><td>Easy</td><td>Memory reduction</td></tr>
+<tr><td><strong>MLflow</strong></td><td>Experiment tracking</td><td>Params, metrics, model logging</td><td>Python SDK</td><td>Easy</td><td>Experiment management</td></tr>
+<tr><td><strong>W&B</strong></td><td>Experiment tracking + visualization</td><td>Real-time dashboards, sweeps</td><td>Python SDK</td><td>Easy</td><td>Advanced monitoring</td></tr>
+</table>
+
+<h2>6. QLORA SPECIFICS</h2>
+<table>
+<tr><th style="width:18%">Component</th><th style="width:26%">Implementation</th><th style="width:18%">Config</th><th style="width:18%">Impact</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>4-bit NF4 Quantization</strong></td><td><code>BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4")</code></td><td>NF4 (normal float 4-bit)</td><td>75% VRAM reduction</td><td>Quantization quality loss</td></tr>
+<tr><td><strong>Double Quantization</strong></td><td><code>bnb_4bit_use_double_quant=True</code></td><td>Additional quantization pass</td><td>Extra 10% VRAM savings</td><td>Additional quality impact</td></tr>
+<tr><td><strong>Compute Type</strong></td><td><code>bnb_4bit_compute_dtype=torch.bfloat16</code></td><td>bfloat16 for compute</td><td>Quality vs speed balance</td><td>Compute precision impact</td></tr>
+<tr><td><strong>Device Map</strong></td><td><code>device_map="auto"</code></td><td>Auto distribute across GPUs</td><td>Multi-GPU support</td><td>GPU load distribution</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>11 - Fine-Tuning / LoRA / QLoRA</strong> | PEFT | TRL | Axolotl | bitsandbytes | MLflow
+</p>
+
+</body>
+</html>

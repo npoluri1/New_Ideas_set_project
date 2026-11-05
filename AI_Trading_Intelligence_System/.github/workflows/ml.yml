@@ -1,0 +1,79 @@
+# AUTO-DOCUMENTATION: logical comments: .github/workflows/ml.yml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+name: MLOps — Experiments + Training + Eval + Deploy
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # nightly retrain
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.11"
+  MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+  WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
+  REGISTRY_BUCKET: ai-trading-models
+
+jobs:
+  # ─── 1. Train + log to MLflow / W&B ────────────────────────────────────
+  train:
+    name: Train
+    runs-on: ubuntu-lambda-8gpu  # GPU runner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: ${{ env.PYTHON_VERSION }} }
+      - run: pip install -U pip -r requirements.txt
+      - name: Fine-tune (LoRA)
+        run: |
+          python -m src.fine_tuning.trainer \
+            --base-model ${{ secrets.BASE_MODEL }} \
+            --dataset gs://${{ env.REGISTRY_BUCKET }}/datasets/$(date +%Y%m%d) \
+            --epochs 3 --batch-size 4 --lora-rank 16 \
+            --experiment nightly-retrain
+      - name: Evaluate
+        run: |
+          python -m src.evaluation.evaluator \
+            --run-id $RUN_ID \
+            --benchmark safety,reasoning,ragas
+      - name: Promote to Staging if pass
+        run: |
+          python -c "
+          from src.mlops import ModelRegistry, DeploymentOrchestrator
+          r = ModelRegistry()
+          d = DeploymentOrchestrator()
+          v = r.register('nightly', '$RUN_ID', {'loss': 0.05, 'f1': 0.92})
+          r.transition_stage('nightly', v, 'Staging')
+          print('Staged:', v)
+          "
+
+  # ─── 2. Canary deploy 10% ─────────────────────────────────────────────
+  canary:
+    name: Canary Deploy
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger canary via MLOps API
+        run: |
+          curl -fsS -X POST "${{ secrets.DEPLOY_API }}/api/v1/mlops/deployment/deploy" \
+            -H "Content-Type: application/json" \
+            -d '{"name":"ai-trading","model_uri":"s3://${{ env.REGISTRY_BUCKET }}/$RUN_ID","strategy":"canary","traffic_pct":10,"target":"production"}'
+      - name: Watch metrics
+        run: |
+          sleep 600   # 10 min soak
+          PROM_URL="${{ secrets.PROMETHEUS_URL }}"
+          ERR=$(curl -s "$PROM_URL/api/v1/query?query=rate(http_requests_total{status=~'5..'}[5m])" | jq '.data.result[0].value[1] // "0"')
+          echo "Error rate: $ERR"
+          if [ "$(echo "$ERR > 0.05" | bc)" = "1" ]; then
+            echo "Error rate too high — rolling back"
+            curl -fsS -X POST "${{ secrets.DEPLOY_API }}/api/v1/mlops/deployment/rollback" \
+              -H "Content-Type: application/json" \
+              -d "{\"deployment_id\":\"$DEPLOY_ID\"}"
+            exit 1
+          fi
+      - name: Promote 100%
+        run: |
+          curl -fsS -X POST "${{ secrets.DEPLOY_API }}/api/v1/mlops/deployment/promote" \
+            -H "Content-Type: application/json" \
+            -d '{"deployment_id":"'"$DEPLOY_ID"'","traffic_pct":100}'

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/06_MCP_Tool_Layer.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>06 - MCP Tool Layer | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #1abc9c;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #1abc9c;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-mcp{background:#1abc9c}.b-tool{background:#e74c3c}.b-server{background:#3498db}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HERO ===== -->
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">06 - MCP TOOL LAYER</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">Model Context Protocol | Tool Registry | MCP Server/Client | Function Calling</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="mcpGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1abc9c;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="150" height="120" rx="8" fill="url(#mcpGrad)" stroke="#1abc9c" stroke-width="2"/>
+        <text x="85" y="35" fill="#1abc9c" font-size="12" text-anchor="middle" font-weight="bold">MCP Host</text>
+        <text x="85" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">AI Application</text>
+        <text x="85" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Initiates requests</text>
+        <text x="85" y="95" fill="#1abc9c" font-size="8" text-anchor="middle">Claude / Agent</text>
+        <path d="M160 70 L200 70" stroke="#1abc9c" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="200" y="10" width="150" height="120" rx="8" fill="url(#mcpGrad)" stroke="#3498db" stroke-width="2"/>
+        <text x="275" y="35" fill="#3498db" font-size="12" text-anchor="middle" font-weight="bold">MCP Client</text>
+        <text x="275" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">SDK Library</text>
+        <text x="275" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">JSON-RPC</text>
+        <text x="275" y="95" fill="#3498db" font-size="8" text-anchor="middle">stdio/SSE/HTTP</text>
+        <path d="M350 70 L390 70" stroke="#3498db" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="390" y="10" width="150" height="120" rx="8" fill="url(#mcpGrad)" stroke="#e74c3c" stroke-width="2"/>
+        <text x="465" y="35" fill="#e74c3c" font-size="12" text-anchor="middle" font-weight="bold">MCP Server</text>
+        <text x="465" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Tools + Resources</text>
+        <text x="465" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Executes calls</text>
+        <text x="465" y="95" fill="#e74c3c" font-size="8" text-anchor="middle">Python/TypeScript</text>
+        <path d="M540 70 L580 70" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="580" y="10" width="150" height="120" rx="8" fill="url(#mcpGrad)" stroke="#f39c12" stroke-width="2"/>
+        <text x="655" y="35" fill="#f39c12" font-size="12" text-anchor="middle" font-weight="bold">Tool Registry</text>
+        <text x="655" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">JSON Schema</text>
+        <text x="655" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Dynamic Registration</text>
+        <text x="655" y="95" fill="#f39c12" font-size="8" text-anchor="middle">Validation</text>
+        <path d="M730 70 L770 70" stroke="#f39c12" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="770" y="10" width="100" height="120" rx="8" fill="url(#mcpGrad)" stroke="#9b59b6" stroke-width="2"/>
+        <text x="820" y="35" fill="#9b59b6" font-size="12" text-anchor="middle" font-weight="bold">Tools</text>
+        <text x="820" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">DB, Search</text>
+        <text x="820" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">API, Files</text>
+        <text x="820" y="95" fill="#9b59b6" font-size="8" text-anchor="middle">Calc, Notify</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="5">0</span><span class="stat-label">Components</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="7">0</span><span class="stat-label">Protocol Features</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="9">0</span><span class="stat-label">Tool Types</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Server Types</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. MCP ARCHITECTURE</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">MCP Host</span>
+    <span class="tech-tag">MCP Client</span>
+    <span class="tech-tag">MCP Server</span>
+    <span class="tech-tag">Tool Registry</span>
+    <span class="tech-tag">Resource Provider</span>
+    <span class="tech-tag">JSON-RPC</span>
+  </div>
+  <table>
+    <tr><th style="width:14%">Component</th><th style="width:14%">Role</th><th style="width:22%">Implementation</th><th style="width:22%">Communication</th><th style="width:14%">Error Handling</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-high"><td class="cat"><strong>MCP Host</strong></td><td>Application that uses MCP</td><td>AI application (Claude, custom agent)</td><td>Initiates connections, sends requests</td><td>Connection failure, timeout</td><td>Connection count, request rate</td></tr>
+    <tr class="row-high"><td class="cat"><strong>MCP Client</strong></td><td>Protocol client library</td><td>MCP SDK client</td><td>JSON-RPC over stdio/SSE/HTTP</td><td>Protocol errors, deserialization</td><td>Client latency, protocol errors</td></tr>
+    <tr class="row-high"><td class="cat"><strong>MCP Server</strong></td><td>Exposes tools/resources</td><td>Python/TypeScript MCP server</td><td>Serves tool definitions, executes calls</td><td>Tool execution failure, timeout</td><td>Server uptime, tool call success rate</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Tool Registry</strong></td><td>Directory of available tools</td><td>Static config + dynamic registration</td><td>Tool schema with JSON Schema</td><td>Schema validation errors</td><td>Tool count, schema compliance</td></tr>
+    <tr class="row-info"><td class="cat"><strong>Resource Provider</strong></td><td>Exposes data/resources</td><td>File system, DB, API connectors</td><td>Resource URIs, content negotiation</td><td>Resource not found, permission denied</td><td>Resource access frequency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP PROTOCOL DETAILS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. MCP PROTOCOL DETAILS</h2>
+  <div class="flow-container">
+    <div class="flow-node">Discovery</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Invocation</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Resources</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Prompts</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Transport</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Feature</th><th style="width:24%">Details</th><th style="width:28%">Implementation</th><th style="width:16%">Transport</th><th style="width:16%">Monitoring</th></tr>
+    <tr class="row-high"><td><strong>Tool Discovery</strong></td><td>List available tools and their schemas</td><td><code>tools/list</code> request returns JSON Schema definitions</td><td>All transports</td><td>Tool count changes, discovery latency</td></tr>
+    <tr class="row-high"><td><strong>Tool Invocation</strong></td><td>Call a tool with arguments</td><td><code>tools/call</code> with name + arguments JSON</td><td>All transports</td><td>Call success rate, latency per tool</td></tr>
+    <tr class="row-info"><td><strong>Resource Access</strong></td><td>Read resources by URI</td><td><code>resources/read</code> with URI</td><td>All transports</td><td>Access frequency, read latency</td></tr>
+    <tr class="row-info"><td><strong>Prompt Templates</strong></td><td>Server-defined prompt templates</td><td><code>prompts/list</code> and <code>prompts/get</code></td><td>All transports</td><td>Template usage, version tracking</td></tr>
+    <tr class="row-info"><td><strong>Stdio Transport</strong></td><td>Local process communication</td><td>stdin/stdout JSON-RPC</td><td>Local only</td><td>Process health, message throughput</td></tr>
+    <tr class="row-info"><td><strong>SSE Transport</strong></td><td>HTTP Server-Sent Events</td><td>HTTP POST + SSE streaming</td><td>Remote capable</td><td>Connection stability, latency</td></tr>
+    <tr class="row-info"><td><strong>Streamable HTTP</strong></td><td>Newest transport (2025)</td><td>HTTP with optional streaming</td><td>Remote capable</td><td>Request/response metrics</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP SERVER IMPLEMENTATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. MCP SERVER IMPLEMENTATION</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(52,152,219,0.1);border-left-color:#3498db;">
+      <div class="layer-icon" style="background:rgba(52,152,219,0.2);">🗄️</div>
+      <div><strong>Database</strong> - query_database, list_tables</div>
+    </div>
+    <div class="layer-item" style="background:rgba(155,89,182,0.1);border-left-color:#9b59b6;">
+      <div class="layer-icon" style="background:rgba(155,89,182,0.2);">🔍</div>
+      <div><strong>Search</strong> - web_search, search_documents</div>
+    </div>
+    <div class="layer-item" style="background:rgba(231,76,60,0.1);border-left-color:#e74c3c;">
+      <div class="layer-icon" style="background:rgba(231,76,60,0.2);">📁</div>
+      <div><strong>File System</strong> - read_file, write_file</div>
+    </div>
+    <div class="layer-item" style="background:rgba(46,204,113,0.1);border-left-color:#2ecc71;">
+      <div class="layer-icon" style="background:rgba(46,204,113,0.2);">🌐</div>
+      <div><strong>API</strong> - call_api with auth + timeout</div>
+    </div>
+    <div class="layer-item" style="background:rgba(241,196,15,0.1);border-left-color:#f1c40f;">
+      <div class="layer-icon" style="background:rgba(241,196,15,0.2);">🐍</div>
+      <div><strong>Calculation</strong> - run_python (sandboxed)</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Tool Category</th><th style="width:22%">Tool Name</th><th style="width:22%">Schema</th><th style="width:20%">Implementation</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Database</strong></td><td><code>query_database</code></td><td><code>{sql: string, database: string}</code></td><td>AsyncPG connection pool, parameterized queries</td><td>Query time, rows returned, connection pool</td></tr>
+    <tr class="row-info"><td><strong>Database</strong></td><td><code>list_tables</code></td><td><code>{database: string}</code></td><td>Information schema query</td><td>Schema cache hit rate</td></tr>
+    <tr class="row-info"><td><strong>Search</strong></td><td><code>web_search</code></td><td><code>{query: string, num_results: int}</code></td><td>SerpAPI / Bing API integration</td><td>Search latency, result count, relevance</td></tr>
+    <tr class="row-info"><td><strong>Search</strong></td><td><code>search_documents</code></td><td><code>{query: string, collection: string}</code></td><td>VectorDB semantic search</td><td>Retrieval latency, result quality</td></tr>
+    <tr class="row-info"><td><strong>File System</strong></td><td><code>read_file</code></td><td><code>{path: string, encoding: string}</code></td><td>Sandboxed file read with path validation</td><td>Read latency, file size, permission errors</td></tr>
+    <tr class="row-info"><td><strong>File System</strong></td><td><code>write_file</code></td><td><code>{path: string, content: string}</code></td><td>Sandboxed file write with validation</td><td>Write success, storage impact</td></tr>
+    <tr class="row-info"><td><strong>API</strong></td><td><code>call_api</code></td><td><code>{url: string, method: string, body: object}</code></td><td>httpx client with auth, timeout</td><td>API latency, success rate, payload size</td></tr>
+    <tr class="row-info"><td><strong>Calculation</strong></td><td><code>run_python</code></td><td><code>{code: string, timeout: int}</code></td><td>Sandboxed Python execution (E2B/Modal)</td><td>Execution time, output size, safety</td></tr>
+    <tr class="row-info"><td><strong>Notification</strong></td><td><code>send_notification</code></td><td><code>{channel: string, message: string}</code></td><td>Slack/Teams/Email webhook</td><td>Delivery success, latency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP TOOL REGISTRY ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. MCP TOOL REGISTRY</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#e91e63;">class</span> <span style="color:#4fc3f7;">ToolRegistry</span>:
+    <span style="color:#9e9e9e;">"""Central registry for all MCP tools"""</span>
+
+    <span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">__init__</span>(self):
+        self._tools: dict[str, ToolDefinition] = {}
+        self._metrics: dict[str, ToolMetrics] = {}
+
+    <span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">register</span>(self, tool: ToolDefinition):
+        self._tools[tool.name] = tool
+        self._metrics[tool.name] = ToolMetrics(
+            call_count=<span style="color:#ff9800;">0</span>, error_count=<span style="color:#ff9800;">0</span>, avg_latency=<span style="color:#ff9800;">0</span>
+        )
+
+    <span style="color:#e91e63;">def</span> <span style="color:#4fc3f7;">get_tool_schemas</span>(self) -> list[<span style="color:#4fc3f7;">dict</span>]:
+        <span style="color:#9e9e9e;">"""Return JSON Schema for all tools (MCP tools/list)"""</span>
+        <span style="color:#e91e63;">return</span> [tool.to_json_schema() <span style="color:#e91e63;">for</span> tool <span style="color:#e91e63;">in</span> self._tools.values()]
+
+    <span style="color:#e91e63;">async def</span> <span style="color:#4fc3f7;">execute</span>(self, name: <span style="color:#4fc3f7;">str</span>, arguments: <span style="color:#4fc3f7;">dict</span>) -> ToolResult:
+        tool = self._tools[name]
+        metrics = self._metrics[name]
+
+        start = time.monotonic()
+        <span style="color:#e91e63;">try</span>:
+            validate(arguments, tool.input_schema)
+            result = <span style="color:#e91e63;">await</span> asyncio.wait_for(
+                tool.handler(arguments), timeout=tool.timeout
+            )
+            metrics.call_count += <span style="color:#ff9800;">1</span>
+            <span style="color:#e91e63;">return</span> ToolResult(success=True, data=result)
+        <span style="color:#e91e63;">except</span> Exception <span style="color:#e91e63;">as</span> e:
+            metrics.error_count += <span style="color:#ff9800;">1</span>
+            <span style="color:#e91e63;">return</span> ToolResult(success=False, error=<span style="color:#4fc3f7;">str</span>(e))
+        <span style="color:#e91e63;">finally</span>:
+            latency = time.monotonic() - start
+            metrics.update_latency(latency)
+            tracer.record_span(<span style="color:#4fc3f7;">f"mcp.tool.{name}"</span>, latency)
+    </pre>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP CLIENT IMPLEMENTATION ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. MCP CLIENT IMPLEMENTATION</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#1abc9c;">Connect</div>
+      <div class="metric-label">Auto-connect + Retry</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#3498db;">Discover</div>
+      <div class="metric-label">Cache 5 min TTL</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#e74c3c;">Invoke</div>
+      <div class="metric-label">Load Balance</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#f39c12;">Cache</div>
+      <div class="metric-label">Idempotent Results</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Feature</th><th style="width:26%">Implementation</th><th style="width:20%">Configuration</th><th style="width:18%">Error Handling</th><th style="width:18%">Monitoring</th></tr>
+    <tr class="row-high"><td><strong>Connection</strong></td><td>Auto-connect to MCP servers on startup</td><td>Server configs in settings.json</td><td>Retry with backoff, server health check</td><td>Connection count, reconnect frequency</td></tr>
+    <tr class="row-high"><td><strong>Discovery</strong></td><td>List tools from all connected servers</td><td>Cache tool schemas for 5 min</td><td>Graceful degradation if server down</td><td>Tool count, discovery latency</td></tr>
+    <tr class="row-info"><td><strong>Invocation</strong></td><td>Route tool calls to appropriate server</td><td>Load balancing across servers</td><td>Timeout, fallback to alternative tools</td><td>Per-server success rate, latency</td></tr>
+    <tr class="row-info"><td><strong>Caching</strong></td><td>Cache tool results for idempotent calls</td><td>TTL per tool type, cache key strategy</td><td>Stale cache fallback</td><td>Cache hit rate, storage usage</td></tr>
+    <tr class="row-info"><td><strong>Security</strong></td><td>Validate tool arguments, sandbox execution</td><td>Allowlist tools per user role</td><td>Block dangerous operations</td><td>Security violations, blocked calls</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== MCP SERVER TYPES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. MCP SERVER TYPES</h2>
+  <div class="flow-container">
+    <div class="flow-node">Database</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Filesystem</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">API</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Search</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Custom</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Server Type</th><th style="width:20%">Tools Provided</th><th style="width:22%">Transport</th><th style="width:18%">Deployment</th><th style="width:24%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>Database Server</strong></td><td>SQL query, schema, table info</td><td>Stdio (local)</td><td>Sidecar container</td><td>Agent access to databases</td></tr>
+    <tr class="row-info"><td><strong>Filesystem Server</strong></td><td>Read/write/list files</td><td>Stdio (local)</td><td>Local process</td><td>Document processing</td></tr>
+    <tr class="row-info"><td><strong>API Server</strong></td><td>REST API calls with auth</td><td>SSE/HTTP (remote)</td><td>Deployed service</td><td>External API integration</td></tr>
+    <tr class="row-info"><td><strong>Search Server</strong></td><td>Web search, internal search</td><td>HTTP (remote)</td><td>Cloud function</td><td>Knowledge retrieval</td></tr>
+    <tr class="row-info"><td><strong>Custom Server</strong></td><td>Domain-specific tools</td><td>Any</td><td>Application-specific</td><td>ERP2, fare systems, traffic data</td></tr>
+  </table>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">MCP Protocol</span>
+  <span class="tech-tag">Tool Registry</span>
+  <span class="tech-tag">JSON-RPC</span>
+  <span class="tech-tag">Stdio</span>
+  <span class="tech-tag">SSE</span>
+  <span class="tech-tag">Streamable HTTP</span>
+  <span class="tech-tag">Function Calling</span>
+</div>
+
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#1abc9c;margin-bottom:20px;font-size:16px;">MCP TOOL LAYER - ISOMETRIC VIEW</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div class="iso-cube" style="width:130px;height:130px;position:relative;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;">
+      <div style="position:absolute;width:130px;height:130px;background:rgba(26,188,156,0.25);border:2px solid #1abc9c;transform:translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(26,188,156,0.12);border:2px solid #1abc9c;transform:rotateX(-90deg) translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(26,188,156,0.08);border:2px solid #1abc9c;transform:rotateY(90deg) translateZ(65px);"></div>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:rgba(52,152,219,0.15);border:1px solid #3498db;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#3498db" stroke-width="2"/><line x1="12" y1="16" x2="28" y2="16" stroke="#3498db" stroke-width="1.5"/><line x1="12" y1="22" x2="24" y2="22" stroke="#3498db" stroke-width="1.5"/><line x1="12" y1="28" x2="20" y2="28" stroke="#3498db" stroke-width="1.5"/></svg>
+        <div style="color:#3498db;font-size:10px;margin-top:6px;font-weight:600;">MCP Host</div>
+      </div>
+      <div class="iso-block" style="background:rgba(26,188,156,0.15);border:1px solid #1abc9c;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#1abc9c" stroke-width="2"/><path d="M14 20 L18 24 L26 16" stroke="#1abc9c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div style="color:#1abc9c;font-size:10px;margin-top:6px;font-weight:600;">MCP Client</div>
+      </div>
+      <div class="iso-block" style="background:rgba(231,76,60,0.15);border:1px solid #e74c3c;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="#e74c3c" stroke-width="2"/><path d="M14 20 L20 14 L26 20 L20 26 Z" fill="rgba(231,76,60,0.25)" stroke="#e74c3c" stroke-width="1.5"/></svg>
+        <div style="color:#e74c3c;font-size:10px;margin-top:6px;font-weight:600;">MCP Server</div>
+      </div>
+      <div class="iso-block" style="background:rgba(243,156,18,0.15);border:1px solid #f39c12;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="12" width="12" height="16" rx="2" fill="none" stroke="#f39c12" stroke-width="2"/><rect x="22" y="8" width="12" height="20" rx="2" fill="none" stroke="#f39c12" stroke-width="2"/><line x1="18" y1="20" x2="22" y2="20" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="2,2"/></svg>
+        <div style="color:#f39c12;font-size:10px;margin-top:6px;font-weight:600;">Tool Registry</div>
+      </div>
+      <div class="iso-block" style="background:rgba(155,89,182,0.15);border:1px solid #9b59b6;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="14" r="8" fill="none" stroke="#9b59b6" stroke-width="2"/><line x1="20" y1="22" x2="20" y2="34" stroke="#9b59b6" stroke-width="2"/><line x1="13" y1="28" x2="27" y2="28" stroke="#9b59b6" stroke-width="2"/></svg>
+        <div style="color:#9b59b6;font-size:10px;margin-top:6px;font-weight:600;">Resources</div>
+      </div>
+      <div class="iso-block" style="background:rgba(46,204,113,0.15);border:1px solid #2ecc71;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M10 30 L20 10 L30 30 Z" fill="none" stroke="#2ecc71" stroke-width="2"/><line x1="20" y1="18" x2="20" y2="24" stroke="#2ecc71" stroke-width="2"/><circle cx="20" cy="27" r="1.5" fill="#2ecc71"/></svg>
+        <div style="color:#2ecc71;font-size:10px;margin-top:6px;font-weight:600;">Prompts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:16px;">
+  <h2 style="color:#1abc9c;margin-bottom:20px;font-size:16px;">4D PROTOCOL DIMENSIONS</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;">
+    <div class="hypercube-container" style="width:160px;height:160px;perspective:500px;">
+      <div class="hypercube" style="width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:rotateHypercube 12s linear infinite;margin:30px auto;">
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(26,188,156,0.12);border:2px solid #1abc9c;transform:translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(52,152,219,0.12);border:2px solid #3498db;transform:translateZ(-50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(231,76,60,0.12);border:2px solid #e74c3c;transform:rotateY(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(243,156,18,0.12);border:2px solid #f39c12;transform:rotateY(-90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(155,89,182,0.12);border:2px solid #9b59b6;transform:rotateX(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(46,204,113,0.12);border:2px solid #2ecc71;transform:rotateX(-90deg) translateZ(50px);"></div>
+      </div>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="background:rgba(26,188,156,0.1);border-left:4px solid #1abc9c;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#1abc9c;">W1 - Transport:</strong> stdio / SSE / Streamable HTTP
+      </div>
+      <div class="dim-node" style="background:rgba(52,152,219,0.1);border-left:4px solid #3498db;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#3498db;">W2 - Protocol:</strong> JSON-RPC 2.0 request/response
+      </div>
+      <div class="dim-node" style="background:rgba(231,76,60,0.1);border-left:4px solid #e74c3c;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#e74c3c;">W3 - Capabilities:</strong> Tools / Resources / Prompts
+      </div>
+      <div class="dim-node" style="background:rgba(243,156,18,0.1);border-left:4px solid #f39c12;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#f39c12;">W4 - Discovery:</strong> Dynamic registration & listing
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#1abc9c;margin-bottom:20px;font-size:16px;">MCP TOOL ECOSYSTEM GALLERY</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-1" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#1abc9c);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#1abc9c" stroke-width="2"/><circle cx="40" cy="40" r="18" fill="none" stroke="#1abc9c" stroke-width="1.5" stroke-dasharray="4,4"/><path d="M28 40 L36 48 L52 32" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#1abc9c;font-size:14px;margin:0 0 8px 0;">Tool Discovery</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Dynamic tool registration and schema validation via JSON Schema definitions across multiple server types.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#1abc9c;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">MCP</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-2" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#3498db);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="15" y="15" width="50" height="50" rx="8" fill="none" stroke="#3498db" stroke-width="2"/><line x1="15" y1="40" x2="65" y2="40" stroke="#3498db" stroke-width="1.5"/><line x1="40" y1="15" x2="40" y2="65" stroke="#3498db" stroke-width="1.5"/><circle cx="40" cy="40" r="10" fill="rgba(52,152,219,0.2)" stroke="#3498db" stroke-width="1.5"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#3498db;font-size:14px;margin:0 0 8px 0;">Function Calling</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Structured tool invocations with typed arguments, validated schemas, and monitored execution results.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#3498db;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">TOOLS</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-3" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#e74c3c);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="10" width="24" height="24" rx="4" fill="none" stroke="#e74c3c" stroke-width="2"/><rect x="46" y="10" width="24" height="24" rx="4" fill="none" stroke="#e74c3c" stroke-width="2"/><rect x="28" y="46" width="24" height="24" rx="4" fill="none" stroke="#e74c3c" stroke-width="2"/><line x1="34" y1="22" x2="46" y2="22" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/><line x1="40" y1="34" x2="40" y2="46" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#e74c3c;font-size:14px;margin:0 0 8px 0;">Server Architecture</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Python and TypeScript MCP server implementations with stdio, SSE, and HTTP transport layers.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#e74c3c;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">SERVER</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section class="concept-card-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <div class="concept-card" style="display:flex;align-items:flex-start;gap:20px;background:rgba(26,188,156,0.06);border:1px solid rgba(26,188,156,0.25);border-radius:12px;padding:25px;">
+    <div class="concept-icon" style="flex-shrink:0;width:60px;height:60px;background:rgba(26,188,156,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#1abc9c" stroke-width="2"/><path d="M12 18 L16 22 L24 14" stroke="#1abc9c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h3 style="color:#1abc9c;font-size:16px;margin:0 0 10px 0;">Model Context Protocol (MCP)</h3>
+      <p style="color:#b0b0b0;font-size:12px;line-height:1.7;margin:0;">MCP is an open protocol that standardizes how AI applications connect to external data sources and tools. It provides a universal interface for function calling, resource access, and prompt templates across any LLM provider, replacing proprietary tool-calling implementations with a single interoperable standard for the agent ecosystem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section class="innovation-banner" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,rgba(26,188,156,0.08),rgba(22,33,62,0.95));border:1px solid rgba(26,188,156,0.25);border-radius:16px;">
+  <h2 style="color:#1abc9c;margin-bottom:12px;font-size:18px;">MCP Innovation: Universal Tool Protocol</h2>
+  <p style="color:#b0b0b0;font-size:13px;line-height:1.7;margin-bottom:20px;max-width:800px;">MCP is transforming how AI agents interact with the world by providing a standardized, vendor-agnostic protocol for tool discovery, invocation, and resource management. From local filesystem access to remote API integration, MCP enables seamless agent-tool connectivity across any infrastructure.</p>
+  <div style="display:flex;gap:15px;">
+    <div class="img-placeholder abstract-4" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#1abc9c);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="8" y="8" width="34" height="34" rx="6" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M16 25 L22 31 L34 19" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#3498db);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M18 25 L22 29 L32 19" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#e74c3c);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><polygon points="25,5 45,40 5,40" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="25" y1="18" x2="25" y2="30" stroke="#fff" stroke-width="2"/><circle cx="25" cy="35" r="2" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

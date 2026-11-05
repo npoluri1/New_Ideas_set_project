@@ -1,0 +1,25 @@
+# AUTO-DOCUMENTATION: logical comments: docker/Dockerfile.dev
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+# Development Dockerfile - includes dev tools + hot reload
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System deps for building scientific packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential curl git && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+# Install with dev extras so jupyter, pytest, mypy are available
+RUN pip install --no-cache-dir -U pip && \
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir jupyter mypy ruff
+
+COPY . .
+
+EXPOSE 8189
+ENV APP_ENV=development LOG_LEVEL=DEBUG SCHEDULER_ENABLED=true
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8189", "--reload"]

@@ -1,0 +1,133 @@
+# AUTO-DOCUMENTATION: logical comments: helm/values.yaml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+# ─── helm/values.yaml — AI Trading Intelligence System ──────────────────────
+# Default values. Override with:  helm install ai-trading ./helm -f my-values.yaml
+
+replicaCount: 3
+image:
+  repository: ghcr.io/your-org/ai-trading
+  tag: "2.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNT_ID:role/ai-trading-sa
+  name: ""
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8189"
+  prometheus.io/path: "/metrics"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  fsGroup: 1001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8189
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+  hosts:
+    - host: trading.example.com
+      paths:
+        - path: /api
+          pathType: Prefix
+        - path: /ws
+          pathType: Prefix
+  tls:
+    - hosts: [trading.example.com]
+      secretName: ai-trading-tls
+
+resources:
+  requests: { cpu: 500m, memory: 1Gi }
+  limits:   { cpu: "2",   memory: 4Gi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+env:
+  APP_ENV: production
+  LOG_LEVEL: INFO
+  SCHEDULER_ENABLED: "true"
+  CORS_ORIGINS: '["https://trading.example.com"]'
+  PII_DETECTION: "true"
+  INJECTION_DETECTION: "true"
+  OUTPUT_MODERATION: "true"
+  MAX_INPUT_TOKENS: "8192"
+  RATE_LIMIT_REQUESTS: "100"
+  RATE_LIMIT_WINDOW_SECONDS: "60"
+  CACHE_TTL_SECONDS: "300"
+  EMBEDDING_MODEL: "all-MiniLM-L6-v2"
+  CLAUDE_MODEL: "claude-opus-4-8"
+  CLAUDE_EFFORT: "high"
+  OPENAI_MODEL: "gpt-4-turbo"
+  GROQ_MODEL: "llama-3.3-70b-versatile"
+
+secrets:
+  anthropicApiKey: ""
+  openaiApiKey: ""
+  groqApiKey: ""
+  databaseUrl: "postgresql+asyncpg://aiuser:CHANGEME@ai-trading-postgresql:5432/aitrading"
+  redisUrl: "redis://ai-trading-redis-master:6379/0"
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# ─── Subcharts ──────────────────────────────────────────────────────────────
+postgresql:
+  enabled: true
+  auth:
+    username: aiuser
+    password: CHANGEME
+    database: aitrading
+  primary:
+    persistence:
+      size: 50Gi
+    resources:
+      requests: { cpu: 500m, memory: 1Gi }
+      limits:   { cpu: "2",   memory: 4Gi }
+
+redis:
+  enabled: true
+  master:
+    persistence:
+      size: 10Gi
+  architecture: replication
+
+ingress-nginx:
+  enabled: true
+  controller:
+    service:
+      annotations:
+        service.beta.kubernetes.io/aws-load-balancer-type: nlb
+
+# ─── Observability ──────────────────────────────────────────────────────────
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  path: /metrics

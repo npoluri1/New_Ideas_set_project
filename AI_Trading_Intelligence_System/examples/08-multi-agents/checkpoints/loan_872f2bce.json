@@ -1,0 +1,5 @@
+{
+  "loan_id": "loan_872f2bce",
+  "status": "rejected",
+  "reason": "fraud check failed: bureau unreachable (persistent)"
+}

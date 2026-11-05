@@ -1,0 +1,52 @@
+{
+  "counters": {
+    "rag_queries_total": 5,
+    "llm_calls_total": 5,
+    "http_requests_total{route=/chat}": 5
+  },
+  "gauges": {},
+  "histograms": {
+    "span_duration_ms{span=rag_retrieve}": {
+      "count": 5,
+      "p50": 4.130499997700099,
+      "p95": 4.5343999954639,
+      "p99": 4.5343999954639,
+      "avg": 4.22
+    },
+    "rag_latency_ms": {
+      "count": 5,
+      "p50": 4.2,
+      "p95": 4.2,
+      "p99": 4.2,
+      "avg": 4.2
+    },
+    "span_duration_ms{span=call_llm}": {
+      "count": 5,
+      "p50": 12.152299997978844,
+      "p95": 12.562399999296758,
+      "p99": 12.562399999296758,
+      "avg": 12.27
+    },
+    "llm_latency_ms": {
+      "count": 5,
+      "p50": 12.4,
+      "p95": 12.4,
+      "p99": 12.4,
+      "avg": 12.4
+    },
+    "http_request_duration_ms": {
+      "count": 5,
+      "p50": 16.77209999616025,
+      "p95": 16.789499997685198,
+      "p99": 16.789499997685198,
+      "avg": 16.6
+    },
+    "span_duration_ms{span=handle_request}": {
+      "count": 5,
+      "p50": 17.261000000871718,
+      "p95": 17.615099997783545,
+      "p99": 17.615099997783545,
+      "avg": 17.19
+    }
+  }
+}

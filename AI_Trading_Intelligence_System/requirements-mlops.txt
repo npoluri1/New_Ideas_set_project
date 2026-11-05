@@ -1,0 +1,29 @@
+# ─── requirements-mlops.txt — Optional MLOps stack ─────────────────────────
+# Install when you want real experiment tracking, registry, feature store, etc.
+# src/mlops/* uses pure-stdlib by default; install these only when needed.
+#
+#   pip install -r requirements.txt -r requirements-mlops.txt
+
+# ─── Experiment tracking ────────────────────────────────────────────────────
+mlflow>=2.13.0                 # MLflow tracking + registry backend
+wandb>=0.17.0                  # Weights & Biases tracker (alternative)
+
+# ─── Feature store ──────────────────────────────────────────────────────────
+feast>=0.37.0                  # Online + offline feature store
+
+# ─── Pipelines ──────────────────────────────────────────────────────────────
+# kubeflow-katib                # HPO (heavy — only for KFP users)
+
+# ─── GPU / training ─────────────────────────────────────────────────────────
+# Uncomment if running LoRA/QLoRA training:
+# peft>=0.11.0
+# trl>=0.10.0
+# bitsandbytes>=0.43.0
+# accelerate>=0.30.0
+# datasets>=2.20.0
+# transformers>=4.44.0
+# torch>=2.4.0
+
+# ─── IaC / Terraform parsing ────────────────────────────────────────────────
+python-hcl2>=6.0.0             # Parse HCL output to Python
+pyyaml>=6.0.1                  # For k8s manifest templates

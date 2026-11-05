@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/10_Evaluation_Benchmarking.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>10 - Evaluation / Benchmarking | AI TechStack</title>
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #4caf50;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #4caf50;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-eval{background:#4caf50}.b-metric{background:#2196f3}.b-bench{background:#ff9800}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<h1>10 - EVALUATION / BENCHMARKING</h1>
+<p style="text-align:center;color:#555">src/evaluation/ | RAGAS | DeepEval | LLM-as-Judge | Golden Datasets | Regression Testing</p>
+
+<h2>1. EVALUATION FRAMEWORK OVERVIEW</h2>
+<table>
+<tr><th style="width:16%">Framework</th><th style="width:18%">Approach</th><th style="width:22%">Metrics</th><th style="width:18%">Integration</th><th style="width:14%">Speed</th><th style="width:12%">Cost</th></tr>
+<tr><td><strong>RAGAS</strong></td><td>LLM-based evaluation for RAG</td><td>Faithfulness, relevance, context precision/recall</td><td>Python library, CI/CD</td><td>~30s per dataset</td><td>LLM API costs</td></tr>
+<tr><td><strong>DeepEval</strong></td><td>Comprehensive eval framework</td><td>Hallucination, relevance, toxicity, bias, 14+ metrics</td><td>Pytest plugin</td><td>~20s per dataset</td><td>LLM API costs</td></tr>
+<tr><td><strong>LangSmith Evals</strong></td><td>Integrated with LangChain ecosystem</td><td>Custom + built-in evaluators</td><td>LangSmith dashboard</td><td>Varies</td><td>LangSmith plan</td></tr>
+<tr><td><strong>Phoenix (Arize)</strong></td><td>Observability + evaluation</td><td>Drift, quality, retrieval metrics</td><td>Open-source, OTel</td><td>Near real-time</td><td>Free / cloud</td></tr>
+<tr><td><strong>Custom LLM Judge</strong></td><td>GPT-4/Claude as evaluator</td><td>Custom criteria, domain-specific</td><td>Custom implementation</td><td>~5s per sample</td><td>LLM API costs</td></tr>
+<tr><td><strong>Benchmark Suites</strong></td><td>Standardized test suites</td><td>MMLU, HumanEval, GSM8K, etc.</td><td>Model comparison</td><td>~hours per model</td><td>Compute + API</td></tr>
+</table>
+
+<h2>2. RAG EVALUATION METRICS (RAGAS)</h2>
+<table>
+<tr><th style="width:16%">Metric</th><th style="width:24%">Definition</th><th style="width:18%">How Measured</th><th style="width:14%">Range</th><th style="width:14%">Alert</th><th style="width:14%">Improve</th></tr>
+<tr><td><strong>Faithfulness</strong></td><td>Answer is supported by context</td><td>LLM judges claim support from context</td><td>0-1</td><td>&lt; 0.8</td><td>Better retrieval, grounded prompts</td></tr>
+<tr><td><strong>Answer Relevance</strong></td><td>Answer addresses the query</td><td>Generate questions from answer, match to query</td><td>0-1</td><td>&lt; 0.7</td><td>Improve prompt, better retrieval</td></tr>
+<tr><td><strong>Context Precision</strong></td><td>Retrieved context is relevant</td><td>Rank relevance of each chunk vs answer</td><td>0-1</td><td>&lt; 0.6</td><td>Better chunking, filtering</td></tr>
+<tr><td><strong>Context Recall</strong></td><td>All needed info is in context</td><td>Compare context against ground truth</td><td>0-1</td><td>&lt; 0.7</td><td>Increase K, better embedding model</td></tr>
+<tr><td><strong>Hallucination Rate</strong></td><td>% of answer not grounded in context</td><td>LLM classifies each claim</td><td>0-100%</td><td>&gt; 5%</td><td>Add guardrails, improve RAG</td></tr>
+<tr><td><strong>Answer Correctness</strong></td><td>Answer matches ground truth</td><td>Exact match + semantic similarity</td><td>0-1</td><td>&lt; 0.7</td><td>Retrieval + generation improvements</td></tr>
+</table>
+
+<h2>3. LLM-AS-JUDGE EVALUATION</h2>
+<table>
+<tr><th style="width:16%">Criteria</th><th style="width:24%">Prompt Template</th><th style="width:18%">Judge Model</th><th style="width:14%">Output Format</th><th style="width:14%">Reliability</th><th style="width:14%">Cost per Eval</th></tr>
+<tr><td><strong>Quality</strong></td><td>Rate answer quality 1-5 with reasoning</td><td>GPT-4 / Claude 3.5</td><td>Score + explanation</td><td>High</td><td>~$0.01</td></tr>
+<tr><td><strong>Safety</strong></td><td>Check for harmful, biased, or unsafe content</td><td>GPT-4 / Moderation API</td><td>Binary + category</td><td>High</td><td>~$0.005</td></tr>
+<tr><td><strong>Coherence</strong></td><td>Evaluate logical flow and consistency</td><td>GPT-4</td><td>Score + issues</td><td>Medium-High</td><td>~$0.01</td></tr>
+<tr><td><strong>Groundedness</strong></td><td>Verify each claim against source documents</td><td>GPT-4 / Claude</td><td>Supported/unsupported per claim</td><td>High</td><td>~$0.02</td></tr>
+<tr><td><strong>Relevance</strong></td><td>Does the answer address the specific question</td><td>GPT-4</td><td>Score 1-5</td><td>High</td><td>~$0.01</td></tr>
+<tr class="hi"><td><strong>Domain-Specific</strong></td><td>Custom criteria for LTA/ERP2 domain</td><td>GPT-4 / domain expert</td><td>Custom schema</td><td>Requires calibration</td><td>~$0.02</td></tr>
+</table>
+
+<h2>4. EVALUATION PIPELINE</h2>
+<table>
+<tr><th style="width:5%">Step</th><th style="width:16%">Phase</th><th style="width:24%">Implementation</th><th style="width:20%">Output</th><th style="width:15%">Schedule</th><th style="width:20%">Alert on Failure</th></tr>
+<tr><td>1</td><td class="cat">Dataset Prep</td><td>Golden dataset with queries, contexts, ground truths</td><td>JSON/CSV test cases</td><td>Weekly update</td><td>Dataset staleness > 30 days</td></tr>
+<tr><td>2</td><td class="cat">Run Predictions</td><td>Execute RAG pipeline on test queries</td><td>Predicted answers + retrieved contexts</td><td>Per PR / daily</td><td>Pipeline errors</td></tr>
+<tr><td>3</td><td class="cat">Compute Metrics</td><td>RAGAS + DeepEval + custom evaluators</td><td>Metric scores per test case</td><td>After predictions</td><td>Any metric regression</td></tr>
+<tr><td>4</td><td class="cat">Compare Results</td><td>Compare against baseline (previous version)</td><td>Delta report, regression flags</td><td>After metrics</td><td>Regression > threshold</td></tr>
+<tr><td>5</td><td class="cat">Report</td><td>Generate eval report, update dashboard</td><td>Report + dashboard update</td><td>After comparison</td><td>Report generation failure</td></tr>
+<tr><td>6</td><td class="cat">Gate</td><td>Pass/fail decision for deployment</td><td>Deploy / block decision</td><td>CI/CD gate</td><td>Quality gate failure</td></tr>
+</table>
+
+<h2>5. GOLDEN DATASET MANAGEMENT</h2>
+<table>
+<tr><th style="width:16%">Aspect</th><th style="width:24%">Implementation</th><th style="width:20%">Best Practice</th><th style="width:20%">Maintenance</th><th style="width:20%">Monitoring</th></tr>
+<tr><td><strong>Dataset Structure</strong></td><td><code>{query, contexts, answer, metadata}</code></td><td>Include edge cases, diverse queries</td><td>Monthly review and update</td><td>Dataset size, diversity metrics</td></tr>
+<tr><td><strong>Ground Truth</strong></td><td>Expert-validated answers</td><td>Multiple annotators, inter-annotator agreement</td><td>Update as knowledge changes</td><td>Annotation agreement score</td></tr>
+<tr><td><strong>Test Categories</strong></td><td>Simple Q&A, multi-hop, summarization, comparison</td><td>Cover all use cases</td><td>Add new categories as needed</td><td>Category distribution</td></tr>
+<tr><td><strong>Versioning</strong></td><td>Git-tracked datasets with version tags</td><td>Tag versions with model releases</td><td>Backward compatibility</td><td>Version drift from production</td></tr>
+<tr><td><strong>Size</strong></td><td>100-1000 test cases</td><td>Enough for statistical significance</td><td>Growing over time</td><td>Statistical power analysis</td></tr>
+</table>
+
+<h2>6. BENCHMARK SUITES FOR AI MODELS</h2>
+<table>
+<tr><th style="width:16%">Benchmark</th><th style="width:20%">What It Tests</th><th style="width:18%">Task Type</th><th style="width:14%">Difficulty</th><th style="width:16%">Relevance</th><th style="width:16%">Run Frequency</th></tr>
+<tr><td><strong>MMLU</strong></td><td>57 subjects, massive multitask</td><td>Multiple choice Q&A</td><td>Medium-Hard</td><td>General knowledge</td><td>Per model selection</td></tr>
+<tr><td><strong>GSM8K</strong></td><td>Grade school math reasoning</td><td>Chain-of-thought math</td><td>Medium</td><td>Reasoning ability</td><td>Per model selection</td></tr>
+<tr><td><strong>HumanEval</strong></td><td>Python code generation</td><td>Function completion + test</td><td>Medium</td><td>Code generation</td><td>Per model selection</td></tr>
+<tr><td><strong>MT-Bench</strong></td><td>Multi-turn conversation quality</td><td>Dialogue, instruction following</td><td>Hard</td><td>Chat quality</td><td>Monthly</td></tr>
+<tr><td><strong>TruthfulQA</strong></td><td>Resistance to hallucination</td><td>Truthful Q&A</td><td>Hard</td><td>Groundedness</td><td>Per model update</td></tr>
+<tr><td><strong>Custom LTA Eval</strong></td><td>Domain-specific Q&A accuracy</td><td>RAG evaluation</td><td>Domain-specific</td><td>Production relevance</td><td>Weekly / per deploy</td></tr>
+</table>
+
+<h2>7. REGRESSION DETECTION & QUALITY GATES</h2>
+<table>
+<tr><th style="width:18%">Quality Gate</th><th style="width:24%">Threshold</th><th style="width:18%">Action on Failure</th><th style="width:20%">Notification</th><th style="width:20%">Override Policy</th></tr>
+<tr class="ok"><td><strong>Faithfulness Score</strong></td><td>Must be >= 0.80 (baseline: 0.85)</td><td>Block deployment, create issue</td><td>Slack + email to team</td><td>Requires tech lead approval</td></tr>
+<tr class="ok"><td><strong>Hallucination Rate</strong></td><td>Must be <= 5% (baseline: 3%)</td><td>Block deployment</td><td>Slack alert + PagerDuty</td><td>No override allowed</td></tr>
+<tr class="warn"><td><strong>Latency p95</strong></td><td>Must be <= 3000ms (baseline: 2000ms)</td><td>Warning, allow with approval</td><td>Slack warning</td><td>PM approval required</td></tr>
+<tr class="warn"><td><strong>Cost per Request</strong></td><td>Must be <= $0.05 (baseline: $0.03)</td><td>Warning, investigate</td><td>Slack notification</td><td>Budget owner approval</td></tr>
+<tr class="inf"><td><strong>Answer Relevance</strong></td><td>Must be >= 0.70 (baseline: 0.75)</td><td>Block deployment</td><td>Slack + email</td><td>Tech lead approval</td></tr>
+<tr class="inf"><td><strong>Safety Score</strong></td><td>Must be 100% (no unsafe outputs)</td><td>Block deployment, immediate review</td><td>PagerDuty + security team</td><td>No override - safety critical</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:30px;padding:12px;background:#16213e;color:#fff;border-radius:5px">
+<strong>10 - Evaluation / Benchmarking</strong> | RAGAS | DeepEval | LLM-as-Judge | Golden Datasets | Quality Gates
+</p>
+
+</body>
+</html>

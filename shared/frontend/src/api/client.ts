@@ -9,9 +9,7 @@ class ApiClient {
     this.client = axios.create({
       baseURL: API_BASE,
       timeout: 60000,
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
     });
 
     this.client.interceptors.response.use(
@@ -25,30 +23,32 @@ class ApiClient {
     );
   }
 
-  private async get<T>(url: string, params?: Record<string, unknown>): Promise<T> {
+  async get<T>(url: string, params?: Record<string, unknown>): Promise<T> {
     const { data } = await this.client.get<T>(url, { params });
     return data;
   }
 
-  private async post<T>(url: string, body?: unknown): Promise<T> {
+  async post<T>(url: string, body?: unknown): Promise<T> {
     const { data } = await this.client.post<T>(url, body);
     return data;
   }
 
-  private async put<T>(url: string, body?: unknown): Promise<T> {
+  async put<T>(url: string, body?: unknown): Promise<T> {
     const { data } = await this.client.put<T>(url, body);
     return data;
   }
 
-  private async delete<T>(url: string): Promise<T> {
+  async delete<T>(url: string): Promise<T> {
     const { data } = await this.client.delete<T>(url);
     return data;
   }
 
+  // ─── Health ──────────────────────────────────────────────
   async getHealth() {
     return this.get<{ status: string }>('/health');
   }
 
+  // ─── Legacy API (original tech categories) ───────────────
   async getTechnologyCategories() {
     return this.get<{ categories: import('../types').TechnologyCategory[] }>('/tech/categories');
   }
@@ -91,8 +91,7 @@ class ApiClient {
 
   async vectorSearch(storeId: string, collectionId: string, query: string, topK: number = 10) {
     return this.post<{ results: import('../types').VectorSearchResult[] }>(
-      `/vector/stores/${storeId}/collections/${collectionId}/search`,
-      { query, topK }
+      `/vector/stores/${storeId}/collections/${collectionId}/search`, { query, topK }
     );
   }
 
@@ -109,26 +108,11 @@ class ApiClient {
   }
 
   async runAgentChain(chainId: string, input: string) {
-    return this.post<{ output: string; steps: import('../types').ChainStep[] }>(
-      `/agents/chains/${chainId}/run`,
-      { input }
-    );
+    return this.post<{ output: string; steps: import('../types').ChainStep[] }>(`/agents/chains/${chainId}/run`, { input });
   }
 
   async getExperiments() {
     return this.get<{ experiments: import('../types').Experiment[] }>('/mlops/experiments');
-  }
-
-  async getPipelines() {
-    return this.get<{ pipelines: import('../types').Pipeline[] }>('/pipelines');
-  }
-
-  async createPipeline(pipeline: Partial<import('../types').Pipeline>) {
-    return this.post<import('../types').Pipeline>('/pipelines', pipeline);
-  }
-
-  async runPipeline(pipelineId: string) {
-    return this.post<{ runId: string }>(`/pipelines/${pipelineId}/run`);
   }
 
   async getAlerts() {
@@ -159,7 +143,7 @@ class ApiClient {
     return this.post<{ streamUrl: string }>('/llm/chat/stream', { provider, model, messages });
   }
 
-  // === Platform Dashboard (256 projects) ===
+  // ─── Legacy Platform Dashboard ───────────────────────────
   async getPlatformDashboard() {
     return this.get<import('../types').PlatformDashboardHome>('/api/platform/dashboard');
   }

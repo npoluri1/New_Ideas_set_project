@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Trading vs Shares & Global Markets — Complete Guide</title>
+<link rel="stylesheet" href="/dashboard/css/AI_TechStack_Styles.css">
+<style>
+/* ════════════════════════════════════════════════════════════════════════════
+   COLUMN-WISE RICH COLOR SYSTEM
+   ─────────────────────────────
+   Country columns: USA = blue tint, Singapore = green tint, India = orange tint.
+   Aspect columns: 2-aspect (Trading vs Investing / Shares vs Crypto / ETF vs MF)
+   get purple / cyan.
+   Risk levels get a red → green gradient pill. Numeric / monetary columns get
+   a subtle cyan tint so the eye can scan finance figures away from prose.
+   The `html body …` specificity prefix defeats any inline <style> or rule
+   in AI_TechStack_Styles.css that would otherwise force default white
+   backgrounds on tables. Specificity (0,1,1) for tables beats the existing
+   (0,0,1) but we redeclare with !important to be sure.
+════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --tg-dark: #0a0a1a;
+  --tg-card: #12122a;
+  --tg-text: #e8eaf6;
+  --tg-muted: #9e9e9e;
+  --tg-border: rgba(255, 255, 255, 0.08);
+
+  /* Country palette — matches the dashboard’s neon identity */
+  --tg-usa:       #4fc3f7;
+  --tg-usa-bg:    rgba(79, 195, 247, 0.16);
+  --tg-sg:        #69f0ae;
+  --tg-sg-bg:     rgba(105, 240, 174, 0.16);
+  --tg-in:        #ffab40;
+  --tg-in-bg:     rgba(255, 171, 64, 0.16);
+
+  /* Aspect palette */
+  --tg-a1:        #b388ff;
+  --tg-a1-bg:     rgba(179, 136, 255, 0.16);
+  --tg-a2:        #00e5ff;
+  --tg-a2-bg:     rgba(0, 229, 255, 0.16);
+
+  --tg-pink:      #ff80ab;
+  --tg-cyan-bg:   rgba(0, 229, 255, 0.10);
+  --tg-monetary:  rgba(255, 215, 64, 0.18);
+}
+
+/* Reset & body */
+html body { background: var(--tg-dark) !important; color: var(--tg-text) !important; }
+* { box-sizing: border-box; }
+
+/* ─── Page container ─────────────────────────────────────────────────── */
+.tg-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 32px 96px;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────── */
+.tg-hero {
+  position: relative;
+  padding: 56px 40px 48px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(79,195,247,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,128,171,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(179,136,255,0.16) 0%, transparent 60%),
+    linear-gradient(135deg, #0d0d2b 0%, #1a0a3e 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(179, 136, 255, 0.25);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.tg-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tg-usa), var(--tg-sg), var(--tg-in), var(--tg-pink));
+  animation: tgShimmer 4s ease-in-out infinite;
+}
+@keyframes tgShimmer {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+.tg-hero-icon {
+  font-size: 64px;
+  display: inline-block;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 18px rgba(179,136,255,0.5));
+  animation: tgFloat 3s ease-in-out infinite;
+}
+@keyframes tgFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.tg-hero-title {
+  font-size: 38px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--tg-usa), var(--tg-a1), var(--tg-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.tg-hero-sub {
+  font-size: 15px;
+  color: var(--tg-muted);
+  max-width: 900px;
+  margin: 0 auto 6px;
+}
+.tg-hero-meta {
+  display: inline-flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+}
+.tg-hero-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tg-text);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.tg-hero-chip strong { color: var(--tg-usa); }
+
+/* ─── Country legend ─────────────────────────────────────────────────── */
+.tg-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.tg-legend-card {
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s;
+}
+.tg-legend-card.usa { border-left: 4px solid var(--tg-usa); }
+.tg-legend-card.sg  { border-left: 4px solid var(--tg-sg); }
+.tg-legend-card.in_ { border-left: 4px solid var(--tg-in); }
+.tg-legend-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.tg-legend-flag {
+  font-size: 28px;
+  line-height: 1;
+}
+.tg-legend-text { flex: 1; }
+.tg-legend-text .name { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; }
+.tg-legend-text .desc { font-size: 10px; color: var(--tg-muted); margin-top: 2px; }
+.tg-legend-card.usa .name { color: var(--tg-usa); }
+.tg-legend-card.sg  .name { color: var(--tg-sg); }
+.tg-legend-card.in_ .name { color: var(--tg-in); }
+
+/* ─── TOC ──────────────────────────────────────────────────────────── */
+.tg-toc-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0 -32px 32px;
+  padding: 0 32px;
+  background: rgba(10, 10, 26, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(179, 136, 255, 0.18);
+}
+.tg-toc {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(179,136,255,0.4) transparent;
+}
+.tg-toc::-webkit-scrollbar { height: 6px; }
+.tg-toc::-webkit-scrollbar-thumb { background: rgba(179,136,255,0.4); border-radius: 4px; }
+.tg-toc a {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--tg-muted);
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tg-toc a:hover {
+  background: rgba(179, 136, 255, 0.16);
+  border-color: var(--tg-a1);
+  color: var(--tg-text);
+  transform: translateY(-1px);
+}
+
+/* ─── Section card ─────────────────────────────────────────────────── */
+.tg-section {
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 22px;
+  position: relative;
+  scroll-margin-top: 70px;
+  overflow: hidden;
+}
+.tg-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--section-accent, linear-gradient(90deg, var(--tg-usa), var(--tg-a1)));
+  border-radius: 16px 16px 0 0;
+}
+.tg-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.tg-section-num {
+  background: var(--section-accent, linear-gradient(135deg, var(--tg-usa), var(--tg-a1)));
+  color: #0a0a1a;
+  font-weight: 900;
+  font-size: 22px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  min-width: 76px;
+  text-align: center;
+  line-height: 1.05;
+  box-shadow: 0 6px 20px rgba(79, 195, 247, 0.25);
+}
+.tg-section-num small {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+.tg-section-head-text { flex: 1; }
+.tg-section-title {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: var(--tg-text);
+  letter-spacing: -0.2px;
+}
+.tg-section-sub {
+  font-size: 12px;
+  color: var(--tg-muted);
+}
+
+/* per-section accent palette */
+.tg-sec-1  { --section-accent: linear-gradient(135deg, var(--tg-usa), var(--tg-a2)); --section-color: var(--tg-usa); }
+.tg-sec-2  { --section-accent: linear-gradient(135deg, var(--tg-a1), var(--tg-pink)); --section-color: var(--tg-a1); }
+.tg-sec-3  { --section-accent: linear-gradient(135deg, var(--tg-usa), var(--tg-muted)); --section-color: var(--tg-usa); }
+.tg-sec-4  { --section-accent: linear-gradient(135deg, var(--tg-sg), var(--tg-usa)); --section-color: var(--tg-sg); }
+.tg-sec-5  { --section-accent: linear-gradient(135deg, var(--tg-in), var(--tg-yellow, #ffd740)); --section-color: var(--tg-in); }
+.tg-sec-6  { --section-accent: linear-gradient(135deg, var(--tg-a1), var(--tg-a2)); --section-color: var(--tg-a1); }
+.tg-sec-7  { --section-accent: linear-gradient(135deg, var(--tg-pink), var(--tg-yellow, #ffd740)); --section-color: var(--tg-pink); }
+.tg-sec-8  { --section-accent: linear-gradient(135deg, var(--tg-a2), var(--tg-sg)); --section-color: var(--tg-a2); }
+.tg-sec-9  { --section-accent: linear-gradient(135deg, var(--tg-sg), var(--tg-a1)); --section-color: var(--tg-sg); }
+.tg-sec-10 { --section-accent: linear-gradient(135deg, var(--tg-yellow, #ffd740), var(--tg-in)); --section-color: #ffd740; }
+.tg-sec-11 { --section-accent: linear-gradient(135deg, var(--tg-usa), var(--tg-in)); --section-color: var(--tg-usa); }
+.tg-sec-12 { --section-accent: linear-gradient(135deg, var(--tg-sg), var(--tg-usa)); --section-color: var(--tg-sg); }
+.tg-sec-13 { --section-accent: linear-gradient(135deg, var(--tg-a1), var(--tg-usa)); --section-color: var(--tg-a1); }
+.tg-sec-14 { --section-accent: linear-gradient(135deg, #ff5252, var(--tg-in)); --section-color: #ff5252; }
+.tg-sec-15 { --section-accent: linear-gradient(135deg, var(--tg-muted), var(--tg-usa)); --section-color: var(--tg-muted); }
+.tg-sec-16 { --section-accent: linear-gradient(135deg, var(--tg-yellow, #ffd740), var(--tg-pink)); --section-color: #ffd740; }
+.tg-sec-17 { --section-accent: linear-gradient(135deg, #ff5252, var(--tg-yellow, #ffd740)); --section-color: #ff5252; }
+.tg-sec-18 { --section-accent: linear-gradient(135deg, var(--tg-in), var(--tg-a1)); --section-color: var(--tg-in); }
+.tg-sec-19 { --section-accent: linear-gradient(135deg, var(--tg-yellow, #ffd740), var(--tg-in)); --section-color: #ffd740; }
+.tg-sec-20 { --section-accent: linear-gradient(135deg, var(--tg-sg), var(--tg-a2)); --section-color: var(--tg-sg); }
+.tg-sec-21 { --section-accent: linear-gradient(135deg, var(--tg-usa), var(--tg-sg)); --section-color: var(--tg-usa); }
+.tg-sec-22 { --section-accent: linear-gradient(135deg, var(--tg-pink), var(--tg-a1)); --section-color: var(--tg-pink); }
+.tg-sec-23 { --section-accent: linear-gradient(135deg, var(--tg-muted), var(--tg-a2)); --section-color: var(--tg-muted); }
+.tg-sec-24 { --section-accent: linear-gradient(135deg, var(--tg-a1), var(--tg-sg)); --section-color: var(--tg-a1); }
+.tg-sec-25 { --section-accent: linear-gradient(135deg, var(--tg-usa), var(--tg-a2)); --section-color: var(--tg-usa); }
+
+/* ─── Tables ─────────────────────────────────────────────────────────── */
+.tg-table-wrap {
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--tg-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  margin: 12px 0 18px;
+}
+html body table.tg-table {
+  width: 100% !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: rgba(18, 18, 42, 0.65) !important;
+  color: var(--tg-text) !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body table.tg-table thead th {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%) !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  padding: 12px 14px !important;
+  text-align: left !important;
+  border-bottom: 2px solid rgba(79, 195, 247, 0.35) !important;
+  white-space: nowrap;
+  z-index: 2;
+}
+html body table.tg-table tbody td {
+  background: transparent !important;
+  color: var(--tg-text) !important;
+  padding: 11px 14px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  vertical-align: top !important;
+  font-size: 12px !important;
+}
+html body table.tg-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018) !important;
+}
+html body table.tg-table tbody tr:hover td {
+  background: rgba(79, 195, 247, 0.05) !important;
+}
+html body table.tg-table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+/* Column tints — nth-child because section count varies; this gives every
+   table a consistent column palette without per-cell class names. */
+html body table.tg-table .col-label {
+  background: rgba(179, 136, 255, 0.08) !important;
+  color: var(--tg-a1) !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+html body table.tg-table thead .col-usa   { background: linear-gradient(135deg, #1a237e 0%, #1e40af 100%) !important; color: var(--tg-usa) !important; }
+html body table.tg-table thead .col-sg    { background: linear-gradient(135deg, #065f46 0%, #047857 100%) !important; color: var(--tg-sg) !important; }
+html body table.tg-table thead .col-in    { background: linear-gradient(135deg, #78350f 0%, #b45309 100%) !important; color: var(--tg-in) !important; }
+html body table.tg-table thead .col-a1    { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%) !important; color: var(--tg-a1) !important; }
+html body table.tg-table thead .col-a2    { background: linear-gradient(135deg, #155e75 0%, #0e7490 100%) !important; color: var(--tg-a2) !important; }
+html body table.tg-table tbody td.col-usa { background: var(--tg-usa-bg) !important; color: var(--tg-text) !important; }
+html body table.tg-table tbody td.col-sg  { background: var(--tg-sg-bg) !important; color: var(--tg-text) !important; }
+html body table.tg-table tbody td.col-in  { background: var(--tg-in-bg) !important; color: var(--tg-text) !important; }
+html body table.tg-table tbody td.col-a1  { background: var(--tg-a1-bg) !important; color: var(--tg-text) !important; }
+html body table.tg-table tbody td.col-a2  { background: var(--tg-a2-bg) !important; color: var(--tg-text) !important; }
+html body table.tg-table tbody td.col-monetary {
+  background: var(--tg-monetary) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #ffd740 !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+
+/* ─── Pills: risk levels, status, YES/NO ─────────────────────────────── */
+html body .tg-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: 1.45;
+  margin: 1px 0;
+}
+.tg-pill.r1 { background: rgba(0, 200, 83, 0.18);   color: #69f0ae; border-color: rgba(105, 240, 174, 0.45); }  /* Very Low */
+.tg-pill.r2 { background: rgba(0, 229, 255, 0.16);  color: #00e5ff; border-color: rgba(0, 229, 255, 0.40); }  /* Low */
+.tg-pill.r3 { background: rgba(255, 215, 64, 0.18); color: #ffd740; border-color: rgba(255, 215, 64, 0.45); }  /* Medium */
+.tg-pill.r4 { background: rgba(255, 171, 64, 0.18); color: #ffab40; border-color: rgba(255, 171, 64, 0.45); }  /* High */
+.tg-pill.r5 { background: rgba(255, 82, 82, 0.18);  color: #ff5252; border-color: rgba(255, 82, 82, 0.45); }  /* Very High */
+.tg-pill.l1 { background: rgba(0, 200, 83, 0.18);   color: #69f0ae; border-color: rgba(105, 240, 174, 0.45); }  /* High liq */
+.tg-pill.l2 { background: rgba(0, 229, 255, 0.16);  color: #00e5ff; border-color: rgba(0, 229, 255, 0.40); }  /* Medium liq */
+.tg-pill.l3 { background: rgba(255, 82, 82, 0.18);  color: #ff5252; border-color: rgba(255, 82, 82, 0.45); }  /* Low liq */
+.tg-pill.yes { background: rgba(105, 240, 174, 0.18); color: #69f0ae; border-color: rgba(105, 240, 174, 0.45); }
+.tg-pill.no  { background: rgba(255, 82, 82, 0.18);  color: #ff5252; border-color: rgba(255, 82, 82, 0.45); }
+.tg-pill.free { background: rgba(105, 240, 174, 0.18); color: #69f0ae; border-color: rgba(105, 240, 174, 0.45); font-family: 'JetBrains Mono', monospace; }
+.tg-pill.buy   { background: rgba(105, 240, 174, 0.18); color: #69f0ae; border-color: rgba(105, 240, 174, 0.45); }
+.tg-pill.sell  { background: rgba(255, 82, 82, 0.18);  color: #ff5252; border-color: rgba(255, 82, 82, 0.45); }
+.tg-pill.hold  { background: rgba(255, 215, 64, 0.18); color: #ffd740; border-color: rgba(255, 215, 64, 0.45); }
+.tg-pill.basic   { background: rgba(0, 229, 255, 0.16); color: #00e5ff; border-color: rgba(0, 229, 255, 0.40); }
+.tg-pill.medium  { background: rgba(255, 215, 64, 0.18); color: #ffd740; border-color: rgba(255, 215, 64, 0.45); }
+.tg-pill.advanced { background: rgba(255, 82, 82, 0.18); color: #ff5252; border-color: rgba(255, 82, 82, 0.45); }
+
+/* ─── Highlighted names / tickers ────────────────────────────────────── */
+.tg-ticker {
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(179, 136, 255, 0.10);
+  color: #b388ff;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+  margin: 1px;
+  border: 1px solid rgba(179, 136, 255, 0.30);
+}
+.tg-company {
+  font-weight: 800;
+  color: var(--tg-text);
+  white-space: nowrap;
+}
+.tg-amount {
+  font-family: 'JetBrains Mono', monospace;
+  color: #ffd740;
+  font-weight: 700;
+}
+
+/* ─── Inline tags (region tags) ──────────────────────────────────────── */
+.tg-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin: 1px 0;
+}
+.tg-tag.usa { background: rgba(79, 195, 247, 0.20); color: var(--tg-usa); }
+.tg-tag.sg  { background: rgba(105, 240, 174, 0.20); color: var(--tg-sg); }
+.tg-tag.in_ { background: rgba(255, 171, 64, 0.20); color: var(--tg-in); }
+.tg-tag.crypto { background: rgba(255, 215, 64, 0.20); color: #ffd740; }
+.tg-tag.bank   { background: rgba(0, 229, 255, 0.20); color: var(--tg-a2); }
+.tg-tag.tech   { background: rgba(179, 136, 255, 0.20); color: var(--tg-a1); }
+
+/* ─── Callout / narrative boxes ─────────────────────────────────────── */
+.tg-callout {
+  background: linear-gradient(135deg, rgba(179, 136, 255, 0.10) 0%, rgba(79, 195, 247, 0.08) 100%);
+  border: 1px solid rgba(179, 136, 255, 0.30);
+  border-left: 4px solid var(--tg-a1);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 12.5px;
+  color: var(--tg-text);
+  line-height: 1.7;
+}
+.tg-callout.info    { border-color: rgba(79, 195, 247, 0.30); border-left-color: var(--tg-usa); }
+.tg-callout.success { border-color: rgba(105, 240, 174, 0.30); border-left-color: var(--tg-sg); }
+.tg-callout.warn    { border-color: rgba(255, 82, 82, 0.30); border-left-color: #ff5252; background: linear-gradient(135deg, rgba(255, 82, 82, 0.10) 0%, rgba(255, 171, 64, 0.08) 100%); }
+.tg-callout strong  { color: var(--tg-a1); }
+.tg-callout.info strong   { color: var(--tg-usa); }
+.tg-callout.success strong { color: var(--tg-sg); }
+.tg-callout.warn strong   { color: #ff5252; }
+
+/* ─── Pyramid visual (section 22) ───────────────────────────────────── */
+.tg-pyramid {
+  display: grid;
+  grid-template-columns: 100%;
+  margin: 16px 0;
+}
+.tg-pyramid-level {
+  padding: 14px 18px;
+  text-align: center;
+  margin: 4px auto;
+  font-weight: 700;
+  font-size: 12.5px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-family: 'Inter', sans-serif;
+}
+.tg-pyramid-l1 { background: rgba(105, 240, 174, 0.12); border-color: rgba(105, 240, 174, 0.45); color: #69f0ae; width: 100%; }
+.tg-pyramid-l2 { background: rgba(79, 195, 247, 0.12); border-color: rgba(79, 195, 247, 0.45); color: #4fc3f7; width: 92%; }
+.tg-pyramid-l3 { background: rgba(255, 171, 64, 0.12); border-color: rgba(255, 171, 64, 0.45); color: #ffab40; width: 78%; }
+.tg-pyramid-l4 { background: rgba(255, 82, 82, 0.12); border-color: rgba(255, 82, 82, 0.45); color: #ff5252; width: 60%; }
+
+/* ─── Section sub-headings inside a section ─────────────────────────── */
+.tg-subhead {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tg-usa);
+  margin: 18px 0 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--tg-usa);
+  letter-spacing: 0.2px;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────── */
+.tg-footer {
+  margin-top: 32px;
+  padding: 24px;
+  text-align: center;
+  background: var(--tg-card);
+  border-radius: 14px;
+  border: 1px solid var(--tg-border);
+  font-size: 12px;
+  color: var(--tg-muted);
+}
+.tg-footer strong { color: var(--tg-a1); }
+
+/* ─── Floating back-to-top button ───────────────────────────────────── */
+#tg-back-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tg-a1), var(--tg-pink));
+  color: #0a0a1a;
+  font-size: 22px;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(179, 136, 255, 0.55);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+#tg-back-top:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 12px 40px rgba(255, 128, 171, 0.55);
+}
+#tg-back-top.visible { display: flex; }
+
+/* ─── Mobile ────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .tg-page { padding: 16px; }
+  .tg-hero { padding: 32px 18px; }
+  .tg-hero-title { font-size: 24px; }
+  .tg-section { padding: 16px; }
+  .tg-section-num { min-width: 60px; padding: 8px 10px; font-size: 18px; }
+  #tg-back-top { bottom: 16px; right: 16px; }
+  html body table.tg-table thead th, html body table.tg-table tbody td {
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ─── Print-friendly ────────────────────────────────────────────────── */
+@media print {
+  .tg-toc-wrap, #tg-back-top { display: none; }
+  .tg-section { break-inside: avoid; }
+}
+
+/* ─── Animation on first paint ──────────────────────────────────────── */
+@keyframes tgSectionPop {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tg-section { animation: tgSectionPop 0.5s ease-out backwards; }
+.tg-section:nth-child(1) { animation-delay: 0.05s; }
+.tg-section:nth-child(2) { animation-delay: 0.10s; }
+.tg-section:nth-child(3) { animation-delay: 0.15s; }
+.tg-section:nth-child(4) { animation-delay: 0.20s; }
+.tg-section:nth-child(5) { animation-delay: 0.25s; }
+.tg-section:nth-child(6) { animation-delay: 0.30s; }
+.tg-section:nth-child(7) { animation-delay: 0.35s; }
+.tg-section:nth-child(8) { animation-delay: 0.40s; }
+.tg-section:nth-child(9) { animation-delay: 0.45s; }
+.tg-section:nth-child(10) { animation-delay: 0.50s; }
+.tg-section:nth-child(n+11) { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+<div class="tg-page">
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<div class="tg-hero">
+  <div class="tg-hero-icon">📊💱📈</div>
+  <h1 class="tg-hero-title">Trading vs Shares &amp; Global Markets</h1>
+  <div class="tg-hero-sub">A comprehensive reference covering <strong>Stock Trading · Investing · Brokers · ETFs · Crypto</strong> for Singapore 🇸🇬 · USA 🇺🇸 · India 🇮🇳</div>
+  <div class="tg-hero-meta">
+    <span class="tg-hero-chip"><strong>25</strong> Sections</span>
+    <span class="tg-hero-chip"><strong>3</strong> Countries</span>
+    <span class="tg-hero-chip"><strong>70+</strong> Tables</span>
+    <span class="tg-hero-chip"><strong>4</strong> Skill Levels</span>
+    <span class="tg-hero-chip">Updated <strong>July 2026</strong></span>
+  </div>
+</div>
+
+<!-- ═══ COUNTRY LEGEND ════════════════════════════════════════════════════ -->
+<div class="tg-legend">
+  <div class="tg-legend-card usa">
+    <div class="tg-legend-flag">🇺🇸</div>
+    <div class="tg-legend-text"><div class="name">USA</div><div class="desc">NYSE · NASDAQ · SEC · FINRA · DTC</div></div>
+  </div>
+  <div class="tg-legend-card sg">
+    <div class="tg-legend-flag">🇸🇬</div>
+    <div class="tg-legend-text"><div class="name">Singapore</div><div class="desc">SGX · MAS · CDP · CPF · SRS · ES3</div></div>
+  </div>
+  <div class="tg-legend-card in_">
+    <div class="tg-legend-flag">🇮🇳</div>
+    <div class="tg-legend-text"><div class="name">India</div><div class="desc">BSE · NSE · SEBI · NSDL/CDSL · PAN · NIFTY 50</div></div>
+  </div>
+</div>
+
+<!-- ═══ TABLE OF CONTENTS (sticky) ═══════════════════════════════════════ -->
+<nav class="tg-toc-wrap" aria-label="Guide table of contents">
+  <div class="tg-toc">
+    <a href="#s1">§1 Trading vs Investing</a>
+    <a href="#s2">§2 Share Types</a>
+    <a href="#s3">§3 Naming</a>
+    <a href="#s4">§4 Brokers</a>
+    <a href="#s5">§5 Fees</a>
+    <a href="#s6">§6 Demat</a>
+    <a href="#s7">§7 Products</a>
+    <a href="#s8">§8 ETF/MF/IF</a>
+    <a href="#s9">§9 Funds</a>
+    <a href="#s10">§10 Reg &amp; Tax</a>
+    <a href="#s11">§11 Accounts</a>
+    <a href="#s12">§12 Indices</a>
+    <a href="#s13">§13 Exchanges</a>
+    <a href="#s14">§14 Strategies</a>
+    <a href="#s15">§15 Glossary</a>
+    <a href="#s16">§16 Top Cos</a>
+    <a href="#s17">§17 Disclaimer</a>
+    <a href="#s18">§18 NIFTY 50</a>
+    <a href="#s19">§19 Crypto</a>
+    <a href="#s20">§20 Shares vs Crypto</a>
+    <a href="#s21">§21 How to Start</a>
+    <a href="#s22">§22 Risk Pyramid</a>
+    <a href="#s23">§23 More Terms</a>
+    <a href="#s24">§24 Investment Pathway</a>
+    <a href="#s25">§25 Apps &amp; Demo</a>
+  </div>
+</nav>
+
+<!-- ═══ SECTION 1: TRADING vs INVESTING ═══════════════════════════════════ -->
+<div class="tg-section tg-sec-1" id="s1">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§1<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Trading vs Investing — Core Differences</div>
+      <div class="tg-section-sub">How speculators stack up against long-term wealth builders · 12 dimensions</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Aspect</th>
+          <th class="col-a1">🟣 Trading</th>
+          <th class="col-a2">🔵 Investing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Time Horizon</td><td>Short-term <span class="tg-pill r4">secs → weeks</span></td><td>Long-term <span class="tg-pill r2">years → decades</span></td></tr>
+        <tr><td class="col-label">Goal</td><td>Profit from price fluctuations</td><td>Wealth accumulation over time</td></tr>
+        <tr><td class="col-label">Frequency</td><td><span class="tg-pill r4">High</span> daily / weekly</td><td><span class="tg-pill r2">Low</span> buy &amp; hold</td></tr>
+        <tr><td class="col-label">Analysis Type</td><td>Technical — charts &amp; indicators</td><td>Fundamental — financials &amp; ratios</td></tr>
+        <tr><td class="col-label">Risk Level</td><td><span class="tg-pill r5">High</span> — leverage &amp; volatility</td><td><span class="tg-pill r3">Moderate</span> — time diversification</td></tr>
+        <tr><td class="col-label">Capital Required</td><td>Varies (can start small)</td><td>Regular contributions preferred</td></tr>
+        <tr><td class="col-label">Taxation</td><td>Short-term capital gains — <span class="tg-pill r4">higher rate</span></td><td>Long-term capital gains — <span class="tg-pill r2">lower rate</span></td></tr>
+        <tr><td class="col-label">Emotional Stress</td><td><span class="tg-pill r4">High</span> — constant monitoring</td><td><span class="tg-pill r2">Lower</span> — set &amp; forget</td></tr>
+        <tr><td class="col-label">Typical Instruments</td><td>Stocks · Options · Futures · CFDs · Forex</td><td>Stocks · ETFs · Mutual Funds · Bonds · REITs</td></tr>
+        <tr><td class="col-label">Return Expectation</td><td><span class="tg-pill r5">10–100%+</span> annually (speculative)</td><td><span class="tg-pill r3">7–10%</span> annually (historical avg)</td></tr>
+        <tr><td class="col-label">Time Commitment</td><td>Full-time or regular hours</td><td>Minimal — review quarterly/annually</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2: TYPES OF SHARES ═══════════════════════════════════════ -->
+<div class="tg-section tg-sec-2" id="s2">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§2<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Types of Shares / Stocks &mdash; Naming Keywords</div>
+      <div class="tg-section-sub">Every share category traders &amp; investors should recognise</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Share Type</th>
+          <th>Description</th>
+          <th>Keywords</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Common Stock</td><td>Voting rights, variable dividends, residual claim</td><td>Ordinary Shares · Equity · Voting Shares</td></tr>
+        <tr><td class="col-label">Preferred Stock</td><td>Fixed dividends, no voting rights, priority over common</td><td>Preference Shares · Hybrid Security</td></tr>
+        <tr><td class="col-label">Blue Chip</td><td>Large, stable, well-established companies</td><td><span class="tg-tag tech">Blue Chip</span> <span class="tg-tag tech">Large Cap</span> <span class="tg-tag tech">Defensive</span></td></tr>
+        <tr><td class="col-label">Growth Stock</td><td>High earnings growth potential, reinvest profits</td><td><span class="tg-tag tech">Growth</span> <span class="tg-tag tech">Momentum</span> <span class="tg-tag tech">High PE</span></td></tr>
+        <tr><td class="col-label">Value Stock</td><td>Undervalued relative to fundamentals</td><td><span class="tg-tag tech">Value</span> <span class="tg-tag tech">Low PE</span> <span class="tg-tag tech">Deep Value</span></td></tr>
+        <tr><td class="col-label">Dividend Stock</td><td>Regular dividend payouts</td><td>Dividend Aristocrat · Income Stock</td></tr>
+        <tr><td class="col-label">Penny Stock</td><td>Low price (&lt;$5), highly speculative</td><td><span class="tg-pill r5">Penny</span> Micro Cap · Small Cap</td></tr>
+        <tr><td class="col-label">IPO Shares</td><td>First public offering</td><td><span class="tg-pill basic">IPO</span> New Listing · Primary Offering</td></tr>
+        <tr><td class="col-label">Rights Shares</td><td>Offered to existing shareholders at discount</td><td>Rights Issue · Rights Entitlement</td></tr>
+        <tr><td class="col-label">Bonus Shares</td><td>Free shares from retained earnings</td><td>Bonus Issue · Scrip Issue · Stock Dividend</td></tr>
+        <tr><td class="col-label">Treasury Shares</td><td>Shares bought back by company</td><td>Buyback · Treasury Stock · Share Repurchase</td></tr>
+        <tr><td class="col-label">ESOP Shares</td><td>Employee stock ownership</td><td>ESOP · Employee Stock Options · RSU</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3: NAMING CONVENTIONS ═════════════════════════════════════ -->
+<div class="tg-section tg-sec-3" id="s3">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§3<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Stock Ticker Naming Conventions by Country</div>
+      <div class="tg-section-sub">How instruments are identified across NYSE · NASDAQ · SGX · NSE · BSE</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Country</th>
+          <th>Naming Convention</th>
+          <th>Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-label">
+            <span class="tg-tag usa">🇺🇸 USA</span><br>
+            <small>NYSE · NASDAQ · AMEX</small>
+          </td>
+          <td>1–5 letter ticker symbols (usually). No suffixes for common stock. Class shares get suffixes: <code>.A</code>, <code>.B</code>, etc. Preferred shares: <code>-P</code> or <code>PR</code> suffix. ETF / Fund: ticker only.</td>
+          <td><strong>Tickers:</strong> <span class="tg-ticker">AAPL</span> Apple · <span class="tg-ticker">MSFT</span> Microsoft · <span class="tg-ticker">TSLA</span> Tesla · <span class="tg-ticker">AMZN</span> Amazon · <span class="tg-ticker">GOOGL</span> Google &nbsp;|&nbsp; <strong>Classes:</strong> <span class="tg-ticker">BRK.A</span> / <span class="tg-ticker">BRK.B</span> &nbsp;|&nbsp; <strong>Preferred:</strong> <span class="tg-ticker">BAC-PL</span> &nbsp;|&nbsp; <strong>ETF:</strong> <span class="tg-ticker">SPY</span> <span class="tg-ticker">VTI</span></td>
+        </tr>
+        <tr>
+          <td class="col-label">
+            <span class="tg-tag sg">🇸🇬 Singapore</span><br>
+            <small>SGX</small>
+          </td>
+          <td>3–5 character ticker codes. Stock names often abbreviated. REITs often identifiable by ticker. Warrants have <code>W</code> suffix. ETF: ticker + country / index.</td>
+          <td><strong>Banks:</strong> <span class="tg-ticker">D05</span> DBS · <span class="tg-ticker">O39</span> OCBC · <span class="tg-ticker">U11</span> UOB &nbsp;|&nbsp; <strong>Telecom:</strong> <span class="tg-ticker">Z74</span> Singtel &nbsp;|&nbsp; <strong>REIT:</strong> <span class="tg-ticker">C38U</span> CapitaLand ICT &nbsp;|&nbsp; <strong>ETF:</strong> <span class="tg-ticker">ES3</span> STI · <span class="tg-ticker">G3B</span> Nikko AM STI</td>
+        </tr>
+        <tr>
+          <td class="col-label">
+            <span class="tg-tag in_">🇮🇳 India</span><br>
+            <small>NSE · BSE</small>
+          </td>
+          <td>1–6 letter alphabetical symbols on NSE. BSE has numeric scrip codes too. Mutual Funds: long alphanumeric names. ETFs: suffix <code>-ETF</code>. F&amp;O stocks marked separately. SME stocks: suffix <code>-SM</code> or <code>-EQ</code>.</td>
+          <td><strong>NSE Alpha:</strong> <span class="tg-ticker">RELIANCE</span> · <span class="tg-ticker">TCS</span> · <span class="tg-ticker">INFY</span> · <span class="tg-ticker">HDFCBANK</span> · <span class="tg-ticker">SBIN</span> · <span class="tg-ticker">ITC</span> · <span class="tg-ticker">WIPRO</span> &nbsp;|&nbsp; <strong>BSE Numeric:</strong> <span class="tg-ticker">500325</span> (Reliance) &nbsp;|&nbsp; <strong>ETF:</strong> <span class="tg-ticker">NIFTYBEES</span> · <span class="tg-ticker">JUNIORBEES</span> · <span class="tg-ticker">GOLDBEES</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4: POPULAR BROKERAGES ═════════════════════════════════════ -->
+<div class="tg-section tg-sec-4" id="s4">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§4<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Top Trading Companies / Brokerages by Country</div>
+      <div class="tg-section-sub">27 brokers across USA · Singapore · India ranked</div>
+    </div>
+  </div>
+  <div class="tg-subhead">🇺🇸 United States &mdash; 10 brokers</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label" style="min-width:36px;">#</th><th>Brokerage</th><th>Key Features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td>Charles Schwab (acquired TD Ameritrade)</td><td>Commission-free trading, thinkorswim platform</td></tr>
+        <tr><td class="col-label">2</td><td>Fidelity Investments</td><td>Zero-commission, excellent research, fractional shares</td></tr>
+        <tr><td class="col-label">3</td><td>Robinhood</td><td>Mobile-first, fractional shares, crypto</td></tr>
+        <tr><td class="col-label">4</td><td>E*TRADE (Morgan Stanley)</td><td>Full-service, professional tools</td></tr>
+        <tr><td class="col-label">5</td><td>Interactive Brokers (IBKR)</td><td>Best for international/advanced traders, low margin</td></tr>
+        <tr><td class="col-label">6</td><td>Webull</td><td>Mobile, advanced charts, crypto</td></tr>
+        <tr><td class="col-label">7</td><td>Vanguard</td><td>Low-cost mutual funds / ETFs, retirement focused</td></tr>
+        <tr><td class="col-label">8</td><td>SoFi Invest</td><td>All-in-one finance, fractional shares</td></tr>
+        <tr><td class="col-label">9</td><td>Public.com</td><td>Social investing community</td></tr>
+        <tr><td class="col-label">10</td><td>TradeStation</td><td>Professional trading platform</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tg-subhead">🇸🇬 Singapore &mdash; 13 brokers</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">#</th><th>Brokerage</th><th>Key Features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td>DBS Vickers</td><td>Largest SG broker, CDP linkage, integrated banking</td></tr>
+        <tr><td class="col-label">2</td><td>OCBC Securities</td><td>Integrated with OCBC banking</td></tr>
+        <tr><td class="col-label">3</td><td>UOB Kay Hian</td><td>Integrated with UOB banking</td></tr>
+        <tr><td class="col-label">4</td><td>Phillip Securities (POEMS)</td><td>Multi-market, CFDs, comprehensive platform</td></tr>
+        <tr><td class="col-label">5</td><td>CGS-CIMB Securities</td><td>Regional broker, research driven</td></tr>
+        <tr><td class="col-label">6</td><td>Maybank Kim Eng</td><td>Regional presence, good research</td></tr>
+        <tr><td class="col-label">7</td><td>Saxo Markets (Saxo Capital Markets)</td><td>Global access, professional platform</td></tr>
+        <tr><td class="col-label">8</td><td>Tiger Brokers</td><td>Low commissions, US/SG/HK markets, app-based</td></tr>
+        <tr><td class="col-label">9</td><td>moomoo (Futu Holdings)</td><td>US + SG markets, social features, low fees</td></tr>
+        <tr><td class="col-label">10</td><td>eToro</td><td>Social trading, crypto, CFDs</td></tr>
+        <tr><td class="col-label">11</td><td>Interactive Brokers Singapore</td><td>Global markets, professional, low fees</td></tr>
+        <tr><td class="col-label">12</td><td>FSMOne.com (iFAST)</td><td>Unit trusts, bonds, stocks, research</td></tr>
+        <tr><td class="col-label">13</td><td>Syfe / StashAway / Endowus (Robo-advisors)</td><td>Automated investing, portfolios, no brokerage min</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tg-subhead">🇮🇳 India &mdash; 14 brokers</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">#</th><th>Brokerage</th><th>Key Features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td><strong>Zerodha</strong></td><td>Largest discount broker, low fees, Kite platform</td></tr>
+        <tr><td class="col-label">2</td><td>Groww</td><td>Mobile-first, mutual funds, stocks, easy UI</td></tr>
+        <tr><td class="col-label">3</td><td>Angel One (Angel Broking)</td><td>Full-service + discount, good research</td></tr>
+        <tr><td class="col-label">4</td><td>ICICI Direct</td><td>Largest full-service broker, integrated banking</td></tr>
+        <tr><td class="col-label">5</td><td>HDFC Securities</td><td>Full-service, HDFC Bank integration</td></tr>
+        <tr><td class="col-label">6</td><td>Kotak Securities</td><td>Full-service, Kotak Bank integration</td></tr>
+        <tr><td class="col-label">7</td><td>Upstox</td><td>Discount broker, low fees, good for active traders</td></tr>
+        <tr><td class="col-label">8</td><td>5paisa</td><td>Discount broker, low brokerage</td></tr>
+        <tr><td class="col-label">9</td><td>Sharekhan (Bajaj Finserv)</td><td>Full-service, good research reports</td></tr>
+        <tr><td class="col-label">10</td><td>Motilal Oswal</td><td>Full-service, wealth management, research</td></tr>
+        <tr><td class="col-label">11</td><td>Paytm Money</td><td>Discount, mobile app, mutual funds + stocks</td></tr>
+        <tr><td class="col-label">12</td><td>IIFL Securities</td><td>Full-service, research, IPO financing</td></tr>
+        <tr><td class="col-label">13</td><td>Edelweiss Broking</td><td>Full-service, wealth management</td></tr>
+        <tr><td class="col-label">14</td><td>Nuvama (Edelweiss wealth)</td><td>Premium wealth management</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5: BROKERAGE FEE COMPARISON ══════════════════════════════ -->
+<div class="tg-section tg-sec-5" id="s5">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§5<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Brokerage Fee &amp; Commission Comparison</div>
+      <div class="tg-section-sub">Typical 2026 rates · side-by-side column-wise comparison</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Item</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-in">🇮🇳 India</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Stock Trading Fee</td><td><span class="tg-pill free">$0</span> most brokers</td><td><span class="tg-amount">0.08% – 0.28%</span></td><td><span class="tg-amount">0.01% – 0.50%</span></td><td>US is commission-free standard</td></tr>
+        <tr><td class="col-label">Minimum Commission</td><td><span class="tg-pill free">$0</span></td><td><span class="tg-amount">S$10 – S$25</span></td><td><span class="tg-amount">Rs 0 – Rs 20</span></td><td>Varies by broker</td></tr>
+        <tr><td class="col-label">Account Opening</td><td><span class="tg-pill free">Free</span> (most)</td><td><span class="tg-amount">Free – S$100</span></td><td><span class="tg-pill free">Free</span> (discount)</td><td>Full-service may charge</td></tr>
+        <tr><td class="col-label">Annual Maintenance</td><td><span class="tg-pill free">$0</span></td><td><span class="tg-amount">$0 – S$60</span></td><td><span class="tg-amount">Rs 0 – Rs 750</span></td><td>DP / AMC charges in India / SG</td></tr>
+        <tr><td class="col-label">Demat / Custody</td><td>N/A — book-entry</td><td><span class="tg-pill free">CDP free</span></td><td><span class="tg-amount">Rs 250 – Rs 750/yr</span></td><td>Unique to India demat system</td></tr>
+        <tr><td class="col-label">Mutual Fund Load</td><td><span class="tg-pill free">0%</span> most no-load</td><td><span class="tg-amount">0% – 3%</span> sales fee</td><td><span class="tg-amount">0% – 2.25%</span></td><td>Direct plans cheaper</td></tr>
+        <tr><td class="col-label">Options Contract</td><td><span class="tg-amount">$0 – $0.65/contract</span></td><td><span class="tg-amount">S$1 – S$5</span> + clearing</td><td><span class="tg-amount">Rs 20 – Rs 50/lot</span></td><td>US brokers charge per contract</td></tr>
+        <tr><td class="col-label">Futures Contract</td><td><span class="tg-amount">$0.25 – $2.50</span></td><td><span class="tg-amount">S$2 – S$8</span></td><td><span class="tg-amount">Rs 20 – Rs 100</span></td><td>Per side typically</td></tr>
+        <tr><td class="col-label">Forex / Currency</td><td><span class="tg-pill free">0%</span> some</td><td>Spread-based</td><td><span class="tg-amount">0.05% – 0.10%</span></td><td>Exchange rate markups apply</td></tr>
+        <tr><td class="col-label">Inactivity Fee</td><td><span class="tg-pill free">$0</span> most</td><td><span class="tg-amount">S$0 – S$10/month</span></td><td><span class="tg-pill free">Rs 0</span></td><td>Most discount brokers have none</td></tr>
+        <tr><td class="col-label">Account Transfer</td><td><span class="tg-amount">$0 – $75</span></td><td><span class="tg-amount">S$10 – S$50</span></td><td><span class="tg-amount">Rs 100 – Rs 500</span></td><td>For transferring to other brokers</td></tr>
+        <tr><td class="col-label">IPO Application</td><td><span class="tg-pill free">Free</span> most</td><td><span class="tg-amount">S$2 – S$10</span></td><td><span class="tg-amount">Free – Rs 50</span></td><td>Processing fees vary</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 6: DEMAT ACCOUNT ═════════════════════════════════════════ -->
+<div class="tg-section tg-sec-6" id="s6">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§6<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Demat Account — Detailed Comparison</div>
+      <div class="tg-section-sub">USA has no demat; SG uses CDP; IN uses NSDL/CDSL</div>
+    </div>
+  </div>
+  <div class="tg-callout info">
+    <strong>What is a Demat Account?</strong> A dematerialized account holds shares in electronic form.
+    It is <strong>required</strong> for trading in India and via CDP in Singapore. In the USA,
+    shares are held in <strong>"street name"</strong> — the broker's name on behalf of the client — so no separate demat account is needed.
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Detail</th>
+          <th class="col-in">🇮🇳 India</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-usa">🇺🇸 USA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Regulator</td><td>SEBI</td><td>MAS</td><td>SEC</td></tr>
+        <tr><td class="col-label">Depositories</td><td><strong>NSDL</strong> (National Securities Depository) + <strong>CDSL</strong> (Central Depository Services)</td><td><strong>CDP</strong> (Central Depository Pte Ltd)</td><td><strong>DTC</strong> (Depository Trust Company)</td></tr>
+        <tr><td class="col-label">Linked To</td><td>PAN, Aadhaar, Bank</td><td>NRIC / FIN, Bank Account</td><td>SSN, Bank Account</td></tr>
+        <tr><td class="col-label">2-Factor Auth</td><td><span class="tg-pill yes">Required</span></td><td><span class="tg-pill yes">Required</span> token / OTP</td><td><span class="tg-pill yes">Standard</span></td></tr>
+        <tr><td class="col-label">Broker Role</td><td>Broker can be DP or separate DP</td><td>All SG brokers use CDP</td><td>Held in broker's street name</td></tr>
+        <tr><td class="col-label">Tracking ID</td><td>ISIN</td><td>ISIN</td><td>CUSIP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">India Demat Account Types</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Type</th><th>Description</th><th>Charges</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Regular Demat</td><td>Standard account for resident individuals</td><td><span class="tg-amount">AMC Rs 250–750/yr</span> · <span class="tg-amount">Rs 3–15 per debit</span></td></tr>
+        <tr><td class="col-label">BSDA (Basic Demat)</td><td>For holdings up to Rs 2 lakh (single holder)</td><td><span class="tg-pill free">AMC Rs 0–100/yr</span> discounted</td></tr>
+        <tr><td class="col-label">Repatriable</td><td>For NRIs — linked to NRO / NRE accounts</td><td>Higher charges, special docs</td></tr>
+        <tr><td class="col-label">Non-Repatriable</td><td>For NRIs — funds stay in India</td><td>Standard charges for NRIs</td></tr>
+        <tr><td class="col-label">Corporate Demat</td><td>For companies / corporate entities</td><td>Higher AMC, special paperwork</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Demat Opening Process</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Step</th><th class="col-in">🇮🇳 India</th><th class="col-sg">🇸🇬 Singapore</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">1 · Choose Broker / DP</td><td>Select SEBI-registered broker or DP</td><td>Select SGX member broker</td></tr>
+        <tr><td class="col-label">2 · Fill Application</td><td>Online or physical form</td><td>Online application form</td></tr>
+        <tr><td class="col-label">3 · Documents</td><td>PAN, Aadhaar, Bank Proof, Photo, Signature</td><td>NRIC/FIN, Bank Statement, Proof of Address</td></tr>
+        <tr><td class="col-label">4 · In-Person Verification</td><td>Video KYC (now digital) or in-person</td><td>Face-to-face or video verification</td></tr>
+        <tr><td class="col-label">5 · Risk Profiling</td><td>Required by SEBI</td><td>Required by MAS</td></tr>
+        <tr><td class="col-label">6 · Agreement Signing</td><td>DP agreement (digital or physical)</td><td>Broker agreement (digital)</td></tr>
+        <tr><td class="col-label">7 · Account Activation</td><td><span class="tg-amount">2–7 working days</span></td><td><span class="tg-amount">1–3 working days</span></td></tr>
+        <tr><td class="col-label">8 · Trading / DP PIN</td><td>Set TPIN and DP PIN</td><td>Set login credentials + 2FA token</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 7: INVESTMENT PRODUCTS ════════════════════════════════════ -->
+<div class="tg-section tg-sec-7" id="s7">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§7<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Investment Products — Full Classification</div>
+      <div class="tg-section-sub">24 product types · risk · liquidity · minimum investment</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Product Type</th>
+          <th>Description</th>
+          <th>Risk</th>
+          <th>Liquidity</th>
+          <th>Min Investment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Equity / Stocks</td><td>Ownership in a company</td><td><span class="tg-pill r4">Medium-High</span></td><td><span class="tg-pill l1">High</span></td><td><span class="tg-amount">1 share</span></td></tr>
+        <tr><td class="col-label">ETF</td><td>Basket of securities tracking an index</td><td><span class="tg-pill r2">Low-Medium</span></td><td><span class="tg-pill l1">High</span></td><td><span class="tg-amount">1 share price</span></td></tr>
+        <tr><td class="col-label">Index Fund</td><td>Mutual fund tracking an index (passive)</td><td><span class="tg-pill r2">Low-Medium</span></td><td><span class="tg-pill l2">Medium</span> T+1/T+2</td><td><span class="tg-amount">Rs 500 / S$100 / $0</span></td></tr>
+        <tr><td class="col-label">Mutual Fund (Active)</td><td>Professionally managed portfolio</td><td><span class="tg-pill r3">Low-High</span> varies</td><td><span class="tg-pill l2">Medium</span> T+1/T+2</td><td><span class="tg-amount">Rs 500 / S$100 / $1k</span></td></tr>
+        <tr><td class="col-label">REIT</td><td>Real estate investment trust — property income</td><td><span class="tg-pill r3">Medium</span></td><td><span class="tg-pill l1">Med-High</span></td><td><span class="tg-amount">1 share price</span></td></tr>
+        <tr><td class="col-label">Govt Bonds</td><td>Government debt — fixed interest</td><td><span class="tg-pill r1">Very Low</span></td><td><span class="tg-pill l2">Low-Med</span></td><td><span class="tg-amount">Rs 1k / S$1k / $100</span></td></tr>
+        <tr><td class="col-label">Corporate Bonds</td><td>Company debt — fixed interest</td><td><span class="tg-pill r2">Low-Medium</span></td><td><span class="tg-pill l2">Low-Med</span></td><td><span class="tg-amount">Rs 1k / S$1k / $1k</span></td></tr>
+        <tr><td class="col-label">T-Bills</td><td>Short-term govt debt (&lt; 1 year)</td><td><span class="tg-pill r1">Very Low</span></td><td><span class="tg-pill l1">High</span></td><td><span class="tg-amount">Rs 1k / S$1k / $100</span></td></tr>
+        <tr><td class="col-label">Fixed Deposits</td><td>Bank term deposits, fixed interest</td><td><span class="tg-pill r1">Very Low</span></td><td><span class="tg-pill l3">Low</span> penalty</td><td><span class="tg-amount">Rs 1k / S$1k / $500</span></td></tr>
+        <tr><td class="col-label">CPF / Provident Fund</td><td>Mandatory retirement (SG / IN)</td><td><span class="tg-pill r2">Low</span></td><td><span class="tg-pill l3">Very Low</span> locked</td><td>Mandatory % of salary</td></tr>
+        <tr><td class="col-label">Unit Trust</td><td>Pooled investment (similar to mutual fund)</td><td><span class="tg-pill r3">Low-High</span></td><td><span class="tg-pill l2">Medium</span></td><td>Varies</td></tr>
+        <tr><td class="col-label">Structured Products</td><td>Pre-packaged linked investments</td><td><span class="tg-pill r4">Medium-High</span></td><td><span class="tg-pill l3">Low</span></td><td><span class="tg-amount">S$5k+ / $10k+</span></td></tr>
+        <tr><td class="col-label">Options</td><td>Right to buy/sell at a price by a date</td><td><span class="tg-pill r5">High-VHi</span></td><td><span class="tg-pill l1">High</span></td><td>Per contract</td></tr>
+        <tr><td class="col-label">Futures</td><td>Agreement to buy/sell at future date</td><td><span class="tg-pill r5">Very High</span></td><td><span class="tg-pill l1">High</span></td><td>Contract value / margin</td></tr>
+        <tr><td class="col-label">CFDs</td><td>Speculate on price without ownership</td><td><span class="tg-pill r5">Very High</span></td><td><span class="tg-pill l1">High</span></td><td>Small margin</td></tr>
+        <tr><td class="col-label">Forex</td><td>Trading currency pairs</td><td><span class="tg-pill r5">High-VHi</span></td><td><span class="tg-pill l1">Very High</span></td><td>Variable (leverage)</td></tr>
+        <tr><td class="col-label">Cryptocurrency</td><td>Digital assets (BTC, ETH, …)</td><td><span class="tg-pill r5">Very High</span></td><td><span class="tg-pill l1">High</span></td><td>Fractional OK</td></tr>
+        <tr><td class="col-label">Gold</td><td>Physical or paper (ETF, futures)</td><td><span class="tg-pill r2">Low-Medium</span></td><td><span class="tg-pill l1">High</span></td><td>Varies</td></tr>
+        <tr><td class="col-label">Sovereign Gold Bonds</td><td>Govt bonds backed by gold (India)</td><td><span class="tg-pill r1">Low</span></td><td><span class="tg-pill l2">Medium</span></td><td><span class="tg-amount">Rs 7,000 (1g)</span></td></tr>
+        <tr><td class="col-label">ELSS</td><td>Tax-saving mutual fund (India 80C)</td><td><span class="tg-pill r4">Med-High</span></td><td><span class="tg-pill l2">Medium</span> 3yr lock</td><td><span class="tg-amount">Rs 500</span></td></tr>
+        <tr><td class="col-label">PMS</td><td>Custom portfolio managed by pros</td><td><span class="tg-pill r4">High</span></td><td><span class="tg-pill l2">Low-Med</span></td><td><span class="tg-amount">Rs 50 lakh+</span></td></tr>
+        <tr><td class="col-label">AIF</td><td>Hedge funds · PE · VC</td><td><span class="tg-pill r5">Very High</span></td><td><span class="tg-pill l3">Very Low</span></td><td><span class="tg-amount">Rs 1 crore+</span></td></tr>
+        <tr><td class="col-label">Insurance-Linked</td><td>Investment + insurance hybrid</td><td><span class="tg-pill r2">Low-Med</span></td><td><span class="tg-pill l3">Low</span> long lock-in</td><td>Varies</td></tr>
+        <tr><td class="col-label">REIT ETFs</td><td>ETF of REITs — diversified real estate</td><td><span class="tg-pill r3">Medium</span></td><td><span class="tg-pill l1">High</span></td><td>1 share price</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 8: ETF vs MF vs IF ═══════════════════════════════════════ -->
+<div class="tg-section tg-sec-8" id="s8">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§8<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">ETF vs Mutual Fund vs Index Fund</div>
+      <div class="tg-section-sub">Three ways to own a basket — each plays a different role</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Aspect</th>
+          <th class="col-a2">🔵 ETF</th>
+          <th class="col-a1">🟣 Mutual Fund</th>
+          <th style="background:linear-gradient(135deg,#1f2937 0%,#374151 100%)!important;color:#69f0ae!important;">🟢 Index Fund</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Trading Method</td><td>Exchange traded (like stocks)</td><td>Bought/sold from fund house (end of day)</td><td>Bought from fund house (end of day)</td></tr>
+        <tr><td class="col-label">Pricing</td><td>Real-time throughout day</td><td>NAV once daily (3:30 PM EST / 3 PM IST)</td><td>NAV once daily</td></tr>
+        <tr><td class="col-label">Management Style</td><td>Mostly passive (index tracking)</td><td>Active (fund manager decides)</td><td>Passive (tracks index mechanically)</td></tr>
+        <tr><td class="col-label">Expense Ratio</td><td><span class="tg-pill r1">0.03% – 0.50%</span> low</td><td><span class="tg-pill r4">0.50% – 2.50%</span> higher</td><td><span class="tg-pill r1">0.05% – 0.40%</span> very low</td></tr>
+        <tr><td class="col-label">Minimum Investment</td><td>Price of 1 share</td><td><span class="tg-amount">Rs 500 / S$100 / $1,000</span></td><td><span class="tg-amount">Rs 500 / S$100 / $0</span></td></tr>
+        <tr><td class="col-label">Dividend Treatment</td><td>Paid to holder (or reinvested)</td><td>Reinvested or paid out</td><td>Reinvested or paid out</td></tr>
+        <tr><td class="col-label">Tax Efficiency (US)</td><td>More tax efficient</td><td>Less tax efficient</td><td>Same as ETF</td></tr>
+        <tr><td class="col-label">SIP (Systematic)</td><td>Not easily (must buy shares)</td><td>Easily available (auto-debit)</td><td>Easily available</td></tr>
+        <tr><td class="col-label">Fractional Shares</td><td><span class="tg-pill yes">Yes</span> (some brokers)</td><td><span class="tg-pill no">No</span> buy in units</td><td><span class="tg-pill no">No</span> buy in units</td></tr>
+        <tr><td class="col-label">Bid-Ask Spread</td><td><span class="tg-pill yes">Yes</span> trading cost</td><td><span class="tg-pill no">No</span></td><td><span class="tg-pill no">No</span></td></tr>
+        <tr><td class="col-label">Auto-Invest</td><td>Limited (DRIP available)</td><td><span class="tg-pill yes">Yes</span> SIP/STP</td><td><span class="tg-pill yes">Yes</span> SIP/STP</td></tr>
+        <tr><td class="col-label">Best For</td><td>Active traders, low-cost index</td><td>Hands-off, active management</td><td>Pure passive, lowest cost index</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 9: TYPES OF FUNDS ═════════════════════════════════════════ -->
+<div class="tg-section tg-sec-9" id="s9">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§9<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Types of Funds — Complete List</div>
+      <div class="tg-section-sub">Mutual Fund / Unit Trust categories every investor should recognise</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Fund Type</th><th>Description</th><th>Suitability</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Equity / Growth</td><td>Invests in stocks — capital appreciation</td><td>Long-term growth (5+ yrs)</td></tr>
+        <tr><td class="col-label">Large Cap</td><td>Top companies by market cap</td><td>Stable growth, moderate risk</td></tr>
+        <tr><td class="col-label">Mid Cap</td><td>Mid-sized companies</td><td>Higher growth, higher risk</td></tr>
+        <tr><td class="col-label">Small Cap</td><td>Small companies</td><td>Very high growth, very high risk</td></tr>
+        <tr><td class="col-label">Multi Cap</td><td>All market caps</td><td>Diversified equity exposure</td></tr>
+        <tr><td class="col-label">Sectoral / Thematic</td><td>Specific sector (tech, pharma, banking)</td><td>Sector experts, tactical allocation</td></tr>
+        <tr><td class="col-label">ELSS (Tax Saving)</td><td>Equity with 3yr lock-in (India)</td><td>Tax saving under 80C</td></tr>
+        <tr><td class="col-label">Balanced / Hybrid</td><td>Mix of equity + debt</td><td>Moderate risk, balanced returns</td></tr>
+        <tr><td class="col-label">Aggressive Hybrid</td><td>65–80% equity + rest debt</td><td>Growth with some stability</td></tr>
+        <tr><td class="col-label">Conservative Hybrid</td><td>10–25% equity + rest debt</td><td>Income with some growth</td></tr>
+        <tr><td class="col-label">Debt / Income</td><td>Bonds, debentures, money market</td><td>Stable income, low risk</td></tr>
+        <tr><td class="col-label">Liquid</td><td>Short-term debt (&lt;91 days)</td><td>Emergency fund, very low risk</td></tr>
+        <tr><td class="col-label">Money Market</td><td>Very short-term instruments</td><td>Cash equivalent, high liquidity</td></tr>
+        <tr><td class="col-label">Gilt</td><td>Only government securities</td><td>Low credit risk, rate sensitive</td></tr>
+        <tr><td class="col-label">Corporate Bond</td><td>Company bonds</td><td>Better returns than govt, moderate risk</td></tr>
+        <tr><td class="col-label">Credit Risk</td><td>Lower-rated bonds (higher yield)</td><td>Higher income, higher credit risk</td></tr>
+        <tr><td class="col-label">Arbitrage</td><td>Exploits price differences cash/futures</td><td>Low risk, tax efficient (equity)</td></tr>
+        <tr><td class="col-label">Gold (FoF)</td><td>Invests in gold ETFs or mining</td><td>Gold exposure, no physical holding</td></tr>
+        <tr><td class="col-label">International</td><td>Invests in foreign markets</td><td>Geographical diversification</td></tr>
+        <tr><td class="col-label">Fund of Funds</td><td>Invests in other mutual funds</td><td>Multi-manager, double expenses</td></tr>
+        <tr><td class="col-label">Real Estate</td><td>REITs or real estate companies</td><td>Property exposure without direct buy</td></tr>
+        <tr><td class="col-label">Commodities</td><td>Commodity futures or ETFs</td><td>Commodity price exposure</td></tr>
+        <tr><td class="col-label">Retirement</td><td>Target date / age-based allocation</td><td>Retirement planning</td></tr>
+        <tr><td class="col-label">Children's</td><td>Lock-in till child turns 18</td><td>Education / marriage planning</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 10: REGULATORS & TAX ═════════════════════════════════════ -->
+<div class="tg-section tg-sec-10" id="s10">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§10<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Regulators and Taxation Comparison</div>
+      <div class="tg-section-sub">SEC · MAS · SEBI — side-by-side column-wise comparison</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Aspect</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-in">🇮🇳 India</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Primary Regulator</td><td><span class="tg-tag bank">SEC</span> Securities Exchange Commission</td><td><span class="tg-tag bank">MAS</span> Monetary Authority of SG</td><td><span class="tg-tag bank">SEBI</span> Securities Exchange Board of India</td></tr>
+        <tr><td class="col-label">Exchange Regulator</td><td>FINRA</td><td>SGX Regulation</td><td>SEBI + Stock Exchanges</td></tr>
+        <tr><td class="col-label">Depository Regulator</td><td>SEC / Fed (DTC)</td><td>MAS (CDP)</td><td>SEBI (NSDL/CDSL)</td></tr>
+        <tr><td class="col-label">Tax on Dividends</td><td>0% – 23.8% qualified · ordinary rates otherwise</td><td><span class="tg-pill free">Tax-exempt</span> one-tier system, no withholding</td><td>Slab rate (>10 lakh: 10% on dividends)</td></tr>
+        <tr><td class="col-label">Short-Term CG</td><td>Ordinary income (10–37%)</td><td><span class="tg-pill free">0%</span> NO capital gains tax</td><td><span class="tg-amount">15%</span> (&lt;12 months listed)</td></tr>
+        <tr><td class="col-label">Long-Term CG</td><td>0%, 15%, 20% (>1 yr)</td><td><span class="tg-pill free">0%</span> NO capital gains tax</td><td><span class="tg-amount">10%</span> over Rs 1 lakh</td></tr>
+        <tr><td class="col-label">Property CG</td><td>0–20% (&gt;1 year)</td><td>0% (ABSD/SSD may apply)</td><td>20% with indexation · 10% without</td></tr>
+        <tr><td class="col-label">Interest Income</td><td>Ordinary rates</td><td><span class="tg-pill free">Tax-exempt</span></td><td>Slab rate</td></tr>
+        <tr><td class="col-label">Foreign Income</td><td>Worldwide taxed</td><td>Not taxed if remitted (territorial)</td><td>Worldwide taxed</td></tr>
+        <tr><td class="col-label">Wealth / Inheritance</td><td>Estate tax (up to 40%)</td><td>No estate / wealth tax</td><td>No estate / wealth tax</td></tr>
+        <tr><td class="col-label">GST / Sales Tax</td><td>0–10% state-dependent</td><td><span class="tg-amount">9%</span> GST</td><td><span class="tg-amount">18%</span> GST</td></tr>
+        <tr><td class="col-label">Stamp (Stocks)</td><td><span class="tg-pill free">0%</span></td><td>0.1% buy + 0.0075% SGX fee</td><td><span class="tg-amount">0.015%</span> buy + sell</td></tr>
+        <tr><td class="col-label">Stamp (Property)</td><td>0–2% by state</td><td>1–4% BSD + 5% ABSD (foreigners)</td><td>5–7% by state</td></tr>
+        <tr><td class="col-label">Retirement Accounts</td><td>401(k), IRA, Roth IRA</td><td>CPF (mandatory)</td><td>EPF, NPS, PPF</td></tr>
+        <tr><td class="col-label">Tax Filing</td><td>Annual (April 15)</td><td>Annual (Apr 15) / None if low income</td><td>Annual (July 31 / Oct 31)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 11: ACCOUNT TYPES ═════════════════════════════════════════ -->
+<div class="tg-section tg-sec-11" id="s11">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§11<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Account Types — Trading &amp; Investment</div>
+      <div class="tg-section-sub">Standard, retirement, education, margin, NRI across 3 countries</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Account Type</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-in">🇮🇳 India</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Standard Brokerage</td><td>Taxable brokerage</td><td>Cash trading account</td><td>Regular trading + demat</td></tr>
+        <tr><td class="col-label">Retirement #1</td><td>401(k) employer-sponsored</td><td>CPF OA / SA / MA (mandatory)</td><td>EPF</td></tr>
+        <tr><td class="col-label">Retirement #2</td><td>IRA (Traditional / Roth)</td><td>SRS Supplementary Retirement</td><td>PPF</td></tr>
+        <tr><td class="col-label">Retirement #3</td><td>SEP IRA · SIMPLE IRA</td><td>CPFIS</td><td>NPS</td></tr>
+        <tr><td class="col-label">Education</td><td>529 Plan</td><td>—</td><td>Sukanya Samriddhi / Children's Fund</td></tr>
+        <tr><td class="col-label">Health</td><td>HSA</td><td>Medisave (CPF)</td><td>—</td></tr>
+        <tr><td class="col-label">Margin</td><td>Borrow to trade</td><td>Margin trading facility</td><td>Margin facility (BTST/MTF)</td></tr>
+        <tr><td class="col-label">International</td><td>Global via IBKR, Schwab</td><td>Multi-currency (Saxo, Moomoo)</td><td>INR + RBI remittance</td></tr>
+        <tr><td class="col-label">Islamic</td><td>Amana · Saturna</td><td>Maybank Islamic · CIMB Islamic</td><td>Shariah-compliant funds</td></tr>
+        <tr><td class="col-label">Custodial (Minor)</td><td>UGMA / UTMA</td><td>Trust for minor</td><td>Minor (guardian controlled)</td></tr>
+        <tr><td class="col-label">Joint</td><td>Joint tenants w/ rights</td><td>Joint (both / either sign)</td><td>Joint demat (either/or survivor)</td></tr>
+        <tr><td class="col-label">Corporate</td><td>Business brokerage</td><td>Corporate trading</td><td>Corporate demat</td></tr>
+        <tr><td class="col-label">NRI</td><td>N/A</td><td>Foreign investor account</td><td>NRE / NRO demat + PIS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 12: KEY STOCK MARKET INDICES ═════════════════════════════ ═ -->
+<div class="tg-section tg-sec-12" id="s12">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§12<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Key Stock Market Indices by Country</div>
+      <div class="tg-section-sub">Benchmark · broad market · mid/small cap · tech · volatility · ESG</div>
+    </div>
+  </div>
+  <div class="tg-callout info">
+    <strong>Tickers:</strong> <span class="tg-ticker">^GSPC</span> S&amp;P 500 · <span class="tg-ticker">^IXIC</span> NASDAQ · <span class="tg-ticker">^DJI</span> Dow · <span class="tg-ticker">^VIX</span> VIX · <span class="tg-ticker">^STI</span> Singapore · <span class="tg-ticker">^NSEI</span> NIFTY 50 · <span class="tg-ticker">^BSESN</span> SENSEX
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Index</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-in">🇮🇳 India</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Benchmark</td><td><span class="tg-ticker">^GSPC</span> S&amp;P 500 — 500 largest</td><td><span class="tg-ticker">^STI</span> STI — 30 largest</td><td><span class="tg-ticker">^NSEI</span> NIFTY 50 (50) · <span class="tg-ticker">^BSESN</span> SENSEX (30)</td></tr>
+        <tr><td class="col-label">Broad Market</td><td>Russell 3000 · Wilshire 5000</td><td>FTSE SGX All-Share</td><td>BSE 500 · NSE 500</td></tr>
+        <tr><td class="col-label">Mid Cap</td><td>S&amp;P MidCap 400 · Russell MidCap</td><td>—</td><td>NIFTY Midcap 100 · BSE MidCap</td></tr>
+        <tr><td class="col-label">Small Cap</td><td>S&amp;P SmallCap 600 · Russell 2000</td><td>—</td><td>NIFTY Smallcap 100 · BSE SmallCap</td></tr>
+        <tr><td class="col-label">Tech-Heavy</td><td><span class="tg-ticker">^IXIC</span> NASDAQ · NASDAQ 100</td><td>SGX Tech (defunct 2018)</td><td>NIFTY IT · BSE IT</td></tr>
+        <tr><td class="col-label">Volatility</td><td><span class="tg-ticker">^VIX</span> VIX</td><td>VIX not actively traded</td><td>INDIA VIX</td></tr>
+        <tr><td class="col-label">Sector</td><td>S&amp;P 500 Sectors (11)</td><td>SGX Sector Indices</td><td>NIFTY Sectoral (~15)</td></tr>
+        <tr><td class="col-label">IPO</td><td>Renaissance IPO Index</td><td>—</td><td>NIFTY IPO Index</td></tr>
+        <tr><td class="col-label">Dividend</td><td>S&amp;P 500 Dividend Aristocrats</td><td>SGX Dividend Index</td><td>NIFTY Dividend Opportunities</td></tr>
+        <tr><td class="col-label">ESG</td><td>S&amp;P 500 ESG</td><td>SGX ESG Leaders</td><td>NIFTY 100 ESG · BSE ESG 100</td></tr>
+        <tr><td class="col-label">REIT</td><td>FTSE NAREIT US Real Estate</td><td>iEdge S-REIT Index</td><td>NIFTY REIT Index</td></tr>
+        <tr><td class="col-label">Sovereign Bond</td><td>US Treasury Bond Index</td><td>SGX Government Bond Index</td><td>NIFTY 10Y Benchmark G-Sec</td></tr>
+        <tr><td class="col-label">Corporate Bond</td><td>US Corporate Bond Index</td><td>—</td><td>NIFTY Corporate Bond Index</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 13: STOCK EXCHANGES ═══════════════════════════════════════ -->
+<div class="tg-section tg-sec-13" id="s13">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§13<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Stock Exchanges — Detailed</div>
+      <div class="tg-section-sub">Trading hours · settlement · market cap · circuit breakers · currencies</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Detail</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-in">🇮🇳 India</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Primary Exchange</td><td>NYSE (New York Stock Exchange)</td><td>SGX (Singapore Exchange)</td><td>BSE (Bombay)</td></tr>
+        <tr><td class="col-label">Secondary</td><td>NASDAQ</td><td>— (SGX sole exchange)</td><td>NSE (National)</td></tr>
+        <tr><td class="col-label">Third</td><td>AMEX (NYSE American)</td><td>—</td><td>MSEI (Metropolitan) — minor</td></tr>
+        <tr><td class="col-label">Trading Hours</td><td><span class="tg-amount">9:30 AM – 4:00 PM</span> ET</td><td><span class="tg-amount">9–12:30 AM, 2–5 PM</span> SG</td><td><span class="tg-amount">9:15 AM – 3:30 PM</span> IST</td></tr>
+        <tr><td class="col-label">Pre-Market</td><td>4:00 – 9:30 AM ET</td><td>8:30 – 9:00 AM SG</td><td>9:00 – 9:15 AM IST</td></tr>
+        <tr><td class="col-label">Post-Market</td><td>4:00 – 8:00 PM ET</td><td>5:00 – 5:15 PM SG</td><td>—</td></tr>
+        <tr><td class="col-label">Settlement</td><td><span class="tg-tag tech">T+1</span> (2024–2025)</td><td>T+2</td><td><span class="tg-tag tech">T+1</span> (Jan 2023)</td></tr>
+        <tr><td class="col-label">Market Cap</td><td><span class="tg-amount">~$50+ Trillion</span> largest</td><td><span class="tg-amount">~$600 Billion</span></td><td><span class="tg-amount">~$4.5+ Trillion</span> 5th largest</td></tr>
+        <tr><td class="col-label">Listed Companies</td><td><span class="tg-amount">~6,000+</span></td><td><span class="tg-amount">~700+</span></td><td><span class="tg-amount">~5,500 (BSE) / ~2,000 (NSE)</span></td></tr>
+        <tr><td class="col-label">Circuit Breakers</td><td><span class="tg-pill r4">7%, 13%, 20%</span> S&amp;P 500</td><td><span class="tg-pill r4">10%</span> STI · 10–30% per stock</td><td><span class="tg-pill r4">10%, 15%, 20%</span> per stock 2–20%</td></tr>
+        <tr><td class="col-label">Currency</td><td><span class="tg-tag usa">USD</span></td><td><span class="tg-tag sg">SGD</span></td><td><span class="tg-tag in_">INR</span></td></tr>
+        <tr><td class="col-label">Foreign Investment</td><td>Free (FDI rules apply)</td><td>Free (no capital controls)</td><td>FPI/FII registered, sector caps</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 14: TRADING STRATEGIES ═══════════════════════════════════ -->
+<div class="tg-section tg-sec-14" id="s14">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§14<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Trading Strategies — Overview</div>
+      <div class="tg-section-sub">16 approaches · time horizon · risk profile</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Strategy</th>
+          <th>Description</th>
+          <th>Time Horizon</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Day Trading</td><td>Buy &amp; sell within same day (no overnight)</td><td>Minutes → hours</td><td><span class="tg-pill r5">Very High</span></td></tr>
+        <tr><td class="col-label">Swing Trading</td><td>Hold for several days to weeks</td><td>2–10 days</td><td><span class="tg-pill r4">High</span></td></tr>
+        <tr><td class="col-label">Position Trading</td><td>Hold for weeks to months</td><td>Weeks → months</td><td><span class="tg-pill r4">Medium-High</span></td></tr>
+        <tr><td class="col-label">Scalping</td><td>Very short holds (seconds to minutes)</td><td>Seconds → minutes</td><td><span class="tg-pill r5">Very High</span></td></tr>
+        <tr><td class="col-label">Momentum Trading</td><td>Trade on strong price movement</td><td>Days → weeks</td><td><span class="tg-pill r4">High</span></td></tr>
+        <tr><td class="col-label">Value Investing</td><td>Buy undervalued companies</td><td>Years</td><td><span class="tg-pill r2">Low-Medium</span></td></tr>
+        <tr><td class="col-label">Growth Investing</td><td>Buy high-growth companies</td><td>Years</td><td><span class="tg-pill r4">Medium-High</span></td></tr>
+        <tr><td class="col-label">Dividend Investing</td><td>Buy for regular dividend income</td><td>Years → decades</td><td><span class="tg-pill r2">Low-Medium</span></td></tr>
+        <tr><td class="col-label">Index Investing</td><td>Buy index ETFs / funds</td><td>Years → decades</td><td><span class="tg-pill r1">Low</span></td></tr>
+        <tr><td class="col-label">ETF Investing</td><td>Buy diversified ETFs</td><td>Years → decades</td><td><span class="tg-pill r2">Low-Medium</span></td></tr>
+        <tr><td class="col-label">Arbitrage</td><td>Exploit price differences across markets</td><td>Very short</td><td><span class="tg-pill r2">Low</span> needs capital</td></tr>
+        <tr><td class="col-label">Pair Trading</td><td>Long one, short another (correlated)</td><td>Days → weeks</td><td><span class="tg-pill r3">Medium</span> market neutral</td></tr>
+        <tr><td class="col-label">Options Trading</td><td>Use options for leverage / hedging</td><td>Days → months</td><td><span class="tg-pill r5">High-VHi</span></td></tr>
+        <tr><td class="col-label">Futures Trading</td><td>Trade futures contracts</td><td>Days → months</td><td><span class="tg-pill r5">Very High</span></td></tr>
+        <tr><td class="col-label">Quant / Algo</td><td>Automated strategies using models</td><td>Variable</td><td>Variable</td></tr>
+        <tr><td class="col-label">REIT Investing</td><td>Invest in Real Estate Trusts</td><td>Years</td><td><span class="tg-pill r3">Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 15: GLOSSARY ══════════════════════════════════════════════ -->
+<div class="tg-section tg-sec-15" id="s15">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§15<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Glossary — Key Terms</div>
+      <div class="tg-section-sub">50 abbreviations every trader and investor encounters</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">NAV</td><td>Net Asset Value — per unit price of fund</td></tr>
+        <tr><td class="col-label">AUM</td><td>Assets Under Management</td></tr>
+        <tr><td class="col-label">EPS</td><td>Earnings Per Share</td></tr>
+        <tr><td class="col-label">P/E Ratio</td><td>Price to Earnings ratio (valuation metric)</td></tr>
+        <tr><td class="col-label">P/B Ratio</td><td>Price to Book ratio</td></tr>
+        <tr><td class="col-label">ROE</td><td>Return on Equity</td></tr>
+        <tr><td class="col-label">ROA</td><td>Return on Assets</td></tr>
+        <tr><td class="col-label">EBITDA</td><td>Earnings before interest, taxes, depreciation, amortization</td></tr>
+        <tr><td class="col-label">IPO</td><td>Initial Public Offering</td></tr>
+        <tr><td class="col-label">FPO</td><td>Follow-on Public Offering</td></tr>
+        <tr><td class="col-label">FII / FPI</td><td>Foreign Institutional / Portfolio Investor</td></tr>
+        <tr><td class="col-label">DII</td><td>Domestic Institutional Investor</td></tr>
+        <tr><td class="col-label">LOT Size</td><td>Minimum trading quantity (F&amp;O)</td></tr>
+        <tr><td class="col-label">Bid-Ask Spread</td><td>Difference between buy/sell price</td></tr>
+        <tr><td class="col-label">Volume</td><td>Number of shares traded</td></tr>
+        <tr><td class="col-label">Open Interest</td><td>Total outstanding contracts (F&amp;O)</td></tr>
+        <tr><td class="col-label">Margin</td><td>Borrowed money for trading</td></tr>
+        <tr><td class="col-label">Leverage</td><td>Using borrowed funds to amplify returns</td></tr>
+        <tr><td class="col-label">Short Selling</td><td>Selling borrowed shares to buy back cheaper</td></tr>
+        <tr><td class="col-label">Hedging</td><td>Reducing risk via offsetting positions</td></tr>
+        <tr><td class="col-label">Diversification</td><td>Spreading investment across assets</td></tr>
+        <tr><td class="col-label">Asset Allocation</td><td>Dividing portfolio among asset classes</td></tr>
+        <tr><td class="col-label">CAGR</td><td>Compounded Annual Growth Rate</td></tr>
+        <tr><td class="col-label">SIP</td><td>Systematic Investment Plan (regular investing)</td></tr>
+        <tr><td class="col-label">SWP</td><td>Systematic Withdrawal Plan</td></tr>
+        <tr><td class="col-label">STP</td><td>Systematic Transfer Plan</td></tr>
+        <tr><td class="col-label">Exit Load</td><td>Fee for exiting fund early</td></tr>
+        <tr><td class="col-label">TER</td><td>Total Expense Ratio (fund costs)</td></tr>
+        <tr><td class="col-label">Alpha</td><td>Excess return over benchmark</td></tr>
+        <tr><td class="col-label">Beta</td><td>Volatility relative to market</td></tr>
+        <tr><td class="col-label">Sharpe Ratio</td><td>Risk-adjusted return measure</td></tr>
+        <tr><td class="col-label">Standard Deviation</td><td>Measure of volatility</td></tr>
+        <tr><td class="col-label">R-Squared</td><td>How closely fund tracks benchmark</td></tr>
+        <tr><td class="col-label">CDP (SG)</td><td>Central Depository (Singapore)</td></tr>
+        <tr><td class="col-label">CPF (SG)</td><td>Central Provident Fund (Singapore)</td></tr>
+        <tr><td class="col-label">SRS (SG)</td><td>Supplementary Retirement Scheme</td></tr>
+        <tr><td class="col-label">PAN (IN)</td><td>Permanent Account Number (tax ID)</td></tr>
+        <tr><td class="col-label">Demat (IN)</td><td>Dematerialized account for shares</td></tr>
+        <tr><td class="col-label">DP (IN)</td><td>Depository Participant (broker)</td></tr>
+        <tr><td class="col-label">NSDL/CDSL (IN)</td><td>Depositories in India</td></tr>
+        <tr><td class="col-label">KYC</td><td>Know Your Customer</td></tr>
+        <tr><td class="col-label">AMC</td><td>Annual Maintenance Charges / Asset Management Company</td></tr>
+        <tr><td class="col-label">DRIP</td><td>Dividend Reinvestment Plan</td></tr>
+        <tr><td class="col-label">DCA</td><td>Dollar Cost Averaging (regular investing)</td></tr>
+        <tr><td class="col-label">CUSIP (US)</td><td>Committee on Uniform Securities ID Procedures</td></tr>
+        <tr><td class="col-label">ISIN</td><td>International Securities ID Number</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 16: TOP COMPANIES ═════════════════════════════════════════ -->
+<div class="tg-section tg-sec-16" id="s16">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§16<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Top Companies Across Markets (July 2026 Reference)</div>
+      <div class="tg-section-sub">25 mega-cap reference companies across USA · Singapore · India</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Company</th>
+          <th class="col-label">Ticker</th>
+          <th>Country</th>
+          <th>Sector</th>
+          <th>Market Cap</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label tg-company">Apple Inc</td><td><span class="tg-ticker">AAPL</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Technology</td><td class="col-monetary">~$3.0 Trillion</td><td>World's largest by market cap</td></tr>
+        <tr><td class="col-label tg-company">Microsoft Corp</td><td><span class="tg-ticker">MSFT</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Technology</td><td class="col-monetary">~$2.8 Trillion</td><td>Cloud + AI leader</td></tr>
+        <tr><td class="col-label tg-company">NVIDIA Corp</td><td><span class="tg-ticker">NVDA</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Semiconductors</td><td class="col-monetary">~$2.5 Trillion</td><td>AI chip leader, fastest growing</td></tr>
+        <tr><td class="col-label tg-company">Alphabet (Google)</td><td><span class="tg-ticker">GOOGL</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Technology</td><td class="col-monetary">~$2.0 Trillion</td><td>Search + Cloud + AI</td></tr>
+        <tr><td class="col-label tg-company">Amazon.com Inc</td><td><span class="tg-ticker">AMZN</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>E-commerce / Cloud</td><td class="col-monetary">~$1.8 Trillion</td><td>AWS + Retail</td></tr>
+        <tr><td class="col-label tg-company">Meta Platforms</td><td><span class="tg-ticker">META</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Social Media</td><td class="col-monetary">~$1.2 Trillion</td><td>Facebook, Instagram, WhatsApp</td></tr>
+        <tr><td class="col-label tg-company">Tesla Inc</td><td><span class="tg-ticker">TSLA</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Automotive</td><td class="col-monetary">~$700 Billion</td><td>EV + Energy</td></tr>
+        <tr><td class="col-label tg-company">Berkshire Hathaway</td><td><span class="tg-ticker">BRK.B</span></td><td><span class="tg-tag usa">🇺🇸 USA</span></td><td>Conglomerate</td><td class="col-monetary">~$900 Billion</td><td>Warren Buffett's company</td></tr>
+        <tr><td class="col-label tg-company">DBS Group Holdings</td><td><span class="tg-ticker">D05</span></td><td><span class="tg-tag sg">🇸🇬 SG</span></td><td>Banking</td><td class="col-monetary">~S$100 Billion</td><td>Largest SG bank</td></tr>
+        <tr><td class="col-label tg-company">Oversea-Chinese Bank</td><td><span class="tg-ticker">O39</span></td><td><span class="tg-tag sg">🇸🇬 SG</span></td><td>Banking</td><td class="col-monetary">~S$70 Billion</td><td>OCBC Bank</td></tr>
+        <tr><td class="col-label tg-company">United Overseas Bank</td><td><span class="tg-ticker">U11</span></td><td><span class="tg-tag sg">🇸🇬 SG</span></td><td>Banking</td><td class="col-monetary">~S$50 Billion</td><td>UOB Bank</td></tr>
+        <tr><td class="col-label tg-company">Singtel</td><td><span class="tg-ticker">Z74</span></td><td><span class="tg-tag sg">🇸🇬 SG</span></td><td>Telecom</td><td class="col-monetary">~S$40 Billion</td><td>Largest telecom in SG</td></tr>
+        <tr><td class="col-label tg-company">CapitaLand Invest</td><td><span class="tg-ticker">9CI</span></td><td><span class="tg-tag sg">🇸🇬 SG</span></td><td>Real Estate</td><td class="col-monetary">~S$15 Billion</td><td>Major real estate developer</td></tr>
+        <tr><td class="col-label tg-company">Sea Limited (Garena)</td><td><span class="tg-ticker">SE</span></td><td><span class="tg-tag sg">SG (US-listed)</span></td><td>Internet</td><td class="col-monetary">~$40 Billion</td><td>Shopee, Garena, SeaMoney</td></tr>
+        <tr><td class="col-label tg-company">Grab Holdings</td><td><span class="tg-ticker">GRAB</span></td><td><span class="tg-tag sg">SG (US-listed)</span></td><td>Ride-hailing</td><td class="col-monetary">~$15 Billion</td><td>Super app in SE Asia</td></tr>
+        <tr><td class="col-label tg-company">Reliance Industries</td><td><span class="tg-ticker">RELIANCE</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>Conglomerate</td><td class="col-monetary">~Rs 18 Lakh Cr</td><td>Largest Indian company by mcap</td></tr>
+        <tr><td class="col-label tg-company">TCS (Tata Consultancy)</td><td><span class="tg-ticker">TCS</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>IT Services</td><td class="col-monetary">~Rs 15 Lakh Cr</td><td>Largest IT company in India</td></tr>
+        <tr><td class="col-label tg-company">HDFC Bank</td><td><span class="tg-ticker">HDFCBANK</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>Banking</td><td class="col-monetary">~Rs 12 Lakh Cr</td><td>Largest private bank in India</td></tr>
+        <tr><td class="col-label tg-company">ICICI Bank</td><td><span class="tg-ticker">ICICIBANK</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>Banking</td><td class="col-monetary">~Rs 8 Lakh Cr</td><td>2nd largest private bank</td></tr>
+        <tr><td class="col-label tg-company">Infosys</td><td><span class="tg-ticker">INFY</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>IT Services</td><td class="col-monetary">~Rs 7 Lakh Cr</td><td>Major IT exporter</td></tr>
+        <tr><td class="col-label tg-company">Bharti Airtel</td><td><span class="tg-ticker">BHARTIARTL</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>Telecom</td><td class="col-monetary">~Rs 7 Lakh Cr</td><td>Telecom + broadband</td></tr>
+        <tr><td class="col-label tg-company">ITC Limited</td><td><span class="tg-ticker">ITC</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>FMCG / Hotels</td><td class="col-monetary">~Rs 6 Lakh Cr</td><td>Diversified conglomerate</td></tr>
+        <tr><td class="col-label tg-company">Hindustan Unilever</td><td><span class="tg-ticker">HINDUNILVR</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>FMCG</td><td class="col-monetary">~Rs 6 Lakh Cr</td><td>Consumer goods leader</td></tr>
+        <tr><td class="col-label tg-company">SBI (State Bank of IN)</td><td><span class="tg-ticker">SBIN</span></td><td><span class="tg-tag in_">🇮🇳 IN</span></td><td>Banking</td><td class="col-monetary">~Rs 6 Lakh Cr</td><td>Largest public sector bank</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 17: DISCLAIMER ════════════════════════════════════════════ -->
+<div class="tg-section tg-sec-17" id="s17">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§17<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Risk Warning &amp; Disclaimer</div>
+      <div class="tg-section-sub">Read carefully before using any of the data in this guide</div>
+    </div>
+  </div>
+  <div class="tg-callout warn">
+    <strong>DISCLAIMER.</strong> This document is provided for <strong>INFORMATIONAL and EDUCATIONAL purposes ONLY</strong>.
+    It does <strong>NOT</strong> constitute financial advice, investment recommendation, or solicitation to trade.
+    Past performance is not indicative of future results.
+  </div>
+  <ol style="padding-left:20px;line-height:1.85;font-size:13px;">
+    <li>All data is approximate and based on publicly available information as of <strong>July 2026</strong>.</li>
+    <li>Brokerage fees, tax rates, and regulations <strong>are subject to change</strong>.</li>
+    <li>Trading in financial markets involves <strong>substantial risk of loss</strong>.</li>
+    <li>Consult a qualified financial advisor before making investment decisions.</li>
+    <li>Tax laws vary by jurisdiction — consult a tax professional regarding your specific situation.</li>
+  </ol>
+  <div class="tg-subhead">Country-Specific Disclaimers</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Country</th><th>Disclaimer</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label"><span class="tg-tag usa">🇺🇸 USA</span></td><td>Securities offered through registered broker-dealers. Member FINRA / SIPC.</td></tr>
+        <tr><td class="col-label"><span class="tg-tag sg">🇸🇬 Singapore</span></td><td>Trading through SGX member brokers. CDP for custody. CPF and SRS subject to MAS regulations.</td></tr>
+        <tr><td class="col-label"><span class="tg-tag in_">🇮🇳 India</span></td><td>Trading subject to SEBI regulations. KYC norms apply. Depository services through SEBI-registered DPs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 18: NIFTY 50 DEEP DIVE ════════════════════════════════════ -->
+<div class="tg-section tg-sec-18" id="s18">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§18<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">NIFTY 50 &amp; Indian Indices — Deep Dive</div>
+      <div class="tg-section-sub">Formula · sector breakdown · comparisons · international parallels</div>
+    </div>
+  </div>
+  <div class="tg-callout info">
+    <strong>What is NIFTY 50?</strong> NIFTY 50 is the flagship index of the National Stock Exchange (NSE) of India.
+    It represents the top 50 companies by <strong>free-float market capitalization</strong> across various sectors.
+    Owned and managed by NSE Indices Limited (formerly IISL). Base year: 1995. Base value: <strong>1000</strong>.
+  </div>
+
+  <div class="tg-subhead">NIFTY 50 — Sector-wise Breakdown</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Sector</th><th>Weightage</th><th>Top Stocks in Sector</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Financial Services (Banking + Insurance)</td><td class="col-monetary">~34–38%</td><td>HDFC Bank · ICICI Bank · SBI · Kotak Mahindra · Axis Bank · Bajaj Finance · Bajaj Finserv · HDFC Life</td></tr>
+        <tr><td class="col-label">Information Technology</td><td class="col-monetary">~13–15%</td><td>TCS · Infosys · HCL Tech · Wipro · Tech Mahindra</td></tr>
+        <tr><td class="col-label">Oil &amp; Gas</td><td class="col-monetary">~10–12%</td><td>Reliance Industries · ONGC · BPCL · Coal India · GAIL</td></tr>
+        <tr><td class="col-label">Consumer Goods (FMCG)</td><td class="col-monetary">~8–10%</td><td>HUL · ITC · Nestle India · Britannia · Marico · Dabur</td></tr>
+        <tr><td class="col-label">Automobile</td><td class="col-monetary">~6–8%</td><td>Maruti Suzuki · Tata Motors · Mahindra &amp; Mahindra · Bajaj Auto</td></tr>
+        <tr><td class="col-label">Telecom</td><td class="col-monetary">~4–5%</td><td>Bharti Airtel</td></tr>
+        <tr><td class="col-label">Pharmaceuticals</td><td class="col-monetary">~3–5%</td><td>Sun Pharma · Dr. Reddy's · Divi's Labs · Cipla</td></tr>
+        <tr><td class="col-label">Power &amp; Utilities</td><td class="col-monetary">~3–4%</td><td>NTPC · Power Grid · Tata Power</td></tr>
+        <tr><td class="col-label">Metals &amp; Mining</td><td class="col-monetary">~2–3%</td><td>Tata Steel · Hindalco · JSW Steel</td></tr>
+        <tr><td class="col-label">Construction &amp; Cement</td><td class="col-monetary">~2–3%</td><td>UltraTech Cement · Larsen &amp; Toubro (L&amp;T)</td></tr>
+        <tr><td class="col-label">Consumer Services (Auto)</td><td class="col-monetary">~2%</td><td>Titan · Avenue Supermarts (DMart)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Indian Broad Indices Comparison</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Index</th><th>Constituents</th><th>Launch</th><th>Market Cap</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">NIFTY 50</td><td>Top 50 NSE companies</td><td>1996</td><td class="col-monetary">~Rs 250 Lakh Cr</td><td>Most tracked for F&amp;O, ETFs</td></tr>
+        <tr><td class="col-label">SENSEX (BSE 30)</td><td>Top 30 BSE companies</td><td>1986</td><td class="col-monetary">~Rs 200 Lakh Cr</td><td>Oldest index, less F&amp;O</td></tr>
+        <tr><td class="col-label">NIFTY Next 50</td><td>Companies 51–100 after NIFTY 50</td><td>2005</td><td class="col-monetary">~Rs 30 Lakh Cr</td><td>Future NIFTY 50 candidates</td></tr>
+        <tr><td class="col-label">NIFTY 100</td><td>NIFTY 50 + NIFTY Next 50 = 100</td><td>2005</td><td class="col-monetary">~Rs 280 Lakh Cr</td><td>Broader market proxy</td></tr>
+        <tr><td class="col-label">NIFTY 200</td><td>Top 200 by market cap</td><td>2005</td><td class="col-monetary">~Rs 380 Lakh Cr</td><td>Very broad market</td></tr>
+        <tr><td class="col-label">NIFTY 500</td><td>Top 500 (95% of mcap)</td><td>2005</td><td class="col-monetary">~Rs 410 Lakh Cr</td><td>Total market proxy</td></tr>
+        <tr><td class="col-label">NIFTY Midcap 100</td><td>Mid-cap (101–250 rank)</td><td>2005</td><td class="col-monetary">~Rs 25 Lakh Cr</td><td>Mid-cap performance</td></tr>
+        <tr><td class="col-label">NIFTY Smallcap 100</td><td>Small-cap (251+ rank)</td><td>2005</td><td class="col-monetary">~Rs 5 Lakh Cr</td><td>Small-cap performance</td></tr>
+        <tr><td class="col-label">NIFTY Bank</td><td>12 largest banking stocks</td><td>2003</td><td class="col-monetary">~Rs 40 Lakh Cr</td><td>Banking sector tracker</td></tr>
+        <tr><td class="col-label">NIFTY IT</td><td>10 largest IT companies</td><td>2003</td><td class="col-monetary">~Rs 35 Lakh Cr</td><td>IT sector tracker</td></tr>
+        <tr><td class="col-label">NIFTY Pharma</td><td>20 largest pharma companies</td><td>2005</td><td class="col-monetary">~Rs 10 Lakh Cr</td><td>Pharma sector tracker</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">International Indices — Cross-Comparison</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Index</th><th>Country</th><th>Constituents</th><th>Launch</th><th>Market Cap</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">S&amp;P 500</td><td><span class="tg-tag usa">USA</span></td><td>500 companies</td><td>1957</td><td class="col-monetary">~$45 Trillion</td></tr>
+        <tr><td class="col-label">NASDAQ 100</td><td><span class="tg-tag usa">USA</span></td><td>100 (tech-heavy)</td><td>1985</td><td class="col-monetary">~$20 Trillion</td></tr>
+        <tr><td class="col-label">Dow Jones</td><td><span class="tg-tag usa">USA</span></td><td>30 blue chips</td><td>1896</td><td class="col-monetary">~$12 Trillion</td></tr>
+        <tr><td class="col-label">FTSE 100</td><td>UK</td><td>100 companies</td><td>1984</td><td class="col-monetary">~$2.5 Trillion</td></tr>
+        <tr><td class="col-label">DAX 40</td><td>Germany</td><td>40</td><td>1988</td><td class="col-monetary">~$2 Trillion</td></tr>
+        <tr><td class="col-label">CAC 40</td><td>France</td><td>40</td><td>1987</td><td class="col-monetary">~$2.5 Trillion</td></tr>
+        <tr><td class="col-label">Nikkei 225</td><td>Japan</td><td>225</td><td>1950</td><td class="col-monetary">~$5.5 Trillion</td></tr>
+        <tr><td class="col-label">Hang Seng</td><td>Hong Kong</td><td>50</td><td>1969</td><td class="col-monetary">~$3 Trillion</td></tr>
+        <tr><td class="col-label">CSI 300</td><td>China (Shanghai)</td><td>300</td><td>2005</td><td class="col-monetary">~$6 Trillion</td></tr>
+        <tr><td class="col-label">KOSPI 200</td><td>South Korea</td><td>200</td><td>1990</td><td class="col-monetary">~$1 Trillion</td></tr>
+        <tr><td class="col-label">Taiwan Weighted</td><td>Taiwan</td><td>All listed</td><td>1967</td><td class="col-monetary">~$2 Trillion</td></tr>
+        <tr><td class="col-label">ASX 200</td><td>Australia</td><td>200</td><td>2000</td><td class="col-monetary">~$2 Trillion</td></tr>
+        <tr><td class="col-label">Bovespa</td><td>Brazil</td><td>86</td><td>1968</td><td class="col-monetary">~$1 Trillion</td></tr>
+        <tr><td class="col-label">NIFTY 50</td><td><span class="tg-tag in_">India</span></td><td>50</td><td>1996</td><td class="col-monetary">~$2.5 Trillion</td></tr>
+        <tr><td class="col-label">SENSEX</td><td><span class="tg-tag in_">India</span></td><td>30</td><td>1986</td><td class="col-monetary">~$2 Trillion</td></tr>
+        <tr><td class="col-label">STI</td><td><span class="tg-tag sg">Singapore</span></td><td>30</td><td>1998</td><td class="col-monetary">~$450 Billion</td></tr>
+        <tr><td class="col-label">MSCI World</td><td>Global 23 markets</td><td>1,500+</td><td>1969</td><td class="col-monetary">~$65 Trillion</td></tr>
+        <tr><td class="col-label">MSCI EM</td><td>Global EM</td><td>1,400+</td><td>1988</td><td class="col-monetary">~$7 Trillion</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">How NIFTY 50 Is Calculated</div>
+  <div class="tg-callout info">
+    <strong>Formula:</strong> <code class="tg-ticker">Index Value = (Current Free-Float Market Cap / Base Market Cap) × Base Index Value (1000)</code>
+    &nbsp;·&nbsp; <strong>Rebalancing:</strong> semi-annually (January &amp; July) &nbsp;·&nbsp;
+    <strong>Reconstruction:</strong> companies added/removed during rebalancing.
+  </div>
+  <ol style="padding-left:20px;line-height:1.85;font-size:13px;">
+    <li>Calculate Free-Float Market Cap of each constituent = <em>Market Price × Total Shares × Investible Weight Factor (IWF)</em>.</li>
+    <li>IWF = % of shares available for public trading (excludes promoter, government, strategic).</li>
+    <li>Sum of all 50 companies' free-float market cap.</li>
+    <li>Index Value = (Current Sum / Base Period Sum) × 1000.</li>
+  </ol>
+  <div class="tg-subhead">Eligibility Criteria</div>
+  <ul style="padding-left:20px;line-height:1.85;font-size:13px;">
+    <li>Listed on NSE.</li>
+    <li>Rank within top 100 by avg turnover and avg market cap.</li>
+    <li>Minimum listing history of 3 months (6 months for IPOs).</li>
+    <li>Company should have traded at least 99.5% of trading days.</li>
+    <li>Single company cap: 15% (individual) / 33% (aggregate of top 3 + 2nd criteria).</li>
+    <li>Sector representation: max 33% weight from a single sector.</li>
+  </ul>
+</div>
+
+<!-- ═══ SECTION 19: BITCOIN & CRYPTO ══════════════════════════════════════ -->
+<div class="tg-section tg-sec-19" id="s19">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§19<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Bitcoin &amp; Cryptocurrency Trading — Complete Guide</div>
+      <div class="tg-section-sub">Exchanges · ETFs · strategies · regulation · top coins</div>
+    </div>
+  </div>
+  <div class="tg-callout info">
+    <strong>What is Bitcoin?</strong> Bitcoin is a decentralized digital currency created in 2009 by the pseudonymous
+    Satoshi Nakamoto. It operates on a peer-to-peer network using <strong>blockchain technology</strong> — a
+    distributed ledger secured by cryptographic proof-of-work (mining). Unlike traditional currencies,
+    <strong>no central bank or government controls Bitcoin</strong>. It has a FINITE SUPPLY of <strong>21 MILLION coins</strong>.
+  </div>
+
+  <div class="tg-subhead">Bitcoin vs Traditional Shares</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Aspect</th>
+          <th class="col-a2">₿ Bitcoin</th>
+          <th class="col-a1">📈 Traditional Shares</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Underlying Asset</td><td>Digital currency (no physical form)</td><td>Ownership in a company (equity)</td></tr>
+        <tr><td class="col-label">Regulation</td><td>Lightly regulated / varies by country</td><td>Heavily regulated (SEC · SEBI · MAS)</td></tr>
+        <tr><td class="col-label">Trading Hours</td><td><span class="tg-tag tech">24 / 7 / 365</span> never closes</td><td>Exchange hours + pre/post market</td></tr>
+        <tr><td class="col-label">Settlement</td><td>Instant → ~1 hour (on-chain)</td><td>T+1 or T+2</td></tr>
+        <tr><td class="col-label">Volatility</td><td><span class="tg-pill r5">Extreme</span> 10–30% daily moves common</td><td>1–3% daily moves typical</td></tr>
+        <tr><td class="col-label">Supply</td><td>Fixed — 21 million max <span class="tg-pill r1">Deflationary</span></td><td>Variable (companies can issue / buyback)</td></tr>
+        <tr><td class="col-label">Valuation</td><td>Supply/demand, adoption, speculation</td><td>Earnings, P/E, DCF, fundamentals</td></tr>
+        <tr><td class="col-label">Dividend / Yield</td><td>No dividends (staking for some)</td><td>Dividends possible (not guaranteed)</td></tr>
+        <tr><td class="col-label">Ownership Proof</td><td>Private key (self-custody) or exchange</td><td>Demat entry / broker statement</td></tr>
+        <tr><td class="col-label">Minimum Investment</td><td>Fractional (0.00000001 BTC = 1 satoshi)</td><td>1 share (or fractional at some brokers)</td></tr>
+        <tr><td class="col-label">Use of Leverage</td><td><span class="tg-pill r5">2–100×</span> on some exchanges</td><td>2–5× via margin</td></tr>
+        <tr><td class="col-label">Maturity</td><td>~15 years old (speculative)</td><td>~400+ years (established)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Top Cryptocurrencies by Market Cap (2026)</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">Crypto</th><th>Ticker</th><th>Market Cap</th><th>Launch</th><th>Type / Use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label tg-company">Bitcoin</td><td><span class="tg-ticker">BTC</span></td><td class="col-monetary">~$1 Trillion+</td><td>2009</td><td>Store of Value · "Digital Gold"</td></tr>
+        <tr><td class="col-label tg-company">Ethereum</td><td><span class="tg-ticker">ETH</span></td><td class="col-monetary">~$400 Billion</td><td>2015</td><td>Smart Contracts · DeFi/NFT · PoS</td></tr>
+        <tr><td class="col-label tg-company">Tether</td><td><span class="tg-ticker">USDT</span></td><td class="col-monetary">~$120 Billion</td><td>2014</td><td>Stablecoin (USD) · Most Traded</td></tr>
+        <tr><td class="col-label tg-company">XRP (Ripple)</td><td><span class="tg-ticker">XRP</span></td><td class="col-monetary">~$60 Billion</td><td>2012</td><td>Payment Settlement · Legal clarity post-SEC</td></tr>
+        <tr><td class="col-label tg-company">USD Coin</td><td><span class="tg-ticker">USDC</span></td><td class="col-monetary">~$50 Billion</td><td>2018</td><td>Stablecoin · Regulated, audited</td></tr>
+        <tr><td class="col-label tg-company">Solana</td><td><span class="tg-ticker">SOL</span></td><td class="col-monetary">~$80 Billion</td><td>2020</td><td>High-speed L1 · Growing DeFi</td></tr>
+        <tr><td class="col-label tg-company">Cardano</td><td><span class="tg-ticker">ADA</span></td><td class="col-monetary">~$30 Billion</td><td>2017</td><td>Smart Contracts · Research-driven</td></tr>
+        <tr><td class="col-label tg-company">Dogecoin</td><td><span class="tg-ticker">DOGE</span></td><td class="col-monetary">~$25 Billion</td><td>2013</td><td>Meme Coin · Elon-driven</td></tr>
+        <tr><td class="col-label tg-company">Polkadot</td><td><span class="tg-ticker">DOT</span></td><td class="col-monetary">~$15 Billion</td><td>2020</td><td>Multi-chain · Interoperability</td></tr>
+        <tr><td class="col-label tg-company">Chainlink</td><td><span class="tg-ticker">LINK</span></td><td class="col-monetary">~$12 Billion</td><td>2017</td><td>Oracles · Bridges blockchain ↔ real-world</td></tr>
+        <tr><td class="col-label tg-company">Avalanche</td><td><span class="tg-ticker">AVAX</span></td><td class="col-monetary">~$15 Billion</td><td>2020</td><td>Smart Contracts · Subnets</td></tr>
+        <tr><td class="col-label tg-company">Polygon</td><td><span class="tg-ticker">MATIC</span></td><td class="col-monetary">~$10 Billion</td><td>2017</td><td>L2 Scaling · Ethereum scalability</td></tr>
+        <tr><td class="col-label tg-company">Litecoin</td><td><span class="tg-ticker">LTC</span></td><td class="col-monetary">~$8 Billion</td><td>2011</td><td>"Silver to Bitcoin's gold"</td></tr>
+        <tr><td class="col-label tg-company">Binance Coin</td><td><span class="tg-ticker">BNB</span></td><td class="col-monetary">~$50 Billion</td><td>2017</td><td>Exchange Token · Binance utility</td></tr>
+        <tr><td class="col-label tg-company">TRON</td><td><span class="tg-ticker">TRX</span></td><td class="col-monetary">~$12 Billion</td><td>2017</td><td>Content Sharing · High TPS</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Bitcoin Exchanges &amp; Platforms</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Exchange</th><th>Country</th><th>Features</th><th>Fees</th><th>Regions</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Binance</td><td><span class="tg-tag crypto">Global</span></td><td>Largest · 600+ coins</td><td><span class="tg-amount">0.10% spot</span> (0.075% BNB)</td><td>Most (not USA)</td></tr>
+        <tr><td class="col-label">Coinbase</td><td><span class="tg-tag usa">USA</span></td><td>Most regulated US</td><td><span class="tg-amount">0.50% – 3.99%</span></td><td>USA · 100+ countries</td></tr>
+        <tr><td class="col-label">Kraken</td><td><span class="tg-tag usa">USA</span></td><td>Oldest · high security · staking</td><td><span class="tg-amount">0.16% – 0.26%</span></td><td>USA (excl NY) + global</td></tr>
+        <tr><td class="col-label">Gemini</td><td><span class="tg-tag usa">USA</span></td><td>NYSDFS-regulated · insured</td><td><span class="tg-amount">0.35% – 0.50%</span></td><td>USA · 60+ countries</td></tr>
+        <tr><td class="col-label">Crypto.com</td><td><span class="tg-tag crypto">HK / Global</span></td><td>App + card · 250+ coins</td><td><span class="tg-amount">0.10% – 0.40%</span></td><td>Global</td></tr>
+        <tr><td class="col-label">Bybit</td><td><span class="tg-tag crypto">Dubai</span></td><td>Derivatives-focused</td><td><span class="tg-amount">0.10% spot · 0.02% futures</span></td><td>Most (not USA)</td></tr>
+        <tr><td class="col-label">OKX</td><td><span class="tg-tag crypto">Seychelles</span></td><td>DeFi + CeFi hybrid</td><td><span class="tg-amount">0.08% spot</span></td><td>Most (not USA)</td></tr>
+        <tr><td class="col-label">KuCoin</td><td><span class="tg-tag crypto">Seychelles</span></td><td>700+ coins · no-KYC possible</td><td><span class="tg-amount">0.10% spot</span></td><td>Most</td></tr>
+        <tr><td class="col-label">HTX (Huobi)</td><td><span class="tg-tag crypto">Seychelles / HK</span></td><td>Asian-focused · old</td><td><span class="tg-amount">0.10% spot</span></td><td>Most (not USA)</td></tr>
+        <tr><td class="col-label">Gate.io</td><td><span class="tg-tag crypto">Cayman</span></td><td>1,400+ coins · copy trading</td><td><span class="tg-amount">0.10% spot</span></td><td>Most (not USA)</td></tr>
+        <tr><td class="col-label">Uniswap (DEX)</td><td><span class="tg-tag crypto">Decentralized</span></td><td>DEX · no KYC · self-custody</td><td><span class="tg-amount">0.30% + gas</span></td><td>Global</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Bitcoin ETF &amp; ETP Products</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Product</th><th>Ticker</th><th>Type</th><th>Expense</th><th>Issuer</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">iShares Bitcoin Trust</td><td><span class="tg-ticker">IBIT</span></td><td><span class="tg-tag tech">Spot</span> BTC ETF</td><td>0.25%</td><td>BlackRock · largest BTC ETF</td></tr>
+        <tr><td class="col-label">Fidelity Wise Origin</td><td><span class="tg-ticker">FBTC</span></td><td>Spot BTC ETF</td><td>0.25%</td><td>Fidelity</td></tr>
+        <tr><td class="col-label">ARK 21Shares Bitcoin</td><td><span class="tg-ticker">ARKB</span></td><td>Spot BTC ETF</td><td>0.21%</td><td>ARK Invest + 21Shares</td></tr>
+        <tr><td class="col-label">Bitwise Bitcoin ETF</td><td><span class="tg-ticker">BITB</span></td><td>Spot BTC ETF</td><td>0.20%</td><td><span class="tg-pill r1">Lowest cost</span> US BTC ETF</td></tr>
+        <tr><td class="col-label">Grayscale Bitcoin Trust</td><td><span class="tg-ticker">GBTC</span></td><td>Converted to ETF</td><td>1.50%</td><td>Oldest (2013)</td></tr>
+        <tr><td class="col-label">VanEck Bitcoin Trust</td><td><span class="tg-ticker">HODL</span></td><td>Spot BTC ETF</td><td>0.25%</td><td>VanEck</td></tr>
+        <tr><td class="col-label">ProShares Bitcoin Strategy</td><td><span class="tg-ticker">BITO</span></td><td>Futures ETF</td><td>0.95%</td><td>First US BTC ETF (futures)</td></tr>
+        <tr><td class="col-label">Purpose Bitcoin ETF</td><td><span class="tg-ticker">BTCC</span></td><td>Spot (Canada)</td><td>1.00%</td><td>First North American BTC ETF</td></tr>
+        <tr><td class="col-label">21Shares Bitcoin ETP</td><td><span class="tg-ticker">ABTC</span></td><td>ETP (EU)</td><td>1.49%</td><td>Swiss exchange</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Bitcoin Trading Strategies</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Strategy</th><th>Description</th><th>Best For</th><th>Timeframe</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">HODL</td><td>Buy BTC, hold long-term through volatility</td><td>Long-term believers</td><td><span class="tg-pill r2">3+ years</span></td></tr>
+        <tr><td class="col-label">DCA</td><td>Buy fixed $ amount regularly</td><td>Risk-averse accumulators</td><td><span class="tg-pill r2">1+ years</span></td></tr>
+        <tr><td class="col-label">Swing</td><td>Buy dips, sell rips (TA)</td><td>Active chart traders</td><td><span class="tg-pill r3">Days to weeks</span></td></tr>
+        <tr><td class="col-label">Trend Following</td><td>MA + MACD driven</td><td>Disciplined traders</td><td><span class="tg-pill r3">Weeks–months</span></td></tr>
+        <tr><td class="col-label">Scalping</td><td>Small profits, high frequency</td><td>Pro fast-execution traders</td><td><span class="tg-pill r5">Seconds–minutes</span></td></tr>
+        <tr><td class="col-label">Arbitrage</td><td>Cross-exchange spreads</td><td>Multi-account traders</td><td>Minutes–hours</td></tr>
+        <tr><td class="col-label">Futures Hedging</td><td>Hedge spot with futures</td><td>Miners · large holders</td><td>Variable</td></tr>
+        <tr><td class="col-label">Staking / Lending</td><td>Earn yield on BTC</td><td>Passive income seekers</td><td>30 days+</td></tr>
+        <tr><td class="col-label">Grid Trading</td><td>Place orders at intervals (bot)</td><td>Range-bound markets</td><td>Continuous</td></tr>
+        <tr><td class="col-label">Breakout Trading</td><td>Enter on key level break</td><td>Momentum traders</td><td>Hours–days</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Cryptocurrency Regulation Status (2026)</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Country</th><th>Regulatory Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label"><span class="tg-tag usa">🇺🇸 USA</span></td><td>Regulated (SEC, CFTC, FinCEN, state-level)</td><td>SEC v. crypto exchanges ongoing, ETF approved 2024</td></tr>
+        <tr><td class="col-label"><span class="tg-tag sg">🇸🇬 Singapore</span></td><td>Regulated (MAS · Payment Services Act)</td><td>Friendliest in Asia, PCI license required</td></tr>
+        <tr><td class="col-label"><span class="tg-tag in_">🇮🇳 India</span></td><td>Regulated but cautious (SEBI/CBD/FinMin)</td><td><span class="tg-amount">30% tax + 1% TDS</span> · not banned</td></tr>
+        <tr><td class="col-label">🇪🇺 EU</td><td>MiCA Regulation 2024/2025</td><td>Comprehensive framework · passportable</td></tr>
+        <tr><td class="col-label">🇬🇧 UK</td><td>FCA framework</td><td>Stablecoin regulation · promotion rules</td></tr>
+        <tr><td class="col-label">🇯🇵 Japan</td><td>Early adopter (FSA)</td><td>Legal since 2017 · licensing mandatory</td></tr>
+        <tr><td class="col-label">🇨🇳 China</td><td><span class="tg-pill r5">BANNED</span> since 2021</td><td>No trading, no mining · CBDC e-CNY</td></tr>
+        <tr><td class="col-label">🇰🇷 South Korea</td><td>Regulated (FSC)</td><td>Real-name accounts · strict KYC</td></tr>
+        <tr><td class="col-label">🇭🇰 Hong Kong</td><td>Regulated (SFC)</td><td>Retail trading allowed 2023 · new licensing</td></tr>
+        <tr><td class="col-label">🇦🇪 UAE / Dubai</td><td>Pro-crypto · VARA</td><td>Free zones for crypto · <span class="tg-pill free">0% tax</span></td></tr>
+        <tr><td class="col-label">🇸🇻 El Salvador</td><td><span class="tg-pill basic">Legal tender</span> (BTC)</td><td>First country to adopt BTC (2021)</td></tr>
+        <tr><td class="col-label">🇨🇭 Switzerland</td><td>Pro-crypto (FINMA)</td><td>"Crypto Valley" Zug · favorable</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 20: SHARES vs CRYPTO ══════════════════════════════════════ -->
+<div class="tg-section tg-sec-20" id="s20">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§20<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Shares vs Cryptocurrency — Side by Side</div>
+      <div class="tg-section-sub">Which asset suits which investor?</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Aspect</th>
+          <th class="col-a2">📈 Shares / Stocks</th>
+          <th class="col-a1">₿ Bitcoin / Crypto</th>
+          <th style="background:linear-gradient(135deg,#1f2937 0%,#374151 100%)!important;color:#69f0ae!important;">Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Ownership</td><td>Own part of a real company</td><td>Digital tokens (no underlying business)</td><td><span class="tg-tag usa">Shares</span> concrete</td></tr>
+        <tr><td class="col-label">Regulation</td><td>Strong (SEC/SEBI/MAS)</td><td>Varies (weak in many countries)</td><td><span class="tg-tag usa">Shares</span> safer env</td></tr>
+        <tr><td class="col-label">Historical Returns</td><td>S&amp;P ~10% · NIFTY ~14% CAGR</td><td>BTC ~100%+ CAGR (2013–24) but extreme vol</td><td><span class="tg-tag crypto">Crypto</span> higher potential + risk</td></tr>
+        <tr><td class="col-label">Volatility</td><td>Low–Moderate (VIX 15–20)</td><td>Extremely high (BTC 60–80% vol)</td><td><span class="tg-tag usa">Shares</span> more stable</td></tr>
+        <tr><td class="col-label">Risk of Loss</td><td>Company bankruptcy</td><td>Exchange hack · lost keys · ban</td><td>Both have risks</td></tr>
+        <tr><td class="col-label">Diversification</td><td>Thousands of sectors</td><td>Correlated (crypto moves together)</td><td><span class="tg-tag usa">Shares</span> better</td></tr>
+        <tr><td class="col-label">Accessibility</td><td>Broker (hours limited)</td><td>24/7 from phone (anytime)</td><td><span class="tg-tag crypto">Crypto</span> easier</td></tr>
+        <tr><td class="col-label">Fundamental Value</td><td>Earnings · assets · cash flow · dividends</td><td>Scarcity · network effect · speculation</td><td><span class="tg-tag usa">Shares</span> fundamentals</td></tr>
+        <tr><td class="col-label">Passive Income</td><td>Dividends (cash payouts)</td><td>Staking (variable, n/a for BTC)</td><td><span class="tg-tag usa">Shares</span> better</td></tr>
+        <tr><td class="col-label">Tax</td><td>Clear · well-established</td><td>Confusing · varies by country</td><td><span class="tg-tag usa">Shares</span> clarity</td></tr>
+        <tr><td class="col-label">Entry Barrier</td><td>Broker + demat / account</td><td>Download app, buy with card</td><td><span class="tg-tag crypto">Crypto</span> easier</td></tr>
+        <tr><td class="col-label">Tech Risk</td><td>Low (NYSE/NSE/SGX reliable)</td><td>High (bugs · forks · quantum)</td><td><span class="tg-tag usa">Shares</span> lower</td></tr>
+        <tr><td class="col-label">Inflation Hedge</td><td>Equities partial hedge</td><td>BTC "digital gold" — fixed supply</td><td><span class="tg-tag crypto">Crypto</span> better</td></tr>
+        <tr><td class="col-label">Allocation</td><td><span class="tg-amount">60–80%</span> of portfolio</td><td><span class="tg-amount">1–10%</span> recommended</td><td><span class="tg-tag crypto">Crypto</span> small allocation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 21: HOW TO START — COUNTRY-WISE ═══════════════════════════ -->
+<div class="tg-section tg-sec-21" id="s21">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§21<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">How to Start Trading — Step by Step</div>
+      <div class="tg-section-sub">Country-specific onboarding order · taxes · settlement</div>
+    </div>
+  </div>
+
+  <div class="tg-subhead">🇮🇳 India — Start Trading in 8 steps</div>
+  <div class="tg-callout info">
+    <strong>Steps:</strong> PAN → Demat → Trading → Bank → KYC → Fund → Place order → T+1 settlement.
+    <strong>Taxes:</strong> STT (0.1% buy/sell) · Stamp Duty (0.015%) · GST (18% on brokerage) · STT on delivery (0.1% sell).
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Step</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td>Get <strong>PAN Card</strong> — mandatory for all financial transactions.</td></tr>
+        <tr><td class="col-label">2</td><td>Open a <strong>Demat Account</strong> with a SEBI-registered Depository Participant (broker). Options: <span class="tg-tag in_">Zerodha</span> (online, free) · <span class="tg-tag in_">Groww</span> (app-based) · <span class="tg-tag in_">ICICI Direct</span> (full-service).</td></tr>
+        <tr><td class="col-label">3</td><td>Open a Trading Account with the same broker (linked to Demat).</td></tr>
+        <tr><td class="col-label">4</td><td>Link your Bank Account (verify via netbanking or cheque).</td></tr>
+        <tr><td class="col-label">5</td><td>Complete KYC (Aadhaar-based eKYC + video verification).</td></tr>
+        <tr><td class="col-label">6</td><td>Fund your account (NEFT / RTGS / UPI to broker's clearing account).</td></tr>
+        <tr><td class="col-label">7</td><td>Place orders — Delivery (buy actual) or Intraday (must square off).</td></tr>
+        <tr><td class="col-label">8</td><td>Settlement <span class="tg-tag tech">T+1</span> (shares in Demat, money in bank).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇸🇬 Singapore — Start Trading in 7 steps</div>
+  <div class="tg-callout info">
+    <strong>Costs:</strong> Clearing Fee (0.04% buy + sell) · SGX Trading Fee (0.0075%) ·
+    Commission (0.08–0.28%) · GST (9% on commission).
+    <strong>CPF/SRS:</strong> Can invest using CPF OA or SRS funds (limited broker support).
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Step</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td>Ensure you have <strong>NRIC</strong> (SG citizen / PR) or <strong>FIN</strong> (foreigner) + local bank account.</td></tr>
+        <tr><td class="col-label">2</td><td>Choose broker: <span class="tg-tag sg">DBS Vickers</span> · <span class="tg-tag sg">OCBC Sec</span> · <span class="tg-tag sg">UOB Kay Hian</span> · <span class="tg-tag sg">Phillip POEMS</span> · <span class="tg-tag sg">Moomoo</span> · <span class="tg-tag sg">Tiger</span> · <span class="tg-tag sg">Saxo</span>.</td></tr>
+        <tr><td class="col-label">3</td><td>Open a <strong>CDP</strong> account (automated through most brokers). No separate demat needed.</td></tr>
+        <tr><td class="col-label">4</td><td>Complete KYC + risk profiling (video call or in-person for some).</td></tr>
+        <tr><td class="col-label">5</td><td>Fund account — transfer SGD from bank to brokerage trust account.</td></tr>
+        <tr><td class="col-label">6</td><td>Place orders — Min lot size may apply (100 shares for some counters).</td></tr>
+        <tr><td class="col-label">7</td><td>Settlement <span class="tg-tag tech">T+2</span> (shares in CDP, money settled).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇺🇸 USA — Start Trading in 7 steps</div>
+  <div class="tg-callout info">
+    <strong>Taxes:</strong> Capital gains (0–20% LT, income ST) · Dividends up to 23.8% qualified.
+    <strong>Non-US residents:</strong> 30% withholding on dividends (treaty may reduce), no US tax on capital gains.
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Step</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">1</td><td>Get <strong>SSN</strong> or ITIN (US residents), or international passport (non-residents).</td></tr>
+        <tr><td class="col-label">2</td><td>Choose broker: <span class="tg-tag usa">Schwab</span> · <span class="tg-tag usa">Fidelity</span> · <span class="tg-tag usa">Robinhood</span> · <span class="tg-tag usa">IBKR</span> · <span class="tg-tag usa">Webull</span>.</td></tr>
+        <tr><td class="col-label">3</td><td>Open brokerage account online (5–15 min). <strong>No demat needed</strong>.</td></tr>
+        <tr><td class="col-label">4</td><td>Complete <strong>W-9</strong> (US person) or <strong>W-8BEN</strong> (non-US — tax treaty benefits).</td></tr>
+        <tr><td class="col-label">5</td><td>Fund account — ACH (free, 1–3 days) or wire (instant, fee).</td></tr>
+        <tr><td class="col-label">6</td><td>Place orders — Market · Limit · Stop Loss. Fractional shares available.</td></tr>
+        <tr><td class="col-label">7</td><td>Settlement <span class="tg-tag tech">T+1</span> (US securities) · some T+2.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">₿ How to Start Bitcoin / Crypto Trading</div>
+  <ol style="padding-left:20px;line-height:1.85;font-size:13px;">
+    <li>Choose a Crypto Exchange — <strong>Coinbase</strong> (USA easy), <strong>Kraken</strong> (advanced), <strong>Binance</strong> (global).</li>
+    <li>Create Account — Email verification.</li>
+    <li>Complete KYC — ID (passport / DL), selfie. Some exchanges allow limited no-KYC.</li>
+    <li>Enable 2FA (Google Authenticator or SMS) — <strong>MANDATORY</strong> for security.</li>
+    <li>Add payment — Bank transfer · credit/debit card · P2P (varies).</li>
+    <li>Fund account — Deposit fiat (USD / SGD / INR) or transfer crypto.</li>
+    <li>Buy Bitcoin — Spot or Futures. You can buy fractional (as little as $10).</li>
+    <li>Withdraw to Private Wallet — Hardware (<strong>Ledger Nano X</strong> / <strong>Trezor Model T</strong>) or Software.</li>
+  </ol>
+
+  <div class="tg-callout warn">
+    <strong>⚠ Security Best Practices:</strong>
+    (1) Use a HARDWARE WALLET for amounts &gt; $1,000 ·
+    (2) Never share your private keys / seed phrase ·
+    (3) Unique strong password per exchange ·
+    (4) Enable withdrawal whitelist ·
+    (5) Only buy from regulated exchanges.
+  </div>
+  <div class="tg-callout warn">
+    <strong>⚠ Common Scams to Avoid:</strong>
+    "Giveaway" scams · "Pig butchering" romance scams · Fake mining pools · Pump &amp; dump groups ·
+    Fake airdrops · Phishing emails. <strong>REMEMBER:</strong> If it sounds too good to be true, it IS.
+  </div>
+</div>
+
+<!-- ═══ SECTION 22: RISK PYRAMID ═══════════════════════════════════════════ -->
+<div class="tg-section tg-sec-22" id="s22">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§22<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Investment Risk Pyramid &amp; Asset Allocation</div>
+      <div class="tg-section-sub">4-tier risk framework + recommended allocation by age</div>
+    </div>
+  </div>
+
+  <div class="tg-subhead">Risk Pyramid — 4 Levels</div>
+  <div class="tg-pyramid">
+    <div class="tg-pyramid-level tg-pyramid-l4">⚠ <strong>LEVEL 4 — SPECULATIVE</strong> · 5–10% max · Crypto · F&amp;O · Penny Stocks · IPO Flip · Forex · Leveraged ETFs</div>
+    <div class="tg-pyramid-level tg-pyramid-l3">🌟 <strong>LEVEL 3 — HIGH RISK (Satellite)</strong> · 20–30% · Mid/Small Cap · Sectoral · Int'l Stocks · Gold · HY Bonds</div>
+    <div class="tg-pyramid-level tg-pyramid-l2">🏛 <strong>LEVEL 2 — MODERATE RISK (Core)</strong> · 60–70% · Index Funds · Large Cap · Balanced · REITs · IG Bonds</div>
+    <div class="tg-pyramid-level tg-pyramid-l1">🛡 <strong>LEVEL 1 — LOW RISK (Foundation)</strong> · Emergency Fund · FDs · T-Bills · Govt Bonds · Money Market · Insurance</div>
+  </div>
+
+  <div class="tg-subhead">Recommended Asset Allocation by Age</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Age Group</th>
+          <th>Equities (%)</th>
+          <th>Debt (%)</th>
+          <th>Gold / Alt (%)</th>
+          <th>Cash (%)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">20–30 (Early career)</td><td class="col-monetary">70–80%</td><td>10–15%</td><td>5–10%</td><td>5%</td><td>Higher risk · time to recover</td></tr>
+        <tr><td class="col-label">30–40 (Mid career)</td><td class="col-monetary">60–70%</td><td>15–25%</td><td>5–10%</td><td>5%</td><td>Balanced growth + stability</td></tr>
+        <tr><td class="col-label">40–50 (Peak earnings)</td><td class="col-monetary">50–60%</td><td>25–35%</td><td>5–10%</td><td>5–10%</td><td>Shift to capital preservation</td></tr>
+        <tr><td class="col-label">50–60 (Pre-retirement)</td><td class="col-monetary">40–50%</td><td>35–45%</td><td>5–10%</td><td>5–10%</td><td>Increasing debt allocation</td></tr>
+        <tr><td class="col-label">60+ (Retirement)</td><td class="col-monetary">20–30%</td><td>50–60%</td><td>5–10%</td><td>10–15%</td><td>Income focus · capital preservation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 23: ADDITIONAL GLOSSARY ═══════════════════════════════════ -->
+<div class="tg-section tg-sec-23" id="s23">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§23<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Additional Glossary (NIFTY / Bitcoin / Advanced)</div>
+      <div class="tg-section-sub">60+ specialised terms across markets</div>
+    </div>
+  </div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Free-Float Market Cap</td><td>Market cap considering only publicly tradable shares</td></tr>
+        <tr><td class="col-label">IWF</td><td>Investible Weight Factor — % of shares available to public</td></tr>
+        <tr><td class="col-label">Rebalancing</td><td>Semi-annual adjustment of index constituents</td></tr>
+        <tr><td class="col-label">Sector Weight</td><td>% of index in a particular industry sector</td></tr>
+        <tr><td class="col-label">Tracking Error</td><td>Difference between index and fund following it</td></tr>
+        <tr><td class="col-label">Beta (NIFTY vs Stock)</td><td>Stock's volatility relative to NIFTY 50</td></tr>
+        <tr><td class="col-label">Correlation</td><td>How closely two securities move together</td></tr>
+        <tr><td class="col-label">F&amp;O Stocks</td><td>Stocks eligible for Futures &amp; Options trading</td></tr>
+        <tr><td class="col-label">Lot Size</td><td>Minimum quantity for F&amp;O contracts</td></tr>
+        <tr><td class="col-label">VIX (India VIX)</td><td>India Volatility Index — market fear gauge</td></tr>
+        <tr><td class="col-label">Circuit Limit</td><td>Max daily price movement (2–20% per stock)</td></tr>
+        <tr><td class="col-label">Dividend Yield (Index)</td><td>Aggregate dividend yield of index</td></tr>
+        <tr><td class="col-label">PE Ratio (Index)</td><td>Price-to-earnings ratio of the index</td></tr>
+        <tr><td class="col-label">Blockchain</td><td>Decentralized, immutable distributed ledger</td></tr>
+        <tr><td class="col-label">Mining</td><td>Process of validating transactions (PoW, energy intensive)</td></tr>
+        <tr><td class="col-label">Halving</td><td>BTC miner reward halves every 4 years (next: 2028)</td></tr>
+        <tr><td class="col-label">Wallet</td><td>Software/hardware to store private keys</td></tr>
+        <tr><td class="col-label">Private Key</td><td>Secret code allowing crypto spending</td></tr>
+        <tr><td class="col-label">Public Key</td><td>Wallet address (shareable for receiving)</td></tr>
+        <tr><td class="col-label">Seed Phrase</td><td>12/24 word backup for wallet recovery</td></tr>
+        <tr><td class="col-label">Cold Storage</td><td>Offline wallet — most secure</td></tr>
+        <tr><td class="col-label">Hot Wallet</td><td>Online wallet — less secure</td></tr>
+        <tr><td class="col-label">DEX</td><td>Decentralized Exchange (Uniswap, PancakeSwap)</td></tr>
+        <tr><td class="col-label">CEX</td><td>Centralized Exchange (Binance, Coinbase)</td></tr>
+        <tr><td class="col-label">DeFi</td><td>Decentralized Finance — banking without banks</td></tr>
+        <tr><td class="col-label">NFT</td><td>Non-Fungible Token — unique digital asset</td></tr>
+        <tr><td class="col-label">Smart Contract</td><td>Self-executing code on blockchain</td></tr>
+        <tr><td class="col-label">Gas Fee</td><td>Transaction fee on Ethereum network</td></tr>
+        <tr><td class="col-label">Layer 1 / L1</td><td>Base blockchain (BTC, ETH, SOL)</td></tr>
+        <tr><td class="col-label">Layer 2 / L2</td><td>Scaling solution on L1 (Arbitrum, Polygon)</td></tr>
+        <tr><td class="col-label">Stablecoin</td><td>Crypto pegged to fiat (USDT, USDC, DAI)</td></tr>
+        <tr><td class="col-label">Altcoin</td><td>Any cryptocurrency other than Bitcoin</td></tr>
+        <tr><td class="col-label">Pump and Dump</td><td>Manipulative price scheme (illegal)</td></tr>
+        <tr><td class="col-label">FOMO</td><td>Fear Of Missing Out — buying due to price surge</td></tr>
+        <tr><td class="col-label">FUD</td><td>Fear, Uncertainty, Doubt — negative sentiment</td></tr>
+        <tr><td class="col-label">Whales</td><td>Large holders who can move markets</td></tr>
+        <tr><td class="col-label">Shilling</td><td>Promoting a coin for personal gain (often scam)</td></tr>
+        <tr><td class="col-label">Sortino Ratio</td><td>Like Sharpe but only downside deviation</td></tr>
+        <tr><td class="col-label">Treynor Ratio</td><td>(Return − Risk-free) / Beta</td></tr>
+        <tr><td class="col-label">Maximum Drawdown</td><td>Largest peak-to-trough decline</td></tr>
+        <tr><td class="col-label">Monte Carlo Simulation</td><td>Statistical modeling for portfolio outcomes</td></tr>
+        <tr><td class="col-label">Tax-Loss Harvesting</td><td>Selling losers to offset gains</td></tr>
+        <tr><td class="col-label">Value Averaging</td><td>Adjust investment to meet target value</td></tr>
+        <tr><td class="col-label">Core-Satellite</td><td>Core (index) + Satellite (active/specialized) strategy</td></tr>
+        <tr><td class="col-label">Factor Investing</td><td>Targeting factors (value, momentum, quality, size)</td></tr>
+        <tr><td class="col-label">ESG Investing</td><td>Environmental, Social, Governance criteria</td></tr>
+        <tr><td class="col-label">CIS (SG)</td><td>Collective Investment Scheme (= mutual fund)</td></tr>
+        <tr><td class="col-label">CPF OA/SA/MA (SG)</td><td>Ordinary/Special/MediSave accounts in CPF</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ SECTION 24: INVESTMENT PATHWAY BY LEVEL ══════════════════════════ -->
+<div class="tg-section tg-sec-24" id="s24">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§24<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Investment Pathway — Beginner → Medium → Advanced</div>
+      <div class="tg-section-sub">What to buy at each level · short-term vs long-term</div>
+    </div>
+  </div>
+
+  <div class="tg-subhead">🇮🇳 India — Investment Pathway</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Asset</th><th><span class="tg-pill basic">Basic</span> Buy</th><th><span class="tg-pill medium">Medium</span> Buy</th><th><span class="tg-pill advanced">Advanced</span> Buy</th><th>Short-Term Benefit</th><th>Long-Term Benefit</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Shares / Stocks</td><td>NIFTY 50 Index Fund / ETF <span class="tg-ticker">NIFTYBEES</span> · SIP Rs 500/mo</td><td>Large Cap (RELIANCE, TCS, HDFCBANK) · Mid Cap via MF</td><td>F&amp;O · Swing · Sector Rotation · Small Cap picking</td><td>+5–10% index gains</td><td>+12–14% CAGR</td></tr>
+        <tr><td class="col-label">Mutual Funds</td><td>Index Funds · ELSS (80C, 3yr lock) · Balanced Advantage</td><td>Large + Mid Cap · Flexi Cap · Aggressive Hybrid</td><td>Sectoral / Thematic · International · Small Cap</td><td>+8–12%</td><td>+12–15% CAGR</td></tr>
+        <tr><td class="col-label">ETF</td><td>NIFTYBEES · JUNIORBEES · Sensex ETFs</td><td>BANKBEES · CPSE ETF · Midcap Select</td><td>GOLDBEES · LiquiBEES · Int'l ETFs</td><td>Volatility trading</td><td>Low-cost index tracking</td></tr>
+        <tr><td class="col-label">Gold / Commodities</td><td><strong>SGB</strong> (8yr, tax-free) · Digital Gold</td><td>Gold ETFs · Silver ETFs</td><td>Gold Futures (MCX) · Multi-Commodity</td><td>Gold + fluctuation</td><td>Inflation hedge · SGB = 2.5% + gain</td></tr>
+        <tr><td class="col-label">Fixed Income / Debt</td><td>FD · PPF (15yr, tax-free) · EPF</td><td>Corporate Bond · Gilt · Dynamic Bond</td><td>Credit Risk · Short / Medium Duration</td><td>+5–7%</td><td>Tax-free (PPF, EPF)</td></tr>
+        <tr><td class="col-label">Real Estate</td><td>REITs <span class="tg-ticker">EMBASSY</span> · <span class="tg-ticker">MINDSPACE</span></td><td>Real Estate MF · Sectoral Funds</td><td>Direct property · Crowdfunding</td><td>3–5% rental</td><td>5–7% annual dividend</td></tr>
+        <tr><td class="col-label">Crypto (India)</td><td>Avoid (30% tax + 1% TDS)</td><td>Small via CoinDCX / WazirX · BTC / ETH only</td><td>Int'l exchanges (VPN + tax)</td><td>High vol</td><td><span class="tg-pill r4">30% tax</span> kills compounding</td></tr>
+        <tr><td class="col-label">Hybrid / New Age</td><td>Balanced Advantage · Dynamic AA</td><td>Multi-Asset · Aggressive Hybrid</td><td>Arbitrage · FoF</td><td>Stable + equity tax</td><td>Diversified growth</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tg-callout success">
+    <strong>🇮🇳 India Quick Action Plan:</strong>
+    <span class="tg-pill basic">Basic</span> Index Fund (NIFTY 50) + PPF + Gold (SGB) · Rs 500–5,000/mo · Monthly SIP &nbsp;|&nbsp;
+    <span class="tg-pill medium">Medium</span> Large Cap + Mid Cap + REITs + Corporate Bonds · Rs 5,000–50,000/mo &nbsp;|&nbsp;
+    <span class="tg-pill advanced">Advanced</span> Sector + F&amp;O + Small Caps + International · Rs 50,000+ · Active + SIP
+  </div>
+
+  <div class="tg-subhead">🇸🇬 Singapore — Investment Pathway</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Asset</th><th><span class="tg-pill basic">Basic</span> Buy</th><th><span class="tg-pill medium">Medium</span> Buy</th><th><span class="tg-pill advanced">Advanced</span> Buy</th><th>Short-Term</th><th>Long-Term</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Shares / Stocks</td><td>STI ETF <span class="tg-ticker">ES3</span> / <span class="tg-ticker">G3B</span> · Robo (Syfe/StashAway/Endowus) · CPFIS OA</td><td>Blue Chip (DBS, OCBC, UOB, Singtel) · REITs · SRS</td><td>US via Moomoo/Tiger/Saxo · Margin trading</td><td>SG market gains</td><td>Dividends · CDP safe</td></tr>
+        <tr><td class="col-label">Unit Trust / Funds</td><td>CPF OA unit trusts · Endowus · FSMOne</td><td>Global Equity USD · Sector · Bond Funds</td><td>PE · Hedge · VC Funds</td><td>Diversified exposure</td><td>Pro management</td></tr>
+        <tr><td class="col-label">ETF</td><td><span class="tg-ticker">ES3</span> STI · <span class="tg-ticker">A35</span> ABF SG Bonds · <span class="tg-ticker">O87</span> GOLD</td><td><span class="tg-ticker">IWDA</span> World · <span class="tg-ticker">CSPX</span> S&amp;P 500 · Sector ETFs</td><td><span class="tg-ticker">SSO</span> 2x · <span class="tg-ticker">TQQQ</span> 3x · Inverse ETFs</td><td>Market tracking</td><td>Low-cost diversified</td></tr>
+        <tr><td class="col-label">Bonds / Fixed Income</td><td>SSB · T-Bills via MAS · CPF OA/SA</td><td>Corporate Bonds · REITs · Perpetuals</td><td>HY Bonds · US Treasuries · Structured</td><td>+2–3%safe</td><td>Capital preservation · SSB flexible</td></tr>
+        <tr><td class="col-label">Real Estate</td><td>REITs (CapitaLand, Mapletree) · Syfe REIT+</td><td>REIT ETFs (CLR, CFR) · Int'l REITs</td><td>Direct condo/HDB rental · Property Crowdfunding</td><td>5–7% yield</td><td>REIT high liquidity</td></tr>
+        <tr><td class="col-label">Crypto (SG)</td><td>BTC/ETH via MAS-licensed (DBS Digital Exch) · Coinbase / Binance SG</td><td>Altcoins (SOL, ADA, DOT) · small allocation</td><td>DeFi / Yield Farming · Self-custody wallets</td><td>Volatility trading</td><td><span class="tg-pill free">No CGT</span> on crypto!</td></tr>
+        <tr><td class="col-label">Retirement (SG)</td><td>CPF SA (4.08% risk-free) · CPF OA (2.5%) · SSB</td><td>SRS (tax relief S$15,300/yr) · Endowus CPF/SRS</td><td>CPFIS OA · Self-managed SRS portfolio</td><td>Tax savings</td><td>Retirement corpus</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tg-callout success">
+    <strong>🇸🇬 Singapore Quick Action Plan:</strong>
+    <span class="tg-pill basic">Basic</span> CPF SA (max) + SSB + STI ETF (ES3) DCA · S$200–1,000/mo &nbsp;|&nbsp;
+    <span class="tg-pill medium">Medium</span> Global ETFs (IWDA) + REITs + SRS · S$1,000–5,000/mo &nbsp;|&nbsp;
+    <span class="tg-pill advanced">Advanced</span> Individual US stocks + PE + Crypto + Margin · S$5,000+
+  </div>
+
+  <div class="tg-subhead">🇺🇸 USA — Investment Pathway</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Asset</th><th><span class="tg-pill basic">Basic</span> Buy</th><th><span class="tg-pill medium">Medium</span> Buy</th><th><span class="tg-pill advanced">Advanced</span> Buy</th><th>Short-Term</th><th>Long-Term</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Shares / Stocks</td><td>S&amp;P 500 ETF <span class="tg-ticker">VOO</span>/<span class="tg-ticker">SPY</span>/<span class="tg-ticker">IVV</span> · Total Market <span class="tg-ticker">VTI</span> · Fractional via Robinhood</td><td>Blue Chip (AAPL, MSFT, GOOGL, JPM, XOM) · Dividend Aristocrats (KO, JNJ) · Growth (NVDA, AMZN)</td><td>Options on SPY/AAPL/TSLA · Swing · Momentum · Penny</td><td>Market gains</td><td>S&amp;P 500 ~10% CAGR · DRIP</td></tr>
+        <tr><td class="col-label">Mutual Funds</td><td>Target Date (Vanguard 2060) · <span class="tg-ticker">VFIAX</span> · <span class="tg-ticker">VBIAX</span> 60:40</td><td>Sector (Tech, Health, Financial) · Value · Mid/Small Cap</td><td>Actively Managed (Fidelity Contrafund) · Int'l · Micro Cap</td><td>Diversified</td><td>0.03% vs 0.5% index cheaper</td></tr>
+        <tr><td class="col-label">ETF</td><td><span class="tg-ticker">VOO</span>/<span class="tg-ticker">SPY</span>/<span class="tg-ticker">IVV</span> · <span class="tg-ticker">VTI</span> · <span class="tg-ticker">VT</span> World</td><td>Sector (XLK/XLF/XLV) · Dividend (SCHD/VYM) · Bond (BND/TLT)</td><td>Leveraged (SSO/TQQQ) · Inverse (SH/SQQQ/SPXU) · Commodity</td><td>Low-cost diversified</td><td>VOO 0.03% expense</td></tr>
+        <tr><td class="col-label">Gold / Commodities</td><td><span class="tg-ticker">GLD</span>/<span class="tg-ticker">IAU</span> · Physical via APMEX</td><td>Mining <span class="tg-ticker">GDX</span>/<span class="tg-ticker">GDXJ</span> · Silver <span class="tg-ticker">SLV</span></td><td>Gold Futures COMEX · Commodity Futures (Oil, Copper)</td><td>Portfolio hedge</td><td>5–10% allocation</td></tr>
+        <tr><td class="col-label">Bonds / Fixed Income</td><td>T-Bills (4wk-52wk) · Series I · Money Market <span class="tg-ticker">VMFXX</span></td><td>Corp IG (LQD/VCIT) · Munis (MUB) · Bond ETFs</td><td>HY/Junk (HYG/JNK) · TIPS · Int'l (BNDX)</td><td>+4–5% T-bills</td><td>I Bonds protect inflation</td></tr>
+        <tr><td class="col-label">Real Estate</td><td>REIT ETF <span class="tg-ticker">VNQ</span> · Fundrise / CrowdStreet</td><td>Individual REITs (O Realty Income · PLD Prologis) · mREIT (NLY AGNC)</td><td>Direct rental · REIT Options · Covered Calls</td><td>~4% yield</td><td>VNQ 4–5%</td></tr>
+        <tr><td class="col-label">Crypto (USA)</td><td>BTC ETF <span class="tg-ticker">IBIT</span>/<span class="tg-ticker">FBTC</span> · Coinbase</td><td>Altcoins (ETH, SOL) via Coinbase / Kraken · ETH ETF <span class="tg-ticker">FETH</span>/<span class="tg-ticker">ETHA</span></td><td>Futures/Perpetuals (Binance US / Bybit) · DeFi / Staking · Yield</td><td>High volatility</td><td>Institutional adoption trend</td></tr>
+        <tr><td class="col-label">Retirement / Tax-Adv</td><td>401(k) — match FIRST · Roth IRA · Robo (Betterment / Wealthfront)</td><td>IRA Traditional (deduction) · HSA (triple tax adv)</td><td>Backdoor Roth · Mega Backdoor Roth · Solo 401k</td><td>Tax deduction</td><td>Roth tax-free · 401k match = instant 100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tg-callout success">
+    <strong>🇺🇸 USA Quick Action Plan:</strong>
+    <span class="tg-pill basic">Basic</span> 401(k) up to match + Roth IRA + VOO/VTI (S&amp;P 500) · $100–500/mo &nbsp;|&nbsp;
+    <span class="tg-pill medium">Medium</span> Sector + Bond + REITs + HSA · $500–3,000/mo &nbsp;|&nbsp;
+    <span class="tg-pill advanced">Advanced</span> Options + Leveraged + Individual Stocks + Crypto · $3,000+
+  </div>
+
+  <div class="tg-subhead">Cross-Country "Best Buy" by Level</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Level</th>
+          <th class="col-in">🇮🇳 India Best Buy</th>
+          <th class="col-sg">🇸🇬 Singapore Best Buy</th>
+          <th class="col-usa">🇺🇸 USA Best Buy</th>
+          <th>Return Potential</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label"><span class="tg-pill basic">Basic — Best Starter</span></td><td>NIFTY 50 Index Fund (SIP Rs 500/mo)</td><td>CPF SA (4.08% risk-free) + STI ETF (ES3)</td><td>401(k) Employer Match + VOO</td><td>8–12%</td><td><span class="tg-pill r2">Low-Med</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill basic">Basic — Safest</span></td><td>PPF (7.1% tax-free)</td><td>SSB (govt-backed)</td><td>I Bonds / T-Bills (govt guaranteed)</td><td>3–7%</td><td><span class="tg-pill r1">Very Low</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill basic">Best Tax Saver</span></td><td>ELSS (80C + growth)</td><td>SRS Account (S$15,300/yr relief)</td><td>Traditional IRA (deduction) + HSA</td><td>Tax saved + returns</td><td><span class="tg-pill r2">Low-Med</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill medium">Best Growth</span></td><td>Flexi Cap + Mid Cap</td><td>Global ETFs (IWDA/CSPX) + REITs</td><td>Growth Stocks (NVDA, AMZN, META) + Sector (XLK)</td><td>12–18%</td><td><span class="tg-pill r4">Med-High</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill medium">Best Income</span></td><td>REITs + Corp Bond Funds + Dividend Stocks</td><td>REITs (5–7%) + Corporate Bonds</td><td>Dividend ETF (SCHD/VYM) + REIT (VNQ)</td><td>5–9% yield</td><td><span class="tg-pill r3">Medium</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill medium">Best Balance</span></td><td>Balanced Advantage</td><td>Endowus Core Portfolio</td><td>Target Date + BND</td><td>8–12%</td><td><span class="tg-pill r3">Medium</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill advanced">Best Trade</span></td><td>F&amp;O on NIFTY / Bank Nifty</td><td>US via Moomoo/Tiger (AAPL, NVDA, TSLA)</td><td>Options on SPY/QQQ + Leveraged (TQQQ)</td><td>20–50%+</td><td><span class="tg-pill r5">Very High</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill advanced">Best Alt</span></td><td>Gold ETFs + International</td><td>Crypto via DBS Digital Exch</td><td>PE / VC / Crypto ETFs</td><td>15–30%+</td><td><span class="tg-pill r4">High</span></td></tr>
+        <tr><td class="col-label"><span class="tg-pill advanced">Best Hedge</span></td><td>Gold + Put Options on NIFTY</td><td>Inverse ETFs + VIX products</td><td>Put Options on SPY + TLT</td><td>Neg correlation</td><td><span class="tg-pill r3">Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Global Asset Class Outlook — Short · Medium · Long Term</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">Asset Class</th><th>Short Term (1–3 yrs)</th><th>Medium (3–7 yrs)</th><th>Long (7+ yrs)</th><th>Best Suited For</th><th>Avoid If…</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Equity (Stocks / Index)</td><td>Volatile, can be negative</td><td><span class="tg-pill r3">Strong growth</span> +10–15% CAGR</td><td>Highest (12–15% CAGR hist)</td><td>Long-term wealth</td><td>Need money in &lt; 3 yrs</td></tr>
+        <tr><td class="col-label">Debt (Bonds / FD / SSB)</td><td>Stable, predictable +3–7%</td><td>+4–6% (lower than equity)</td><td>Inflation erodes (real low)</td><td>Emergency fund, short goals</td><td>Looking for high returns</td></tr>
+        <tr><td class="col-label">Gold (Physical / ETF)</td><td>Hedge against uncertainty</td><td>+5–8% CAGR</td><td>Inflation protection +6–10% CAGR</td><td>Diversification</td><td>Chasing quick profits</td></tr>
+        <tr><td class="col-label">Real Estate (REIT / Direct)</td><td>Rental 4–7% but low appreciation</td><td>Steady + moderate appreciation</td><td>Best long-term — doubles ~10–15yr</td><td>Passive income + capital</td><td>Low liquidity, high entry</td></tr>
+        <tr><td class="col-label">Mutual Funds (Active)</td><td>May underperform index</td><td>Can outperform with good manager</td><td>Consistent compounding via SIP</td><td>Hands-off investors</td><td>High-fee funds &gt; 1.5% TER</td></tr>
+        <tr><td class="col-label">ETFs (Passive)</td><td>Track index closely</td><td>Low cost compounds over time</td><td>Best wealth builder (S&amp;P ~10% CAGR)</td><td>Cost-conscious</td><td>Want to beat market</td></tr>
+        <tr><td class="col-label">Crypto</td><td><span class="tg-pill r5">Extremely volatile</span> -50 → +200%</td><td>Emerging — adoption phase</td><td>High-risk, high-potential (if adopted)</td><td>Risk-tolerant, small allocation</td><td>Cannot afford to lose 100%</td></tr>
+        <tr><td class="col-label">Hybrid / Balanced</td><td>Lower vol than pure equity</td><td>Balanced 8–10% CAGR</td><td>Moderate risk</td><td>Moderate risk tolerance</td><td>Want maximum returns</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Simplified Rules for Learners</div>
+  <div class="tg-callout info">
+    <strong>🟢 BASIC LEVEL RULE:</strong> <em>"Buy the market, don't pick stocks."</em>
+    NIFTY 50 (India) / STI ETF (SG) / S&amp;P 500 (USA). Set up auto-invest (SIP / DCA) monthly.
+    Don't check prices daily. <strong>Time in market beats timing the market.</strong>
+  </div>
+  <div class="tg-callout info">
+    <strong>🟡 MEDIUM LEVEL RULE:</strong> <em>"Add sectors and diversify."</em>
+    Add REITs · Gold · International · Bonds. Rebalance once a year. Don't chase hot sectors.
+    Keep costs low (&lt; 1% total).
+  </div>
+  <div class="tg-callout warn">
+    <strong>🔴 ADVANCED LEVEL RULE:</strong> <em>"Speculate only with play money."</em>
+    Max 10% of portfolio for individual stocks · options · crypto. The other 90% stays in
+    index funds and bonds. <strong>Professional traders lose money too.</strong>
+  </div>
+  <div class="tg-callout success">
+    <strong>🌟 GOLDEN RULES FOR ALL LEVELS:</strong>
+    (1) Emergency Fund FIRST (3–6 months expenses) ·
+    (2) Insurance BEFORE Investment (Term Life + Health) ·
+    (3) Diversify across ASSETS ·
+    (4) Keep costs LOW ·
+    (5) Time IN the market &gt; Timing the market ·
+    (6) Never invest in what you don't understand ·
+    (7) Ignore noise ·
+    (8) Rebalance annually.
+  </div>
+</div>
+
+<!-- ═══ SECTION 25: APPS & DEMO ACCOUNTS ═════════════════════════════════ -->
+<div class="tg-section tg-sec-25" id="s25">
+  <div class="tg-section-head">
+    <div class="tg-section-num">§25<small>SECTION</small></div>
+    <div class="tg-section-head-text">
+      <div class="tg-section-title">Apps, Platforms &amp; Demo Accounts for Practice</div>
+      <div class="tg-section-sub">All 3 countries · brokerage · mutual fund · robo · crypto · gold · practice</div>
+    </div>
+  </div>
+
+  <div class="tg-subhead">🇮🇳 India — Brokerage Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">App</th>
+          <th>Best For</th>
+          <th>Demo?</th>
+          <th>Link</th>
+          <th>Key Features</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label"><span class="tg-tag in_">Zerodha Kite</span></td><td>Stocks · ETFs · F&amp;O · Currency · Commodities</td><td><span class="tg-pill yes">YES</span> Kite Demo</td><td>zerodha.com</td><td>Lowest brokerage Rs 20/trade</td></tr>
+        <tr><td class="col-label">Groww</td><td>Stocks · ETFs · MFs · F&amp;O</td><td><span class="tg-pill no">NO</span> market data free</td><td>groww.in</td><td>Very simple UI · app + web</td></tr>
+        <tr><td class="col-label">Angel One</td><td>Stocks · F&amp;O · MFs · IPO</td><td><span class="tg-pill yes">YES</span> virtual Rs 1 lakh</td><td>angelone.in</td><td>Good research · 3-in-1 account</td></tr>
+        <tr><td class="col-label">Upstox</td><td>Stocks · ETFs · F&amp;O · Commodities</td><td><span class="tg-pill yes">YES</span> Upstox Pro</td><td>upstox.com</td><td>Low brokerage · advanced charts</td></tr>
+        <tr><td class="col-label">ICICI Direct</td><td>Full-service · MFs · IPO · Bonds · NPS</td><td><span class="tg-pill yes">YES</span> simulated demo</td><td>icicidirect.com</td><td>Bank integrated · research rich</td></tr>
+        <tr><td class="col-label">HDFC Securities</td><td>Full-service · MFs · IPO · Insurance</td><td><span class="tg-pill yes">YES</span> virtual demo</td><td>hdfcsec.com</td><td>HDFC Bank integration</td></tr>
+        <tr><td class="col-label">Kotak Securities</td><td>Full-service · Derivatives</td><td><span class="tg-pill yes">YES</span> Moonshot</td><td>kotaksecurities.com</td><td>Kotak Bank integration</td></tr>
+        <tr><td class="col-label">5paisa</td><td>Discount · Stocks · F&amp;O · MF</td><td><span class="tg-pill yes">YES</span> virtual Rs 1 lakh</td><td>5paisa.com</td><td>Very low brokerage (Rs 10)</td></tr>
+        <tr><td class="col-label">Sharekhan</td><td>Full-service · Research</td><td><span class="tg-pill yes">YES</span> VTS</td><td>sharekhan.com</td><td>Bajaj Finserv backed</td></tr>
+        <tr><td class="col-label">Paytm Money</td><td>Stocks · MFs · IPO (discount)</td><td><span class="tg-pill no">NO</span> data only</td><td>paytmmoney.com</td><td>UPI integrated</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇮🇳 India — Free Practice / Learning Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">App</th><th>Best For</th><th>What You Get</th><th>Platform</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Moneycontrol</td><td>Stock prices · news · portfolio</td><td>Live NSE/BSE data · news · expert views</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">TradingView</td><td>Advanced charting · TA</td><td>Free charts + limited indicators</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label"><strong>Sensibull</strong></td><td>Options strategy builder</td><td>Virtual F&amp;O trading Rs 1 lakh</td><td>Web (Zerodha-owned)</td></tr>
+        <tr><td class="col-label">Tickertape</td><td>Stock screener · MF analyzer</td><td>Free financial data</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">StockEdge</td><td>Screening · TA</td><td>Free limited · paid subscription</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">Smallcase</td><td>Thematic baskets</td><td>Buy entire basket at once</td><td>Android / iOS / Web</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇸🇬 Singapore — Brokerage Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">App</th><th>Best For</th><th>Demo?</th><th>Link</th><th>Key Features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">DBS Vickers</td><td>SG stocks · REITs · ETFs via CDP</td><td><span class="tg-pill no">NO</span> live, DBS linked</td><td>dbs.com.sg/vickers</td><td>Bank integrated · CDP linked</td></tr>
+        <tr><td class="col-label">OCBC Securities</td><td>SG · REITs · ETFs · Structured</td><td><span class="tg-pill no">NO</span> live, OCBC linked</td><td>ocbc.com.sg/securities</td><td>OCBC integration</td></tr>
+        <tr><td class="col-label">UOB Kay Hian</td><td>SG · REITs · ETFs · Warrants</td><td><span class="tg-pill no">NO</span> live, UOB linked</td><td>utrade.com.sg</td><td>UOB integration</td></tr>
+        <tr><td class="col-label">Phillip POEMS</td><td>SG+US+HK · CFDs · Futures · Unit Trusts</td><td><span class="tg-pill yes">YES</span> POEMS Demo</td><td>poems.com.sg</td><td>Multi-market · comprehensive</td></tr>
+        <tr><td class="col-label">Moomoo (Futu SG)</td><td>SG+US+HK · ETFs · Options · Futures</td><td><span class="tg-pill yes">YES</span> virtual S$100k</td><td>moomoo.com/sg</td><td>Low fees · real-time data · social</td></tr>
+        <tr><td class="col-label">Tiger Brokers SG</td><td>SG+US · ETFs · Options</td><td><span class="tg-pill yes">YES</span> virtual funds</td><td>tigerbrokers.com.sg</td><td>Low commissions · app-based</td></tr>
+        <tr><td class="col-label">Saxo Markets</td><td>Global 40+ markets · Forex · CFDs · Bonds</td><td><span class="tg-pill yes">YES</span> Saxo Demo</td><td>home.saxo/sg</td><td>Professional platform</td></tr>
+        <tr><td class="col-label">IBKR Singapore</td><td>Global · Options · Futures · Forex</td><td><span class="tg-pill yes">YES</span> IBKR Demo</td><td>interactivebrokers.com.sg</td><td>Lowest pro rates</td></tr>
+        <tr><td class="col-label">FSMOne (iFAST)</td><td>Unit Trusts · Bonds · SG · ETFs</td><td><span class="tg-pill no">NO</span> live, free data</td><td>fsmone.com.sg</td><td>Best for UT, SRS/CPF</td></tr>
+        <tr><td class="col-label">eToro</td><td>Social trading · Stocks · Crypto · CFDs</td><td><span class="tg-pill yes">YES</span> virtual US$100k</td><td>etoro.com</td><td>Copy trading · social</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇸🇬 Singapore — Robo Advisors</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">App</th><th>Best For</th><th>Min Investment</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label"><strong>Syfe</strong></td><td>Globally diversified · REIT+</td><td>S$100 one-time / S$0 weekly</td><td>Low fees (0.65%) · rebalancing</td></tr>
+        <tr><td class="col-label">StashAway</td><td>Risk-based portfolios · cash mgmt</td><td>S$1 monthly / S$100 lump</td><td>Smart rebalancing</td></tr>
+        <tr><td class="col-label">Endowus</td><td>CPF/SRS/Cash — lowest cost</td><td>S$1 (SRS/CPF) / S$1,000 cash</td><td>Lowest fees (0.2–0.6%)</td></tr>
+        <tr><td class="col-label">MoneyOwl</td><td>Goals-based basic retirement</td><td>S$50 (cash)</td><td>Boglehead style · low cost</td></tr>
+        <tr><td class="col-label">Kristal.AI</td><td>Managed · curated funds</td><td>S$100</td><td>AI managed · curated</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇸🇬 Singapore — Crypto &amp; Gold Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">App</th><th>Best For</th><th>Demo?</th><th>Highlights</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label"><strong>DBS Digital Exchange</strong></td><td>BTC, ETH, XRP, DOT (MAS-regulated)</td><td><span class="tg-pill no">NO</span> DBS bank req'd</td><td>Institutional grade · bank safe</td></tr>
+        <tr><td class="col-label">Independent Reserve</td><td>BTC, ETH, 20+ (MAS-regulated)</td><td><span class="tg-pill yes">YES</span> demo available</td><td>Regulated · insurance</td></tr>
+        <tr><td class="col-label">Binance SG</td><td>50+ cryptos · low fees</td><td><span class="tg-pill yes">YES</span> testnet</td><td>Low fees · high liquidity</td></tr>
+        <tr><td class="col-label">Crypto.com</td><td>BTC, ETH, 200+ · Visa card</td><td><span class="tg-pill no">NO</span> price alerts</td><td>App-based · cashback card</td></tr>
+        <tr><td class="col-label">Coinbase</td><td>BTC, ETH, 100+ (global)</td><td><span class="tg-pill no">NO</span> free learning rewards</td><td>Most regulated · easy</td></tr>
+        <tr><td class="col-label">BullionStar SG</td><td>Physical Gold/Silver · bars/coins</td><td><span class="tg-pill no">NO</span> live only</td><td>Free storage · SGX O87</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇺🇸 USA — Brokerage Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr><th class="col-label">App</th><th>Best For</th><th>Demo?</th><th>Key Features</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Robinhood</td><td>Stocks · ETFs · Options · Crypto · beginner</td><td><span class="tg-pill no">NO</span> live, no min</td><td>$0 commissions · fractional</td></tr>
+        <tr><td class="col-label"><strong>Fidelity</strong></td><td>Stocks · ETFs · Options · MFs · Bonds</td><td><span class="tg-pill yes">YES</span> Fidelity Demo</td><td>$0 trades · great research · no min</td></tr>
+        <tr><td class="col-label">Charles Schwab</td><td>Stocks · ETFs · Options · MFs · Int'l</td><td><span class="tg-pill yes">YES</span> StreetSmart demo</td><td>$0 · thinkorswim</td></tr>
+        <tr><td class="col-label">Interactive Brokers</td><td>Global · Options · Futures · Forex · Bonds (pro)</td><td><span class="tg-pill yes">YES</span> IBKR Demo</td><td>Best for pros · low margin</td></tr>
+        <tr><td class="col-label">Webull</td><td>Stocks · ETFs · Options · Crypto · advanced charts</td><td><span class="tg-pill yes">YES</span> virtual $100k</td><td>Free · advanced charts</td></tr>
+        <tr><td class="col-label">E*TRADE</td><td>Stocks · ETFs · Options · MFs · Bonds</td><td><span class="tg-pill yes">YES</span> virtual account</td><td>Full service · pro tools</td></tr>
+        <tr><td class="col-label">Vanguard</td><td>Low-cost mutual funds · ETFs · Retirement</td><td><span class="tg-pill no">NO</span> live, low cost</td><td>Best for long-term investors</td></tr>
+        <tr><td class="col-label">SoFi Invest</td><td>Stocks · ETFs · Crypto · IPO — all-in-one</td><td><span class="tg-pill no">NO</span> live, no min</td><td>Student loan + banking</td></tr>
+        <tr><td class="col-label">Public.com</td><td>Stocks · ETFs — social investing</td><td><span class="tg-pill no">NO</span> live, no min</td><td>Social features · no PFOF</td></tr>
+        <tr><td class="col-label">TradeStation</td><td>Stocks · ETFs · Options · Futures — pro trading</td><td><span class="tg-pill yes">YES</span> virtual $100k</td><td>Advanced pro platform</td></tr>
+        <tr><td class="col-label">Merrill Edge</td><td>Stocks · ETFs · Options · MFs — BoA linked</td><td><span class="tg-pill no">NO</span> live, BoA linked</td><td>BoA banking integration</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇺🇸 USA — Robo Advisors</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">App</th><th>Best For</th><th>Min Investment</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label">Betterment</td><td>Goal-based automated</td><td><span class="tg-pill free">$0</span> (digital plan)</td><td>Low fee (0.25%) · tax harvesting</td></tr>
+        <tr><td class="col-label">Wealthfront</td><td>Automated investing + banking</td><td>$500 (standard) / $1</td><td>Low fee (0.25%) · direct indexing</td></tr>
+        <tr><td class="col-label">Schwab Intelligent Portfolios</td><td>Automated with Schwab</td><td>$5,000</td><td>$0 advisory · rebalancing</td></tr>
+        <tr><td class="col-label">Fidelity Go</td><td>Simple automated</td><td><span class="tg-pill free">$0</span> (&lt;$25k)</td><td>Low fee (0–0.35%)</td></tr>
+        <tr><td class="col-label">SoFi Automated</td><td>Automated for SoFi members</td><td><span class="tg-pill free">$0</span></td><td>No advisory fee</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">🇺🇸 USA — Free Practice / Learning Apps</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead><tr><th class="col-label">App</th><th>Best For</th><th>What You Get</th><th>Platform</th></tr></thead>
+      <tbody>
+        <tr><td class="col-label"><strong>TradingView</strong></td><td>Advanced charting · TA (best free)</td><td>Free charts · 100+ indicators · real-time</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">Yahoo Finance</td><td>Stock data · news · financials</td><td>Free data · news · portfolio tracker</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">Finviz</td><td>Stock screener · market map · heat map</td><td>Free (limited) · $25/mo Elite</td><td>Web</td></tr>
+        <tr><td class="col-label">Seeking Alpha</td><td>Stock analysis · ratings · earnings transcripts</td><td>Free articles · paid premium</td><td>Android / iOS / Web</td></tr>
+        <tr><td class="col-label">Morningstar</td><td>MF / ETF research · ratings</td><td>Free basic · paid premium ($249/yr)</td><td>Web / Mobile</td></tr>
+        <tr><td class="col-label">Bloomberg Terminal</td><td>Pro market data + analysis ($$)</td><td><span class="tg-amount">$2,000+/month</span></td><td>Desktop / Mobile</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-subhead">Demo Account Quick Reference</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Product to Practice</th>
+          <th class="col-in">🇮🇳 India</th>
+          <th class="col-sg">🇸🇬 Singapore</th>
+          <th class="col-usa">🇺🇸 USA</th>
+          <th>User Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Stocks / Equity</td><td>Zerodha Kite · Upstox Pro</td><td>Moomoo Demo (S$100k)</td><td>Webull Demo ($100k)</td><td><span class="tg-pill basic">Basic</span> to <span class="tg-pill medium">Medium</span></td></tr>
+        <tr><td class="col-label">Options / F&amp;O</td><td>Sensibull (Rs 1 lakh)</td><td>IBKR Paper Trading</td><td>thinkorswim $100k</td><td><span class="tg-pill medium">Medium</span> to <span class="tg-pill advanced">Adv</span></td></tr>
+        <tr><td class="col-label">Futures Trading</td><td>Zerodha Kite</td><td>Saxo Demo (global)</td><td>TradeStation Demo ($100k)</td><td><span class="tg-pill advanced">Advanced</span></td></tr>
+        <tr><td class="col-label">Mutual Funds / ETFs</td><td>Groww (free data)</td><td>FSMOne (free data)</td><td>Fidelity / Vanguard (tools)</td><td>All levels</td></tr>
+        <tr><td class="col-label">Forex / Currency</td><td>Zerodha Kite (currency)</td><td>Saxo Demo (70+ pairs)</td><td>OANDA Demo</td><td><span class="tg-pill medium">Medium</span> to <span class="tg-pill advanced">Advanced</span></td></tr>
+        <tr><td class="col-label">Crypto</td><td><span class="tg-tag in_">CoinDCX</span> Demo (Rs 1 lakh)</td><td>Independent Reserve Demo</td><td><span class="tg-tag usa">Kraken</span> / Gemini Sandbox</td><td>All levels</td></tr>
+        <tr><td class="col-label">ETF Trading</td><td>Upstox Pro Demo</td><td>Moomoo Demo (SG+US)</td><td>Webull Demo (all US)</td><td><span class="tg-pill basic">Basic</span> to <span class="tg-pill medium">Medium</span></td></tr>
+        <tr><td class="col-label">Gold Trading</td><td>Zerodha Kite (MCX gold)</td><td>Saxo Demo (gold spot/futures)</td><td>thinkorswim Demo</td><td><span class="tg-pill medium">Medium</span> to <span class="tg-pill advanced">Advanced</span></td></tr>
+        <tr><td class="col-label">All-in-One Practice</td><td>Angel One Demo</td><td>eToro Demo ($100k)</td><td>IBKR Paper Trading</td><td>All levels</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tg-callout info">
+    <strong>How to Use Demo Accounts Effectively:</strong>
+    (1) Treat it like real money — don't take crazy risks ·
+    (2) Start with 1 product — focus on stocks OR MF OR crypto ·
+    (3) Practice 1–3 months before going live ·
+    (4) Learn the platform ·
+    (5) Test strategies ·
+    (6) Demo vs reality — demo lacks emotions.
+  </div>
+  <div class="tg-callout success">
+    <strong>🌟 Recommended Learning Path:</strong>
+    <strong>Step 1:</strong> Install TradingView (free) — learn charts &nbsp;→
+    <strong>Step 2:</strong> Demo account 1–3 months &nbsp;→
+    <strong>Step 3:</strong> ETFs / Index Funds (SIP / DCA) long-term &nbsp;→
+    <strong>Step 4:</strong> Small live stock trading &nbsp;→
+    <strong>Step 5:</strong> After 6+ months consistent investing, explore options / futures / crypto &nbsp;→
+    <strong>Step 6:</strong> NEVER trade derivatives or crypto until you fully understand the risks.
+  </div>
+
+  <div class="tg-subhead">Quick App Comparison — Short-Term vs Long-Term</div>
+  <div class="tg-table-wrap">
+    <table class="tg-table">
+      <thead>
+        <tr>
+          <th class="col-label">Goal</th>
+          <th>Best Apps (Short-Term)</th>
+          <th>Best Apps (Long-Term)</th>
+          <th class="col-in">🇮🇳 India</th>
+          <th class="col-sg">🇸🇬 SG / USA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-label">Day Trading</td><td>Zerodha Kite · Upstox Pro · TradingView charts</td><td>N/A</td><td>Zerodha / Upstox</td><td>Webull / thinkorswim</td></tr>
+        <tr><td class="col-label">Swing Trading</td><td>Angel One · 5paisa · Moneycontrol</td><td>N/A</td><td>Zerodha / Angel One</td><td>Moomoo / TradingView</td></tr>
+        <tr><td class="col-label">SIP / DCA Investing</td><td>N/A</td><td>Kuvera · Coin by Zerodha · ET Money</td><td>Kuvera / Groww (MF)</td><td>Fidelity / Vanguard / Endowus</td></tr>
+        <tr><td class="col-label">Dividend Investing</td><td>N/A (quarterly)</td><td>Groww · Smallcase</td><td>Groww / Zerodha</td><td>Fidelity / Schwab</td></tr>
+        <tr><td class="col-label">Options Trading</td><td>Sensibull · Zerodha Kite Demo</td><td>N/A (avoid long-term)</td><td>Sensibull / Zerodha</td><td>thinkorswim / IBKR</td></tr>
+        <tr><td class="col-label">Crypto Trading</td><td>CoinDCX Demo · Binance Demo</td><td>Coinbase (buy &amp; hold BTC/ETH)</td><td>CoinDCX / WazirX</td><td>Coinbase / Kraken</td></tr>
+        <tr><td class="col-label">Gold Investing</td><td>MCX Gold via Zerodha</td><td>SGB (8yr hold)</td><td>SGB via RBI / MMTC-PAMP</td><td>BullionStar / UOB Gold</td></tr>
+        <tr><td class="col-label">REIT Investing</td><td>N/A (medium-long)</td><td>Groww / Zerodha (buy REITs)</td><td>Groww / Zerodha</td><td>Syfe REIT+ / Moomoo</td></tr>
+        <tr><td class="col-label">Retirement</td><td>N/A (always long-term)</td><td>PPF · EPF · NPS · ELSS</td><td>PPF / EPF / NPS</td><td>401k / Roth IRA / CPF / SRS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════════════════ -->
+<div class="tg-footer">
+  🎓 <strong>End of Document</strong> &mdash; 25 sections · 70+ tables · 3 countries · updated July 2026.<br>
+  Built for the <strong>AI Trading Intelligence System</strong> dashboard &mdash; brought to you as the
+  <strong>📖 Learn</strong> sidebar page.
+</div>
+</div>
+
+<!-- ═══ Floating back-to-top button ══════════════════════════════════════ -->
+<button id="tg-back-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+(function() {
+  // Show/hide back-to-top button based on scroll position
+  var btn = document.getElementById('tg-back-top');
+  function onScroll() {
+    if (window.scrollY > 600) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Smooth-scroll for TOC links (anchor jumps respect the sticky header)
+  document.querySelectorAll('.tg-toc a').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = this.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + id);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "run_id": "react_b3e13303",
+  "task": "check EURUSD spot",
+  "user_ref": "bob",
+  "status": "failed",
+  "steps": [
+    {
+      "iteration": 1,
+      "reasoning": "ACTION: fx_spot(pair=EURUSD)",
+      "action": "fx_spot",
+      "args": {
+        "pair": "EURUSD"
+      },
+      "observation": "tool error: spot feed down (persistent)"
+    }
+  ],
+  "context": "check EURUSD spot",
+  "started_at": 1786273773.6047118,
+  "answer": "",
+  "finished_at": 1786273773.7720635
+}

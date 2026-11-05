@@ -1,0 +1,15 @@
+{
+  "signal_v3": {
+    "v1": {
+      "name": "signal_v3",
+      "version": "v1",
+      "run_id": "run_0e0625e5ee",
+      "metrics": {
+        "f1": 0.93
+      },
+      "artifact_uri": "models/retrain.pt",
+      "stage": "Staging",
+      "registered_at": 1786274001.4211807
+    }
+  }
+}

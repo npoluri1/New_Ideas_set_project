@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html/03_AI_LLM_Agent_Layer.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 - AI / LLM / Agent Layer | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+</head>
+<body>
+
+<div class="hero-3d">
+  <h1 class="hero-title">03 - AI / LLM / AGENT LAYER</h1>
+  <p class="hero-subtitle">src/ai/ | LLM Providers | LangChain | Agents | Tool Calling | Memory | Complete AI Stack</p>
+</div>
+
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;padding:20px;">
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#9b59b6;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <rect x="10" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="80" y="50" fill="#e74c3c" font-size="12" text-anchor="middle" font-weight="bold">LLM PROVIDERS</text>
+      <text x="80" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">OpenAI / Anthropic</text>
+      <text x="80" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Google / Meta</text>
+      <text x="80" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">vLLM / Ollama</text>
+      
+      <path d="M150 100 L200 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="200" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="270" y="50" fill="#9b59b6" font-size="12" text-anchor="middle" font-weight="bold">LANGCHAIN</text>
+      <text x="270" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Chains</text>
+      <text x="270" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Agents</text>
+      <text x="270" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Tools</text>
+      
+      <path d="M340 100 L390 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="390" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="460" y="50" fill="#27ae60" font-size="12" text-anchor="middle" font-weight="bold">AI AGENTS</text>
+      <text x="460" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">REAct</text>
+      <text x="460" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Multi-Agent</text>
+      <text x="460" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Tool Calling</text>
+      
+      <path d="M530 100 L580 100" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+      
+      <rect x="580" y="20" width="140" height="160" rx="10" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="650" y="50" fill="#3498db" font-size="12" text-anchor="middle" font-weight="bold">MEMORY</text>
+      <text x="650" y="70" fill="#9e9e9e" font-size="10" text-anchor="middle">Buffer</text>
+      <text x="650" y="90" fill="#9e9e9e" font-size="10" text-anchor="middle">Vector</text>
+      <text x="650" y="110" fill="#9e9e9e" font-size="10" text-anchor="middle">Entity</text>
+      
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<!-- ===== LLM PROVIDERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. LLM PROVIDERS COMPARISON</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" data-count="8">0</div>
+      <div class="metric-label">Providers</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="12">0</div>
+      <div class="metric-label">Models</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="2000000">0</div>
+      <div class="metric-label">Max Context</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" data-count="100">0</div>
+      <div class="metric-label">Ms TTFT</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:13%">Provider</th><th style="width:14%">Model</th><th style="width:10%">Context</th><th style="width:12%">Cost/1M tokens</th><th style="width:12%">Latency</th><th style="width:13%">Strengths</th><th style="width:13%">Use Case</th><th style="width:13%">Observability</th></tr>
+    <tr class="row-info"><td><strong>OpenAI</strong></td><td>GPT-4o</td><td>128K</td><td>$2.5/$10</td><td>~500ms TTFT</td><td>Best reasoning, function calling</td><td>Complex agents, code gen</td><td>OpenAI API usage, token tracking</td></tr>
+    <tr class="row-info"><td><strong>OpenAI</strong></td><td>GPT-4o-mini</td><td>128K</td><td>$0.15/$0.6</td><td>~300ms TTFT</td><td>Fast, cheap, good enough</td><td>Simple Q&A, classification</td><td>Cost optimization routing</td></tr>
+    <tr class="row-info"><td><strong>Anthropic</strong></td><td>Claude 3.5 Sonnet</td><td>200K</td><td>$3/$15</td><td>~600ms TTFT</td><td>Long context, safe, nuanced</td><td>Long document analysis, safety-critical</td><td>Content policy tracking</td></tr>
+    <tr class="row-info"><td><strong>Google</strong></td><td>Gemini 1.5 Pro</td><td>2M</td><td>$1.25/$5</td><td>~400ms TTFT</td><td>Massive context, multimodal</td><td>Large doc processing, video</td><td>Google Cloud monitoring</td></tr>
+    <tr class="row-info"><td><strong>Meta</strong></td><td>Llama 3.1 70B</td><td>128K</td><td>Self-hosted</td><td>~200ms TTFT</td><td>Open source, no API dependency</td><td>On-premise, data sovereignty</td><td>vLLM metrics, GPU util</td></tr>
+    <tr class="row-info"><td><strong>Mistral</strong></td><td>Mistral Large</td><td>128K</td><td>$2/$6</td><td>~400ms TTFT</td><td>Good multilingual, efficient</td><td>EU deployment, multilingual</td><td>Mistral API tracking</td></tr>
+    <tr class="row-success"><td><strong>vLLM</strong></td><td>Self-hosted</td><td>Configurable</td><td>GPU cost only</td><td>~100ms TTFT</td><td>PagedAttention, batching</td><td>High throughput, cost control</td><td>vLLM Prometheus metrics</td></tr>
+    <tr class="row-success"><td><strong>Ollama</strong></td><td>Local models</td><td>Varies</td><td>Free</td><td>~50ms TTFT</td><td>Easy setup, offline</td><td>Development, testing, privacy</td><td>Local metrics, limited</td></tr>
+  </table>
+</div>
+
+<!-- ===== LLM CLIENT ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. LLM CLIENT ARCHITECTURE</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="60" y="35" fill="#e74c3c" font-size="10" text-anchor="middle" font-weight="bold">Base Client</text>
+      <text x="60" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Abstract</text>
+      
+      <path d="M110 60 L160 60" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="160" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="210" y="35" fill="#9b59b6" font-size="10" text-anchor="middle" font-weight="bold">Router</text>
+      <text x="210" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Selection</text>
+      
+      <path d="M260 60 L310 60" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="310" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="360" y="35" fill="#27ae60" font-size="10" text-anchor="middle" font-weight="bold">Rate Limiter</text>
+      <text x="360" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Throttling</text>
+      
+      <path d="M410 60 L460 60" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="460" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="510" y="35" fill="#3498db" font-size="10" text-anchor="middle" font-weight="bold">Cache</text>
+      <text x="510" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Semantic</text>
+      
+      <path d="M560 60 L610 60" stroke="#3498db" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="610" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#f39c12" stroke-width="2"/>
+      <text x="660" y="35" fill="#f39c12" font-size="10" text-anchor="middle" font-weight="bold">Cost Tracker</text>
+      <text x="660" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Pricing</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:18%">Component</th><th style="width:22%">Implementation</th><th style="width:22%">Pattern</th><th style="width:18%">Error Handling</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Base Client</strong></td><td>Abstract LLM interface</td><td>Strategy pattern - swap providers easily</td><td>Unified error types across providers</td><td>Per-provider latency, error rates</td></tr>
+    <tr class="row-info"><td><strong>Router</strong></td><td>Model selection logic</td><td>Route by task complexity, cost, latency needs</td><td>Fallback chain: GPT-4 -> Claude -> Llama</td><td>Routing distribution, fallback frequency</td></tr>
+    <tr class="row-info"><td><strong>Rate Limiter</strong></td><td>Per-model rate limits</td><td>Token bucket / sliding window</td><td>Queue overflow handling</td><td>Rate limit utilization, queue depth</td></tr>
+    <tr class="row-info"><td><strong>Retry Handler</strong></td><td>Exponential backoff</td><td>429/500 retry, max 3 attempts</td><td>Jitter, circuit breaker integration</td><td>Retry count, success after retry</td></tr>
+    <tr class="row-info"><td><strong>Cache Layer</strong></td><td>Semantic + exact match cache</td><td>Hash prompt -> cache response</td><td>Stale cache fallback, TTL eviction</td><td>Cache hit rate, storage usage</td></tr>
+    <tr class="row-info"><td><strong>Cost Tracker</strong></td><td>Per-request token counting</td><td>Count input/output, multiply by pricing</td><td>Budget enforcement, quota limits</td><td>Daily spend, per-user cost, alerts</td></tr>
+    <tr class="row-info"><td><strong>Response Parser</strong></td><td>Structured output extraction</td><td>JSON mode, function calling, regex fallback</td><td>Malformed response handling</td><td>Parse success rate, response format</td></tr>
+  </table>
+</div>
+
+<!-- ===== LANGCHAIN CHAINS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. LANGCHAIN CHAINS & PATTERNS</h2>
+  <div class="flow-container">
+    <div class="flow-node">LLM Chain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">RAG Chain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Sequential</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Router</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LangGraph</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Chain Type</th><th style="width:22%">When to Use</th><th style="width:22%">Implementation</th><th style="width:20%">Components</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-success"><td><strong>LLM Chain</strong></td><td>Simple prompt -> response</td><td>ChatPromptTemplate + LLM + OutputParser</td><td>Prompt, LLM, parser</td><td>Latency, token count, quality</td></tr>
+    <tr class="row-success"><td><strong>RAG Chain</strong></td><td>Question answering over documents</td><td>Retriever + Prompt + LLM + Sources</td><td>VectorDB, embedding, reranker</td><td>Retrieval precision, faithfulness</td></tr>
+    <tr class="row-success"><td><strong>Sequential Chain</strong></td><td>Multi-step processing pipeline</td><td>Chain1 -> Chain2 -> Chain3</td><td>Multiple LLM calls, data transforms</td><td>Step latency, intermediate outputs</td></tr>
+    <tr class="row-success"><td><strong>Router Chain</strong></td><td>Different processing by topic</td><td>LLM router -> destination chains</td><td>Route definitions, destination chains</td><td>Routing accuracy, destination distribution</td></tr>
+    <tr class="row-success"><td><strong>Transform Chain</strong></td><td>Data preprocessing/postprocessing</td><td>Custom transform functions between LLM calls</td><td>Text processors, validators</td><td>Transform success, data integrity</td></tr>
+    <tr class="row-success"><td><strong>Conversation Chain</strong></td><td>Multi-turn conversations</td><td>Memory + Prompt + LLM + History</td><td>Memory store, prompt template</td><td>Context utilization, memory effectiveness</td></tr>
+    <tr class="row-high"><td><strong>LangGraph Chain</strong></td><td>Cyclic workflows, agent loops</td><td>State graph with conditional edges</td><td>Nodes, edges, state, conditional routing</td><td>Graph execution, state transitions</td></tr>
+  </table>
+</div>
+
+<!-- ===== AI AGENTS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. AI AGENTS - COMPLETE PATTERNS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(231,76,60,0.1);border-left-color:#e74c3c;">
+      <div class="layer-icon" style="background:rgba(231,76,60,0.2);">🔄</div>
+      <div><strong>REAct Agent</strong> - Thought → Action → Observation</div>
+    </div>
+    <div class="layer-item" style="background:rgba(155,89,182,0.1);border-left-color:#9b59b6;">
+      <div class="layer-icon" style="background:rgba(155,89,182,0.2);">📋</div>
+      <div><strong>Plan-and-Execute</strong> - Plan first, then execute</div>
+    </div>
+    <div class="layer-item" style="background:rgba(39,174,96,0.1);border-left-color:#27ae60;">
+      <div class="layer-icon" style="background:rgba(39,174,96,0.2);">👥</div>
+      <div><strong>Multi-Agent Crew</strong> - Role-based collaboration</div>
+    </div>
+    <div class="layer-item" style="background:rgba(52,152,219,0.1);border-left-color:#3498db;">
+      <div class="layer-icon" style="background:rgba(52,152,219,0.2);">💬</div>
+      <div><strong>Conversational</strong> - Group chat with turn-taking</div>
+    </div>
+    <div class="layer-item" style="background:rgba(243,156,18,0.1);border-left-color:#f39c12;">
+      <div class="layer-icon" style="background:rgba(243,156,18,0.2);">🔧</div>
+      <div><strong>Tool-Using</strong> - Function calling loop</div>
+    </div>
+    <div class="layer-item" style="background:rgba(142,68,173,0.1);border-left-color:#8e44ad;">
+      <div class="layer-icon" style="background:rgba(142,68,173,0.2);">🪞</div>
+      <div><strong>Reflection Agent</strong> - Generator + Critic</div>
+    </div>
+    <div class="layer-item" style="background:rgba(41,128,185,0.1);border-left-color:#2980b9;">
+      <div class="layer-icon" style="background:rgba(41,128,185,0.2);">👔</div>
+      <div><strong>Hierarchical</strong> - Manager delegates to workers</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Agent Type</th><th style="width:18%">Framework</th><th style="width:22%">Architecture</th><th style="width:20%">Use Case</th><th style="width:13%">Complexity</th><th style="width:13%">Observability</th></tr>
+    <tr class="row-info"><td><strong>REAct Agent</strong></td><td>LangChain</td><td>Thought -> Action -> Observation loop</td><td>General purpose Q&A with tools</td><td>Medium</td><td>Trace each reasoning step</td></tr>
+    <tr class="row-info"><td><strong>Plan-and-Execute</strong></td><td>LangGraph</td><td>Planner creates plan, Executor runs steps</td><td>Complex multi-step tasks</td><td>High</td><td>Track plan vs execution</td></tr>
+    <tr class="row-info"><td><strong>Multi-Agent Crew</strong></td><td>CrewAI</td><td>Role-based agents collaborating</td><td>Research, writing, analysis teams</td><td>High</td><td>Inter-agent communication</td></tr>
+    <tr class="row-info"><td><strong>Conversational</strong></td><td>AutoGen</td><td>Group chat with turn-taking</td><td>Debate, brainstorming, code review</td><td>Medium</td><td>Turn distribution, consensus</td></tr>
+    <tr class="row-info"><td><strong>Tool-Using</strong></td><td>OpenAI FC</td><td>Function calling loop</td><td>API integration, data retrieval</td><td>Low-Medium</td><td>Tool success rate, latency</td></tr>
+    <tr class="row-info"><td><strong>Reflection Agent</strong></td><td>LangGraph</td><td>Generator + Critic in loop</td><td>Writing improvement, code review</td><td>Medium</td><td>Improvement score per iteration</td></tr>
+    <tr class="row-info"><td><strong>Hierarchical</strong></td><td>Custom</td><td>Manager agent delegates to workers</td><td>Complex enterprise workflows</td><td>Very High</td><td>Delegation tree, worker utilization</td></tr>
+  </table>
+</div>
+
+<!-- ===== TOOL / FUNCTION CALLING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. TOOL / FUNCTION CALLING</h2>
+  <div class="flow-container">
+    <div class="flow-node">LLM Decision</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Tool Selection</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Parameter Validation</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Execution</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Result Processing</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Tool Category</th><th style="width:22%">Examples</th><th style="width:22%">Implementation</th><th style="width:20%">Error Handling</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Database Tools</strong></td><td>SQL query, schema inspection</td><td>@tool decorator with Pydantic schema</td><td>Query timeout, injection prevention</td><td>Query time, row count, error rate</td></tr>
+    <tr class="row-info"><td><strong>Search Tools</strong></td><td>Web search, internal KB search</td><td>SerpAPI, custom search with ranking</td><td>Rate limits, empty results fallback</td><td>Result relevance, search latency</td></tr>
+    <tr class="row-info"><td><strong>API Tools</strong></td><td>REST API calls, webhook triggers</td><td>httpx client with auth headers</td><td>Timeout, retry, circuit breaker</td><td>API latency, success rate, payload size</td></tr>
+    <tr class="row-info"><td><strong>File Tools</strong></td><td>Read, write, process files</td><td>Sandboxed file system access</td><td>Size limits, permission checks</td><td>File operations, storage impact</td></tr>
+    <tr class="row-info"><td><strong>Calculation Tools</strong></td><td>Math, data analysis, charts</td><td>Python eval in sandbox, matplotlib</td><td>Input validation, timeout</td><td>Computation time, accuracy</td></tr>
+    <tr class="row-info"><td><strong>Communication Tools</strong></td><td>Email, Slack, webhook</td><td>Service integrations with templates</td><td>Delivery confirmation, retry</td><td>Delivery rate, latency</td></tr>
+    <tr class="row-high"><td><strong>MCP Tools</strong></td><td>Any tool via MCP protocol</td><td>MCP server with tool definitions</td><td>Server health, tool availability</td><td>MCP server uptime, tool call success</td></tr>
+  </table>
+</div>
+
+<!-- ===== MEMORY MANAGEMENT ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. MEMORY MANAGEMENT PATTERNS</h2>
+  <div class="arch-diagram">
+    <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#e74c3c" stroke-width="2"/>
+      <text x="70" y="35" fill="#e74c3c" font-size="10" text-anchor="middle" font-weight="bold">Buffer</text>
+      <text x="70" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">In-memory</text>
+      <text x="70" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Last N msgs</text>
+      
+      <path d="M130 60 L180 60" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="180" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#9b59b6" stroke-width="2"/>
+      <text x="240" y="35" fill="#9b59b6" font-size="10" text-anchor="middle" font-weight="bold">Summary</text>
+      <text x="240" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">LLM-summarized</text>
+      <text x="240" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Running summary</text>
+      
+      <path d="M300 60 L350 60" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="350" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#27ae60" stroke-width="2"/>
+      <text x="410" y="35" fill="#27ae60" font-size="10" text-anchor="middle" font-weight="bold">Vector</text>
+      <text x="410" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">VectorDB</text>
+      <text x="410" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Embeddings</text>
+      
+      <path d="M470 60 L520 60" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="520" y="10" width="120" height="100" rx="8" fill="#1a1a3e" stroke="#3498db" stroke-width="2"/>
+      <text x="580" y="35" fill="#3498db" font-size="10" text-anchor="middle" font-weight="bold">Entity</text>
+      <text x="580" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">Knowledge Graph</text>
+      <text x="580" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Relations</text>
+      
+      <path d="M640 60 L690 60" stroke="#3498db" stroke-width="2" marker-end="url(#arrowhead)"/>
+      
+      <rect x="690" y="10" width="100" height="100" rx="8" fill="#1a1a3e" stroke="#f39c12" stroke-width="2"/>
+      <text x="740" y="35" fill="#f39c12" font-size="10" text-anchor="middle" font-weight="bold">Long-term</text>
+      <text x="740" y="55" fill="#9e9e9e" font-size="8" text-anchor="middle">PostgreSQL</text>
+      <text x="740" y="70" fill="#9e9e9e" font-size="8" text-anchor="middle">Permanent</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:16%">Memory Type</th><th style="width:18%">Storage</th><th style="width:22%">Implementation</th><th style="width:18%">TTL / Size</th><th style="width:14%">Use Case</th><th style="width:12%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Buffer Memory</strong></td><td>In-memory list</td><td>Conversation history as message list</td><td>Last N messages (e.g. 20)</td><td>Short conversations</td><td>Buffer size, truncation events</td></tr>
+    <tr class="row-info"><td><strong>Summary Memory</strong></td><td>LLM-summarized</td><td>Periodically summarize old messages</td><td>Running summary + recent N</td><td>Long conversations</td><td>Summary quality, token savings</td></tr>
+    <tr class="row-info"><td><strong>Vector Memory</strong></td><td>VectorDB</td><td>Embed messages, retrieve relevant ones</td><td>No limit, importance-based eviction</td><td>Retrieval of past context</td><td>Retrieval relevance, index size</td></tr>
+    <tr class="row-info"><td><strong>Entity Memory</strong></td><td>Knowledge graph</td><td>Extract and store entities/relations</td><td>Updated per conversation</td><td>Factual recall, relationships</td><td>Entity accuracy, graph size</td></tr>
+    <tr class="row-info"><td><strong>Session Store</strong></td><td>Redis</td><td>Serialize full conversation state</td><td>Session TTL (e.g. 1 hour)</td><td>Persistent sessions across requests</td><td>Session count, memory usage</td></tr>
+    <tr class="row-info"><td><strong>Long-term Store</strong></td><td>PostgreSQL + VectorDB</td><td>Archived conversations with embeddings</td><td>Permanent, with archival policy</td><td>Cross-session memory, user profiles</td><td>Storage growth, retrieval latency</td></tr>
+  </table>
+</div>
+
+<!-- ===== LLM OBSERVABILITY METRICS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. LLM OBSERVABILITY METRICS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#e74c3c;">TTFT</div>
+      <div class="metric-label">Time to First Token</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#9b59b6;">TPS</div>
+      <div class="metric-label">Tokens per Second</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#27ae60;">Cost</div>
+      <div class="metric-label">Per Request</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#3498db;">Hallucination</div>
+      <div class="metric-label">Rate</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Metric</th><th style="width:20%">What It Measures</th><th style="width:20%">How to Collect</th><th style="width:22%">Alert Thresholds</th><th style="width:22%">Optimization Actions</th></tr>
+    <tr class="row-critical"><td><strong>TTFT</strong></td><td>Time to First Token</td><td>Measure request start to first streamed token</td><td>&gt; 2s for chat, &gt; 5s for complex</td><td>Switch to faster model, reduce prompt size</td></tr>
+    <tr class="row-critical"><td><strong>TPS</strong></td><td>Tokens per Second (output)</td><td>Count output tokens / generation time</td><td>&lt; 20 tokens/sec</td><td>Check model load, try different provider</td></tr>
+    <tr class="row-critical"><td><strong>Total Latency</strong></td><td>End-to-end response time</td><td>Request start to response complete</td><td>&gt; 10s for chat, &gt; 60s for analysis</td><td>Optimize chain, add caching</td></tr>
+    <tr class="row-high"><td><strong>Token Usage</strong></td><td>Input + output tokens per request</td><td>LLM response.usage field</td><td>Above budget limits</td><td>Prompt optimization, model routing</td></tr>
+    <tr class="row-high"><td><strong>Cost per Request</strong></td><td>Dollar cost of each request</td><td>Tokens * provider pricing</td><td>&gt; $0.50 for simple queries</td><td>Route to cheaper model for simple tasks</td></tr>
+    <tr class="row-high"><td><strong>Error Rate</strong></td><td>Failed LLM requests / total</td><td>Track non-200 responses from LLM</td><td>&gt; 1%</td><td>Investigate errors, add fallbacks</td></tr>
+    <tr class="row-critical"><td><strong>Hallucination Rate</strong></td><td>Fabricated facts in responses</td><td>LLM-as-judge or RAGAS evaluation</td><td>&gt; 5%</td><td>Improve RAG, add ground truth, change prompt</td></tr>
+    <tr class="row-medium"><td><strong>Cache Hit Rate</strong></td><td>% requests served from cache</td><td>Cache hits / total requests</td><td>&lt; 20% (if expected higher)</td><td>Improve cache strategy, adjust TTL</td></tr>
+  </table>
+</div>
+
+<!-- ===== AGENT LOOP ARCHITECTURE ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>8. AGENT LOOP ARCHITECTURE</h2>
+  <div class="flow-container">
+    <div class="flow-node">Perception</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Reasoning</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Action</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Observation</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Termination</div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Loop Component</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:18%">Safety Measures</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Perception</strong></td><td>Gather input and context</td><td>Parse user query, retrieve memory, get tool results</td><td>Input validation, size limits</td><td>Input processing time</td></tr>
+    <tr class="row-info"><td><strong>Reasoning</strong></td><td>LLM decides next action</td><td>Prompt with context, tools, history -> LLM response</td><td>Max tokens, thinking budget</td><td>Reasoning quality score</td></tr>
+    <tr class="row-info"><td><strong>Action</strong></td><td>Execute selected tool</td><td>Parse tool call, validate params, execute, return result</td><td>Sandbox execution, timeout, rate limit</td><td>Tool latency, success rate</td></tr>
+    <tr class="row-info"><td><strong>Observation</strong></td><td>Process action result</td><td>Parse output, validate, format for next iteration</td><td>Output size limits, sanitization</td><td>Observation processing time</td></tr>
+    <tr class="row-info"><td><strong>Termination</strong></td><td>Decide if loop is complete</td><td>Check goal achieved, max iterations, user cancel</td><td>Force terminate after max iterations</td><td>Loop count, termination reason</td></tr>
+    <tr class="row-info"><td><strong>Memory Update</strong></td><td>Store learnings from this iteration</td><td>Add to buffer/vector/entity memory</td><td>Deduplication, importance scoring</td><td>Memory size, update frequency</td></tr>
+  </table>
+</div>
+
+<!-- ===== MULTI-AGENT PATTERNS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>9. MULTI-AGENT PATTERNS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(231,76,60,0.1);border-left-color:#e74c3c;">
+      <div class="layer-icon" style="background:rgba(231,76,60,0.2);">👔</div>
+      <div><strong>Supervisor</strong> - One manager, multiple workers</div>
+    </div>
+    <div class="layer-item" style="background:rgba(155,89,182,0.1);border-left-color:#9b59b6;">
+      <div class="layer-icon" style="background:rgba(155,89,182,0.2);">🤝</div>
+      <div><strong>Peer-to-Peer</strong> - Equal agents collaborating</div>
+    </div>
+    <div class="layer-item" style="background:rgba(39,174,96,0.1);border-left-color:#27ae60;">
+      <div class="layer-icon" style="background:rgba(39,174,96,0.2);">🔗</div>
+      <div><strong>Sequential</strong> - Agents in pipeline</div>
+    </div>
+    <div class="layer-item" style="background:rgba(52,152,219,0.1);border-left-color:#3498db;">
+      <div class="layer-icon" style="background:rgba(52,152,219,0.2);">💬</div>
+      <div><strong>Debate</strong> - Agents argue different positions</div>
+    </div>
+    <div class="layer-item" style="background:rgba(243,156,18,0.1);border-left-color:#f39c12;">
+      <div class="layer-icon" style="background:rgba(243,156,18,0.2);">🏭</div>
+      <div><strong>Assembly Line</strong> - Specialized agents in order</div>
+    </div>
+    <div class="layer-item" style="background:rgba(142,68,173,0.1);border-left-color:#8e44ad;">
+      <div class="layer-icon" style="background:rgba(142,68,173,0.2);">⚡</div>
+      <div><strong>Dynamic Team</strong> - Agents spawned on demand</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Pattern</th><th style="width:20%">Description</th><th style="width:22%">Communication</th><th style="width:22%">Use Case</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Supervisor</strong></td><td>One manager, multiple workers</td><td>Manager delegates, workers report back</td><td>Task decomposition and parallel execution</td><td>Delegation efficiency, worker utilization</td></tr>
+    <tr class="row-info"><td><strong>Peer-to-Peer</strong></td><td>Equal agents collaborating</td><td>Shared message bus, consensus protocol</td><td>Brainstorming, collaborative writing</td><td>Message throughput, consensus speed</td></tr>
+    <tr class="row-info"><td><strong>Sequential</strong></td><td>Agents in pipeline</td><td>Output of one = input of next</td><td>Research -> Write -> Review -> Edit</td><td>Pipeline throughput, bottleneck agent</td></tr>
+    <tr class="row-info"><td><strong>Debate</strong></td><td>Agents argue different positions</td><td>Turn-based argumentation</td><td>Decision making, analysis from multiple angles</td><td>Argument quality, final decision quality</td></tr>
+    <tr class="row-info"><td><strong>Assembly Line</strong></td><td>Specialized agents in order</td><td>Handoff with structured data</td><td>Data processing, content creation pipeline</td><td>Stage duration, handoff success</td></tr>
+    <tr class="row-info"><td><strong>Dynamic Team</strong></td><td>Agents spawned on demand</td><td>Ephemeral message channels</td><td>Variable workload, specialized subtasks</td><td>Spawn rate, lifecycle, cost per team</td></tr>
+  </table>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="card-3d" style="max-width:1200px;margin:30px auto;text-align:center;">
+  <p style="font-size:14px;color:var(--text-secondary);">
+    <strong style="color:var(--accent-blue);">03 - AI / LLM / Agent Layer</strong> | 
+    <span class="tech-tag tag-purple">LangChain</span>
+    <span class="tech-tag tag-green">LlamaIndex</span>
+    <span class="tech-tag tag-orange">Agents</span>
+    <span class="tech-tag tag-red">Tool Calling</span>
+    <span class="tech-tag tag-cyan">Memory</span>
+  </p>
+</div>
+
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

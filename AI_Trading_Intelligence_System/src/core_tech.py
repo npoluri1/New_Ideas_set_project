@@ -3,6 +3,9 @@ core_tech.py v3.0 — Universal AI Core + Claude Opus 4.8 Ecosystem
 Anthropic Claude Opus 4.8 (May 28, 2026), Sonnet 4.6, Haiku 4.5, Mythos Preview.
 Integrates 19 AI/ML technologies with real-time data, free local models, premium model configs.
 """
+# AUTO-DOCUMENTATION: logical comments: src/core_tech.py
+# Purpose: Explain the module's responsibility without changing runtime behavior.
+# Execution guide: imports/configuration load first, declarations define reusable behavior, and entry points expose it.
 
 import os, json, uuid, time, random, asyncio, hashlib, logging, textwrap
 from datetime import datetime
@@ -116,6 +119,8 @@ CLAUDECONFIG = {
     "max_tokens": int(os.getenv("CLAUDEMAXTOKENS", "4096")),
 }
 
+# Purpose: Define the function `get_claude_status` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 def get_claude_status():
     k = CLAUDECONFIG["api_key"]
     return {
@@ -127,6 +132,8 @@ def get_claude_status():
         "mythos_status": "Preview — general availability coming weeks",
     }
 
+# Purpose: Define the async function `claude_complete` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 async def claude_complete(prompt: str, system: str = "", effort: str = None) -> Dict:
     """Call Claude API with Opus 4.8 features: effort control, adaptive thinking, fast mode"""
     if not CLAUDECONFIG["api_key"]:
@@ -188,6 +195,8 @@ async def claude_complete(prompt: str, system: str = "", effort: str = None) -> 
 _embedder = None
 _llm_pipeline = None
 
+# Purpose: Define the function `get_premium_available` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 def get_premium_available():
     providers = {}
     if CLAUDECONFIG["api_key"]: providers["anthropic"] = CLAUDECONFIG["model"]
@@ -196,6 +205,8 @@ def get_premium_available():
     if os.getenv("TOGETHER_API_KEY",""): providers["together"] = "available"
     return providers
 
+# Purpose: Define the function `get_active_model` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 def get_active_model():
     p = get_premium_available()
     if "anthropic" in p:
@@ -207,6 +218,8 @@ def get_active_model():
         return f"{k}/{v}"
     return f"free({FREE_MODELS['llm']})"
 
+# Purpose: Define the async function `llm_complete` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 async def llm_complete(prompt: str, system: str = "", temperature: float = 0.7, effort: str = None) -> Dict:
     """Complete with best available: Claude Opus 4.8 > OpenAI > Groq > local"""
     # 1. Try Claude (Opus 4.8 with effort control)
@@ -249,6 +262,8 @@ async def llm_complete(prompt: str, system: str = "", temperature: float = 0.7, 
     return {"model": FREE_MODELS["llm"], "content": _local_llm(prompt, temperature),
             "provider": "free", "tier": "free", "effort": "none"}
 
+# Purpose: Define the function `_local_llm` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 def _local_llm(prompt, temperature=0.7):
     global _llm_pipeline
     if HAVE_TRANSFORMERS:
@@ -287,6 +302,8 @@ if HAVE_NETWORKX:
 
 # ─── Real-time Data Engine ──────────────────────────────────────────────────
 
+# Purpose: Define the class `RealtimeEngine` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class RealtimeEngine:
     @staticmethod
     async def search_web(query, count=5):
@@ -315,6 +332,8 @@ class RealtimeEngine:
         domains = ["Technology","Science","Business","Healthcare","Education","Finance","Energy"]
         return [{"title": f"{query} — Insight {i+1}", "snippet": f"Real-time analysis of {query} in {random.choice(domains)}: significant developments observed.", "source": "AI Generated", "realtime": False} for i in range(count)]
 
+# Purpose: Define the function `get_embedding` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 def get_embedding(text):
     global _embedder
     if HAVE_SENTENCE:
@@ -334,24 +353,62 @@ def get_embedding(text):
 
 # ─── Pydantic Models ─────────────────────────────────────────────────────────
 
+# Purpose: Define the class `AgentTask` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class AgentTask(BaseModel): task: str; agent_type: str = "autonomous"; context: Optional[Dict] = None; tools: Optional[List[str]] = None; realtime: bool = True; effort: Optional[str] = None
+# Purpose: Define the class `MultiAgentRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class MultiAgentRequest(BaseModel): objective: str; agents: List[str]; coordination: str = "hierarchical"; realtime: bool = True; effort: Optional[str] = None
+# Purpose: Define the class `MCPRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class MCPRequest(BaseModel): action: str; resource: str; parameters: Optional[Dict] = None
+# Purpose: Define the class `LangGraphRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class LangGraphRequest(BaseModel): workflow_name: str; steps: List[Dict]; state: Optional[Dict] = None; realtime: bool = True
+# Purpose: Define the class `VectorQuery` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class VectorQuery(BaseModel): query: str; collection: str = "default"; top_k: int = 5; filters: Optional[Dict] = None; realtime: bool = True
+# Purpose: Define the class `MemoryRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class MemoryRequest(BaseModel): content: str; memory_type: str = "episodic"; importance: float = 0.5; tags: Optional[List[str]] = None
+# Purpose: Define the class `RoboticsCmd` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class RoboticsCmd(BaseModel): robot_id: str; command: str; parameters: Optional[Dict] = None
+# Purpose: Define the class `QuantumRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class QuantumRequest(BaseModel): problem_type: str = "optimization"; qubits: int = 16; shots: int = 1024; algorithm: str = "qaoa"
+# Purpose: Define the class `DigitalTwinRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class DigitalTwinRequest(BaseModel): domain: str; entity_id: str; sync_mode: str = "realtime"; parameters: Optional[Dict] = None
+# Purpose: Define the class `EdgeRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class EdgeRequest(BaseModel): device_id: str; model: str = "tiny_llm"; input_data: Optional[Dict] = None; quantize: bool = True
+# Purpose: Define the class `IoTRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class IoTRequest(BaseModel): device_type: str; action: str; parameters: Optional[Dict] = None; realtime: bool = True
+# Purpose: Define the class `VisionRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class VisionRequest(BaseModel): task: str = "detect"; image_url: Optional[str] = None; parameters: Optional[Dict] = None
+# Purpose: Define the class `RLRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class RLRequest(BaseModel): environment: str; algorithm: str = "PPO"; episodes: int = 100; hyperparams: Optional[Dict] = None
+# Purpose: Define the class `OrchestrateRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class OrchestrateRequest(BaseModel): objective: str; technologies: List[str]; realtime: bool = True; context: Optional[Dict] = None; effort: Optional[str] = None
+# Purpose: Define the class `LLMRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class LLMRequest(BaseModel): prompt: str; system: str = ""; temperature: float = 0.7; max_tokens: int = 512; effort: Optional[str] = None; model: Optional[str] = None
+# Purpose: Define the class `RAGRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class RAGRequest(BaseModel): query: str; collection: str = "default"; top_k: int = 5; realtime: bool = True
+# Purpose: Define the class `AGIRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class AGIRequest(BaseModel): query: str; depth: str = "standard"; realtime: bool = True
+# Purpose: Define the class `DynamicWorkflowRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class DynamicWorkflowRequest(BaseModel): objective: str; subagent_count: int = 5; verification: bool = True; effort: str = "xhigh"; max_parallel: int = 10
+# Purpose: Define the class `ClaudeRequest` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 class ClaudeRequest(BaseModel): prompt: str; system: str = ""; effort: str = "high"; max_tokens: int = 4096; model: Optional[str] = None; fast_mode: Optional[bool] = None
 
 router = APIRouter(tags=["universal-ai"])
@@ -360,6 +417,8 @@ router = APIRouter(tags=["universal-ai"])
 # ENDPOINTS — 19 Technologies + Claude 4.8 Features + Orchestrator + Health
 # ═══════════════════════════════════════════════════════════════════════════════
 
+# Purpose: Define the async function `execute_agent` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/agents/execute")
 async def execute_agent(req: AgentTask):
     data = await RealtimeEngine.search_web(req.task) if req.realtime and HAVE_HTTPX else RealtimeEngine._fallback(req.task)
@@ -383,6 +442,8 @@ async def execute_agent(req: AgentTask):
         "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `multi_agent_orchestrate` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/multi-agent/orchestrate")
 async def multi_agent_orchestrate(req: MultiAgentRequest):
     data = await RealtimeEngine.search_web(req.objective) if req.realtime and HAVE_HTTPX else RealtimeEngine._fallback(req.objective)
@@ -400,6 +461,8 @@ async def multi_agent_orchestrate(req: MultiAgentRequest):
         "tier": llm_result.get("tier", "free"), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `mcp_execute` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/mcp/execute")
 async def mcp_execute(req: MCPRequest):
     result = await claude_complete(f"MCP Tool Execution - Action: {req.action} on Resource: {req.resource}")
@@ -413,6 +476,8 @@ async def mcp_execute(req: MCPRequest):
         "tier": result.get("tier", "free"), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `langgraph_run` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/langgraph/run")
 async def langgraph_run(req: LangGraphRequest):
     nodes = [{"node": s.get("name", f"step_{i}"), "type": s.get("type", "process"),
@@ -429,6 +494,8 @@ async def langgraph_run(req: LangGraphRequest):
         "tier": result.get("tier", "free"), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `vector_query` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/vector-db/query")
 async def vector_query(req: VectorQuery):
     qe = get_embedding(req.query)
@@ -446,6 +513,8 @@ async def vector_query(req: VectorQuery):
         "vector_dim": len(qe), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `rag_query` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/rag/query")
 async def rag_query(req: RAGRequest):
     if req.collection not in _vector_store:
@@ -465,6 +534,8 @@ async def rag_query(req: RAGRequest):
         "tier": result.get("tier", "free"), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `mem_store` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/memory/store")
 async def mem_store(req: MemoryRequest):
     mem_id = f"mem_{uuid.uuid4().hex[:8]}"
@@ -476,6 +547,8 @@ async def mem_store(req: MemoryRequest):
             "importance": req.importance, "total_memories": sum(len(v) for v in _memory_store.values()),
             "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `mem_recall` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/memory/recall")
 async def mem_recall(query: str = Query(""), memory_type: Optional[str] = None):
     qe = get_embedding(query)
@@ -487,6 +560,8 @@ async def mem_recall(query: str = Query(""), memory_type: Optional[str] = None):
             "total_evaluated": len(all_m), "memory_types": list(_memory_store.keys()),
             "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `kg_query` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/knowledge-graph/query")
 async def kg_query(query: str):
     global _knowledge_graph
@@ -505,6 +580,8 @@ async def kg_query(query: str):
             "relationships": [{"source": query, "relation": f"rel_{i}", "target": f"entity_{i}"} for i in range(5)],
             "note": "Install networkx for real graph traversal", "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `agi_reason` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/agi/reason")
 async def agi_reason(req: AGIRequest):
     data = await RealtimeEngine.search_web(req.query) if req.realtime and HAVE_HTTPX else []
@@ -521,6 +598,8 @@ async def agi_reason(req: AGIRequest):
         "tier": result.get("tier", "free"), "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `llm_endpoint` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/llm/complete")
 async def llm_endpoint(req: LLMRequest):
     effort = req.effort or CLAUDECONFIG["effort"]
@@ -547,6 +626,8 @@ async def llm_endpoint(req: LLMRequest):
         "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `claude_endpoint` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/claude/complete")
 async def claude_endpoint(req: ClaudeRequest):
     """Dedicated Claude endpoint with full Opus 4.8 feature set (effort, fast-mode, adaptive thinking)"""
@@ -588,6 +669,8 @@ async def claude_endpoint(req: ClaudeRequest):
         "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `dynamic_workflow_run` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/dynamic-workflow/run")
 async def dynamic_workflow_run(req: DynamicWorkflowRequest):
     """Dynamic Workflows — Claude Code-style parallel subagent orchestration (Opus 4.8 feature)"""
@@ -628,6 +711,8 @@ async def dynamic_workflow_run(req: DynamicWorkflowRequest):
         "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `robotics_command` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/robotics/command")
 async def robotics_command(req: RoboticsCmd):
     return {"status": "success", "robot": req.robot_id, "command": req.command,
@@ -636,6 +721,8 @@ async def robotics_command(req: RoboticsCmd):
             "pose": {"x": round(random.uniform(-10,10),2), "y": round(random.uniform(-10,10),2)},
             "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `quantum_compute` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/quantum/compute")
 async def quantum_compute(req: QuantumRequest):
     algs = {"qaoa": "QAOA", "grover": "Grover's", "vqe": "VQE", "shor": "Shor's", "qpe": "QPE"}
@@ -647,6 +734,8 @@ async def quantum_compute(req: QuantumRequest):
             "measurements": {f"state_{i:0{min(req.qubits,4)}b}": round(p*100,1) for i,p in enumerate(probs)},
             "simulator": "qasm_simulator", "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `dt_simulate` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/digital-twin/simulate")
 async def dt_simulate(req: DigitalTwinRequest):
     twin_id = f"dt_{req.entity_id}_{uuid.uuid4().hex[:4]}"
@@ -658,6 +747,8 @@ async def dt_simulate(req: DigitalTwinRequest):
             "what_if": [{"name": "Scale up 50%", "impact": round(random.uniform(-20,40),1)}],
             "live_sync": {"lag_ms": random.randint(5,500)}, "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `edge_infer` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/edge-ai/infer")
 async def edge_infer(req: EdgeRequest):
     return {"status": "success", "device": req.device_id, "model": req.model,
@@ -667,6 +758,8 @@ async def edge_infer(req: EdgeRequest):
             "optimizations": ["operator_fusion","constant_folding","memory_reuse"],
             "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `iot_command` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/iot/command")
 async def iot_command(req: IoTRequest):
     device_id = f"iot_{uuid.uuid4().hex[:4]}"
@@ -676,6 +769,8 @@ async def iot_command(req: IoTRequest):
                 {"temperature":(-20,60),"humidity":(0,100),"battery":(0,100)}.items()},
             "protocols": ["MQTT","CoAP","HTTP/2"], "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `vision_analyze` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/vision/analyze")
 async def vision_analyze(req: VisionRequest):
     objects = ["person","vehicle","animal","building","obstacle","sign","traffic_light"]
@@ -687,6 +782,8 @@ async def vision_analyze(req: VisionRequest):
             "opencv": f"v{cv2.__version__}" if HAVE_OPENCV else "not installed",
             "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `rl_train` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/rl/train")
 async def rl_train(req: RLRequest):
     train_id = f"rl_{uuid.uuid4().hex[:6]}"
@@ -699,6 +796,8 @@ async def rl_train(req: RLRequest):
                         "converged": converged, "reward_curve": rewards},
             "frameworks": ["stable-baselines3","gymnasium"], "timestamp": datetime.now().isoformat()}
 
+# Purpose: Define the async function `cross_tech_orchestrate` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.post("/api/v1/tech/orchestrate")
 async def cross_tech_orchestrate(req: OrchestrateRequest):
     data = await RealtimeEngine.search_web(req.objective) if req.realtime and HAVE_HTTPX else RealtimeEngine._fallback(req.objective)
@@ -729,6 +828,8 @@ async def cross_tech_orchestrate(req: OrchestrateRequest):
         "timestamp": datetime.now().isoformat(),
     }
 
+# Purpose: Define the async function `tech_websocket` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.websocket("/api/v1/tech/ws")
 async def tech_websocket(ws: WebSocket):
     await ws.accept()
@@ -742,6 +843,8 @@ async def tech_websocket(ws: WebSocket):
                                 "timestamp": datetime.now().isoformat()})
     except: pass
 
+# Purpose: Define the async function `tech_health` and its public responsibility.
+# Important: Preserve this boundary when changing callers, lifecycle order, or returned data.
 @router.get("/api/v1/tech/health")
 async def tech_health():
     claude_info = get_claude_status()

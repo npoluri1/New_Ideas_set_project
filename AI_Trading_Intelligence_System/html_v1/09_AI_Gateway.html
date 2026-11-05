@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/09_AI_Gateway.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>09 - AI Gateway | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #ff9800;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #ff9800;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-gw{background:#ff9800}.b-route{background:#2196f3}.b-limit{background:#f44336}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">09 - AI GATEWAY</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">src/core/gateway/ | Request Routing | Rate Limiting | Load Balancing | Cost Control</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff9800;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#ff9800" stroke-width="2"/>
+        <text x="80" y="40" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Client Request</text>
+        <text x="80" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Auth + CORS</text>
+        <text x="80" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Token Validation</text>
+        <path d="M150 70 L195 70" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowOrange)"/>
+        <rect x="200" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#ff9800" stroke-width="2"/>
+        <text x="270" y="40" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Rate Limiter</text>
+        <text x="270" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Sliding Window</text>
+        <text x="270" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Token Bucket</text>
+        <path d="M340 70 L385 70" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowOrange)"/>
+        <rect x="390" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#ff9800" stroke-width="2"/>
+        <text x="460" y="40" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Model Router</text>
+        <text x="460" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Cost / Latency / Quality</text>
+        <text x="460" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Circuit Breaker</text>
+        <path d="M530 70 L575 70" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowOrange)"/>
+        <rect x="580" y="10" width="140" height="120" rx="8" fill="url(#grad1)" stroke="#ff9800" stroke-width="2"/>
+        <text x="650" y="40" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Model Backend</text>
+        <text x="650" y="60" fill="#9e9e9e" font-size="9" text-anchor="middle">Load Balanced</text>
+        <text x="650" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Fallback Chain</text>
+        <path d="M720 70 L765 70" stroke="#ff9800" stroke-width="2" marker-end="url(#arrowOrange)"/>
+        <rect x="770" y="10" width="120" height="120" rx="8" fill="url(#grad1)" stroke="#ff9800" stroke-width="2"/>
+        <text x="830" y="40" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Cache +</text>
+        <text x="830" y="56" fill="#ff9800" font-size="12" text-anchor="middle" font-weight="bold">Response</text>
+        <text x="830" y="78" fill="#9e9e9e" font-size="9" text-anchor="middle">Cost Tracked</text>
+        <defs><marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#ff9800"/></marker></defs>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="10">0</span><span class="stat-label">Components</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Routing Strategies</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Rate Limiting</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="3">0</span><span class="stat-label">Circuit States</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>1. AI GATEWAY ARCHITECTURE</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Redis</span><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Prometheus</span><span class="tech-tag">JWT</span><span class="tech-tag">Singpass OAuth</span></div>
+<table>
+<tr><th style="width:5%">#</th><th style="width:16%">Component</th><th style="width:14%">Technology</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:10%">Latency</th><th style="width:11%">Monitoring</th></tr>
+<tr class="row-info"><td>1</td><td class="cat">Request Router</td><td><span class="badge b-gw">Core</span></td><td>Route requests to appropriate model/service</td><td>Rule-based + ML-based routing</td><td>~1-5ms</td><td>Route distribution, accuracy</td></tr>
+<tr class="row-info"><td>2</td><td class="cat">Rate Limiter</td><td><span class="badge b-limit">Limit</span></td><td>Prevent abuse, manage cost per user</td><td>Redis sliding window + token bucket</td><td>~1-2ms</td><td>Throttle rate, queue depth</td></tr>
+<tr class="row-info"><td>3</td><td class="cat">Load Balancer</td><td><span class="badge b-route">Route</span></td><td>Distribute load across model replicas</td><td>Round-robin, least-connections, GPU-aware</td><td>~1ms</td><td>Backend utilization, distribution</td></tr>
+<tr class="row-info"><td>4</td><td class="cat">Auth Handler</td><td><span class="badge b-gw">Core</span></td><td>Validate API keys, JWT, Singpass OAuth</td><td>Middleware chain, token validation</td><td>~2-5ms</td><td>Auth success/failure rate</td></tr>
+<tr class="row-info"><td>5</td><td class="cat">Cost Tracker</td><td><span class="badge b-gw">Core</span></td><td>Track and limit cost per request/user/day</td><td>Token counting + pricing lookup + budget enforcement</td><td>~1ms</td><td>Daily spend, budget alerts</td></tr>
+<tr class="row-info"><td>6</td><td class="cat">Request Transformer</td><td><span class="badge b-route">Route</span></td><td>Normalize requests across providers</td><td>Schema mapping, prompt format conversion</td><td>~1-3ms</td><td>Transform success rate</td></tr>
+<tr class="row-info"><td>7</td><td class="cat">Response Cache</td><td><span class="badge b-gw">Core</span></td><td>Cache identical/similar responses</td><td>Exact match + semantic similarity cache</td><td>~2-10ms</td><td>Cache hit rate, staleness</td></tr>
+<tr class="row-info"><td>8</td><td class="cat">Circuit Breaker</td><td><span class="badge b-limit">Limit</span></td><td>Prevent cascading failures</td><td>Hystrix pattern: open/half-open/closed</td><td>~1ms</td><td>Circuit state, failure count</td></tr>
+<tr class="row-info"><td>9</td><td class="cat">Fallback Handler</td><td><span class="badge b-route">Route</span></td><td>Route to alternative on primary failure</td><td>Priority-ordered fallback chain</td><td>Variable</td><td>Fallback frequency, success rate</td></tr>
+<tr class="row-info"><td>10</td><td class="cat">Metrics Collector</td><td><span class="badge b-gw">Core</span></td><td>Collect all gateway-level metrics</td><td>OpenTelemetry + Prometheus</td><td>Async</td><td>Metrics ingestion rate</td></tr>
+</table>
+<div class="layer-stack">
+  <div class="layer-item"><span class="layer-name">Middleware Layer</span><span class="layer-tech">Auth / CORS / Rate Limit</span></div>
+  <div class="layer-item"><span class="layer-name">Routing Layer</span><span class="layer-tech">Cost / Latency / Quality / Load</span></div>
+  <div class="layer-item"><span class="layer-name">Backend Layer</span><span class="layer-tech">Model Replicas / Fallback Chain</span></div>
+  <div class="layer-item"><span class="layer-name">Observability Layer</span><span class="layer-tech">OpenTelemetry / Prometheus / Metrics</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>2. MODEL ROUTING STRATEGIES</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">ML Classification</span><span class="tech-tag">Cost Optimization</span><span class="tech-tag">Latency SLA</span><span class="tech-tag">A/B Testing</span></div>
+<table>
+<tr><th style="width:16%">Strategy</th><th style="width:22%">Logic</th><th style="width:18%">When to Use</th><th style="width:18%">Pros</th><th style="width:14%">Cons</th><th style="width:12%">Monitoring</th></tr>
+<tr class="row-info"><td><strong>Cost-Based</strong></td><td>Route simple to cheap, complex to expensive</td><td>Cost optimization</td><td>Lowest cost for quality</td><td>Classification accuracy needed</td><td>Classification accuracy, cost savings</td></tr>
+<tr class="row-info"><td><strong>Latency-Based</strong></td><td>Route time-sensitive to fastest model</td><td>Real-time applications</td><td>Consistent latency</td><td>May sacrifice quality</td><td>Latency compliance %, quality delta</td></tr>
+<tr class="row-info"><td><strong>Quality-Based</strong></td><td>Route by required quality level</td><td>Quality-critical applications</td><td>Right quality for task</td><td>Higher cost</td><td>Quality scores per route</td></tr>
+<tr class="row-info"><td><strong>Load-Aware</strong></td><td>Route based on current model load</td><td>High-traffic, multi-model setup</td><td>Better utilization</td><td>Complexity</td><td>Backend load distribution</td></tr>
+<tr class="row-info"><td><strong>A/B Split</strong></td><td>Route percentage to different models</td><td>Model evaluation, gradual rollout</td><td>Controlled comparison</td><td>Operational overhead</td><td>Per-variant performance comparison</td></tr>
+<tr class="row-high"><td><strong>ML Router</strong></td><td>ML model predicts best model for request</td><td>Complex routing decisions</td><td>Highest accuracy</td><td>Router training, maintenance</td><td>Router accuracy, routing latency</td></tr>
+</table>
+<div class="flow-container">
+  <div class="flow-step">Classify Request</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Check Budget</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Select Strategy</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Route to Model</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step">Fallback if Needed</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>2B. ROUTER IMPLEMENTATION</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Python</span><span class="tech-tag">Async/Await</span><span class="tech-tag">Redis</span><span class="tech-tag">Circuit Breaker</span></div>
+<div class="box" style="border:2px solid #16213e;padding:15px;margin:10px 0;background:#fff;border-radius:5px">
+<pre>
+class ModelRouter:
+    """Intelligent model routing based on request characteristics"""
+    
+    def __init__(self):
+        self.classifier = TaskClassifier()  # Simple vs complex
+        self.cost_optimizer = CostOptimizer()
+        self.latency_optimizer = LatencyOptimizer()
+        self.circuit_breakers = {}
+    
+    async def route(self, request: PromptRequest) -> str:
+        # 1. Check circuit breakers - skip unavailable models
+        available = [m for m in self.models if not self.is_open(m)]
+        
+        # 2. Classify task complexity
+        complexity = await self.classifier.classify(request.query)
+        
+        # 3. Check rate limits and budget
+        within_budget = self.cost_optimizer.check_budget(request.user_id)
+        
+        # 4. Select model based on strategy
+        if complexity == "simple" and within_budget:
+            return self.select_by_cost(available, request)
+        elif request.latency_sla:
+            return self.select_by_latency(available, request)
+        else:
+            return self.select_by_quality(available, request)
+    
+    async def get_fallback_chain(self, primary: str) -> list[str]:
+        """Return ordered list of fallback models"""
+        return [m for m in self.fallback_order if m != primary]
+
+class CostTracker:
+    """Track and enforce cost limits"""
+    
+    async def check_budget(self, user_id: str) -> bool:
+        daily_cost = await self.redis.get(f"daily_cost:{user_id}:{today()}")
+        return float(daily_cost or 0) < self.get_budget(user_id)
+    
+    async def record_cost(self, user_id: str, model: str, tokens: int):
+        cost = self.pricing[model] * tokens / 1000
+        await self.redis.incrbyfloat(f"daily_cost:{user_id}:{today()}", cost)
+        await self.metrics.record("ai.cost", cost, tags={"user": user_id, "model": model})
+</pre>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>3. RATE LIMITING STRATEGIES</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Sliding Window</span><span class="tech-tag">Token Bucket</span><span class="tech-tag">Leaky Bucket</span><span class="tech-tag">Concurrency Limit</span></div>
+<table>
+<tr><th style="width:16%">Strategy</th><th style="width:22%">Algorithm</th><th style="width:18%">Scope</th><th style="width:14%">Window</th><th style="width:14%">Config</th><th style="width:16%">Use Case</th></tr>
+<tr class="row-info"><td><strong>Fixed Window</strong></td><td>Counter resets at interval</td><td>Per-user, per-API-key</td><td>1 minute</td><td>100 req/min</td><td>Simple rate limiting</td></tr>
+<tr class="row-info"><td><strong>Sliding Window</strong></td><td>Rolling window counter</td><td>Per-user, per-IP</td><td>60 seconds</td><td>100 req/60s</td><td>Smoother limiting, no burst</td></tr>
+<tr class="row-info"><td><strong>Token Bucket</strong></td><td>Refill tokens at fixed rate</td><td>Per-model, per-tenant</td><td>Continuous</td><td>1000 tokens, refill 100/s</td><td>Burst allowance, smooth rate</td></tr>
+<tr class="row-info"><td><strong>Leaky Bucket</strong></td><td>Process at fixed rate</td><td>Per-endpoint</td><td>Continuous</td><td>Process 50/s</td><td>Constant processing rate</td></tr>
+<tr class="row-info"><td><strong>Concurrency</strong></td><td>Max simultaneous requests</td><td>Per-user, global</td><td>N/A</td><td>10 concurrent</td><td>Prevent resource exhaustion</td></tr>
+<tr class="row-high"><td><strong>Cost-Based</strong></td><td>Limit by dollar cost, not count</td><td>Per-user, per-tenant</td><td>Daily</td><td>$10/day</td><td>AI-specific cost control</td></tr>
+</table>
+<div class="metric-grid">
+  <div class="metric-item"><span class="metric-label">Sliding Window</span><span class="metric-value">100 req/60s</span></div>
+  <div class="metric-item"><span class="metric-label">Token Bucket</span><span class="metric-value">1000 tokens</span></div>
+  <div class="metric-item"><span class="metric-label">Concurrency</span><span class="metric-value">10 concurrent</span></div>
+  <div class="metric-item"><span class="metric-label">Cost Limit</span><span class="metric-value">$10/day</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>4. CIRCUIT BREAKER PATTERN</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Hystrix Pattern</span><span class="tech-tag">State Machine</span><span class="tech-tag">Failure Threshold</span></div>
+<table>
+<tr><th style="width:16%">State</th><th style="width:20%">Behavior</th><th style="width:20%">Transition To</th><th style="width:22%">Configuration</th><th style="width:22%">Monitoring</th></tr>
+<tr class="ok"><td><strong>CLOSED</strong></td><td>Normal operation, requests pass through</td><td>OPEN (after failure threshold)</td><td>Failure threshold=5, within 60s</td><td>Request throughput, error rate</td></tr>
+<tr class="err"><td><strong>OPEN</strong></td><td>All requests immediately rejected/fallback</td><td>HALF-OPEN (after timeout)</td><td>Timeout=30s</td><td>Rejection rate, fallback usage</td></tr>
+<tr class="warn"><td><strong>HALF-OPEN</strong></td><td>Allow limited requests to test recovery</td><td>CLOSED (success) or OPEN (failure)</td><td>Probe count=3</td><td>Probe success rate, recovery time</td></tr>
+</table>
+<div class="flow-container">
+  <div class="flow-step" style="border-color:#4caf50;">CLOSED ✓</div>
+  <div class="flow-arrow">→ Failures ≥ 5 →</div>
+  <div class="flow-step" style="border-color:#f44336;">OPEN ✗</div>
+  <div class="flow-arrow">→ Timeout 30s →</div>
+  <div class="flow-step" style="border-color:#ff9800;">HALF-OPEN ?</div>
+  <div class="flow-arrow">→ Probe →</div>
+  <div class="flow-step" style="border-color:#4caf50;">CLOSED ✓</div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="card-3d">
+<h2>5. GATEWAY MIDDLEWARE STACK</h2>
+<div class="tech-tags" style="margin-bottom:15px;"><span class="tech-tag">Middleware Chain</span><span class="tech-tag">CORS</span><span class="tech-tag">Pydantic</span><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Health Checks</span></div>
+<table>
+<tr><th style="width:5%">Order</th><th style="width:16%">Middleware</th><th style="width:22%">Logic</th><th style="width:18%">Config</th><th style="width:18%">Reject Response</th><th style="width:21%">Metrics</th></tr>
+<tr class="row-info"><td>1</td><td><strong>Request ID</strong></td><td>Generate/propagate trace ID</td><td>Always on</td><td>Never</td><td>Request throughput</td></tr>
+<tr class="row-info"><td>2</td><td><strong>CORS</strong></td><td>Origin validation</td><td>Whitelist origins</td><td>403 Forbidden</td><td>Blocked origins</td></tr>
+<tr class="row-info"><td>3</td><td><strong>Auth</strong></td><td>Token/key validation</td><td>Required for all</td><td>401 Unauthorized</td><td>Auth failures by type</td></tr>
+<tr class="row-high"><td>4</td><td><strong>Rate Limit</strong></td><td>Request throttling</td><td>Per-user limits</td><td>429 Too Many Requests</td><td>Throttle rate by user</td></tr>
+<tr class="row-high"><td>5</td><td><strong>Budget Check</strong></td><td>Cost limit enforcement</td><td>Per-user daily budget</td><td>402 Payment Required</td><td>Budget exhaustion events</td></tr>
+<tr class="row-info"><td>6</td><td><strong>Input Validation</strong></td><td>Schema validation + injection check</td><td>Pydantic models</td><td>400 Bad Request</td><td>Validation error types</td></tr>
+<tr class="row-info"><td>7</td><td><strong>Model Routing</strong></td><td>Select target model</td><td>Routing rules</td><td>503 No Available Model</td><td>Route distribution</td></tr>
+<tr class="row-info"><td>8</td><td><strong>Load Balance</strong></td><td>Select backend instance</td><td>Health checks</td><td>503 Service Unavailable</td><td>Backend utilization</td></tr>
+<tr class="row-critical"><td>9</td><td><strong>Circuit Breaker</strong></td><td>Check backend health</td><td>Per-backend state</td><td>503 Circuit Open</td><td>Circuit state transitions</td></tr>
+<tr class="row-info"><td>10</td><td><strong>Transform</strong></td><td>Format request for target</td><td>Provider-specific</td><td>500 Transform Error</td><td>Transform latency</td></tr>
+</table>
+<div class="layer-stack">
+  <div class="layer-item"><span class="layer-name">Security Layer</span><span class="layer-tech">Request ID → CORS → Auth</span></div>
+  <div class="layer-item"><span class="layer-name">Control Layer</span><span class="layer-tech">Rate Limit → Budget → Validation</span></div>
+  <div class="layer-item"><span class="layer-name">Routing Layer</span><span class="layer-tech">Model Routing → Load Balance → Circuit Breaker</span></div>
+  <div class="layer-item"><span class="layer-name">Transport Layer</span><span class="layer-tech">Transform → Backend</span></div>
+</div>
+</div>
+<div class="section-divider"></div>
+
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">Redis</span><span class="tech-tag">OpenTelemetry</span><span class="tech-tag">Prometheus</span><span class="tech-tag">Hystrix</span><span class="tech-tag">Pydantic</span><span class="tech-tag">JWT</span><span class="tech-tag">Singpass OAuth</span><span class="tech-tag">Sliding Window</span><span class="tech-tag">Token Bucket</span>
+</div>
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#ff9800;margin-bottom:20px;font-size:16px;">AI GATEWAY ARCHITECTURE - ISOMETRIC VIEW</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div class="iso-cube" style="width:130px;height:130px;position:relative;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;">
+      <div style="position:absolute;width:130px;height:130px;background:rgba(255,152,0,0.25);border:2px solid #ff9800;transform:translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(255,152,0,0.12);border:2px solid #ff9800;transform:rotateX(-90deg) translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(255,152,0,0.08);border:2px solid #ff9800;transform:rotateY(90deg) translateZ(65px);"></div>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:rgba(255,152,0,0.15);border:1px solid #ff9800;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#ff9800" stroke-width="2"/><line x1="20" y1="10" x2="20" y2="30" stroke="#ff9800" stroke-width="1.5"/><line x1="10" y1="20" x2="30" y2="20" stroke="#ff9800" stroke-width="1.5"/></svg>
+        <div style="color:#ff9800;font-size:10px;margin-top:6px;font-weight:600;">Request Router</div>
+      </div>
+      <div class="iso-block" style="background:rgba(244,67,54,0.15);border:1px solid #f44336;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="16" rx="3" fill="none" stroke="#f44336" stroke-width="2"/><line x1="14" y1="20" x2="26" y2="20" stroke="#f44336" stroke-width="2"/><line x1="20" y1="16" x2="20" y2="24" stroke="#f44336" stroke-width="1.5"/></svg>
+        <div style="color:#f44336;font-size:10px;margin-top:6px;font-weight:600;">Rate Limiter</div>
+      </div>
+      <div class="iso-block" style="background:rgba(33,150,243,0.15);border:1px solid #2196f3;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="14" cy="20" r="6" fill="rgba(33,150,243,0.2)" stroke="#2196f3" stroke-width="1.5"/><circle cx="26" cy="14" r="6" fill="rgba(33,150,243,0.2)" stroke="#2196f3" stroke-width="1.5"/><circle cx="26" cy="26" r="6" fill="rgba(33,150,243,0.2)" stroke="#2196f3" stroke-width="1.5"/><line x1="20" y1="18" x2="20" y2="22" stroke="#2196f3" stroke-width="1.5"/></svg>
+        <div style="color:#2196f3;font-size:10px;margin-top:6px;font-weight:600;">Load Balancer</div>
+      </div>
+      <div class="iso-block" style="background:rgba(76,175,80,0.15);border:1px solid #4caf50;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="3" fill="none" stroke="#4caf50" stroke-width="2"/><path d="M16 20 L18 22 L24 16" stroke="#4caf50" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div style="color:#4caf50;font-size:10px;margin-top:6px;font-weight:600;">Auth Handler</div>
+      </div>
+      <div class="iso-block" style="background:rgba(156,39,176,0.15);border:1px solid #9c27b0;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><text x="20" y="25" fill="#9c27b0" font-size="16" text-anchor="middle" font-weight="bold">$</text><circle cx="20" cy="20" r="14" fill="none" stroke="#9c27b0" stroke-width="2"/></svg>
+        <div style="color:#9c27b0;font-size:10px;margin-top:6px;font-weight:600;">Cost Tracker</div>
+      </div>
+      <div class="iso-block" style="background:rgba(231,76,60,0.15);border:1px solid #e74c3c;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4"/><line x1="14" y1="20" x2="26" y2="20" stroke="#e74c3c" stroke-width="2.5"/></svg>
+        <div style="color:#e74c3c;font-size:10px;margin-top:6px;font-weight:600;">Circuit Breaker</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:16px;">
+  <h2 style="color:#ff9800;margin-bottom:20px;font-size:16px;">4D GATEWAY DIMENSIONS</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;">
+    <div class="hypercube-container" style="width:160px;height:160px;perspective:500px;">
+      <div class="hypercube" style="width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:rotateHypercube 12s linear infinite;margin:30px auto;">
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(255,152,0,0.12);border:2px solid #ff9800;transform:translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(244,67,54,0.12);border:2px solid #f44336;transform:translateZ(-50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(33,150,243,0.12);border:2px solid #2196f3;transform:rotateY(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(76,175,80,0.12);border:2px solid #4caf50;transform:rotateY(-90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(156,39,176,0.12);border:2px solid #9c27b0;transform:rotateX(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(231,76,60,0.12);border:2px solid #e74c3c;transform:rotateX(-90deg) translateZ(50px);"></div>
+      </div>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="background:rgba(255,152,0,0.1);border-left:4px solid #ff9800;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#ff9800;">L1 - Security:</strong> Auth, CORS, Token validation
+      </div>
+      <div class="dim-node" style="background:rgba(244,67,54,0.1);border-left:4px solid #f44336;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#f44336;">L2 - Control:</strong> Rate limiting, Budget, Validation
+      </div>
+      <div class="dim-node" style="background:rgba(33,150,243,0.1);border-left:4px solid #2196f3;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#2196f3;">L3 - Routing:</strong> Model selection, Load balance
+      </div>
+      <div class="dim-node" style="background:rgba(76,175,80,0.1);border-left:4px solid #4caf50;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#4caf50;">L4 - Transport:</strong> Transform, Fallback, Response
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#ff9800;margin-bottom:20px;font-size:16px;">AI GATEWAY COMPONENTS GALLERY</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-1" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#ff9800);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="#ff9800" stroke-width="2"/><circle cx="40" cy="40" r="15" fill="none" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="4,4"/><circle cx="40" cy="12" r="5" fill="rgba(255,152,0,0.3)" stroke="#ff9800" stroke-width="1.5"/><circle cx="40" cy="68" r="5" fill="rgba(255,152,0,0.3)" stroke="#ff9800" stroke-width="1.5"/><circle cx="12" cy="40" r="5" fill="rgba(255,152,0,0.3)" stroke="#ff9800" stroke-width="1.5"/><circle cx="68" cy="40" r="5" fill="rgba(255,152,0,0.3)" stroke="#ff9800" stroke-width="1.5"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#ff9800;font-size:14px;margin:0 0 8px 0;">Model Routing</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Intelligent routing by cost, latency, quality, and load with ML-based classification and A/B split testing.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#ff9800;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">ROUTE</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-2" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#f44336);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="15" y="20" width="50" height="40" rx="6" fill="none" stroke="#f44336" stroke-width="2"/><line x1="15" y1="32" x2="65" y2="32" stroke="#f44336" stroke-width="1.5"/><line x1="15" y1="44" x2="65" y2="44" stroke="#f44336" stroke-width="1.5"/><circle cx="55" cy="26" r="3" fill="#f44336"/><circle cx="55" cy="38" r="3" fill="rgba(244,67,54,0.4)"/><circle cx="55" cy="50" r="3" fill="rgba(244,67,54,0.2)"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#f44336;font-size:14px;margin:0 0 8px 0;">Rate Limiting</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Sliding window, token bucket, and cost-based rate limiting with Redis-backed distributed counters.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#f44336;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">LIMIT</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-3" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#e74c3c);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="25" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="8,4"/><line x1="40" y1="18" x2="40" y2="40" stroke="#e74c3c" stroke-width="2.5"/><line x1="40" y1="40" x2="55" y2="50" stroke="#e74c3c" stroke-width="2"/><circle cx="40" cy="40" r="4" fill="#e74c3c"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#e74c3c;font-size:14px;margin:0 0 8px 0;">Circuit Breaker</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Hystrix-pattern state machine with closed/open/half-open transitions and automatic recovery.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#e74c3c;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">LIMIT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section class="concept-card-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <div class="concept-card" style="display:flex;align-items:flex-start;gap:20px;background:rgba(255,152,0,0.06);border:1px solid rgba(255,152,0,0.25);border-radius:12px;padding:25px;">
+    <div class="concept-icon" style="flex-shrink:0;width:60px;height:60px;background:rgba(255,152,0,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#ff9800" stroke-width="2"/><line x1="18" y1="8" x2="18" y2="28" stroke="#ff9800" stroke-width="1.5"/><line x1="8" y1="18" x2="28" y2="18" stroke="#ff9800" stroke-width="1.5"/><circle cx="18" cy="18" r="5" fill="rgba(255,152,0,0.2)"/></svg>
+    </div>
+    <div>
+      <h3 style="color:#ff9800;font-size:16px;margin:0 0 10px 0;">AI Gateway: Unified Model Access</h3>
+      <p style="color:#b0b0b0;font-size:12px;line-height:1.7;margin:0;">An AI Gateway provides a single entry point for all LLM API calls, handling authentication, rate limiting, intelligent model routing, load balancing, cost tracking, and circuit breaking. It abstracts provider complexity while ensuring reliability, cost control, and observability across all model backends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section class="innovation-banner" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,rgba(255,152,0,0.08),rgba(22,33,62,0.95));border:1px solid rgba(255,152,0,0.25);border-radius:16px;">
+  <h2 style="color:#ff9800;margin-bottom:12px;font-size:18px;">Gateway Innovation: Intelligent Model Routing</h2>
+  <p style="color:#b0b0b0;font-size:13px;line-height:1.7;margin-bottom:20px;max-width:800px;">AI Gateways are evolving from simple proxies to intelligent routing platforms. With ML-based task classification, cost-aware model selection, circuit breaker resilience, and real-time budget enforcement, modern gateways optimize every request across cost, latency, and quality dimensions.</p>
+  <div style="display:flex;gap:15px;">
+    <div class="img-placeholder abstract-4" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#ff9800);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="25" cy="25" r="8" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="25" y1="7" x2="25" y2="17" stroke="#fff" stroke-width="1.2"/><line x1="25" y1="33" x2="25" y2="43" stroke="#fff" stroke-width="1.2"/></svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#f44336);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="8" y="12" width="34" height="26" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="8" y1="20" x2="42" y2="20" stroke="#fff" stroke-width="1"/><line x1="8" y1="28" x2="42" y2="28" stroke="#fff" stroke-width="1"/><circle cx="35" cy="16" r="2" fill="#fff"/><circle cx="35" cy="24" r="2" fill="rgba(255,255,255,0.5)"/></svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#2196f3);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="15" cy="25" r="6" fill="rgba(255,255,255,0.15)" stroke="#fff" stroke-width="1.2"/><circle cx="35" cy="18" r="6" fill="rgba(255,255,255,0.15)" stroke="#fff" stroke-width="1.2"/><circle cx="35" cy="32" r="6" fill="rgba(255,255,255,0.15)" stroke="#fff" stroke-width="1.2"/><line x1="21" y1="23" x2="29" y2="19" stroke="#fff" stroke-width="1"/><line x1="21" y1="27" x2="29" y2="31" stroke="#fff" stroke-width="1"/></svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

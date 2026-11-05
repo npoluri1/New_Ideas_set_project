@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<!-- AUTO-DOCUMENTATION: logical comments: html_v1/21_LangChain.html -->
+<!-- Purpose: Describe the page structure and the behavior it exposes to users. -->
+<!-- Reading order: markup establishes structure; linked styles/scripts provide presentation and interaction. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>21 - LangChain Framework | AI TechStack</title>
+<link rel="stylesheet" href="AI_TechStack_Styles.css">
+<style>
+*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:20px;background:#f0f2f5}
+h1{text-align:center;color:#1a1a2e;border-bottom:3px solid #4fc3f7;padding-bottom:10px;font-size:22px}
+h2{color:#16213e;background:#e2e8f0;padding:8px 15px;border-left:5px solid #4fc3f7;margin-top:30px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+th{background:#16213e;color:#fff;padding:10px 8px;text-align:left;font-size:12px;border:2px solid #0f3460}
+td{padding:8px;border:1px solid #ccc;font-size:11px;vertical-align:top}
+tr:nth-child(even){background:#f8fafc}tr:hover{background:#e8f4f8}
+.cat{background:#e2e8f0;font-weight:700;color:#16213e}
+.hi{background:#fff3cd}.ok{background:#d4edda}.inf{background:#d1ecf1}.err{background:#f8d7da}
+code{background:#e9ecef;padding:1px 5px;border-radius:3px;font-size:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;color:#fff}
+.b-lc{background:#4fc3f7}.b-chain{background:#b388ff}.b-agent{background:#ff80ab}.b-mem{background:#69f0ae}
+pre{font-family:'Consolas',monospace;font-size:11px;line-height:1.5;overflow-x:auto;background:#1a1a2e;color:#e0e0e0;padding:15px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ===== HERO ===== -->
+<div class="hero-3d">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <h1 class="glow-text">21 - LANGCHAIN FRAMEWORK</h1>
+    <p style="color:#ccc;font-size:16px;margin-bottom:20px;">LangChain | LCEL | Chains | Agents | RAG | Memory | LangSmith | LangGraph | LangServe</p>
+    <div class="arch-diagram">
+      <svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#16213e;stop-opacity:0.1"/></linearGradient></defs>
+        <rect x="10" y="10" width="160" height="120" rx="8" fill="url(#lcGrad)" stroke="#4fc3f7" stroke-width="2"/>
+        <text x="90" y="35" fill="#4fc3f7" font-size="12" text-anchor="middle" font-weight="bold">Model I/O</text>
+        <text x="90" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">LLMs, Chat Models</text>
+        <text x="90" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Prompts, Parsers</text>
+        <path d="M170 70 L220 70" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="220" y="10" width="160" height="120" rx="8" fill="url(#lcGrad)" stroke="#b388ff" stroke-width="2"/>
+        <text x="300" y="35" fill="#b388ff" font-size="12" text-anchor="middle" font-weight="bold">Chains</text>
+        <text x="300" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">Sequential, Router</text>
+        <text x="300" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">LCEL, Runnable</text>
+        <path d="M380 70 L430 70" stroke="#b388ff" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="430" y="10" width="160" height="120" rx="8" fill="url(#lcGrad)" stroke="#ff80ab" stroke-width="2"/>
+        <text x="510" y="35" fill="#ff80ab" font-size="12" text-anchor="middle" font-weight="bold">Agents</text>
+        <text x="510" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">REAct, OpenAIFunctions</text>
+        <text x="510" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">Tool Calling, Memory</text>
+        <path d="M590 70 L640 70" stroke="#ff80ab" stroke-width="2" marker-end="url(#arrowhead)"/>
+        <rect x="640" y="10" width="160" height="120" rx="8" fill="url(#lcGrad)" stroke="#69f0ae" stroke-width="2"/>
+        <text x="720" y="35" fill="#69f0ae" font-size="12" text-anchor="middle" font-weight="bold">Ecosystem</text>
+        <text x="720" y="55" fill="#9e9e9e" font-size="9" text-anchor="middle">LangSmith, LangGraph</text>
+        <text x="720" y="75" fill="#9e9e9e" font-size="8" text-anchor="middle">LangServe, CLI</text>
+      </svg>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-value" data-target="42">0</span><span class="stat-label">Integrations</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="6">0</span><span class="stat-label">Core Components</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="100">0</span><span class="stat-label">Stars (K)</span></div>
+      <div class="stat-item"><span class="stat-value" data-target="9">0</span><span class="stat-label">Ecosystem Tools</span></div>
+    </div>
+  </div>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 1: LANGCHAIN OVERVIEW ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>1. LANGCHAIN OVERVIEW</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">TypeScript</span>
+    <span class="tech-tag">LLM Framework</span>
+    <span class="tech-tag">Open Source</span>
+    <span class="tech-tag">Harrison Chase</span>
+  </div>
+  <table>
+    <tr><th style="width:18%">Attribute</th><th style="width:30%">Details</th><th style="width:22%">Key Features</th><th style="width:30%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>What It Is</strong></td><td>Open-source framework for building LLM-powered applications</td><td>Unified interface across 40+ LLM providers</td><td>Chatbots, RAG, agents, automation</td></tr>
+    <tr class="row-info"><td><strong>Creator</strong></td><td>Harrison Chase (2022)</td><td>Active community, 100K+ GitHub stars</td><td>Rapid prototyping to production</td></tr>
+    <tr class="row-info"><td><strong>Language</strong></td><td>Python (primary) + TypeScript/JavaScript</td><td>langchain, langchain-community, langchain-experimental</td><td>Full-stack AI development</td></tr>
+    <tr class="row-info"><td><strong>Philosophy</strong></td><td>Composable primitives for LLM workflows</td><td>Abstraction layers over providers, models, stores</td><td>Vendor-agnostic AI applications</td></tr>
+    <tr class="row-info"><td><strong>License</strong></td><td>MIT</td><td>Free for commercial use</td><td>Enterprise deployment</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 2: CORE COMPONENTS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>2. CORE COMPONENTS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">🧠</div>
+      <div><strong>Models</strong> - LLM & Chat Model interfaces</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">📝</div>
+      <div><strong>Prompts</strong> - Templates, Few-shot, Example Selectors</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">🔗</div>
+      <div><strong>Chains</strong> - Composable call sequences (LCEL)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">🤖</div>
+      <div><strong>Agents</strong> - Autonomous decision-making loops</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🔧</div>
+      <div><strong>Tools</strong> - Function interfaces for agents</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,82,82,0.1);border-left-color:#ff5252;">
+      <div class="layer-icon" style="background:rgba(255,82,82,0.2);">💾</div>
+      <div><strong>Memory</strong> - State persistence across calls</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.1);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.2);">📡</div>
+      <div><strong>Callbacks</strong> - Hooks, streaming, logging</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Component</th><th style="width:18%">Purpose</th><th style="width:22%">Implementation</th><th style="width:18%">Key Classes</th><th style="width:14%">Observability</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Models</strong></td><td>Interface to LLM providers</td><td><code>LLM</code>, <code>ChatModel</code>, <code>BaseLLM</code></td><td>ChatOpenAI, ChatAnthropic, Ollama</td><td>Token usage, latency</td><td>Provider cost tracker</td></tr>
+    <tr class="row-info"><td><strong>Prompts</strong></td><td>Template, format, and manage prompts</td><td><code>PromptTemplate</code>, <code>ChatPromptTemplate</code></td><td>FewShotPromptTemplate, PipelinePrompt</td><td>Prompt versioning</td><td>Template registry</td></tr>
+    <tr class="row-info"><td><strong>Chains</strong></td><td>Compose multiple calls into pipelines</td><td>LCEL pipe operator <code>|</code></td><td>RunnableSequence, RunnableParallel</td><td>Chain step tracing</td><td>LangSmith traces</td></tr>
+    <tr class="row-info"><td><strong>Agents</strong></td><td>Autonomous reasoning + tool use</td><td><code>AgentExecutor</code>, tool calling loop</td><td>ReActAgent, OpenAIFunctionsAgent</td><td>Agent step logs</td><td>Loop count, tool usage</td></tr>
+    <tr class="row-info"><td><strong>Tools</strong></td><td>Function specs for agents</td><td><code>@tool</code>, <code>StructuredTool</code></td><td>Tool, BaseTool, ToolKit</td><td>Tool call metrics</td><td>Success rate, latency</td></tr>
+    <tr class="row-info"><td><strong>Memory</strong></td><td>Persist conversation context</td><td><code>BaseMemory</code>, chat history stores</td><td>ConversationBufferMemory, SummaryMemory</td><td>Memory size tracking</td><td>Token consumption</td></tr>
+    <tr class="row-info"><td><strong>Callbacks</strong></td><td>Hook into execution lifecycle</td><td><code>BaseCallbackHandler</code></td><td>StdOutCallbackHandler, LangSmithTracer</td><td>Event stream</td><td>Real-time monitoring</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 3: MODEL I/O ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>3. MODEL I/O</h2>
+  <div class="flow-container">
+    <div class="flow-node">Prompt Templates</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LLM / Chat Model</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Output Parsers</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Structured Result</div>
+  </div>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#e91e63;">from</span> langchain_core.prompts <span style="color:#e91e63;">import</span> ChatPromptTemplate
+<span style="color:#e91e63;">from</span> langchain_openai <span style="color:#e91e63;">import</span> ChatOpenAI
+<span style="color:#e91e63;">from</span> langchain_core.output_parsers <span style="color:#e91e63;">import</span> StrOutputParser
+
+<span style="color:#9e9e9e;"># Prompt Template</span>
+prompt = ChatPromptTemplate.from_messages([
+    (<span style="color:#4fc3f7;">"system"</span>, <span style="color:#4fc3f7;">"You are a helpful expert in {topic}."</span>),
+    (<span style="color:#4fc3f7;">"human"</span>, <span style="color:#4fc3f7;">"Answer: {question}"</span>),
+])
+
+<span style="color:#9e9e9e;"># Model</span>
+model = ChatOpenAI(model=<span style="color:#4fc3f7;">"gpt-4o"</span>, temperature=<span style="color:#ff9800;">0</span>)
+
+<span style="color:#9e9e9e;"># Output Parser</span>
+parser = StrOutputParser()
+
+<span style="color:#9e9e9e;"># LCEL Chain</span>
+chain = prompt | model | parser
+result = chain.invoke({<span style="color:#4fc3f7;">"topic"</span>: <span style="color:#4fc3f7;">"AI"</span>, <span style="color:#4fc3f7;">"question"</span>: <span style="color:#4fc3f7;">"What is RAG?"</span>})
+    </pre>
+  </div>
+  <table>
+    <tr><th style="width:18%">Component</th><th style="width:22%">Description</th><th style="width:22%">Implementation</th><th style="width:18%">Key Classes</th><th style="width:20%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>LLMs (BaseLLM)</strong></td><td>Text-in, text-out language models</td><td><code>model.invoke("Hello")</code> returns string</td><td>OpenAI, Cohere, HuggingFace</td><td>Completion tasks, simple Q&A</td></tr>
+    <tr class="row-info"><td><strong>Chat Models</strong></td><td>Message-based models with roles</td><td><code>model.invoke([HumanMessage(...)])</code></td><td>ChatOpenAI, ChatAnthropic, ChatGoogle</td><td>Conversation, multi-turn</td></tr>
+    <tr class="row-info"><td><strong>Prompt Templates</strong></td><td>Dynamic prompt construction</td><td><code>ChatPromptTemplate.from_messages([...])</code></td><td>PromptTemplate, FewShotPromptTemplate</td><td>Structured prompting</td></tr>
+    <tr class="row-info"><td><strong>Output Parsers</strong></td><td>Parse LLM output into structured data</td><td><code>parser.invoke(response)</code></td><td>StrOutputParser, JsonOutputParser, PydanticOutputParser</td><td>Structured extraction</td></tr>
+    <tr class="row-info"><td><strong>Few-Shot Templates</strong></td><td>Example-based prompting</td><td><code>FewShotPromptTemplate(examples=[...])</code></td><td>FewShotChatMessagePromptTemplate</td><td>Few-shot learning</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 4: CHAINS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>4. CHAINS</h2>
+  <div class="flow-container">
+    <div class="flow-node">LLMChain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">SequentialChain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">RouterChain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">TransformChain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LCEL Pipe</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Chain Type</th><th style="width:22%">Purpose</th><th style="width:22%">Implementation</th><th style="width:18%">When to Use</th><th style="width:22%">Observability</th></tr>
+    <tr class="row-info"><td><strong>LLMChain</strong></td><td>Basic prompt + model combination</td><td><code>LLMChain(llm=model, prompt=prompt)</code></td><td>Simple Q&A, classification</td><td>Input/output logging</td></tr>
+    <tr class="row-info"><td><strong>SequentialChain</strong></td><td>Multiple chains in sequence (output→input)</td><td><code>SequentialChain(chains=[c1, c2])</code></td><td>Multi-step processing</td><td>Step-by-step trace</td></tr>
+    <tr class="row-info"><td><strong>SimpleSequentialChain</strong></td><td>Single input/output sequential</td><td><code>SimpleSequentialChain(chains=[...])</code></td><td>Linear pipelines</td><td>Chain-level latency</td></tr>
+    <tr class="row-info"><td><strong>RouterChain</strong></td><td>Route input to sub-chain based on logic</td><td><code>RouterChain(condition, chains)</code></td><td>Multi-path routing by topic</td><td>Route distribution</td></tr>
+    <tr class="row-info"><td><strong>TransformChain</strong></td><td>Custom data transformation</td><td><code>TransformChain(transform=fn)</code></td><td>Pre/post processing</td><td>Transform time</td></tr>
+    <tr class="row-info"><td><strong>LCEL Chain</strong></td><td>Pipe operator composition</td><td><code>chain = prompt | model | parser</code></td><td>Modern LangChain default</td><td>Full LangSmith trace</td></tr>
+    <tr class="row-info"><td><strong>RunnableParallel</strong></td><td>Parallel chain execution</td><td><code>{"a": chain1, "b": chain2}</code></td><td>Multiple independent queries</td><td>Parallel latency</td></tr>
+    <tr class="row-info"><td><strong>RunnablePassthrough</strong></td><td>Pass data unchanged</td><td><code>RunnablePassthrough()</code></td><td>Data flow, branching</td><td>Passthrough tracking</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 5: AGENTS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>5. AGENTS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">🔄</div>
+      <div><strong>ReAct Agent</strong> - Thought/Action/Observe loop</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">⚡</div>
+      <div><strong>OpenAI Functions Agent</strong> - Native function calling</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">💬</div>
+      <div><strong>Structured Chat Agent</strong> - Multi-turn with memory</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">📄</div>
+      <div><strong>XML Agent</strong> - XML-based tool calling</div>
+    </div>
+    <div class="layer-item" style="background:rgba(0,229,255,0.1);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.2);">🧩</div>
+      <div><strong>Custom Agent</strong> - Build your own agent loop</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Agent Type</th><th style="width:20%">Mechanism</th><th style="width:22%">Best For</th><th style="width:20%">Limitations</th><th style="width:22%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>ReAct Agent</strong></td><td>Thought/Action/Observe loop with prompt</td><td>General purpose, any LLM</td><td>Verbose, slower</td><td>Loop count, convergence rate</td></tr>
+    <tr class="row-info"><td><strong>OpenAI Functions</strong></td><td>Native API function calling</td><td>OpenAI models, structured output</td><td>OpenAI-only</td><td>Function call accuracy</td></tr>
+    <tr class="row-info"><td><strong>Structured Chat</strong></td><td>Multi-turn with memory + tools</td><td>Complex conversations</td><td>Context window limits</td><td>Memory usage, tool selection</td></tr>
+    <tr class="row-info"><td><strong>XML Agent</strong></td><td>XML tags for tool calling</td><td>Anthropic Claude</td><td>XML parsing overhead</td><td>Parse error rate</td></tr>
+    <tr class="row-info"><td><strong>Custom Agent</strong></td><td>Full control over loop logic</td><td>Specialized workflows</td><td>More code to maintain</td><td>Custom metrics</td></tr>
+    <tr class="row-high"><td><strong>Multi-Agent</strong></td><td>Supervisor + worker agents</td><td>Complex task decomposition</td><td>Orchestration complexity</td><td>Agent coordination latency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 6: TOOLS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>6. TOOLS & TOOLKITS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ffab40;">@tool</div>
+      <div class="metric-label">Decorator</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#69f0ae;">40+</div>
+      <div class="metric-label">Built-in Tools</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#b388ff;">20+</div>
+      <div class="metric-label">Toolkits</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#4fc3f7;">JSON Schema</div>
+      <div class="metric-label">OpenAPI Spec</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Tool Type</th><th style="width:22%">Interface</th><th style="width:22%">Examples</th><th style="width:20%">Implementation</th><th style="width:20%">Observability</th></tr>
+    <tr class="row-info"><td><strong>Built-in Tools</strong></td><td>Pre-built tool classes</td><td>Wikipedia, DuckDuckGo, Calculator, PubMed</td><td><code>Tool.from_function(...)</code></td><td>Call count, success rate</td></tr>
+    <tr class="row-info"><td><strong>Custom Tools</strong></td><td>@tool decorator or StructuredTool</td><td>Any Python function</td><td><code>@tool def my_tool(arg: type) -> return</code></td><td>Execution time, errors</td></tr>
+    <tr class="row-info"><td><strong>Toolkits</strong></td><td>Bundled tools for a domain</td><td>SQLDatabaseToolkit, ArxivToolkit, GitHubToolkit</td><td><code>toolkit = SQLDatabaseToolkit(db=db)</code></td><td>Tool diversity, usage</td></tr>
+    <tr class="row-info"><td><strong>Tool Interface</strong></td><td>BaseTool class</td><td>name, description, args_schema</td><td><code>class MyTool(BaseTool): ...</code></td><td>Schema validation</td></tr>
+    <tr class="row-info"><td><strong>Dynamic Tools</strong></td><td>Runtime-generated tools</td><td>API endpoints, function registration</td><td><code>Tool.from_function(fn, ...)</code></td><td>Registration count</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 7: MEMORY TYPES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>7. MEMORY TYPES</h2>
+  <div class="flow-container">
+    <div class="flow-node">Buffer</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Summary</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Vector Store</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Entity</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Window</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">KG</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Memory Type</th><th style="width:20%">Storage Mechanism</th><th style="width:22%">Retrieval</th><th style="width:20%">Use Case</th><th style="width:22%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>ConversationBuffer</strong></td><td>All messages in list</td><td>Full history</td><td>Short conversations</td><td>Message count, token usage</td></tr>
+    <tr class="row-info"><td><strong>ConversationBufferWindow</strong></td><td>Last k messages</td><td>Windowed slice</td><td>Sliding window context</td><td>Window size, pruning events</td></tr>
+    <tr class="row-info"><td><strong>ConversationSummary</strong></td><td>LLM-generated summary</td><td>Compressed context</td><td>Long conversations, token save</td><td>Summary quality, compression ratio</td></tr>
+    <tr class="row-info"><td><strong>VectorStoreMemory</strong></td><td>Embeddings in vector DB</td><td>Semantic similarity search</td><td>Long-term, relevant recall</td><td>Retrieval latency, relevance</td></tr>
+    <tr class="row-info"><td><strong>EntityMemory</strong></td><td>Entity→attribute store</td><td>Lookup entities</td><td>Knowledge about specific entities</td><td>Entity count, accuracy</td></tr>
+    <tr class="row-info"><td><strong>KnowledgeGraphMemory</strong></td><td>Triple store (subject, relation, object)</td><td>Graph traversal</td><td>Relationship-rich knowledge</td><td>Graph size, query time</td></tr>
+    <tr class="row-info"><td><strong>ZepMemory</strong></td><td>Zep persistent memory server</td><td>Hybrid search + summarization</td><td>Production-grade persistence</td><td>Zep API metrics</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 8: LCEL ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>8. LANGCHAIN EXPRESSION LANGUAGE (LCEL)</h2>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#9e9e9e;"># ===== Runnable Interface =====</span>
+<span style="color:#e91e63;">from</span> langchain_core.runnables <span style="color:#e91e63;">import</span> Runnable, RunnableSequence, RunnableParallel, RunnableBranch
+
+<span style="color:#9e9e9e;"># Pipe operator: compose chains</span>
+chain = prompt | model | parser
+
+<span style="color:#9e9e9e;"># Parallel execution</span>
+parallel_chain = RunnableParallel({
+    <span style="color:#4fc3f7;">"summary"</span>: summary_chain,
+    <span style="color:#4fc3f7;">"keywords"</span>: keyword_chain,
+    <span style="color:#4fc3f7;">"sentiment"</span>: sentiment_chain,
+}) | combine_chain
+
+<span style="color:#9e9e9e;"># Conditional branching</span>
+branch_chain = RunnableBranch(
+    (lambda x: x[<span style="color:#4fc3f7;">"lang"</span>] == <span style="color:#4fc3f7;">"en"</span>, english_chain),
+    (lambda x: x[<span style="color:#4fc3f7;">"lang"</span>] == <span style="color:#4fc3f7;">"fr"</span>, french_chain),
+    fallback_chain,
+)
+
+<span style="color:#9e9e9e;"># Streaming</span>
+<span style="color:#e91e63;">for</span> chunk <span style="color:#e91e63;">in</span> chain.stream({<span style="color:#4fc3f7;">"topic"</span>: <span style="color:#4fc3f7;">"AI"</span>}):
+    print(chunk, end=<span style="color:#4fc3f7;">""</span>)
+
+<span style="color:#9e9e9e;"># Batch processing</span>
+results = chain.batch([{<span style="color:#4fc3f7;">"topic"</span>: t} <span style="color:#e91e63;">for</span> t <span style="color:#e91e63;">in</span> topics])
+
+<span style="color:#9e9e9e;"># Async support</span>
+result = <span style="color:#e91e63;">await</span> chain.ainvoke({<span style="color:#4fc3f7;">"topic"</span>: <span style="color:#4fc3f7;">"AI"</span>})
+    </pre>
+  </div>
+  <table>
+    <tr><th style="width:18%">LCEL Feature</th><th style="width:24%">Description</th><th style="width:28%">Implementation</th><th style="width:16%">Async Support</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Pipe (|) Operator</strong></td><td>Compose runnables sequentially</td><td><code>chain = prompt | model | parser</code></td><td>async .ainvoke()</td><td>Step timing, trace</td></tr>
+    <tr class="row-info"><td><strong>RunnableSequence</strong></td><td>Ordered chain of runnables</td><td><code>RunnableSequence(first=..., middle=[], last=...)</code></td><td>Async sequence</td><td>Per-step latency</td></tr>
+    <tr class="row-info"><td><strong>RunnableParallel</strong></td><td>Execute runnables in parallel</td><td><code>RunnableParallel({...})</code></td><td>asyncio.gather</td><td>Parallel efficiency</td></tr>
+    <tr class="row-info"><td><strong>RunnableBranch</strong></td><td>Conditional routing</td><td><code>RunnableBranch((cond, chain), fallback)</code></td><td>Async branch</td><td>Branch usage distribution</td></tr>
+    <tr class="row-info"><td><strong>RunnablePassthrough</strong></td><td>Passthrough input unchanged</td><td><code>RunnablePassthrough.assign(...)</code></td><td>Async passthrough</td><td>Data flow tracking</td></tr>
+    <tr class="row-info"><td><strong>RunnableLambda</strong></td><td>Wrap any function as runnable</td><td><code>RunnableLambda(lambda x: x * 2)</code></td><td>Async lambda</td><td>Execution time</td></tr>
+    <tr class="row-info"><td><strong>Streaming</strong></td><td>Stream output token by token</td><td><code>for chunk in chain.stream(input)</code></td><td>astream events</td><td>Tokens per second</td></tr>
+    <tr class="row-info"><td><strong>Batch</strong></td><td>Process multiple inputs</td><td><code>chain.batch([inputs])</code></td><td>abatch</td><td>Throughput, latency</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 9: DOCUMENT LOADERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>9. DOCUMENT LOADERS</h2>
+  <div class="flow-container">
+    <div class="flow-node">PDF</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">HTML</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">CSV</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">JSON</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">S3</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">GitHub</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">YouTube</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Notion</div>
+  </div>
+  <table>
+    <tr><th style="width:14%">Loader</th><th style="width:18%">Source Type</th><th style="width:22%">Implementation</th><th style="width:18%">Dependencies</th><th style="width:14%">Use Case</th><th style="width:14%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>PyPDFLoader</strong></td><td>PDF documents</td><td><code>PyPDFLoader("doc.pdf").load()</code></td><td>pypdf</td><td>Document parsing</td><td>Pages, file size</td></tr>
+    <tr class="row-info"><td><strong>UnstructuredHTMLLoader</strong></td><td>HTML pages</td><td><code>UnstructuredHTMLLoader("page.html")</code></td><td>unstructured</td><td>Web scraping</td><td>Parse time</td></tr>
+    <tr class="row-info"><td><strong>CSVLoader</strong></td><td>CSV files</td><td><code>CSVLoader("data.csv").load()</code></td><td>csv (stdlib)</td><td>Tabular data</td><td>Row count</td></tr>
+    <tr class="row-info"><td><strong>JSONLoader</strong></td><td>JSON/JSONL files</td><td><code>JSONLoader("data.json", jq_schema="...")</code></td><td>jq</td><td>Structured data</td><td>Doc count</td></tr>
+    <tr class="row-info"><td><strong>S3FileLoader</strong></td><td>AWS S3 objects</td><td><code>S3FileLoader("bucket", "key")</code></td><td>boto3</td><td>Cloud documents</td><td>Download time</td></tr>
+    <tr class="row-info"><td><strong>GitHubLoader</strong></td><td>GitHub repos/files</td><td><code>GitHubLoader("repo", "path")</code></td><td>PyGithub</td><td>Code analysis</td><td>API rate limits</td></tr>
+    <tr class="row-info"><td><strong>YoutubeLoader</strong></td><td>YouTube transcripts</td><td><code>YoutubeLoader.from_youtube_url(...)</code></td><td>youtube-transcript-api</td><td>Video content</td><td>Transcript length</td></tr>
+    <tr class="row-info"><td><strong>NotionDBLoader</strong></td><td>Notion databases</td><td><code>NotionDBLoader(...)</code></td><td>notion-client</td><td>Knowledge base</td><td>Page count</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 10: TEXT SPLITTERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>10. TEXT SPLITTERS</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">✂️</div>
+      <div><strong>RecursiveCharacter</strong> - Split by characters recursively</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">🔤</div>
+      <div><strong>TokenTextSplitter</strong> - Split by token count</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">📝</div>
+      <div><strong>MarkdownHeaderTextSplitter</strong> - By markdown headers</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">💻</div>
+      <div><strong>CodeTextSplitter</strong> - By code structure (Python/JS/...)</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">🧠</div>
+      <div><strong>SemanticChunker</strong> - Semantic boundary detection</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Splitter</th><th style="width:22%">Strategy</th><th style="width:22%">Parameters</th><th style="width:18%">Best For</th><th style="width:20%">Observability</th></tr>
+    <tr class="row-info"><td><strong>RecursiveCharacterTextSplitter</strong></td><td>Recursive split on separators (\n\n, \n, .)</td><td>chunk_size=1000, chunk_overlap=200</td><td>General text, markdown</td><td>Chunk count, overlap tracking</td></tr>
+    <tr class="row-info"><td><strong>TokenTextSplitter</strong></td><td>Split by LLM token count</td><td>chunk_size=500, encoding_name="cl100k_base"</td><td>Context window optimization</td><td>Tokens per chunk, waste ratio</td></tr>
+    <tr class="row-info"><td><strong>MarkdownHeaderTextSplitter</strong></td><td>Split by header levels</td><td>headers_to_split_on=[("#","H1")]</td><td>Documentation, articles</td><td>Header structure preservation</td></tr>
+    <tr class="row-info"><td><strong>CodeTextSplitter</strong></td><td>Split by function/class boundaries</td><td>language="python", chunk_lines=50</td><td>Codebases, scripts</td><td>Splits per file, structure</td></tr>
+    <tr class="row-info"><td><strong>SemanticChunker</strong></td><td>Embedding similarity threshold</td><td>breakpoint_threshold_type="percentile"</td><td>Coherent semantic units</td><td>Semantic coherence score</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 11: VECTOR STORES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>11. VECTOR STORE INTEGRATIONS</h2>
+  <div class="flow-container">
+    <div class="flow-node">Chroma</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">FAISS</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Pinecone</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Weaviate</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Milvus</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">pgvector</div>
+  </div>
+  <div class="arch-diagram">
+    <pre style="background:#0d1117;color:#c9d1d9;padding:20px;border-radius:12px;font-size:11px;line-height:1.6;overflow-x:auto;">
+<span style="color:#e91e63;">from</span> langchain_chroma <span style="color:#e91e63;">import</span> Chroma
+<span style="color:#e91e63;">from</span> langchain_openai <span style="color:#e91e63;">import</span> OpenAIEmbeddings
+
+<span style="color:#9e9e9e;"># Create vector store</span>
+vectorstore = Chroma.from_documents(
+    documents=splits,
+    embedding=OpenAIEmbeddings(),
+    persist_directory=<span style="color:#4fc3f7;">"./chroma_db"</span>
+)
+
+<span style="color:#9e9e9e;"># Similarity search</span>
+docs = vectorstore.similarity_search(<span style="color:#4fc3f7;">"What is RAG?"</span>, k=<span style="color:#ff9800;">4</span>)
+
+<span style="color:#9e9e9e;"># As retriever</span>
+retriever = vectorstore.as_retriever(search_kwargs={<span style="color:#4fc3f7;">"k"</span>: <span style="color:#ff9800;">4</span>})
+    </pre>
+  </div>
+  <table>
+    <tr><th style="width:14%">Vector Store</th><th style="width:18%">Type</th><th style="width:22%">Integration Package</th><th style="width:18%">Scalability</th><th style="width:14%">Self-Hosted</th><th style="width:14%">When to Use</th></tr>
+    <tr class="row-info"><td><strong>Chroma</strong></td><td>Embedding DB</td><td>langchain-chroma</td><td>Medium</td><td>Yes (local)</td><td>Prototyping, small apps</td></tr>
+    <tr class="row-info"><td><strong>FAISS</strong></td><td>ANN library</td><td>langchain-community</td><td>Medium</td><td>Yes (local)</td><td>Fast local search</td></tr>
+    <tr class="row-info"><td><strong>Pinecone</strong></td><td>Managed vector DB</td><td>langchain-pinecone</td><td>High</td><td>No</td><td>Production, scaling</td></tr>
+    <tr class="row-info"><td><strong>Weaviate</strong></td><td>Vector + hybrid DB</td><td>langchain-weaviate</td><td>High</td><td>Yes</td><td>Hybrid search, graph</td></tr>
+    <tr class="row-info"><td><strong>Milvus</strong></td><td>Distributed vector DB</td><td>langchain-milvus</td><td>Very High</td><td>Yes</td><td>Large scale, high QPS</td></tr>
+    <tr class="row-info"><td><strong>pgvector</strong></td><td>PostgreSQL extension</td><td>langchain-postgres</td><td>High</td><td>Yes</td><td>PostgreSQL ecosystem</td></tr>
+    <tr class="row-info"><td><strong>Qdrant</strong></td><td>Vector DB service</td><td>langchain-qdrant</td><td>High</td><td>Yes</td><td>Filtering, payload</td></tr>
+    <tr class="row-info"><td><strong>Elasticsearch</strong></td><td>Search + vector</td><td>langchain-elasticsearch</td><td>Very High</td><td>Yes</td><td>Full-text + vector</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 12: RETRIEVERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>12. RETRIEVERS</h2>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#4fc3f7;">VectorStore</div>
+      <div class="metric-label">Basic Retriever</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#b388ff;">MultiQuery</div>
+      <div class="metric-label">LLM-generated variants</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff80ab;">Ensemble</div>
+      <div class="metric-label">Weighted fusion</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#69f0ae;">Contextual</div>
+      <div class="metric-label">Compression</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Retriever Type</th><th style="width:22%">How It Works</th><th style="width:22%">Implementation</th><th style="width:18%">Benefit</th><th style="width:20%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>VectorStore Retriever</strong></td><td>Basic similarity search on embeddings</td><td><code>vectorstore.as_retriever(k=4)</code></td><td>Simple, fast</td><td>Retrieval latency</td></tr>
+    <tr class="row-info"><td><strong>MultiQuery Retriever</strong></td><td>LLM generates query variants, searches each, deduplicates</td><td><code>MultiQueryRetriever.from_llm(retriever, llm)</code></td><td>Better coverage, handles ambiguity</td><td>Query count, dedup rate</td></tr>
+    <tr class="row-info"><td><strong>Contextual Compression</strong></td><td>Retrieve then compress/rerank per query</td><td><code>ContextualCompressionRetriever(base_compressor=...)</code></td><td>Higher relevance, less noise</td><td>Compression ratio, relevance</td></tr>
+    <tr class="row-info"><td><strong>Ensemble Retriever</strong></td><td>Weighted fusion of multiple retrievers</td><td><code>EnsembleRetriever(retrievers=[r1, r2], weights=[0.5,0.5])</code></td><td>Combine strengths (keyword + vector)</td><td>Weight optimization</td></tr>
+    <tr class="row-info"><td><strong>ParentDocument Retriever</strong></td><td>Retrieve small chunks, return parent documents</td><td><code>ParentDocumentRetriever(docstore=..., vectorstore=...)</code></td><td>Full context from relevant snippets</td><td>Parent retrieval latency</td></tr>
+    <tr class="row-info"><td><strong>SelfQuery Retriever</strong></td><td>LLM extracts query + filters from question</td><td><code>SelfQueryRetriever.from_llm(vectorstore, ...)</code></td><td>Structured filtering + semantic search</td><td>Filter accuracy</td></tr>
+    <tr class="row-info"><td><strong>Time-Weighted Retriever</strong></td><td>Boost recent documents in scoring</td><td><code>TimeWeightedVectorStoreRetriever(...)</code></td><td>Recency-aware retrieval</td><td>Time decay curve</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 13: CALLBACKS & STREAMING ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>13. CALLBACKS & STREAMING</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(0,229,255,0.1);border-left-color:#00e5ff;">
+      <div class="layer-icon" style="background:rgba(0,229,255,0.2);">🔔</div>
+      <div><strong>BaseCallbackHandler</strong> - on_llm_start, on_chain_end, on_tool_start</div>
+    </div>
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">📡</div>
+      <div><strong>Streaming Events</strong> - astream_events for granular event streaming</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">💧</div>
+      <div><strong>Streaming JSON</strong> - Structured output chunk streaming</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">🏷️</div>
+      <div><strong>LangSmith Tracer</strong> - Automatic trace collection</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Feature</th><th style="width:22%">Description</th><th style="width:28%">Implementation</th><th style="width:16%">Event Type</th><th style="width:16%">Use Case</th></tr>
+    <tr class="row-info"><td><strong>BaseCallbackHandler</strong></td><td>Lifecycle hooks for all components</td><td><code>class MyHandler(BaseCallbackHandler): def on_llm_start(...)</code></td><td>on_llm_start/end, on_chain_start/end, on_tool_start/end, on_retriever_start/end</td><td>Logging, metrics, tracing</td></tr>
+    <tr class="row-info"><td><strong>Streaming (Token-by-token)</strong></td><td>Stream individual tokens as generated</td><td><code>for chunk in chain.stream({"q": "hello"}): print(chunk)</code></td><td>on_llm_new_token</td><td>Real-time UX</td></tr>
+    <tr class="row-info"><td><strong>astream_events</strong></td><td>Stream typed events for complex chains</td><td><code>async for event in chain.astream_events(input, version="v2"):</code></td><td>on_chat_model_stream, on_chain_stream</td><td>Granular monitoring</td></tr>
+    <tr class="row-info"><td><strong>Streaming JSON Mode</strong></td><td>Stream structured JSON with partial parsing</td><td><code>chain = model | JsonOutputParser()</code></td><td>JSON chunk events</td><td>Progressive UI rendering</td></tr>
+    <tr class="row-info"><td><strong>LangSmith Callback</strong></td><td>Auto-trace to LangSmith</td><td><code>os.environ["LANGSMITH_TRACING"]="true"</code></td><td>Full trace tree</td><td>Debugging, evaluation</td></tr>
+    <tr class="row-info"><td><strong>Console Callback</strong></td><td>Print events to stdout</td><td><code>chain.invoke(input, config={"callbacks": [StdOutCallbackHandler()]})</code></td><td>Human-readable output</td><td>Development debugging</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 14: LANGCHAIN ECOSYSTEM ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>14. LANGCHAIN ECOSYSTEM</h2>
+  <div class="flow-container">
+    <div class="flow-node">LangChain</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LangSmith</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LangGraph</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LangServe</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">LangChain CLI</div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Product</th><th style="width:22%">Purpose</th><th style="width:22%">Features</th><th style="width:18%">Integrations</th><th style="width:22%">When to Use</th></tr>
+    <tr class="row-info"><td><strong>LangChain</strong></td><td>Core framework for LLM apps</td><td>Chains, agents, tools, memory, retrieval</td><td>40+ providers, 100+ integrations</td><td>Building LLM applications</td></tr>
+    <tr class="row-info"><td><strong>LangSmith</strong></td><td>LLM observability & evaluation</td><td>Tracing, datasets, evals, A/B testing, playground</td><td>All LangChain + any LLM SDK</td><td>Debugging, testing, monitoring</td></tr>
+    <tr class="row-info"><td><strong>LangGraph</strong></td><td>Graph-based workflow orchestration</td><td>StateGraph, nodes, edges, checkpointing, time travel</td><td>LangChain agents, MCP tools</td><td>Complex agent workflows, cycles</td></tr>
+    <tr class="row-info"><td><strong>LangServe</strong></td><td>Deploy chains as REST APIs</td><td>Auto-generated API, streaming, FastAPI integration</td><td>FastAPI, any LangChain chain</td><td>Production deployment</td></tr>
+    <tr class="row-info"><td><strong>LangChain CLI</strong></td><td>Project scaffolding & templates</td><td><code>langchain new</code>, <code>langchain serve</code>, templates</td><td>Pre-built templates</td><td>Quick project start</td></tr>
+    <tr class="row-info"><td><strong>LangGraph Studio</strong></td><td>Visual graph debugger</td><td>Interactive graph editing, step-through execution</td><td>LangGraph projects</td><td>Visual workflow debugging</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 15: INTEGRATION PARTNERS ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>15. INTEGRATION PARTNERS</h2>
+  <div class="tech-tags" style="margin-bottom:15px;">
+    <span class="tech-tag">OpenAI</span>
+    <span class="tech-tag">Anthropic</span>
+    <span class="tech-tag">Google</span>
+    <span class="tech-tag">Mistral</span>
+    <span class="tech-tag">HuggingFace</span>
+    <span class="tech-tag">Cohere</span>
+    <span class="tech-tag">AWS Bedrock</span>
+    <span class="tech-tag">Azure OpenAI</span>
+    <span class="tech-tag">Together AI</span>
+    <span class="tech-tag">Fireworks</span>
+    <span class="tech-tag">Groq</span>
+    <span class="tech-tag">Ollama</span>
+    <span class="tech-tag">vLLM</span>
+    <span class="tech-tag">Replicate</span>
+    <span class="tech-tag">DeepInfra</span>
+  </div>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#4fc3f7;">40+</div>
+      <div class="metric-label">LLM Providers</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#b388ff;">100+</div>
+      <div class="metric-label">Total Integrations</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#ff80ab;">20+</div>
+      <div class="metric-label">Vector Stores</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="font-size:20px;color:#69f0ae;">30+</div>
+      <div class="metric-label">Document Loaders</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Category</th><th style="width:28%">Providers</th><th style="width:28%">Integration Package</th><th style="width:14%">Auth Type</th><th style="width:14%">Key Metrics</th></tr>
+    <tr class="row-info"><td><strong>LLM / Chat</strong></td><td>OpenAI, Anthropic, Google, Mistral, Cohere, Together, Fireworks, Groq</td><td>langchain-openai, langchain-anthropic, langchain-google-genai</td><td>API Key</td><td>Tokens, cost, latency</td></tr>
+    <tr class="row-info"><td><strong>Self-Hosted</strong></td><td>Ollama, vLLM, LlamaCPP, HuggingFace, TGI</td><td>langchain-community, langchain-huggingface</td><td>None / Custom</td><td>GPU util, throughput</td></tr>
+    <tr class="row-info"><td><strong>Cloud AI</strong></td><td>AWS Bedrock, Azure OpenAI, GCP Vertex AI, SageMaker</td><td>langchain-aws, langchain-azure</td><td>IAM / Managed</td><td>Cloud cost, region latency</td></tr>
+    <tr class="row-info"><td><strong>Embeddings</strong></td><td>OpenAI, Cohere, HuggingFace, Google, Bedrock, Ollama</td><td>langchain-openai, langchain-cohere</td><td>API Key</td><td>Embedding dimension, cost</td></tr>
+    <tr class="row-info"><td><strong>Vector Stores</strong></td><td>Pinecone, Weaviate, Chroma, FAISS, Milvus, Qdrant, pgvector</td><td>langchain-pinecone, langchain-chroma, langchain-milvus</td><td>Varies</td><td>Index time, query latency</td></tr>
+    <tr class="row-info"><td><strong>Document Loaders</strong></td><td>PDF, HTML, CSV, JSON, S3, GitHub, YouTube, Notion, Confluence</td><td>langchain-community</td><td>Varies</td><td>Parse time, doc size</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== SECTION 16: PRODUCTION BEST PRACTICES ===== -->
+<div class="card-3d" style="max-width:1200px;margin:0 auto 30px;">
+  <h2>16. PRODUCTION BEST PRACTICES</h2>
+  <div class="layer-stack">
+    <div class="layer-item" style="background:rgba(79,195,247,0.1);border-left-color:#4fc3f7;">
+      <div class="layer-icon" style="background:rgba(79,195,247,0.2);">📊</div>
+      <div><strong>Tracing</strong> - LangSmith tracing for all chains and agents</div>
+    </div>
+    <div class="layer-item" style="background:rgba(179,136,255,0.1);border-left-color:#b388ff;">
+      <div class="layer-icon" style="background:rgba(179,136,255,0.2);">🗃️</div>
+      <div><strong>Caching</strong> - LRU cache for LLM calls, vector store cache</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,128,171,0.1);border-left-color:#ff80ab;">
+      <div class="layer-icon" style="background:rgba(255,128,171,0.2);">⏱️</div>
+      <div><strong>Rate Limiting</strong> - Token bucket, retry with exponential backoff</div>
+    </div>
+    <div class="layer-item" style="background:rgba(105,240,174,0.1);border-left-color:#69f0ae;">
+      <div class="layer-icon" style="background:rgba(105,240,174,0.2);">⚠️</div>
+      <div><strong>Error Handling</strong> - Graceful fallbacks, retry logic, circuit breakers</div>
+    </div>
+    <div class="layer-item" style="background:rgba(255,171,64,0.1);border-left-color:#ffab40;">
+      <div class="layer-icon" style="background:rgba(255,171,64,0.2);">💰</div>
+      <div><strong>Cost Management</strong> - Token budgeting, model routing, streaming limits</div>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:16%">Practice</th><th style="width:22%">Implementation</th><th style="width:22%">Tooling</th><th style="width:18%">Impact</th><th style="width:22%">Monitoring</th></tr>
+    <tr class="row-info"><td><strong>Tracing</strong></td><td>Enable LangSmith callback for all chain runs</td><td>LangSmith, OpenTelemetry</td><td>Debug latency, token usage, errors</td><td>Trace latency, error rate</td></tr>
+    <tr class="row-info"><td><strong>Caching</strong></td><td><code>chain.with_config(config={"cache": True})</code></td><td>InMemoryCache, SQLiteCache, RedisCache</td><td>Reduce cost 30-60% for repeated queries</td><td>Cache hit ratio, savings</td></tr>
+    <tr class="row-info"><td><strong>Rate Limiting</strong></td><td>In-process + distributed rate limiter</td><td>TokenBucket, Redis RATE, backoff strategy</td><td>Avoid 429 errors, cost spikes</td><td>Throttle count, wait time</td></tr>
+    <tr class="row-info"><td><strong>Error Handling</strong></td><td>try/except with fallback model/chain</td><td>RunnableWithFallbacks, circuit breaker pattern</td><td>99.9%+ uptime for chains</td><td>Fallback rate, error types</td></tr>
+    <tr class="row-info"><td><strong>Cost Management</strong></td><td>Route simple queries to cheaper models</td><td>RunnableBranch cost-based routing</td><td>40-70% cost reduction</td><td>Cost per chain, per user</td></tr>
+    <tr class="row-info"><td><strong>Prompt Versioning</strong></td><td>Track prompt changes with hub</td><td>LangSmith Hub, git-based prompt storage</td><td>Reproducible results, A/B tests</td><td>Prompt registry, version diff</td></tr>
+    <tr class="row-info"><td><strong>Security</strong></td><td>Validate tool inputs, sanitize prompts</td><td>Guardrails, Pydantic validation</td><td>Prevent injection attacks</td><td>Security event count</td></tr>
+  </table>
+</div>
+<div class="section-divider"></div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer-tech-tags" style="max-width:1200px;margin:0 auto 20px;text-align:center;">
+  <span class="tech-tag">LangChain</span>
+  <span class="tech-tag">LCEL</span>
+  <span class="tech-tag">Runnable</span>
+  <span class="tech-tag">Chains</span>
+  <span class="tech-tag">Agents</span>
+  <span class="tech-tag">Memory</span>
+  <span class="tech-tag">RAG</span>
+  <span class="tech-tag">LangSmith</span>
+  <span class="tech-tag">LangGraph</span>
+  <span class="tech-tag">LangServe</span>
+  <span class="tech-tag">Vector Stores</span>
+  <span class="tech-tag">Retrievers</span>
+  <span class="tech-tag">Toolkits</span>
+  <span class="tech-tag">Output Parsers</span>
+  <span class="tech-tag">Callbacks</span>
+  <span class="tech-tag">Streaming</span>
+  <span class="tech-tag">Prompt Templates</span>
+  <span class="tech-tag">Document Loaders</span>
+</div>
+
+<!-- ===== 3D ISOMETRIC DIAGRAM ===== -->
+<section class="iso-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#4fc3f7;margin-bottom:20px;font-size:16px;">LANGCHAIN - ISOMETRIC VIEW</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;">
+    <div class="iso-cube" style="width:130px;height:130px;position:relative;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;">
+      <div style="position:absolute;width:130px;height:130px;background:rgba(79,195,247,0.25);border:2px solid #4fc3f7;transform:translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(79,195,247,0.12);border:2px solid #4fc3f7;transform:rotateX(-90deg) translateZ(65px);"></div>
+      <div style="position:absolute;width:130px;height:130px;background:rgba(79,195,247,0.08);border:2px solid #4fc3f7;transform:rotateY(90deg) translateZ(65px);"></div>
+    </div>
+    <div class="iso-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="iso-block" style="background:rgba(79,195,247,0.15);border:1px solid #4fc3f7;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#4fc3f7" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="rgba(79,195,247,0.25)" stroke="#4fc3f7" stroke-width="1.5"/></svg>
+        <div style="color:#4fc3f7;font-size:10px;margin-top:6px;font-weight:600;">Model I/O</div>
+      </div>
+      <div class="iso-block" style="background:rgba(179,136,255,0.15);border:1px solid #b388ff;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><line x1="10" y1="20" x2="20" y2="10" stroke="#b388ff" stroke-width="2"/><line x1="20" y1="10" x2="30" y2="20" stroke="#b388ff" stroke-width="2"/><line x1="10" y1="20" x2="20" y2="30" stroke="#b388ff" stroke-width="2"/><line x1="20" y1="30" x2="30" y2="20" stroke="#b388ff" stroke-width="2"/></svg>
+        <div style="color:#b388ff;font-size:10px;margin-top:6px;font-weight:600;">Chains</div>
+      </div>
+      <div class="iso-block" style="background:rgba(255,128,171,0.15);border:1px solid #ff80ab;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="14" r="5" fill="none" stroke="#ff80ab" stroke-width="2"/><line x1="20" y1="19" x2="20" y2="28" stroke="#ff80ab" stroke-width="2"/><line x1="14" y1="24" x2="26" y2="24" stroke="#ff80ab" stroke-width="2"/></svg>
+        <div style="color:#ff80ab;font-size:10px;margin-top:6px;font-weight:600;">Agents</div>
+      </div>
+      <div class="iso-block" style="background:rgba(105,240,174,0.15);border:1px solid #69f0ae;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="10" y="6" width="8" height="28" rx="2" fill="none" stroke="#69f0ae" stroke-width="2"/><rect x="22" y="6" width="8" height="28" rx="2" fill="none" stroke="#69f0ae" stroke-width="2"/></svg>
+        <div style="color:#69f0ae;font-size:10px;margin-top:6px;font-weight:600;">Memory</div>
+      </div>
+      <div class="iso-block" style="background:rgba(255,171,64,0.15);border:1px solid #ffab40;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="12" r="5" fill="none" stroke="#ffab40" stroke-width="2"/><path d="M12 32 Q12 22 20 22 Q28 22 28 32" fill="none" stroke="#ffab40" stroke-width="2"/></svg>
+        <div style="color:#ffab40;font-size:10px;margin-top:6px;font-weight:600;">Tools</div>
+      </div>
+      <div class="iso-block" style="background:rgba(0,229,255,0.15);border:1px solid #00e5ff;padding:14px;border-radius:8px;text-align:center;">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="4" fill="none" stroke="#00e5ff" stroke-width="2"/><path d="M16 20 L20 24 L28 16" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <div style="color:#00e5ff;font-size:10px;margin-top:6px;font-weight:600;">Callbacks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4D ANIMATED DIAGRAM ===== -->
+<section class="four-d-diagram" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#1a1a2e);border-radius:16px;">
+  <h2 style="color:#4fc3f7;margin-bottom:20px;font-size:16px;">4D LANGCHAIN DIMENSIONS</h2>
+  <div style="display:flex;align-items:center;justify-content:center;gap:50px;flex-wrap:wrap;">
+    <div class="hypercube-container" style="width:160px;height:160px;perspective:500px;">
+      <div class="hypercube" style="width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:rotateHypercube 12s linear infinite;margin:30px auto;">
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(79,195,247,0.12);border:2px solid #4fc3f7;transform:translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(179,136,255,0.12);border:2px solid #b388ff;transform:translateZ(-50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(255,128,171,0.12);border:2px solid #ff80ab;transform:rotateY(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(105,240,174,0.12);border:2px solid #69f0ae;transform:rotateY(-90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(255,171,64,0.12);border:2px solid #ffab40;transform:rotateX(90deg) translateZ(50px);"></div>
+        <div class="h-face" style="position:absolute;width:100px;height:100px;background:rgba(0,229,255,0.12);border:2px solid #00e5ff;transform:rotateX(-90deg) translateZ(50px);"></div>
+      </div>
+    </div>
+    <div class="dim-flow" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dim-node" style="background:rgba(79,195,247,0.1);border-left:4px solid #4fc3f7;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#4fc3f7;">W1 - Composition:</strong> LCEL pipe operator chains Runnables
+      </div>
+      <div class="dim-node" style="background:rgba(179,136,255,0.1);border-left:4px solid #b388ff;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#b388ff;">W2 - Execution:</strong> Sync, async, streaming, batch modes
+      </div>
+      <div class="dim-node" style="background:rgba(255,128,171,0.1);border-left:4px solid #ff80ab;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#ff80ab;">W3 - Orchestration:</strong> Agents, tools, memory, retrieval
+      </div>
+      <div class="dim-node" style="background:rgba(105,240,174,0.1);border-left:4px solid #69f0ae;padding:12px 20px;border-radius:0 8px 8px 0;color:#ccc;font-size:12px;">
+        <strong style="color:#69f0ae;">W4 - Observability:</strong> LangSmith tracing & monitoring
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section class="gallery-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <h2 style="color:#4fc3f7;margin-bottom:20px;font-size:16px;">LANGCHAIN ECOSYSTEM GALLERY</h2>
+  <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-1" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#4fc3f7);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="15" y="15" width="50" height="50" rx="8" fill="none" stroke="#4fc3f7" stroke-width="2"/><circle cx="40" cy="40" r="12" fill="rgba(79,195,247,0.2)" stroke="#4fc3f7" stroke-width="1.5"/><path d="M34 40 L38 44 L46 36" stroke="#4fc3f7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#4fc3f7;font-size:14px;margin:0 0 8px 0;">LCEL Chains</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Compose prompts, models, parsers with the pipe operator for clean, readable chain definitions.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#4fc3f7;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">LCEL</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-2" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#b388ff);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="20" r="8" fill="none" stroke="#b388ff" stroke-width="2"/><circle cx="20" cy="55" r="8" fill="none" stroke="#b388ff" stroke-width="2"/><circle cx="60" cy="55" r="8" fill="none" stroke="#b388ff" stroke-width="2"/><line x1="35" y1="27" x2="25" y2="48" stroke="#b388ff" stroke-width="1.5"/><line x1="45" y1="27" x2="55" y2="48" stroke="#b388ff" stroke-width="1.5"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#b388ff;font-size:14px;margin:0 0 8px 0;">RAG Architecture</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">Retrieve, augment, generate pipeline combining vector stores, retrievers, and LLMs.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#b388ff;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">RAG</div>
+    </div>
+    <div class="gallery-card" style="position:relative;border-radius:12px;overflow:hidden;background:#1a1a2e;border:1px solid #2d3748;">
+      <div class="img-placeholder abstract-3" style="height:200px;background:linear-gradient(135deg,#1a1a3e,#ff80ab);display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="20" rx="4" fill="none" stroke="#ff80ab" stroke-width="2"/><line x1="30" y1="30" x2="20" y2="50" stroke="#ff80ab" stroke-width="1.5"/><line x1="50" y1="30" x2="60" y2="50" stroke="#ff80ab" stroke-width="1.5"/><rect x="10" y="50" width="24" height="20" rx="4" fill="none" stroke="#ff80ab" stroke-width="2"/><rect x="46" y="50" width="24" height="20" rx="4" fill="none" stroke="#ff80ab" stroke-width="2"/></svg>
+      </div>
+      <div class="gallery-overlay" style="padding:15px;">
+        <h3 style="color:#ff80ab;font-size:14px;margin:0 0 8px 0;">Agent Ecosystem</h3>
+        <p style="color:#9e9e9e;font-size:11px;margin:0;line-height:1.5;">ReAct, OpenAIFunctions, Structured Chat agents with tool calling and memory integration.</p>
+      </div>
+      <div class="gallery-badge" style="position:absolute;top:10px;right:10px;background:#ff80ab;color:#fff;padding:3px 10px;border-radius:10px;font-size:9px;font-weight:700;">AGENTS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT CARD ===== -->
+<section class="concept-card-section" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,#0d1117,#161b22);border-radius:16px;">
+  <div class="concept-card" style="display:flex;align-items:flex-start;gap:20px;background:rgba(79,195,247,0.06);border:1px solid rgba(79,195,247,0.25);border-radius:12px;padding:25px;">
+    <div class="concept-icon" style="flex-shrink:0;width:60px;height:60px;background:rgba(79,195,247,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+      <svg width="36" height="36" viewBox="0 0 36 36"><rect x="6" y="6" width="24" height="24" rx="4" fill="none" stroke="#4fc3f7" stroke-width="2"/><path d="M14 18 L18 22 L26 14" stroke="#4fc3f7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h3 style="color:#4fc3f7;font-size:16px;margin:0 0 10px 0;">LangChain Framework: Composable LLM Application Platform</h3>
+      <p style="color:#b0b0b0;font-size:12px;line-height:1.7;margin:0;">LangChain is the leading open-source framework for building LLM-powered applications. With its modular component architecture, LangChain Expression Language (LCEL), and comprehensive ecosystem spanning LangSmith (observability), LangGraph (workflows), and LangServe (deployment), it provides a unified platform for developing, debugging, and deploying AI applications at scale. The framework supports 40+ LLM providers, 100+ integrations, and every major vector store and document format, making it the industry standard for production AI development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INNOVATION BANNER ===== -->
+<section class="innovation-banner" style="max-width:1200px;margin:0 auto 30px;padding:30px;background:linear-gradient(135deg,rgba(79,195,247,0.08),rgba(22,33,62,0.95));border:1px solid rgba(79,195,247,0.25);border-radius:16px;">
+  <h2 style="color:#4fc3f7;margin-bottom:12px;font-size:18px;">LangChain Innovation: The LLM Application Standard</h2>
+  <p style="color:#b0b0b0;font-size:13px;line-height:1.7;margin-bottom:20px;max-width:800px;">LangChain revolutionized LLM development by introducing composable primitives that abstract away provider complexity while enabling sophisticated agent workflows, RAG pipelines, and production-grade observability. The LangChain ecosystem - LangSmith for tracing, LangGraph for stateful graphs, and LangServe for deployment - provides a complete lifecycle platform from prototype to production.</p>
+  <div style="display:flex;gap:15px;">
+    <div class="img-placeholder abstract-4" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#4fc3f7);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><rect x="8" y="8" width="34" height="34" rx="6" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="16" y1="25" x2="34" y2="25" stroke="#fff" stroke-width="1.5"/><line x1="25" y1="16" x2="25" y2="34" stroke="#fff" stroke-width="1.5"/></svg>
+    </div>
+    <div class="img-placeholder abstract-5" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#b388ff);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="18" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M18 25 L22 29 L32 19" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="img-placeholder abstract-6" style="flex:1;height:120px;background:linear-gradient(135deg,#1a1a3e,#69f0ae);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <svg width="50" height="50" viewBox="0 0 50 50"><polygon points="25,5 45,40 5,40" fill="none" stroke="#fff" stroke-width="1.5"/><line x1="25" y1="18" x2="25" y2="30" stroke="#fff" stroke-width="2"/><circle cx="25" cy="35" r="2" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.container -->
+<script src="AI_TechStack_Scripts.js"></script>
+</body>
+</html>

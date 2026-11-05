@@ -1,0 +1,152 @@
+---
+# AUTO-DOCUMENTATION: logical comments: k8s/service.yaml
+# Purpose: Declare environment, deployment, build, or operational settings consumed by the project.
+# Reading order: inputs and defaults first; service/resource definitions and execution commands follow.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-trading-api
+  namespace: ai-trading
+  labels: { app: ai-trading-api }
+spec:
+  type: ClusterIP
+  selector: { app: ai-trading-api }
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8189
+    protocol: TCP
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ai-trading-sa
+  namespace: ai-trading
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::ACCOUNT_ID:role/ai-trading-sa
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-trading-config
+  namespace: ai-trading
+data:
+  APP_HOST: "0.0.0.0"
+  APP_PORT: "8189"
+  CORS_ORIGINS: '["https://trading.example.com"]'
+  PII_DETECTION: "true"
+  INJECTION_DETECTION: "true"
+  OUTPUT_MODERATION: "true"
+  MAX_INPUT_TOKENS: "8192"
+  RATE_LIMIT_REQUESTS: "100"
+  RATE_LIMIT_WINDOW_SECONDS: "60"
+  CACHE_TTL_SECONDS: "300"
+  EMBEDDING_MODEL: "all-MiniLM-L6-v2"
+  SCHEDULER_INTERVAL_SECONDS: "120"
+  SCHEDULER_TOP_MOVERS_LIMIT: "20"
+  LOG_LEVEL: "INFO"
+  CLAUDE_MODEL: "claude-opus-4-8"
+  CLAUDE_EFFORT: "high"
+  OPENAI_MODEL: "gpt-4-turbo"
+  GROQ_MODEL: "llama-3.3-70b-versatile"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ai-trading-secrets
+  namespace: ai-trading
+type: Opaque
+stringData:
+  anthropic-api-key: "REPLACE_ME"
+  openai-api-key: "REPLACE_ME"
+  groq-api-key: "REPLACE_ME"
+  database-url: "postgresql+asyncpg://user:pass@postgres:5432/aitrading"
+  redis-url: "redis://redis:6379/0"
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ai-trading-api-hpa
+  namespace: ai-trading
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ai-trading-api
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target: { type: Utilization, averageUtilization: 70 }
+  - type: Resource
+    resource:
+      name: memory
+      target: { type: Utilization, averageUtilization: 80 }
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies: [{ type: Percent, value: 50, periodSeconds: 60 }]
+    scaleUp:
+      stabilizationWindowSeconds: 30
+      policies: [{ type: Percent, value: 100, periodSeconds: 30 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-trading-ingress
+  namespace: ai-trading
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      more_set_headers "X-Frame-Options: DENY";
+      more_set_headers "X-Content-Type-Options: nosniff";
+      more_set_headers "Strict-Transport-Security: max-age=31536000";
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts: [trading.example.com]
+    secretName: ai-trading-tls
+  rules:
+  - host: trading.example.com
+    http:
+      paths:
+      - path: /api
+        pathType: Prefix
+        backend: { service: { name: ai-trading-api, port: { number: 80 } } }
+      - path: /ws
+        pathType: Prefix
+        backend: { service: { name: ai-trading-api, port: { number: 80 } } }
+      - path: /
+        pathType: Prefix
+        backend: { service: { name: ai-trading-frontend, port: { number: 80 } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-trading-netpol
+  namespace: ai-trading
+spec:
+  podSelector:
+    matchLabels: { app: ai-trading-api }
+  policyTypes: [Ingress, Egress]
+  ingress:
+  - from:
+    - namespaceSelector: {}
+    - podSelector: { matchLabels: { app: ai-trading-frontend } }
+    ports: [{ protocol: TCP, port: 8189 }]
+  egress:
+  - to: [{}]
+    ports:
+    - protocol: TCP
+      port: 5432  # postgres
+    - protocol: TCP
+      port: 6379  # redis
+    - protocol: TCP
+      port: 443   # HTTPS outbound (LLM APIs)
+    - protocol: UDP
+      port: 53    # DNS

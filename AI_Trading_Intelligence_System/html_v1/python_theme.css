@@ -1,0 +1,413 @@
+/* AUTO-DOCUMENTATION: logical comments: html_v1/python_theme.css */
+/* Purpose: Define the visual system, layout rules, and state styling for this surface. */
+/* Reading order: base rules come first, followed by component, responsive, and interaction overrides. */
+/* ════ python_theme.css — supplemental theme for new pages (LANDING/DOCS/TRADING/OBSERVABILITY) ═══ */
+
+:root {
+  --py-bg-0: #04041a;
+  --py-bg-1: #0a0a2a;
+  --py-bg-2: #12123a;
+  --py-bg-3: #1a1a3e;
+  --py-card: rgba(18, 18, 42, 0.78);
+  --py-glass: rgba(255, 255, 255, 0.04);
+  --py-border: rgba(79, 195, 247, 0.22);
+  --py-border-strong: rgba(79, 195, 247, 0.45);
+  --py-text: #e8eaf6;
+  --py-muted: #9aa0c0;
+  --py-accent: #4fc3f7;
+  --py-accent-2: #00e5ff;
+  --py-purple: #b388ff;
+  --py-pink: #ff80ab;
+  --py-green: #69f0ae;
+  --py-orange: #ffab40;
+  --py-red: #ff5252;
+  --py-yellow: #ffd740;
+  --py-shadow-1: 0 4px 24px rgba(0, 0, 0, .35);
+  --py-shadow-2: 0 0 40px rgba(79, 195, 247, .25);
+  --py-gradient-hero:
+    radial-gradient(ellipse at 18% 28%, rgba(79, 195, 247, .22) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 72%, rgba(179, 136, 255, .18) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 128, 171, .12) 0%, transparent 60%);
+  --py-gradient-bg: linear-gradient(135deg, #04041a 0%, #0a0a2a 50%, #120e30 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.python-theme,
+body.python-themed,
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--py-gradient-bg) !important;
+  background-attachment: fixed !important;
+  color: var(--py-text) !important;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.python-themed::before,
+body.python-theme::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: var(--py-gradient-hero);
+  pointer-events: none;
+  z-index: 0;
+  animation: pyThemeShift 22s ease-in-out infinite;
+}
+@keyframes pyThemeShift {
+  0%, 100% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 0.7; transform: translate(20px, -10px); }
+}
+
+/* ── Page topbar (consistent across all 4 new pages) ── */
+.py-topbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(4, 4, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--py-border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.py-topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--py-accent), var(--py-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.py-topbar .brand-mark {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--py-accent), var(--py-purple));
+  box-shadow: var(--py-shadow-2);
+}
+.py-topbar .nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.py-topbar .nav a {
+  color: var(--py-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all .18s;
+}
+.py-topbar .nav a:hover {
+  color: var(--py-accent);
+  border-color: var(--py-border-strong);
+  background: rgba(79, 195, 247, .06);
+}
+.py-topbar .nav a.active {
+  color: var(--py-accent);
+  background: rgba(79, 195, 247, .10);
+  border-color: var(--py-border-strong);
+}
+.py-topbar .nav a .badge {
+  margin-left: 6px;
+  background: var(--py-accent);
+  color: #0a0a2a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+/* ── Hero (shared across all 4 pages) ── */
+.py-hero {
+  position: relative;
+  padding: 60px 32px;
+  text-align: center;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 28% 32%, rgba(79, 195, 247, .14) 0%, transparent 50%),
+    radial-gradient(circle at 72% 68%, rgba(179, 136, 255, .12) 0%, transparent 50%);
+  margin: 24px 28px 0;
+  overflow: hidden;
+}
+.py-hero canvas#py-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.py-hero-inner { position: relative; z-index: 2; }
+
+.py-hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--py-accent) 0%, var(--py-purple) 50%, var(--py-pink) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: heroShimmer 6s ease infinite;
+}
+@keyframes heroShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.py-hero .sub {
+  color: var(--py-muted);
+  margin: 10px 0 24px;
+  font-size: 15px;
+}
+.py-hero .crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--py-muted);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  background: var(--py-glass);
+  border: 1px solid var(--py-border);
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.py-hero .crumbs strong { color: var(--py-accent); letter-spacing: 0.4px; }
+
+/* ── 4D timeline ── */
+.py-timeline {
+  display: flex; align-items: stretch; justify-content: center;
+  gap: 0; margin: 22px auto; max-width: 920px; position: relative;
+  flex-wrap: wrap;
+}
+.py-timeline::before {
+  content: ""; position: absolute;
+  top: 38px; left: 8%; right: 8%; height: 3px;
+  background: linear-gradient(90deg, var(--py-accent), var(--py-purple), var(--py-pink), var(--py-green));
+  filter: drop-shadow(0 0 6px rgba(79, 195, 247, .35));
+  z-index: 0; opacity: .5;
+}
+.py-t-node {
+  flex: 1; min-width: 170px;
+  background: var(--py-card); border: 1px solid var(--py-border);
+  border-radius: 14px; padding: 14px 16px; text-align: center;
+  position: relative; z-index: 1; transition: all .25s;
+  backdrop-filter: blur(8px);
+  margin: 6px;
+}
+.py-t-node:hover { transform: translateY(-4px); border-color: var(--py-accent); box-shadow: var(--py-shadow-2); }
+.py-t-num {
+  font-size: 24px; font-weight: 900; color: var(--py-accent);
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid var(--py-accent);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.py-t-label { color: var(--py-text); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+.py-t-sub   { color: var(--py-muted); font-size: 11px; margin-top: 4px; }
+
+/* ── 5D nexus / cube ── */
+.py-nexus {
+  position: relative;
+  height: 320px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, rgba(79, 195, 247, .08) 0%, transparent 65%);
+  overflow: hidden;
+  margin: 24px 28px;
+}
+.py-nexus canvas { width: 100%; height: 100%; display: block; }
+.py-nexus-overlay {
+  position: absolute; top: 14px; left: 14px;
+  font-size: 11px; color: var(--py-muted);
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+.py-nexus-overlay strong { color: var(--py-accent); }
+
+/* ── Generic card / glass surface ── */
+.py-card {
+  background: var(--py-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--py-border);
+  border-radius: 16px;
+  padding: 22px;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--py-shadow-1);
+  transition: transform .25s, border-color .25s;
+}
+.py-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--py-border-strong);
+  box-shadow: var(--py-shadow-2);
+}
+.py-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--py-accent);
+  letter-spacing: .3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.py-card .meta {
+  font-size: 11px; color: var(--py-muted);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ── Grid layouts ── */
+.py-grid { display: grid; gap: 18px; padding: 18px 28px; }
+.py-grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.py-grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.py-grid-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+
+/* ── KPI strip (holographic) ── */
+.py-kpi {
+  background: var(--py-card);
+  border: 1px solid var(--py-border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all .25s;
+}
+.py-kpi::before {
+  content: "";
+  position: absolute; inset: -2px;
+  background: conic-gradient(from 0deg, var(--py-accent), var(--py-purple), var(--py-pink), var(--py-green), var(--py-yellow), var(--py-accent));
+  z-index: -1; border-radius: 16px;
+  animation: rotateBorder 8s linear infinite;
+  filter: blur(2px);
+  opacity: .35;
+}
+@keyframes rotateBorder { to { transform: rotate(360deg); } }
+.py-kpi:hover { transform: translateY(-4px); }
+.py-kpi-num {
+  font-size: 28px; font-weight: 900;
+  background: linear-gradient(135deg, var(--py-accent), var(--py-purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.py-kpi-label { font-size: 10px; color: var(--py-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.py-kpi-delta { font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-top: 6px; display: inline-block; }
+.py-kpi-delta.up   { color: var(--py-green); background: rgba(105, 240, 174, .10); }
+.py-kpi-delta.down { color: var(--py-red); background: rgba(255, 82, 82, .10); }
+
+/* ── Section heading ── */
+.py-section { padding: 8px 28px 24px; position: relative; z-index: 1; }
+.py-section h2 {
+  font-size: 22px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--py-accent), var(--py-purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin: 16px 0 4px;
+}
+.py-section .lead { color: var(--py-muted); font-size: 13px; margin-bottom: 14px; max-width: 720px; }
+
+/* ── Buttons & inputs ── */
+.py-btn {
+  background: linear-gradient(135deg, var(--py-accent), var(--py-purple));
+  color: #04041a;
+  border: 0; padding: 9px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.py-btn:hover { transform: translateY(-1px); box-shadow: var(--py-shadow-2); }
+.py-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--py-border-strong);
+  color: var(--py-accent);
+}
+.py-btn.danger { background: linear-gradient(135deg, var(--py-red), var(--py-orange)); color: #fff; }
+.py-btn.success { background: linear-gradient(135deg, var(--py-green), var(--py-accent)); color: #04041a; }
+
+.py-input, .py-select {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--py-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--py-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.py-input:focus, .py-select:focus { border-color: var(--py-accent); box-shadow: var(--py-shadow-2); }
+
+/* ── Live data tables ── */
+.py-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.py-table thead th {
+  background: rgba(79, 195, 247, .12);
+  color: var(--py-accent);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--py-border);
+}
+.py-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .04);
+  color: var(--py-text);
+}
+.py-table tbody tr:hover { background: rgba(79, 195, 247, .05); }
+.py-table td.up    { color: var(--py-green); }
+.py-table td.down  { color: var(--py-red); }
+.py-table td.muted { color: var(--py-muted); }
+
+/* ── Tabs (used on TRADING page) ── */
+.py-tabs {
+  display: flex; gap: 4px; padding: 0 28px; margin-top: 8px;
+  border-bottom: 1px solid var(--py-border);
+  flex-wrap: wrap;
+}
+.py-tabs button {
+  background: transparent; border: 0; color: var(--py-muted);
+  font-size: 13px; font-weight: 700; padding: 12px 18px;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  text-transform: uppercase; letter-spacing: .5px;
+  transition: all .2s;
+}
+.py-tabs button.active {
+  color: var(--py-accent);
+  border-bottom-color: var(--py-accent);
+  background: rgba(79, 195, 247, .06);
+}
+.py-tabs button:hover { color: var(--py-text); }
+.py-tab-panel { display: none; padding: 24px 28px; }
+.py-tab-panel.active { display: block; }
+
+/* ── Skip-link + a11y reuse ── */
+.py-skip-link {
+  position: absolute; top: -40px; left: 12px;
+  background: var(--py-accent); color: #04041a;
+  padding: 8px 12px; border-radius: 6px;
+  z-index: 9999; transition: top .15s; text-decoration: none;
+  font-size: 13px;
+}
+.py-skip-link:focus { top: 12px; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .py-topbar { padding: 12px 16px; }
+  .py-hero { padding: 36px 16px; margin: 12px 12px 0; }
+  .py-hero h1 { font-size: 30px; }
+  .py-section { padding: 8px 12px 24px; }
+  .py-grid { padding: 12px; }
+  .py-tabs { padding: 0 12px; }
+  .py-tab-panel { padding: 16px 12px; }
+  .py-nexus { margin: 16px 12px; height: 240px; }
+}

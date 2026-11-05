@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" fill="#0f172a"/>
+  <text x="12" y="22" fill="#94a3b8" font-family="monospace">layout_circular</text>
+  <line x1="490.0" y1="210.0" x2="405.0" y2="357.2" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <line x1="490.0" y1="210.0" x2="235.0" y2="357.2" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <line x1="405.0" y1="357.2" x2="150.0" y2="210.0" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <line x1="235.0" y1="357.2" x2="150.0" y2="210.0" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <line x1="150.0" y1="210.0" x2="235.0" y2="62.8" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <line x1="235.0" y1="62.8" x2="405.0" y2="62.8" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+  <circle cx="490.0" cy="210.0" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="490.0" y="234.0" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">fetch</text>
+  <circle cx="405.0" cy="357.2" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="405.0" y="381.2" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">indicators</text>
+  <circle cx="235.0" cy="357.2" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="235.0" y="381.2" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">news</text>
+  <circle cx="150.0" cy="210.0" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="150.0" y="234.0" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">signal</text>
+  <circle cx="235.0" cy="62.8" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="235.0" y="86.8" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">risk</text>
+  <circle cx="405.0" cy="62.8" r="10" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+  <text x="405.0" y="86.8" fill="#e2e8f0" font-family="monospace" font-size="11" text-anchor="middle">decide</text>
+</svg>

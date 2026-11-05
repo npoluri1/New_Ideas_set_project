@@ -1,0 +1,56 @@
+{
+  "episodic": [
+    {
+      "id": "e_c276496e",
+      "content": "Q1 earnings beat analyst estimates",
+      "importance": 0.95,
+      "memory_type": "episodic",
+      "created_at": 1786274485.3385177,
+      "access_count": 1
+    },
+    {
+      "id": "e_bf5eb634",
+      "content": "executed rebalance of 40k into bonds",
+      "importance": 0.8,
+      "memory_type": "episodic",
+      "created_at": 1786274485.3385177,
+      "access_count": 1
+    }
+  ],
+  "semantic": [
+    {
+      "id": "s_e13485f6e148",
+      "content": "client risk profile: conservative",
+      "importance": 0.9,
+      "memory_type": "semantic",
+      "created_at": 1786274485.3385177,
+      "access_count": 1
+    },
+    {
+      "id": "s_consolidated_e_c276496e",
+      "content": "Q1 earnings beat analyst estimates",
+      "importance": 0.95,
+      "memory_type": "semantic",
+      "created_at": 1786274485.3385177,
+      "access_count": 0
+    },
+    {
+      "id": "s_consolidated_e_bf5eb634",
+      "content": "executed rebalance of 40k into bonds",
+      "importance": 0.8,
+      "memory_type": "semantic",
+      "created_at": 1786274485.3385177,
+      "access_count": 0
+    }
+  ],
+  "working": [
+    {
+      "id": "w_9681f43f",
+      "content": "draft rebalance note for the advisor desk",
+      "importance": 0.5,
+      "memory_type": "working",
+      "created_at": 1786274485.3385177,
+      "access_count": 0
+    }
+  ]
+}

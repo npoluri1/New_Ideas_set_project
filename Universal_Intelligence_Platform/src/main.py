@@ -1,16 +1,25 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse, FileResponse
 from pydantic import BaseModel
-import uvicorn, random, json
+import uvicorn, random, json, os
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+
 from core_tech import router as tech_router
+from industry_routes import router as industry_router
+from oilgas.routes import router as oilgas_router
 
 app = FastAPI(
     title="Universal Intelligence Platform",
-    description="API for Universal Intelligence Platform - Intelligent enterprise platform",
-    version="1.0.0"
+    description="Universal Industry Command Center v5.0.0 — 30 Verticals, 3,000+ Real-Time Features, 1000+ Oil & Gas Problems",
+    version="5.0.0"
 )
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(tech_router)
+app.include_router(industry_router)
+app.include_router(oilgas_router)
 
 class QueryRequest(BaseModel):
     query: str
@@ -32,7 +41,11 @@ async def health_check():
     return {
         "status": "healthy",
         "service": "Universal Intelligence Platform",
-        "version": "1.0.0",
+        "version": "5.0.0",
+        "modules": ["core_tech", "industry_command_center", "oilgas_industry"],
+        "industries": 30,
+        "total_features": 3000,
+        "oilgas_problems": 1000,
         "timestamp": datetime.now().isoformat()
     }
 
@@ -175,6 +188,40 @@ async def optimize(req: QueryRequest):
         },
         "timestamp": datetime.now().isoformat()
     }
+
+# Serve dashboard files
+dashboard_dir = os.path.join(os.path.dirname(__file__), "..", "dashboard")
+if os.path.exists(dashboard_dir):
+    app.mount("/static", StaticFiles(directory=dashboard_dir), name="static")
+
+    @app.get("/", response_class=HTMLResponse)
+    async def root():
+        index_path = os.path.join(dashboard_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+        return HTMLResponse("<h1>Universal Intelligence Platform v4.0.0</h1><p>Dashboard not found. <a href='/docs'>API Docs</a></p>")
+
+    @app.get("/dashboard", response_class=HTMLResponse)
+    async def dashboard():
+        index_path = os.path.join(dashboard_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+        return HTMLResponse("<h1>Dashboard not found</h1>")
+
+    @app.get("/industry", response_class=HTMLResponse)
+    async def industry_dashboard():
+        ind_path = os.path.join(dashboard_dir, "industry_dashboard.html")
+        if os.path.exists(ind_path):
+            return FileResponse(ind_path)
+        return HTMLResponse("<h1>Industry Dashboard not found</h1>")
+
+    @app.get("/oilgas", response_class=HTMLResponse)
+    async def oilgas_dashboard():
+        oilgas_path = os.path.join(dashboard_dir, "oilgas_dashboard.html")
+        if os.path.exists(oilgas_path):
+            return FileResponse(oilgas_path)
+        return HTMLResponse("<h1>Oil & Gas Dashboard not found</h1>")
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=9026)

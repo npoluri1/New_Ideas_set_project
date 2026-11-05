@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Universal AI Agent Platform</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#030014;--card:rgba(15,10,40,0.7);--border:rgba(99,102,241,0.15);--accent:#6366f1;--accent2:#a855f7;--accent3:#ec4899;--green:#10b981;--cyan:#06b6d4;--red:#ef4444;--amber:#f59e0b;--teal:#14b8a6;--gold:#eab308;--text:#e2e8f0;--muted:#94a3b8;--surface:rgba(30,20,60,0.6)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1}
+.hero{text-align:center;padding:2.5rem 2rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,rgba(99,102,241,0.03),rgba(168,85,247,0.05),rgba(236,72,153,0.03),transparent);animation:spin 30s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6,#818cf8);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:grad 4s ease infinite}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .sub{color:var(--muted);font-size:1rem;margin:.5rem 0 1rem}
+.badges{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.badge{padding:5px 14px;border-radius:16px;font-size:.7rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;border:1px solid rgba(99,102,241,0.3);background:rgba(99,102,241,0.1);color:#a5b4fc;animation:pulse 3s ease-in-out infinite}
+.badge:nth-child(2){animation-delay:.4s;border-color:rgba(168,85,247,0.3);background:rgba(168,85,247,0.1);color:#c084fc}
+.badge:nth-child(3){animation-delay:.8s;border-color:rgba(6,182,212,0.3);background:rgba(6,182,212,0.1);color:#22d3ee}
+.badge:nth-child(4){animation-delay:1.2s;border-color:rgba(236,72,153,0.3);background:rgba(236,72,153,0.1);color:#f472b6}
+@keyframes pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0 2rem;max-width:1200px;margin:0 auto 1.5rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center;backdrop-filter:blur(20px);transition:all .3s;position:relative;overflow:hidden}
+.scard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 30px rgba(99,102,241,0.15)}
+.scard::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%{left:-100%}50%,100%{left:100%}}
+.scard .sn{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.scard .sl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.scard .si{font-size:1.5rem;margin-bottom:.2rem}
+.tabs-wrap{position:sticky;top:0;z-index:50;background:rgba(3,0,20,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 1rem}
+.tabs{display:flex;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);font-weight:500;font-size:.82rem;white-space:nowrap;transition:all .25s}
+.tab:hover{color:var(--text);background:rgba(99,102,241,0.05)}
+.tab.active{color:#a5b4fc;border-bottom-color:var(--accent);background:rgba(99,102,241,0.08)}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem 2rem}
+.panel{display:none;animation:fadeIn .4s ease}.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.sec{margin-bottom:2rem}.sec h2{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#c7d2fe,#a5b4fc,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.3rem}
+.sec p{color:var(--muted);font-size:.88rem}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.9rem;margin-top:1rem}
+.tcell{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem .7rem;text-align:center;cursor:pointer;transition:all .35s cubic-bezier(.175,.885,.32,1.275);backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.tcell::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c);opacity:0;transition:opacity .3s}
+.tcell:hover::before{opacity:1}
+.tcell::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--c,rgba(99,102,241,0.1)),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tcell:hover::after{opacity:1}
+.tcell:hover{transform:translateY(-5px) scale(1.03);border-color:var(--c,rgba(99,102,241,0.4));box-shadow:0 12px 40px rgba(99,102,241,0.12)}
+.tcell .ti{font-size:1.8rem;margin-bottom:.5rem}
+.tcell .tn{font-weight:600;font-size:.9rem}
+.tcell .td{color:var(--muted);font-size:.72rem;margin:.3rem 0}
+.tcell .tt{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--cyan);letter-spacing:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.2rem;margin-top:1rem}
+.c3d{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(20px);transition:all .3s}
+.c3d:hover{border-color:rgba(99,102,241,0.3);box-shadow:0 8px 32px rgba(99,102,241,0.08)}
+.c3d h3{font-size:1.1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.form-group{margin-bottom:.8rem}
+.form-group label{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.6rem .8rem;background:rgba(15,10,40,0.8);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.85rem;font-family:inherit;transition:all .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,0.15)}
+.form-group textarea{resize:vertical;min-height:60px}
+.frow{display:flex;gap:.8rem;flex-wrap:wrap}
+.frow .form-group{flex:1;min-width:120px}
+.btn{padding:.65rem 1.4rem;border:none;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .25s;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(99,102,241,0.3)}
+.btn:active{transform:translateY(0)}
+.btn-sm{padding:.4rem .8rem;font-size:.75rem;border-radius:8px}
+.rbox{background:rgba(15,10,40,0.5);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:1rem;min-height:40px;display:none;font-size:.85rem;line-height:1.6}
+.rbox.vis{display:block;animation:fadeIn .3s ease}
+.agent-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin:.5rem 0;display:flex;gap:1rem;backdrop-filter:blur(16px);transition:all .3s}
+.agent-card:hover{border-color:rgba(99,102,241,0.3)}
+.agent-avatar{font-size:2rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,0.1);border-radius:12px;flex-shrink:0}
+.agent-body{flex:1;min-width:0}
+.agent-name{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.agent-status{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.7rem;font-weight:600;margin-left:.5rem}
+.status-healthy{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)}
+.status-thinking{background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3)}
+.status-error{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3)}
+.agent-output{margin-top:.5rem;padding:.6rem;background:rgba(15,10,40,0.4);border-radius:10px;border:1px solid rgba(99,102,241,0.08)}
+.output-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem;font-weight:600}
+.output-content{font-size:.85rem;line-height:1.5;word-break:break-word}
+.agent-thinking{margin-top:.5rem}
+.thinking-label{font-size:.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:.3rem}
+.thinking-step{padding:.4rem .6rem;margin:.2rem 0;background:rgba(99,102,241,0.05);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:.8rem;color:var(--text)}
+.thinking-step.completed{border-left-color:var(--green)}
+.vital-bar{display:flex;align-items:center;gap:.8rem;margin:.3rem 0;padding:.4rem 0}
+.vital-label{font-size:.8rem;min-width:100px;color:var(--text)}
+.vital-track{flex:1;height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden}
+.vital-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.vital-normal{background:linear-gradient(90deg,var(--green),var(--teal))}
+.vital-elevated{background:linear-gradient(90deg,var(--amber),var(--gold))}
+.vital-critical{background:linear-gradient(90deg,var(--red),var(--accent3))}
+.vital-status{font-size:.7rem;font-weight:600;min-width:60px;text-align:right}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.68rem;font-weight:500;background:rgba(99,102,241,0.1);color:#a5b4fc;border:1px solid rgba(99,102,241,0.2);margin:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:.3rem}
+.feed-wrap{max-width:1200px;margin:0 auto 1.5rem;padding:0 2rem}
+.feed-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;max-height:180px;overflow-y:auto;backdrop-filter:blur(16px)}
+.feed-item{padding:3px 0;font-size:.75rem;font-family:'JetBrains Mono',monospace;border-bottom:1px solid rgba(255,255,255,0.03)}
+.feed-time{color:var(--muted)}
+.feed-info{color:var(--cyan)}
+.feed-success{color:var(--green)}
+.feed-error{color:var(--red)}
+.feed-system{color:var(--accent2)}
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+.chart-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;backdrop-filter:blur(16px)}
+.chart-box h4{font-size:.8rem;color:var(--muted);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;max-width:500px;width:90%;backdrop-filter:blur(24px);animation:fadeIn .3s ease}
+.modal h3{font-size:1.3rem;margin-bottom:.5rem}
+.modal p{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+.modal .btn-row{display:flex;gap:.8rem;justify-content:flex-end}
+.ai-thinking{display:flex;align-items:center;gap:.5rem;padding:1rem;color:var(--muted)}
+.ai-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:dotPulse 1.4s infinite ease-in-out}
+.ai-dot:nth-child(2){animation-delay:.2s}
+.ai-dot:nth-child(3){animation-delay:.4s}
+@keyframes dotPulse{0%,80%,100%{transform:scale(0);opacity:.5}40%{transform:scale(1);opacity:1}}
+.ind-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(16px);transition:all .35s;cursor:pointer;position:relative;overflow:hidden}
+.ind-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(99,102,241,0.12)}
+.ind-card .icon{font-size:2.2rem;margin-bottom:.5rem}
+.ind-card .name{font-weight:700;font-size:1.1rem;margin-bottom:.3rem}
+.ind-card .badge{font-size:.7rem;margin-bottom:.5rem}
+.ind-card .desc{color:var(--muted);font-size:.8rem}
+.bp-sect{margin-bottom:1.5rem}
+.bp-sect h3{font-size:1.1rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;max-width:500px;width:90%;backdrop-filter:blur(24px);animation:fadeIn .3s ease}
+.modal h3{font-size:1.3rem;margin-bottom:.5rem}
+.modal p{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+.modal .btn-row{display:flex;gap:.8rem;justify-content:flex-end}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="app">
+<div class="hero">
+  <h1>Universal AI Agent Platform</h1>
+  <p class="sub">22 Technologies &middot; 440+ Features &middot; Claude Opus 4.8 &middot; Real-time AI Orchestration</p>
+  <div class="badges">
+    <span class="badge">FastAPI Backend</span>
+    <span class="badge">22 AI/ML Systems</span>
+    <span class="badge">Claude Opus 4.8</span>
+    <span class="badge">Real-time Engine</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="scard"><div class="si">&#129504;</div><div class="sn">22</div><div class="sl">Technologies</div></div>
+  <div class="scard"><div class="si">&#9889;</div><div class="sn">440+</div><div class="sl">Features</div></div>
+  <div class="scard"><div class="si">&#127981;</div><div class="sn">12</div><div class="sl">Industries</div></div>
+  <div class="scard"><div class="si">&#127758;</div><div class="sn">15+</div><div class="sl">Countries</div></div>
+</div>
+
+<div class="tabs-wrap">
+<div class="tabs" id="tabs">
+  <div class="tab active" data-p="dashboard">Dashboard</div>
+  <div class="tab" data-p="global">Global Hospitality</div>
+  <div class="tab" data-p="industries">Industries</div>
+  <div class="tab" data-p="blueprint">Feature Blueprint</div>
+  <div class="tab" data-p="agents">AI Agents</div>
+  <div class="tab" data-p="llm">LLM / Claude</div>
+  <div class="tab" data-p="rag">RAG &amp; Vector</div>
+  <div class="tab" data-p="kg">Knowledge Graph</div>
+  <div class="tab" data-p="qedge">Quantum &amp; Edge</div>
+  <div class="tab" data-p="vio">Vision &amp; IoT</div>
+  <div class="tab" data-p="orch">Orchestrator</div>
+  <div class="tab" data-p="mem">Memory</div>
+  <div class="tab" data-p="docs">API Docs</div>
+</div>
+</div>
+
+<div class="container">
+
+<!-- ==================== DASHBOARD ==================== -->
+<div class="panel active" id="dashboard">
+  <div class="sec"><h2>System Dashboard</h2><p>Real-time overview of all 22 AI/ML technology modules</p></div>
+  <div class="tgrid" id="techGrid"></div>
+  <div class="chart-row" style="margin-top:1.5rem">
+    <div class="chart-box"><h4>Industry Distribution</h4><canvas id="chartIndustries"></canvas></div>
+    <div class="chart-box"><h4>System Uptime &amp; Latency</h4><canvas id="chartKPI"></canvas></div>
+  </div>
+</div>
+
+<!-- ==================== GLOBAL HOSPITALITY ==================== -->
+<div class="panel" id="global">
+  <div class="sec"><h2>Global Hospitality AI Platform</h2><p>17 verticals &middot; 253 segments &middot; 100M+ features &middot; 33 AI endpoints</p></div>
+  <div class="stats" style="padding:0">
+    <div class="scard"><div class="si">&#127976;</div><div class="sn">17</div><div class="sl">Verticals</div></div>
+    <div class="scard"><div class="si">&#128202;</div><div class="sn">253</div><div class="sl">Segments</div></div>
+    <div class="scard"><div class="si">&#9889;</div><div class="sn">100M+</div><div class="sl">Features</div></div>
+    <div class="scard"><div class="si">&#129302;</div><div class="sn">12</div><div class="sl">AI Agents</div></div>
+  </div>
+  <div class="grid2">
+    <!-- Dashboard -->
+    <div class="c3d" style="grid-column:1/-1"><h3>&#128202; Global Dashboard</h3>
+      <button class="btn" onclick="doGDash()">Load Dashboard</button>
+      <div class="rbox" id="gDashR"></div>
+    </div>
+    <!-- Guest Journey -->
+    <div class="c3d"><h3>&#128587; Guest Journey</h3>
+      <div class="form-group"><label>Guest ID</label><input id="gJGuest" value="G-JOURNEY-001"></div>
+      <div class="frow"><div class="form-group"><label>Vertical</label><select id="gJVert"><option value="hotels_and_resorts">Hotels &amp; Resorts</option><option value="food_and_beverage">Food &amp; Beverage</option><option value="wellness_and_spa">Wellness &amp; Spa</option></select></div>
+      <div class="form-group"><label>Stage</label><select id="gJStage"><option value="booking" selected>Booking</option><option value="pre_arrival">Pre-Arrival</option><option value="in_stay">In-Stay</option><option value="post_stay">Post-Stay</option></select></div></div>
+      <button class="btn" onclick="doGJourney()">Process Journey</button>
+      <div class="rbox" id="gJR"></div>
+    </div>
+    <!-- Feature Generator -->
+    <div class="c3d"><h3>&#9889; Feature Generator</h3>
+      <div class="frow"><div class="form-group"><label>Vertical</label><select id="gFVert"><option value="hotels_and_resorts">Hotels &amp; Resorts</option><option value="food_and_beverage">Food &amp; Beverage</option></select></div>
+      <div class="form-group"><label>Service Type</label><select id="gFSvc"><option value="guest_experience">Guest Experience</option><option value="luxury">Luxury</option><option value="budget">Budget</option></select></div></div>
+      <button class="btn" onclick="doGFeat()">Generate Features</button>
+      <div class="rbox" id="gFR"></div>
+    </div>
+    <!-- Medical Tourism -->
+    <div class="c3d"><h3>&#127973; Medical Tourism</h3>
+      <div class="frow"><div class="form-group"><label>Treatment</label><select id="gMTreat"><option value="dental_implants_thailand">Dental Implants</option><option value="cardiac_surgery_india">Cardiac Surgery</option></select></div>
+      <div class="form-group"><label>Origin</label><select id="gMOrigin"><option value="US">United States</option><option value="SG">Singapore</option><option value="GB">United Kingdom</option></select></div></div>
+      <div class="frow"><div class="form-group"><label>Budget Min ($)</label><input id="gMBMin" type="number" value="5000"></div>
+      <div class="form-group"><label>Budget Max ($)</label><input id="gMBMax" type="number" value="25000"></div></div>
+      <button class="btn" onclick="doGMedTour()">Find Packages</button>
+      <div class="rbox" id="gMTR"></div>
+    </div>
+    <!-- Sustainability -->
+    <div class="c3d"><h3>&#127793; Sustainability Report</h3>
+      <div class="frow"><div class="form-group"><label>Property Type</label><select id="gSProp"><option value="hotel">Hotel</option><option value="resort">Resort</option><option value="conference_center">Conference Center</option></select></div>
+      <div class="form-group"><label>Energy Source</label><select id="gSEnergy"><option value="grid_electricity">Grid Electricity</option><option value="solar_hybrid">Solar Hybrid</option></select></div></div>
+      <div class="frow"><div class="form-group"><label>Occupancy</label><input id="gSOcc" type="number" value="200"></div>
+      <div class="form-group"><label>Area (sqm)</label><input id="gSArea" type="number" value="8000"></div></div>
+      <button class="btn" onclick="doGSust()">Generate Report</button>
+      <div class="rbox" id="gSR"></div>
+    </div>
+    <!-- Orchestrator -->
+    <div class="c3d"><h3>&#129302; Multi-Vertical Orchestrator</h3>
+      <div class="form-group"><label>Request</label><input id="gOReq" value="I want to book a spa treatment and also need a doctor consultation for my back pain"></div>
+      <div class="form-group"><label>Guest ID</label><input id="gOGuest" value="G-ORCH-001"></div>
+      <button class="btn" onclick="doGOrch()">Route Request</button>
+      <div class="rbox" id="gOR"></div>
+    </div>
+    <!-- Competitive Intel -->
+    <div class="c3d"><h3>&#128200; Competitive Intelligence</h3>
+      <div class="frow"><div class="form-group"><label>Segment</label><select id="gCVert"><option value="luxury_hotels">Luxury Hotels</option><option value="budget_hotels">Budget Hotels</option></select></div>
+      <div class="form-group"><label>Country</label><select id="gCCountry"><option value="Singapore">Singapore</option><option value="US">United States</option><option value="Japan">Japan</option></select></div></div>
+      <button class="btn" onclick="doGComp()">Analyze Competitors</button>
+      <div class="rbox" id="gCR"></div>
+    </div>
+    <!-- Wellness -->
+    <div class="c3d"><h3>&#129496; Wellness Programs</h3>
+      <div class="frow"><div class="form-group"><label>Program</label><select id="gWProg"><option value="yoga_and_meditation_retreat">Yoga &amp; Meditation</option><option value="detox_and_cleanse">Detox &amp; Cleanse</option></select></div>
+      <div class="form-group"><label>Guest ID</label><input id="gWGuest" value="G-WELL-001"></div></div>
+      <button class="btn" onclick="doGWell()">Get Program</button>
+      <div class="rbox" id="gWR"></div>
+    </div>
+    <!-- Cultural Adaptation -->
+    <div class="c3d"><h3>&#127758; Cultural Adaptation</h3>
+      <div class="form-group"><label>Content</label><textarea id="gCContent" rows="2">Welcome to our luxury hotel. We offer premium spa services and fine dining. Book now for exclusive rates.</textarea></div>
+      <div class="frow"><div class="form-group"><label>Source</label><select id="gCSrc"><option value="western">Western</option><option value="eastern">Eastern</option></select></div>
+      <div class="form-group"><label>Target</label><select id="gCTgt"><option value="eastern">Eastern</option><option value="middle_eastern">Middle Eastern</option></select></div></div>
+      <button class="btn" onclick="doGCult()">Adapt Content</button>
+      <div class="rbox" id="gCultR"></div>
+    </div>
+    <!-- Emergency -->
+    <div class="c3d" style="border-left:3px solid var(--red)"><h3>&#128680; Emergency Response</h3>
+      <div class="frow"><div class="form-group"><label>Type</label><select id="gEType"><option value="fire_emergency">Fire Emergency</option><option value="medical_emergency">Medical Emergency</option><option value="security_incident">Security Incident</option></select></div>
+      <div class="form-group"><label>Severity</label><select id="gESev"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div></div>
+      <div class="frow"><div class="form-group"><label>Location</label><input id="gELoc" value="Floor 3, Room 312"></div>
+      <div class="form-group"><label>Affected Guests</label><input id="gEGrp" type="number" value="15"></div></div>
+      <button class="btn" onclick="doGEmerg()" style="background:linear-gradient(135deg,#ef4444,#dc2626)">Activate Protocol</button>
+      <div class="rbox" id="gER"></div>
+    </div>
+    <!-- Verticals -->
+    <div class="c3d" style="grid-column:1/-1"><h3>&#128194; All Verticals</h3>
+      <button class="btn" onclick="doGVerts()">Load All Verticals</button>
+      <div class="rbox" id="gVertsR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== INDUSTRIES ==================== -->
+<div class="panel" id="industries">
+  <div class="sec"><h2>Industry AI Modules</h2><p>13 industry-specific AI engines with 440+ features</p></div>
+  <div class="grid2" id="indCards"></div>
+</div>
+
+<!-- ==================== BLUEPRINT ==================== -->
+<div class="panel" id="blueprint">
+  <div class="sec"><h2>Feature Blueprint</h2><p>Complete feature map across all 22 technology modules</p></div>
+  <div id="bpGrid"></div>
+</div>
+
+<!-- ==================== AI AGENTS ==================== -->
+<div class="panel" id="agents">
+  <div class="sec"><h2>AI Agent Live Console</h2><p>Real-time agent execution with chain-of-thought reasoning</p></div>
+  <div class="grid2">
+    <!-- Agent Execution -->
+    <div class="c3d"><h3>&#129302; Agent Execution</h3>
+      <div class="form-group"><label>Task</label><textarea id="aTask" rows="2">Analyze the competitive landscape for AI-powered customer service platforms</textarea></div>
+      <div class="frow"><div class="form-group"><label>Type</label><select id="aType"><option value="analytical">Analytical</option><option value="creative">Creative</option><option value="research">Research</option></select></div>
+      <div class="form-group"><label>Effort</label><select id="aEffort"><option value="high">High</option><option value="xhigh">XHigh</option><option value="medium">Medium</option></select></div>
+      <div class="form-group"><label>Tools</label><input id="aTools" value="web_search,data_analysis"></div></div>
+      <button class="btn" onclick="doAgentExec()">Execute Agent</button>
+      <div class="rbox" id="agentR"></div>
+    </div>
+    <!-- A2A -->
+    <div class="c3d"><h3>&#128279; Agent-to-Agent Communication</h3>
+      <div class="frow"><div class="form-group"><label>Source Agent</label><select id="a2aFrom"><option value="Atlas">Atlas</option><option value="Nova">Nova</option><option value="Sentinel">Sentinel</option></select></div>
+      <div class="form-group"><label>Target Agent</label><select id="a2aTo"><option value="Nova">Nova</option><option value="Atlas">Atlas</option><option value="Sentinel">Sentinel</option></select></div></div>
+      <div class="form-group"><label>Message</label><textarea id="a2aMsg" rows="2">I need your analysis on the customer churn data from Q1 2026</textarea></div>
+      <button class="btn" onclick="doA2A()">Send Message</button>
+      <div class="rbox" id="a2aR"></div>
+    </div>
+    <!-- Swarm -->
+    <div class="c3d"><h3>&#128025; Multi-Agent Swarm</h3>
+      <div class="form-group"><label>Objective</label><input id="swarmObj" value="Design a real-time fraud detection system for e-commerce"></div>
+      <div class="frow"><div class="form-group"><label>Agent Count</label><input id="swarmCount" type="number" value="5"></div>
+      <div class="form-group"><label>Coordination</label><select id="swarmCoord"><option value="hierarchical">Hierarchical</option><option value="p2p">Peer-to-Peer</option></select></div></div>
+      <button class="btn" onclick="doSwarm()">Spawn Swarm</button>
+      <div class="rbox" id="swarmR"></div>
+    </div>
+    <!-- Prompt Loop -->
+    <div class="c3d"><h3>&#128260; Prompt Refinement Loop</h3>
+      <div class="form-group"><label>Initial Prompt</label><textarea id="loopPrompt" rows="2">Write API documentation for a payment processing system</textarea></div>
+      <div class="frow"><div class="form-group"><label>Max Iterations</label><input id="loopMax" type="number" value="4"></div>
+      <div class="form-group"><label>Criteria</label><input id="loopCrit" value="accuracy, completeness, code examples"></div></div>
+      <button class="btn" onclick="doLoop()">Run Loop</button>
+      <div class="rbox" id="loopR"></div>
+    </div>
+    <!-- Live Data -->
+    <div class="c3d" style="grid-column:1/-1"><h3>&#128225; Live Data Feed</h3>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+        <button class="btn btn-sm" onclick="fetchLiveData(['wikipedia','weather','exchange_rates','news','github_trending'])">All Sources</button>
+        <button class="btn btn-sm" onclick="fetchLiveData(['wikipedia'])">Wikipedia</button>
+        <button class="btn btn-sm" onclick="fetchLiveData(['weather'])">Weather</button>
+        <button class="btn btn-sm" onclick="fetchLiveData(['exchange_rates'])">Exchange Rates</button>
+        <button class="btn btn-sm" onclick="fetchLiveData(['news'])">News</button>
+        <button class="btn btn-sm" onclick="fetchLiveData(['github_trending'])">GitHub</button>
+      </div>
+      <div class="grid2" id="liveDataGrid"></div>
+    </div>
+    <!-- Metrics -->
+    <div class="c3d" style="grid-column:1/-1"><h3>&#128200; System Metrics</h3>
+      <button class="btn btn-sm" onclick="doMetrics()">Refresh Metrics</button>
+      <div class="rbox" id="metricsR" style="display:block"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LLM ==================== -->
+<div class="panel" id="llm">
+  <div class="sec"><h2>LLM &amp; Claude Opus 4.8</h2><p>Advanced AI reasoning with multi-provider LLM access</p></div>
+  <div class="grid2">
+    <div class="c3d"><h3>&#129504; Claude Complete</h3>
+      <div class="form-group"><label>Prompt</label><textarea id="cPrompt" rows="3">Write a comprehensive guide on implementing CQRS pattern with Event Sourcing</textarea></div>
+      <div class="form-group"><label>System</label><input id="cSys" value="You are an expert software architect."></div>
+      <div class="frow"><div class="form-group"><label>Effort</label><select id="cEff"><option value="high">High</option><option value="xhigh">XHigh</option><option value="max">Max</option></select></div>
+      <div class="form-group"><label>Fast</label><select id="cFast"><option value="false">Off</option><option value="true">On</option></select></div>
+      <div class="form-group"><label>Max Tokens</label><input id="cTok" value="4096"></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doClaude()">Complete</button></div></div>
+      <div class="rbox" id="claudeR"></div>
+    </div>
+    <div class="c3d"><h3>&#128172; General LLM</h3>
+      <div class="form-group"><label>Prompt</label><textarea id="lPrompt" rows="3">Explain eventual consistency in distributed systems</textarea></div>
+      <div class="frow"><div class="form-group"><label>Temperature</label><input id="lTemp" value="0.7"></div>
+      <div class="form-group"><label>Effort</label><select id="lEff"><option value="high">High</option><option value="medium">Medium</option></select></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doLLM()">Complete</button></div></div>
+      <div class="rbox" id="llmR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RAG ==================== -->
+<div class="panel" id="rag">
+  <div class="sec"><h2>RAG &amp; Vector Database</h2><p>Semantic search, hybrid retrieval, and RAG pipelines</p></div>
+  <div class="grid2">
+    <div class="c3d"><h3>&#128269; Vector DB Search</h3>
+      <div class="form-group"><label>Query</label><input id="vQuery" value="best practices for event-driven architecture"></div>
+      <div class="frow"><div class="form-group"><label>Collection</label><input id="vCol" value="tech_docs"></div>
+      <div class="form-group"><label>Top K</label><input id="vK" value="5"></div></div>
+      <button class="btn" onclick="doVec()" style="margin-top:.8rem">Query Vector DB</button>
+      <div class="rbox" id="vecR"></div>
+    </div>
+    <div class="c3d"><h3>&#128218; RAG Pipeline</h3>
+      <div class="form-group"><label>Question</label><input id="rQuery" value="How to implement OAuth 2.0 with PKCE for mobile apps?"></div>
+      <div class="frow"><div class="form-group"><label>Collection</label><input id="rCol" value="knowledge_base"></div>
+      <div class="form-group"><label>Top K</label><input id="rK" value="5"></div></div>
+      <button class="btn" onclick="doRAG()" style="margin-top:.8rem">Run RAG</button>
+      <div class="rbox" id="ragR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== KG ==================== -->
+<div class="panel" id="kg">
+  <div class="sec"><h2>Knowledge Graph</h2><p>Neo4j-powered entity relationships and GraphRAG</p></div>
+  <div class="c3d" style="max-width:600px"><h3>&#127760; Query Graph</h3>
+    <div class="form-group"><label>Query</label><input id="kgQ" value="machine learning"></div>
+    <button class="btn" onclick="doKG()">Query</button>
+    <div class="rbox" id="kgR"></div>
+  </div>
+</div>
+
+<!-- ==================== QUANTUM & EDGE ==================== -->
+<div class="panel" id="qedge">
+  <div class="sec"><h2>Quantum Computing &amp; Edge AI</h2><p>Quantum algorithms and on-device ML inference</p></div>
+  <div class="grid2">
+    <div class="c3d"><h3>&#9883; Quantum Compute</h3>
+      <div class="form-group"><label>Problem Type</label><select id="qProb"><option value="optimization">Optimization</option><option value="simulation">Simulation</option><option value="sampling">Sampling</option></select></div>
+      <div class="frow"><div class="form-group"><label>Qubits</label><input id="qQ" value="32"></div>
+      <div class="form-group"><label>Algorithm</label><select id="qAlgo"><option value="qaoa">QAOA</option><option value="grover">Grover</option><option value="vqe">VQE</option></select></div>
+      <div class="form-group"><label>Shots</label><input id="qS" value="4096"></div></div>
+      <button class="btn" onclick="doQuantum()" style="margin-top:.8rem">Run Quantum</button>
+      <div class="rbox" id="qR"></div>
+    </div>
+    <div class="c3d"><h3>&#128225; Edge AI</h3>
+      <div class="form-group"><label>Device ID</label><input id="eDev" value="EDGE-CAMERA-001"></div>
+      <div class="frow"><div class="form-group"><label>Model</label><select id="eMod"><option value="yolov8_nano">YOLOv8 Nano</option><option value="mobilenet">MobileNet</option></select></div>
+      <div class="form-group"><label>Quantize</label><select id="eQ"><option value="true">Yes</option><option value="false">No</option></select></div></div>
+      <button class="btn" onclick="doEdge()" style="margin-top:.8rem">Run Inference</button>
+      <div class="rbox" id="eR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VISION & IoT ==================== -->
+<div class="panel" id="vio">
+  <div class="sec"><h2>Computer Vision, IoT &amp; Digital Twins</h2><p>Image analysis, device management, and virtual simulation</p></div>
+  <div class="grid2">
+    <div class="c3d"><h3>&#128065; Computer Vision</h3>
+      <div class="form-group"><label>Task</label><select id="vTask"><option value="detect">Detection</option><option value="segment">Segmentation</option><option value="classify">Classification</option></select></div>
+      <div class="form-group"><label>Image URL (optional)</label><input id="vUrl" placeholder="https://..."></div>
+      <button class="btn" onclick="doVis()">Analyze</button>
+      <div class="rbox" id="visR"></div>
+    </div>
+    <div class="c3d"><h3>&#127760; IoT Command</h3>
+      <div class="form-group"><label>Device Type</label><select id="iType"><option value="smart_thermostat">Smart Thermostat</option><option value="sensor">Sensor</option><option value="actuator">Actuator</option></select></div>
+      <div class="frow"><div class="form-group"><label>Action</label><input id="iAct" value="set_temperature"></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doIoT()">Send Command</button></div></div>
+      <div class="rbox" id="iotR"></div>
+    </div>
+    <div class="c3d"><h3>&#127959; Digital Twin</h3>
+      <div class="frow"><div class="form-group"><label>Domain</label><input id="dtDom" value="manufacturing"></div>
+      <div class="form-group"><label>Entity</label><input id="dtEnt" value="assembly_line_01"></div></div>
+      <div class="frow"><div class="form-group"><label>Sync Mode</label><select id="dtSync"><option value="realtime">Real-time</option><option value="batch">Batch</option></select></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doDT()">Simulate</button></div></div>
+      <div class="rbox" id="dtR"></div>
+    </div>
+    <div class="c3d"><h3>&#127918; RL Training</h3>
+      <div class="form-group"><label>Environment</label><input id="rlEnv" value="warehouse_navigation"></div>
+      <div class="frow"><div class="form-group"><label>Algorithm</label><select id="rlAlgo"><option value="PPO">PPO</option><option value="DQN">DQN</option><option value="A2C">A2C</option></select></div>
+      <div class="form-group"><label>Episodes</label><input id="rlEps" value="500"></div>
+      <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doRL()">Train</button></div></div>
+      <div class="rbox" id="rlR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORCHESTRATOR ==================== -->
+<div class="panel" id="orch">
+  <div class="sec"><h2>Cross-Technology Orchestrator</h2><p>Unified orchestration across all 22 technology modules</p></div>
+  <div class="c3d" style="max-width:700px"><h3>&#127919; Orchestrate</h3>
+    <div class="form-group"><label>Objective</label><textarea id="oObj" rows="2">Build an intelligent document processing system with OCR, NLP, and automated routing</textarea></div>
+    <div class="form-group"><label>Technologies (comma-separated)</label><input id="oTech" value="RAG, Vector DB, Knowledge Graphs, LLMs"></div>
+    <div class="frow"><div class="form-group"><label>Effort</label><select id="oEff"><option value="high">High</option><option value="xhigh">XHigh</option></select></div>
+    <div class="form-group"><label>&nbsp;</label><button class="btn" onclick="doOrch()">Run Orchestrator</button></div></div>
+    <div class="rbox" id="orchR"></div>
+  </div>
+</div>
+
+<!-- ==================== MEMORY ==================== -->
+<div class="panel" id="mem">
+  <div class="sec"><h2>Long-Term Memory</h2><p>Episodic and semantic memory with search and retrieval</p></div>
+  <div class="grid2">
+    <div class="c3d"><h3>&#128190; Store Memory</h3>
+      <div class="form-group"><label>Content</label><textarea id="mCon" rows="2">User prefers dark mode and has accessibility requirements. Use high contrast colors.</textarea></div>
+      <div class="frow"><div class="form-group"><label>Type</label><select id="mType"><option value="user_preference">User Preference</option><option value="episodic">Episodic</option><option value="semantic">Semantic</option></select></div>
+      <div class="form-group"><label>Importance</label><input id="mImp" type="number" step="0.1" value="0.8"></div></div>
+      <button class="btn" onclick="doMemStore()">Store</button>
+      <div class="rbox" id="memSR"></div>
+    </div>
+    <div class="c3d"><h3>&#128269; Recall Memory</h3>
+      <div class="form-group"><label>Query</label><input id="mQ" value="user accessibility preferences"></div>
+      <button class="btn" onclick="doMemRecall()">Recall</button>
+      <div class="rbox" id="memRR"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== API DOCS ==================== -->
+<div class="panel" id="docs">
+  <div class="sec"><h2>API Documentation</h2><p>Interactive API explorer with 121+ endpoints</p></div>
+  <div class="c3d">
+    <h3>&#128196; Healthcare Endpoints</h3>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:2">
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/triage</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/drugs/interactions</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/clinical-trials/match</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/documents/analyze</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/phi/mask</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/rag/query</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/vitals/analyze</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/healthcare/comprehensive-assessment</div>
+    </div>
+    <h3 style="margin-top:1rem">&#128196; Banking Endpoints</h3>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:2">
+      <div><span style="color:var(--green)">POST</span> /api/v1/banking/fraud/detect</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/banking/kyc/verify</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/banking/aml/monitor</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/banking/credit/score</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/banking/compliance/check</div>
+    </div>
+    <h3 style="margin-top:1rem">&#128196; Hospitality Endpoints</h3>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:2">
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/pricing</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/booking</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/sentiment</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/agent/route</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/housekeeping</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/kpis</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/hospitality/demand-forecast</div>
+    </div>
+    <h3 style="margin-top:1rem">&#128196; AI Agents Endpoints</h3>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:2">
+      <div><span style="color:var(--green)">POST</span> /api/v1/agents/execute</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/agents/a2a</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/agents/spawn</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/agents/loop</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/data/live</div>
+    </div>
+    <h3 style="margin-top:1rem">&#128196; Tech Endpoints</h3>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;line-height:2">
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/claude/complete</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/llm/complete</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/vector-db/query</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/rag/query</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/knowledge-graph/query</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/quantum/compute</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/edge-ai/infer</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/vision/analyze</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/iot/command</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/digital-twin/simulate</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/rl/train</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/orchestrate</div>
+      <div><span style="color:var(--green)">POST</span> /api/v1/tech/memory/store</div>
+      <div><span style="color:var(--cyan)">GET</span> /api/v1/tech/memory/recall?query=X</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- container -->
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <div id="mTags" style="margin-bottom:1rem"></div>
+    <div class="btn-row">
+      <button class="btn btn-sm" onclick="closeModal()" style="background:rgba(255,255,255,0.1)">Close</button>
+      <button class="btn btn-sm" onclick="tryTech()">Try It Live</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- app -->
+
+<script>
+/* === PARTICLES === */
+const cvs=document.getElementById('particles'),cx=cvs.getContext('2d');
+let W,H;const ps=[];
+function rz(){W=cvs.width=innerWidth;H=cvs.height=innerHeight}
+rz();addEventListener('resize',rz);
+class Pt{constructor(){this.r()}r(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.s=Math.random()*1.5+.5;this.a=Math.random()*.35+.1;this.h=230+Math.random()*60}
+u(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.r()}
+d(){cx.beginPath();cx.arc(this.x,this.y,this.s,0,Math.PI*2);cx.fillStyle=`hsla(${this.h},70%,70%,${this.a})`;cx.fill()}}
+for(let i=0;i<70;i++)ps.push(new Pt());
+function loop(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.u();p.d()});requestAnimationFrame(loop)}
+loop();
+
+/* === API BASE === */
+const API='/api/v1';
+function addFeed(msg,type){const f=document.getElementById('liveFeed');if(!f)return;const d=document.createElement('div');d.className='feed-item';d.innerHTML=`<span class="feed-time">[${new Date().toLocaleTimeString()}]</span> <span class="feed-${type||'info'}">${msg}</span>`;f.prepend(d);if(f.children.length>30)f.lastChild.remove();}
+async function api(path,method='GET',body=null){
+  const opts={method,headers:{'Content-Type':'application/json'}};
+  if(body)opts.body=JSON.stringify(body);
+  const r=await fetch(API+path,opts);
+  if(!r.ok){const t=await r.text();throw new Error(`HTTP ${r.status}: ${t}`);}
+  return r.json();
+}
+function show(el,v){const e=document.getElementById(el);if(e){e.innerHTML=v;e.classList.add('vis');}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* === AGENT CARD RENDERER === */
+function agentCard(avatar,name,status,statusClass,content){
+  return `<div class="agent-card"><div class="agent-avatar">${avatar}</div><div class="agent-body"><div class="agent-name">${esc(name)} <span class="agent-status ${statusClass}">${esc(status)}</span></div><div class="agent-output"><div class="output-content">${content}</div></div></div></div>`;
+}
+function progressBar(label,value,max,color){
+  const pct=Math.min(100,Math.round((value/max)*100));
+  return `<div class="vital-bar"><div class="vital-label">${esc(label)}</div><div class="vital-track"><div class="vital-fill ${color}" style="width:${pct}%"></div></div><div class="vital-status">${value}</div></div>`;
+}
+
+/* === TAB SWITCHING === */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=e=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  e.target.classList.add('active');
+  const p=document.getElementById(e.target.dataset.p);
+  if(p)p.classList.add('active');
+  if(e.target.dataset.p==='blueprint')buildBlueprint();
+  if(e.target.dataset.p==='industries')buildIndCards();
+  if(e.target.dataset.p==='agents')initAgentCharts();
+  if(e.target.dataset.p==='dashboard'){initIndChart();initKPIChart();}
+});
+
+/* === MODAL === */
+let currentTech=null;
+function openModal(d){document.getElementById('mTitle').textContent=d.name;document.getElementById('mDesc').textContent=d.desc;const tg=document.getElementById('mTags');tg.innerHTML='';d.tags.forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tg.appendChild(s);});currentTech=d;document.getElementById('modalBg').classList.add('show');}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');currentTech=null;}
+function tryTech(){
+  if(!currentTech)return;
+  const m={'RAG & Vector Search':'rag','Knowledge Graph':'kg','AI Agent Execution':'agents','AI2AI Protocol':'agents','Swarm Intelligence':'agents','Prompt Loop':'agents','Claude Opus Integration':'llm','LLM Abstraction':'llm','Vector Database':'rag','Multi-Agent Orchestration':'agents','Memory System':'mem','Digital Twin':'vio','Edge AI Deployment':'qedge','Quantum Computing':'qedge','Computer Vision':'vio','IoT Integration':'vio','RL Training':'vio','Cross-Technology Orch':'orch'};
+  const tab=m[currentTech.name]||'dashboard';
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  const tb=document.querySelector(`[data-p="${tab}"]`);if(tb)tb.classList.add('active');
+  const pnl=document.getElementById(tab);if(pnl)pnl.classList.add('active');
+  closeModal();
+}
+
+/* === TECH GRID (Dashboard) === */
+function buildTechGrid(){
+  const g=document.getElementById('techGrid');if(!g||g.children.length>0)return;
+  const techs=[
+    {n:'RAG & Vector Search',i:'&#128218;',d:'Hybrid semantic + keyword search',t:['Weaviate','BM25','Hybrid'],cls:'tech-rag'},
+    {n:'Knowledge Graph',i:'&#129504;',d:'Neo4j entity relationships',t:['Neo4j','GraphRAG','Entities'],cls:'tech-kg'},
+    {n:'AI Agent Execution',i:'&#129302;',d:'Autonomous reasoning with tools',t:['CoT','Tools','Memory'],cls:'tech-agent'},
+    {n:'AI2AI Protocol',i:'&#128279;',d:'Inter-agent communication',t:['A2A','Tasks','Streaming'],cls:'tech-ai2ai'},
+    {n:'Swarm Intelligence',i:'&#128025;',d:'Collective problem solving',t:['Swarm','Hierarchical','P2P'],cls:'tech-swarm'},
+    {n:'Prompt Loop',i:'&#128260;',d:'Iterative self-improvement',t:['Loop','Verify','Optimize'],cls:'tech-loop'},
+    {n:'Claude Opus Integration',i:'&#129504;',d:'Advanced AI reasoning',t:['Opus 4.8','Extended','Streaming'],cls:'tech-claude'},
+    {n:'LLM Abstraction',i:'&#128172;',d:'Multi-provider LLM access',t:['OpenAI','Anthropic','Local'],cls:'tech-llm'},
+    {n:'Vector Database',i:'&#128202;',d:'High-performance vector storage',t:['Weaviate','HNSW','PQ'],cls:'tech-vector'},
+    {n:'Multi-Agent Orchestration',i:'&#127919;',d:'Cross-technology workflows',t:['DAG','Pipeline','Monitor'],cls:'tech-orch'},
+    {n:'Memory System',i:'&#128190;',d:'Episodic + semantic memory',t:['Episodic','Semantic','Search'],cls:'tech-memory'},
+    {n:'Digital Twin',i:'&#127959;',d:'Virtual system simulation',t:['Simulate','Sync','Predict'],cls:'tech-twin'},
+    {n:'Edge AI Deployment',i:'&#128225;',d:'On-device ML inference',t:['ONNX','TFLite','Quantized'],cls:'tech-edge'},
+    {n:'Quantum Computing',i:'&#9883;',d:'Quantum algorithm execution',t:['QAOA','Grover','VQE'],cls:'tech-quantum'},
+    {n:'Computer Vision',i:'&#128065;',d:'Image analysis & detection',t:['YOLO','SAM','ViT'],cls:'tech-vision'},
+    {n:'IoT Integration',i:'&#127760;',d:'Device management & telemetry',t:['MQTT','Sensors','Alerts'],cls:'tech-iot'},
+    {n:'RL Training',i:'&#127918;',d:'Reinforcement learning',t:['PPO','DQN','Rewards'],cls:'tech-rl'},
+    {n:'Cross-Technology Orch',i:'&#9889;',d:'Unified tech orchestration',t:['DAG','Workflow','Optimize'],cls:'tech-cross'}
+  ];
+  techs.forEach(td=>{
+    const d=document.createElement('div');d.className='tcell '+td.cls;
+    d.innerHTML=`<div class="ti">${td.i}</div><div class="tn">${td.n}</div><div class="td">${td.d}</div><div class="tt">${td.t.join(' &middot; ')}</div>`;
+    d.onclick=()=>openModal({name:td.n,desc:td.d,tags:td.tags||td.t});
+    g.appendChild(d);
+  });
+}
+
+/* === INDUSTRIES === */
+function buildIndCards(){
+  const g=document.getElementById('indCards');if(!g||g.children.length>0)return;
+  [
+    {n:'Healthcare',i:'&#127973;',b:'141 features',c:'var(--red)',desc:'Triage, drug interactions, clinical trials, PII protection, vitals analysis'},
+    {n:'Banking',i:'&#127974;',b:'159 features',c:'var(--gold)',desc:'Fraud detection, KYC/AML, credit scoring, compliance monitoring'},
+    {n:'Hospitality',i:'&#127968;',b:'140 features',c:'var(--teal)',desc:'Dynamic pricing, booking, sentiment, housekeeping, KPIs, demand forecasting'},
+    {n:'Global Hospitality',i:'&#127758;',b:'100M+ features',c:'var(--accent)',desc:'17 verticals, 253 segments, medical tourism, sustainability, wellness'}
+  ].forEach(ind=>{
+    const d=document.createElement('div');d.className='ind-card';
+    d.innerHTML=`<div class="icon">${ind.i}</div><div class="name" style="color:${ind.c}">${ind.n}</div><div class="badge tag" style="border-color:${ind.c}">${ind.b}</div><div class="desc">${ind.desc}</div>`;
+    g.appendChild(d);
+  });
+}
+
+/* === BLUEPRINT === */
+function buildBlueprint(){
+  const g=document.getElementById('bpGrid');if(!g||g.children.length>0)return;
+  const cats=[
+    {n:'Core AI',i:'&#129504;',items:['RAG & Vector Search','Knowledge Graph','AI Agent Execution','AI2AI Protocol','Swarm Intelligence','Prompt Loop']},
+    {n:'LLM',i:'&#128172;',items:['Claude Opus Integration','LLM Abstraction','Vector Database']},
+    {n:'Agents',i:'&#129302;',items:['Multi-Agent Orchestration','Memory System']},
+    {n:'Emerging',i:'&#9889;',items:['Digital Twin','Edge AI','Quantum Computing','Computer Vision','IoT','RL Training','Cross-Tech Orch']}
+  ];
+  const allTech={};
+  cats.forEach(cat=>{cat.items.forEach(i=>allTech[i]=1);});
+  cats.forEach(cat=>{
+    const c=document.createElement('div');c.className='bp-sect';
+    c.innerHTML=`<h3>${cat.i} ${cat.n}</h3><div class="bp-grid">${cat.items.map(n=>`<div class="tcell"><div class="tn">${n}</div></div>`).join('')}</div>`;
+    g.appendChild(c);
+  });
+}
+
+/* === CHARTS === */
+let indChart,kpiChart,agentChart,throughputChart;
+function initIndChart(){
+  const ctx=document.getElementById('chartIndustries');if(!ctx||indChart)return;
+  indChart=new Chart(ctx,{type:'doughnut',data:{labels:['Healthcare','Banking','Hospitality'],datasets:[{data:[141,159,140],backgroundColor:['rgba(239,68,68,.5)','rgba(234,179,8,.5)','rgba(20,184,166,.5)'],borderColor:['#ef4444','#eab308','#14b8a6'],borderWidth:2}]},options:{responsive:true,plugins:{legend:{labels:{color:'#9ca3af',font:{size:10}}}}}});
+}
+function initKPIChart(){
+  const ctx=document.getElementById('chartKPI');if(!ctx||kpiChart)return;
+  kpiChart=new Chart(ctx,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[
+    {label:'Uptime %',data:[99.5,99.7,99.9,99.8,100,99.95],borderColor:'#22c55e',tension:.4,pointRadius:3,yAxisID:'y'},
+    {label:'Latency ms',data:[250,220,180,210,160,145],borderColor:'#3b82f6',tension:.4,pointRadius:3,yAxisID:'y1'}
+  ]},options:{responsive:true,plugins:{legend:{labels:{color:'#9ca3af',font:{size:10}}}},scales:{x:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.05)'}},y:{position:'left',min:99,max:100.5,ticks:{color:'#22c55e'},grid:{color:'rgba(255,255,255,.05)'}},y1:{position:'right',min:0,max:400,ticks:{color:'#3b82f6'},grid:{display:false}}}}});
+}
+function initAgentCharts(){
+  if(agentChart)return;
+  const ctx1=document.getElementById('chartAgentActivity');
+  const ctx2=document.getElementById('chartTaskThroughput');
+  if(!ctx1||!ctx2)return;
+  agentChart=new Chart(ctx1,{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[
+    {label:'Atlas',data:[120,145,130,160,150,80,95],borderColor:'#00e5ff',tension:.4,pointRadius:2,fill:false},
+    {label:'Nova',data:[90,110,100,130,125,70,85],borderColor:'#a855f7',tension:.4,pointRadius:2,fill:false},
+    {label:'Sentinel',data:[60,80,75,95,85,45,50],borderColor:'#22c55e',tension:.4,pointRadius:2,fill:false}
+  ]},options:{responsive:true,plugins:{legend:{labels:{color:'#9ca3af',font:{size:10}}}},scales:{x:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.05)'}}}}});
+  throughputChart=new Chart(ctx2,{type:'bar',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[
+    {label:'Completed',data:[340,420,380,450,410,200,250],backgroundColor:'rgba(0,229,255,.3)',borderColor:'#00e5ff',borderWidth:1},
+    {label:'Failed',data:[15,22,18,25,20,8,12],backgroundColor:'rgba(239,68,68,.3)',borderColor:'#ef4444',borderWidth:1}
+  ]},options:{responsive:true,plugins:{legend:{labels:{color:'#9ca3af',font:{size:10}}}},scales:{x:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.05)'}},y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.05)'}}}}});
+}
+
+/* ========================================================================
+   === GLOBAL HOSPITALITY === */
+async function doGDash(){
+  try{const d=await api('/global/dashboard','GET');
+    let h=agentCard('&#127758;','Global Dashboard','status-healthy',`${d.total_verticals||17} verticals &middot; ${d.total_segments||253} segments &middot; ${d.total_base_features||0} features`,'');
+    if(d.hospitality_verticals||d.engines){
+      h+=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.5rem;margin-top:.8rem">`;
+      if(d.hospitality_verticals)h+=`<div style="text-align:center;padding:.5rem;background:rgba(99,102,241,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--accent)">${d.hospitality_verticals}</div><div style="font-size:.7rem;color:var(--muted)">Hospitality</div></div>`;
+      if(d.healthcare_verticals)h+=`<div style="text-align:center;padding:.5rem;background:rgba(239,68,68,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--red)">${d.healthcare_verticals}</div><div style="font-size:.7rem;color:var(--muted)">Healthcare</div></div>`;
+      if(d.total_verticals)h+=`<div style="text-align:center;padding:.5rem;background:rgba(20,184,166,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--teal)">${d.total_verticals}</div><div style="font-size:.7rem;color:var(--muted)">Total Verticals</div></div>`;
+      if(d.total_segments)h+=`<div style="text-align:center;padding:.5rem;background:rgba(245,158,11,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--amber)">${d.total_segments}</div><div style="font-size:.7rem;color:var(--muted)">Total Segments</div></div>`;
+      if(d.total_features||d.grand_total_features)h+=`<div style="text-align:center;padding:.5rem;background:rgba(168,85,247,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--accent2)">${d.grand_total_features||d.total_features||0}</div><div style="font-size:.7rem;color:var(--muted)">Total Features</div></div>`;
+      h+=`</div>`;
+    }
+    if(d.engines){h+=`<div style="margin-top:.8rem"><div class="output-label">Engines Available</div><div class="tags">${d.engines.map(e=>`<span class="tag">${e}</span>`).join('')}</div></div>`;}
+    if(d.processing_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.5rem">Processed in ${d.processing_time_ms}ms</div>`;
+    show('gDashR',h);
+  }catch(e){show('gDashR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGJourney(){
+  try{const d=await api('/global/guest/journey','POST',{guest_id:document.getElementById('gJGuest').value,stage:document.getElementById('gJStage').value,vertical:document.getElementById('gJVert').value});
+    let h=agentCard('&#128587;','Guest Journey','status-healthy',`Stage: ${d.journey_stage||d.stage||document.getElementById('gJStage').value}`,'');
+    if(d.stage_actions)d.stage_actions.forEach(a=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(a)}</div>`;});
+    if(d.cultural_profile)h+=`<div style="margin-top:.5rem"><span class="tag">Culture: ${d.cultural_profile}</span></div>`;
+    if(d.processing_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Processed in ${d.processing_time_ms}ms</div>`;
+    show('gJR',h);
+  }catch(e){show('gJR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGFeat(){
+  try{const d=await api('/global/features/generate','POST',{vertical:document.getElementById('gFVert').value,service_type:document.getElementById('gFSvc').value});
+    let h=agentCard('&#9889;','Feature Generator','status-healthy',`Generated ${d.generated_features?.length||d.total_features||0} features`,'');
+    if(d.generated_features)d.generated_features.slice(0,10).forEach(f=>{h+=`<div style="margin:.3rem 0;padding:.4rem;background:rgba(99,102,241,.05);border-radius:6px"><strong style="color:var(--cyan)">${esc(f.name)}</strong><div style="font-size:.75rem;color:var(--muted)">${esc(f.base_feature||'')} &middot; ${esc(f.vertical||'')}</div></div>`;});
+    if(d.total_features_generated)h+=`<div style="margin-top:.5rem"><span class="tag">Total: ${d.total_features_generated}</span></div>`;
+    show('gFR',h);
+  }catch(e){show('gFR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGMedTour(){
+  try{const d=await api('/global/healthcare/medical-tourism','POST',{treatment_type:document.getElementById('gMTreat').value,patient_origin:document.getElementById('gMOrigin').value,budget_range:[parseInt(document.getElementById('gMBMin').value),parseInt(document.getElementById('gMBMax').value)],preferences:{}});
+    let h=agentCard('&#127973;','Medical Tourism Agent','status-healthy',d.package_name||'Package Found','');
+    if(d.package_name)h+=`<div style="margin-top:.3rem"><strong>${esc(d.package_name)}</strong></div>`;
+    if(d.destination_country)h+=`<div><span class="tag">Destination: ${d.destination_country}</span></div>`;
+    if(d.price_range)h+=`<div style="margin-top:.3rem"><span class="tag">Price: $${d.price_range[0]} - $${d.price_range[1]}</span></div>`;
+    if(d.duration_days)h+=`<div><span class="tag">Duration: ${d.duration_days} days</span></div>`;
+    if(d.cost_breakdown){h+=`<div style="margin-top:.5rem"><div class="output-label">Cost Breakdown</div>`;
+      Object.entries(d.cost_breakdown).forEach(([k,v])=>{h+=`<div style="font-size:.8rem">${esc(k)}: $${typeof v==='number'?v.toFixed(0):v}</div>`;});}
+    show('gMTR',h);
+  }catch(e){show('gMTR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGSust(){
+  try{const d=await api('/global/sustainability/report','POST',{property_type:document.getElementById('gSProp').value,occupancy:parseInt(document.getElementById('gSOcc').value),area_sqm:parseFloat(document.getElementById('gSArea').value),energy_source:document.getElementById('gSEnergy').value});
+    let h=agentCard('&#127793;','Sustainability Report','status-healthy',`Score: ${d.sustainability_score||d.overall_score||'N/A'}`,'');
+    if(d.carbon_reduction)h+=progressBar('Carbon Reduction',d.carbon_reduction,100,'vital-normal');
+    if(d.energy_efficiency)h+=progressBar('Energy Efficiency',d.energy_efficiency,100,'vital-normal');
+    if(d.recommendations)d.recommendations.slice(0,5).forEach(r=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(r)}</div>`;});
+    if(d.processing_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Processed in ${d.processing_time_ms}ms</div>`;
+    show('gSR',h);
+  }catch(e){show('gSR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGOrch(){
+  try{const d=await api('/global/orchestrate','POST',{guest_id:document.getElementById('gOGuest').value,request:document.getElementById('gOReq').value,context:{}});
+    let h=agentCard('&#129302;','Orchestrator Agent','status-healthy',d.status||'Routed','');
+    if(d.agents_involved)d.agents_involved.forEach(a=>{h+=`<div style="margin:.3rem 0;padding:.4rem;background:rgba(99,102,241,.05);border-radius:6px"><strong style="color:var(--cyan)">${esc(a.agent||a.name||'')}</strong>: ${esc(a.action||a.task||'')}</div>`;});
+    if(d.actions_taken)d.actions_taken.forEach(a=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof a==='string'?a:JSON.stringify(a))}</div>`;});
+    show('gOR',h);
+  }catch(e){show('gOR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGComp(){
+  try{const d=await api('/global/competitive/analyze','POST',{country:document.getElementById('gCCountry').value,segment:document.getElementById('gCVert').value,metrics:['pricing','amenities','ratings']});
+    let h=agentCard('&#128200;','Competitive Intelligence','status-healthy',`${d.competitors?.length||0} competitors analyzed`,'');
+    if(d.competitors)d.competitors.slice(0,5).forEach(c=>{h+=`<div style="margin:.3rem 0;padding:.4rem;background:rgba(99,102,241,.05);border-radius:6px"><strong style="color:var(--cyan)">${esc(c.name||c.brand||'')}</strong><div style="font-size:.75rem;color:var(--muted)">${esc(c.positioning||c.summary||'')}</div></div>`;});
+    show('gCR',h);
+  }catch(e){show('gCR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGWell(){
+  try{const d=await api('/global/healthcare/wellness','POST',{program_type:document.getElementById('gWProg').value,guest_id:document.getElementById('gWGuest').value,health_profile:{},duration_preference:'standard'});
+    let h=agentCard('&#129496;','Wellness Program','status-healthy',d.program_name||d.name||'Program','');
+    if(d.description)h+=`<div style="margin-top:.3rem">${esc(d.description)}</div>`;
+    if(d.schedule)d.schedule.forEach(s=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof s==='string'?s:s.day+': '+(s.activities||[]).join(', '))}</div>`;});
+    if(d.duration)h+=`<div><span class="tag">Duration: ${d.duration}</span></div>`;
+    show('gWR',h);
+  }catch(e){show('gWR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGCult(){
+  try{const d=await api('/global/guest/cultural-adapt','POST',{content:document.getElementById('gCContent').value,source_culture:document.getElementById('gCSrc').value,target_cultures:[document.getElementById('gCTgt').value]});
+    let h=agentCard('&#127758;','Cultural Adaptation','status-healthy','Adapted','');
+    if(d.adapted_content||d.adapted)h+=`<div style="margin-top:.3rem;padding:.6rem;background:rgba(16,185,129,.05);border-radius:8px;border-left:3px solid var(--green)">${esc(d.adapted_content||d.adapted)}</div>`;
+    if(d.adaptations)d.adaptations.forEach(a=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof a==='string'?a:JSON.stringify(a))}</div>`;});
+    show('gCultR',h);
+  }catch(e){show('gCultR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGEmerg(){
+  try{const d=await api('/global/healthcare/emergency','POST',{emergency_type:document.getElementById('gEType').value,location:document.getElementById('gELoc').value,severity:document.getElementById('gESev').value,affected_guests:parseInt(document.getElementById('gEGrp').value)});
+    let h=`<div class="agent-card" style="border-left:3px solid var(--red)"><div class="agent-avatar">&#128680;</div><div class="agent-body"><div class="agent-name">Emergency Response <span class="agent-status status-error">${(d.severity||'CRITICAL').toUpperCase()}</span></div>`;
+    if(d.assigned_teams)d.assigned_teams.forEach(a=>{h+=`<div class="thinking-step" style="margin:.2rem 0;border-left-color:var(--red)">${esc(a.team||'')}: ${esc(a.status||'')} (ETA: ${a.eta_seconds||''}s)</div>`;});
+    if(d.required_actions)d.required_actions.forEach(a=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(a)}</div>`;});
+    if(d.response_time_seconds)h+=`<div style="margin-top:.3rem"><span class="tag" style="border-color:var(--red);color:var(--red)">ETA: ${d.response_time_seconds}s</span></div>`;
+    if(d.incident_id)h+=`<div style="margin-top:.3rem"><span class="tag">${d.incident_id}</span></div>`;
+    h+=`</div></div>`;show('gER',h);
+  }catch(e){show('gER',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doGVerts(){
+  try{const d=await api('/global/verticals','GET');
+    let h=agentCard('&#128194;','All Verticals','status-healthy',`${d.total_verticals||d.verticals?.length||0} verticals`,'');
+    if(d.verticals)d.verticals.forEach((v,i)=>{
+      h+=`<div style="margin:.3rem 0;padding:.5rem;background:rgba(99,102,241,.03);border-radius:8px;display:flex;align-items:center;gap:.5rem"><span style="font-size:1.2rem">${v.icon||'&#127968;'}</span><div><strong>${esc(v.name||v.vertical||'')}</strong><span class="tag" style="margin-left:.5rem">${v.segment_count||v.segments||0} segments</span><span class="tag">${v.feature_count||v.features||0} features</span></div></div>`;
+    });
+    show('gVertsR',h);
+  }catch(e){show('gVertsR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === AI AGENTS === */
+async function doAgentExec(){
+  try{const d=await api('/agents/execute','POST',{task:document.getElementById('aTask').value,agent_type:document.getElementById('aType').value,effort_level:document.getElementById('aEffort').value,tools:document.getElementById('aTools').value.split(',').map(s=>s.trim())});
+    let h=agentCard('&#129302;',d.agent_name||'Agent Agent','status-thinking',d.status||'Complete','');
+    if(d.reasoning_steps||d.chain_of_thought){const steps=d.reasoning_steps||d.chain_of_thought;steps.forEach((s,i)=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">Step ${i+1}: ${esc(typeof s==='string'?s:JSON.stringify(s))}</div>`;});}
+    if(d.tool_calls)d.tool_calls.forEach(t=>{h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-label">Tool: ${esc(t.tool||t.name||'')}</div><div class="output-content">${esc(JSON.stringify(t.result||t.output||{}).slice(0,300))}</div></div>`;});
+    h+=`<div class="agent-output" style="margin-top:.5rem"><div class="output-label">Result</div><div class="output-content">${esc(d.result||d.output||JSON.stringify(d).slice(0,500))}</div></div>`;
+    if(d.execution_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Execution: ${d.execution_time_ms}ms</div>`;
+    show('agentR',h);
+  }catch(e){show('agentR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doA2A(){
+  try{const d=await api('/agents/a2a','POST',{source_agent:document.getElementById('a2aFrom').value,target_agent:document.getElementById('a2aTo').value,message:document.getElementById('a2aMsg').value,context:''});
+    show('a2aR',agentCard('&#128279;',`${d.source_agent||''} &rarr; ${d.target_agent||''}`,'status-healthy',d.status||'Delivered',esc(d.response||d.message||'Message delivered')));
+  }catch(e){show('a2aR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doSwarm(){
+  try{const d=await api('/agents/spawn','POST',{objective:document.getElementById('swarmObj').value,agent_count:parseInt(document.getElementById('swarmCount').value),coordination:document.getElementById('swarmCoord').value});
+    let h=agentCard('&#128025;','Swarm Intelligence','status-healthy',`${d.agents_spawned||d.agent_count} agents &middot; ${d.coordination}`,'');
+    if(d.agents)d.agents.forEach(a=>{h+=`<div style="margin:.3rem 0;padding:.4rem;background:rgba(99,102,241,.05);border-radius:6px"><strong style="color:var(--cyan)">${esc(a.role||a.name||'')}</strong>: ${esc(a.task||a.status||a.specialization||'')}</div>`;});
+    show('swarmR',h);
+  }catch(e){show('swarmR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doLoop(){
+  try{const d=await api('/agents/loop','POST',{initial_prompt:document.getElementById('loopPrompt').value,max_iterations:parseInt(document.getElementById('loopMax').value),refinement_criteria:document.getElementById('loopCrit').value});
+    let h=agentCard('&#128260;','Prompt Loop','status-healthy',`${d.iterations||d.total_iterations||0} iterations`,'');
+    if(d.iterations_log||d.refinement_log){const log=d.iterations_log||d.refinement_log;log.forEach(it=>{h+=`<div class="thinking-step ${it.improved?'completed':''}" style="margin:.2rem 0">Iteration ${it.iteration||it.round}: ${esc((it.output||it.summary||it.improved_output||'').slice(0,200))}</div>`;});}
+    h+=`<div class="agent-output" style="margin-top:.5rem"><div class="output-label">Final Output</div><div class="output-content">${esc(d.final_output||d.best_output||'')}</div></div>`;
+    show('loopR',h);
+  }catch(e){show('loopR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function fetchLiveData(sources){
+  try{const d=await api('/data/live','POST',{sources:sources,query:'artificial intelligence breakthroughs',city:'singapore',base_currency:'USD',topic:'AI in finance'});
+    const g=document.getElementById('liveDataGrid');g.innerHTML='';
+    if(d.results)d.results.forEach(r=>{
+      const c=document.createElement('div');c.className='c3d';
+      const icon=r.source==='wikipedia'?'&#128218;':r.source==='weather'?'&#127780;':r.source==='exchange_rates'?'&#128176;':r.source==='news'?'&#128240;':'&#128025;';
+      c.innerHTML=`<div style="font-size:1.4rem">${icon}</div><div style="font-weight:600;margin:.3rem 0">${esc(r.source)}</div><div style="color:var(--muted);font-size:.75rem;max-height:120px;overflow-y:auto;white-space:pre-wrap">${esc(JSON.stringify(r.data||r.result||r,null,1).slice(0,400))}</div>`;
+      g.appendChild(c);
+    });
+  }catch(e){addFeed('Live data error: '+e.message,'error');}
+}
+async function doMetrics(){
+  try{const d=await api('/agents/metrics','GET');
+    let h=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem">`;
+    if(d.total_executions!==undefined)h+=`<div style="text-align:center;padding:.5rem;background:rgba(99,102,241,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--accent)">${d.total_executions}</div><div style="font-size:.7rem;color:var(--muted)">Total Executions</div></div>`;
+    if(d.success_rate!==undefined)h+=`<div style="text-align:center;padding:.5rem;background:rgba(16,185,129,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--green)">${(d.success_rate*100).toFixed(1)}%</div><div style="font-size:.7rem;color:var(--muted)">Success Rate</div></div>`;
+    if(d.avg_response_time!==undefined)h+=`<div style="text-align:center;padding:.5rem;background:rgba(6,182,212,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--cyan)">${d.avg_response_time}ms</div><div style="font-size:.7rem;color:var(--muted)">Avg Response</div></div>`;
+    if(d.active_agents!==undefined)h+=`<div style="text-align:center;padding:.5rem;background:rgba(245,158,11,.05);border-radius:8px"><div style="font-size:1.2rem;font-weight:700;color:var(--amber)">${d.active_agents}</div><div style="font-size:.7rem;color:var(--muted)">Active Agents</div></div>`;
+    h+=`</div>`;
+    show('metricsR',h);
+  }catch(e){}
+}
+
+/* ========================================================================
+   === LLM === */
+async function doClaude(){
+  try{const d=await api('/tech/claude/complete','POST',{prompt:document.getElementById('cPrompt').value,system:document.getElementById('cSys').value,effort:document.getElementById('cEff').value,max_tokens:parseInt(document.getElementById('cTok').value),fast_mode:document.getElementById('cFast').value==='true'});
+    let h=agentCard('&#129504;','Claude Opus 4.8','status-healthy','Complete','');
+    if(d.reasoning)d.reasoning.forEach(r=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof r==='string'?r:JSON.stringify(r))}</div>`;});
+    h+=`<div class="agent-output" style="margin-top:.5rem"><div class="output-content">${esc(d.content||d.response||d.text||'')}</div></div>`;
+    if(d.usage)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Tokens: ${JSON.stringify(d.usage)}</div>`;
+    if(d.execution_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted)">Time: ${d.execution_time_ms}ms</div>`;
+    show('claudeR',h);
+  }catch(e){show('claudeR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doLLM(){
+  try{const d=await api('/tech/llm/complete','POST',{prompt:document.getElementById('lPrompt').value,system:'You are a helpful AI assistant.',temperature:parseFloat(document.getElementById('lTemp').value),max_tokens:1024,effort:document.getElementById('lEff').value});
+    show('llmR',agentCard('&#128172;','LLM Completion','status-healthy','Complete',esc(d.content||d.response||d.text||JSON.stringify(d,null,1).slice(0,1000))));
+  }catch(e){show('llmR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === RAG === */
+async function doVec(){
+  try{const d=await api('/tech/vector-db/query','POST',{query:document.getElementById('vQuery').value,collection:document.getElementById('vCol').value,top_k:parseInt(document.getElementById('vK').value)});
+    let h=agentCard('&#128269;','Vector DB Search','status-healthy',`${d.results?.length||d.total_results||0} results`,'');
+    if(d.results)d.results.forEach(r=>{h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-content">${esc((r.content||r.text||r.document||'').slice(0,200))}<br><span style="color:var(--muted);font-size:.7rem">Score: ${((r.score||r.similarity||0)*100).toFixed(1)}%</span></div></div>`;});
+    show('vecR',h);
+  }catch(e){show('vecR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doRAG(){
+  try{const d=await api('/tech/rag/query','POST',{query:document.getElementById('rQuery').value,collection:document.getElementById('rCol').value,top_k:parseInt(document.getElementById('rK').value)});
+    let h=agentCard('&#128218;','RAG Pipeline','status-healthy',`Sources: ${d.sources_used||d.sources?.length||0}`,'');
+    h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-content">${esc(d.answer||d.response||'')}</div></div>`;
+    if(d.sources)d.sources.forEach(s=>{h+=`<div class="agent-output" style="margin-top:.3rem;opacity:.8"><div class="output-content"><strong>${esc(s.title||s.source||'')}</strong>: ${esc((s.content||s.text||'').slice(0,150))}<br><span style="color:var(--muted);font-size:.7rem">Score: ${((s.score||0)*100).toFixed(1)}%</span></div></div>`;});
+    show('ragR',h);
+  }catch(e){show('ragR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === KG === */
+async function doKG(){
+  try{const d=await fetch(API+'/tech/knowledge-graph/query?query='+encodeURIComponent(document.getElementById('kgQ').value),{method:'POST',headers:{'Content-Type':'application/json'}}).then(r=>r.json());
+    let h=agentCard('&#127760;','Knowledge Graph','status-healthy',`${d.nodes?.length||0} nodes &middot; ${d.edges?.length||0} edges`,'');
+    if(d.nodes)d.nodes.slice(0,10).forEach(n=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(n.label||n.name||n.id)} (${esc(n.type||n.nodeType||'')})</div>`;});
+    if(d.communities)h+=`<div style="margin-top:.3rem"><span class="tag">${d.communities} communities detected</span></div>`;
+    show('kgR',h);
+  }catch(e){show('kgR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === QUANTUM & EDGE === */
+async function doQuantum(){
+  try{const d=await api('/tech/quantum/compute','POST',{problem_type:document.getElementById('qProb').value,qubits:parseInt(document.getElementById('qQ').value),shots:parseInt(document.getElementById('qS').value),algorithm:document.getElementById('qAlgo').value});
+    let h=agentCard('&#9883;','Quantum Computer','status-healthy',`${d.algorithm} &middot; ${d.qubits||d.num_qubits} qubits`,'');
+    if(d.result){if(Array.isArray(d.result))d.result.forEach(r=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof r==='string'?r:r.state||JSON.stringify(r))}</div>`;});else h+=`<div class="thinking-step completed">${esc(JSON.stringify(d.result))}</div>`;}
+    if(d.execution_time_ms)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Time: ${d.execution_time_ms}ms</div>`;
+    show('qR',h);
+  }catch(e){show('qR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doEdge(){
+  try{const d=await api('/tech/edge-ai/infer','POST',{device_id:document.getElementById('eDev').value,model:document.getElementById('eMod').value,input_data:{},quantize:document.getElementById('eQ').value==='true'});
+    let h=agentCard('&#128225;','Edge AI','status-healthy',`${d.device_id} &middot; ${d.latency_ms||0}ms`,'');
+    if(d.predictions)d.predictions.forEach(p=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(p.label||p.class||'')}: ${((p.confidence||0)*100).toFixed(1)}%</div>`;});
+    if(d.model_size_kb)h+=`<div style="font-size:.7rem;color:var(--muted);margin-top:.3rem">Model: ${d.model_size_kb}KB &middot; Quantized: ${d.quantized}</div>`;
+    show('eR',h);
+  }catch(e){show('eR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === VISION & IoT === */
+async function doVis(){
+  try{const d=await api('/tech/vision/analyze','POST',{task:document.getElementById('vTask').value,image_url:document.getElementById('vUrl').value||undefined,parameters:{}});
+    let h=agentCard('&#128065;','Computer Vision','status-healthy',`Task: ${d.task}`,'');
+    if(d.detections)d.detections.forEach(det=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(det.label||det.class||'')}: ${((det.confidence||0)*100).toFixed(1)}% ${det.bbox?'['+det.bbox.join(',')+']':''}</div>`;});
+    if(d.analysis)h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-content">${esc(typeof d.analysis==='string'?d.analysis:JSON.stringify(d.analysis))}</div></div>`;
+    show('visR',h);
+  }catch(e){show('visR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doIoT(){
+  try{const d=await api('/tech/iot/command','POST',{device_type:document.getElementById('iType').value,action:document.getElementById('iAct').value,parameters:{},realtime:true});
+    show('iotR',agentCard('&#127760;','IoT Command','status-healthy',d.status||'Sent',esc(d.response||d.message||JSON.stringify(d,null,1).slice(0,500))));
+  }catch(e){show('iotR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doDT(){
+  try{const d=await api('/tech/digital-twin/simulate','POST',{domain:document.getElementById('dtDom').value,entity_id:document.getElementById('dtEnt').value,sync_mode:document.getElementById('dtSync').value,parameters:{}});
+    let h=agentCard('&#127959;','Digital Twin','status-healthy',`${d.entity_id} &middot; ${d.sync_mode}`,'');
+    if(d.simulation_results||d.metrics){const r=d.simulation_results||d.metrics;if(Array.isArray(r))r.forEach(m=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(typeof m==='string'?m:m.metric||JSON.stringify(m))}</div>`;});}
+    show('dtR',h);
+  }catch(e){show('dtR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doRL(){
+  try{const d=await api('/tech/rl/train','POST',{environment:document.getElementById('rlEnv').value,algorithm:document.getElementById('rlAlgo').value,episodes:parseInt(document.getElementById('rlEps').value),hyperparams:{}});
+    let h=agentCard('&#127918;','RL Training','status-healthy',`${d.algorithm} &middot; ${d.episodes} episodes`,'');
+    if(d.rewards)d.rewards.slice(-5).forEach(r=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">Episode ${r.episode||r.episode_number}: reward ${r.reward||r.total_reward}</div>`;});
+    if(d.final_reward)h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-content">Final reward: ${d.final_reward} &middot; Converged: ${d.converged}</div></div>`;
+    show('rlR',h);
+  }catch(e){show('rlR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === ORCHESTRATOR === */
+async function doOrch(){
+  try{const d=await api('/tech/orchestrate','POST',{objective:document.getElementById('oObj').value,technologies:document.getElementById('oTech').value.split(',').map(s=>s.trim()),realtime:true,effort:document.getElementById('oEff').value});
+    let h=agentCard('&#127919;','Cross-Tech Orchestrator','status-healthy',`${d.technologies_used?.length||d.technologies?.length||0} technologies`,'');
+    if(d.steps)d.steps.forEach(s=>{h+=`<div class="thinking-step completed" style="margin:.2rem 0">${esc(s.technology||s.tech||'')}: ${esc(s.description||s.action||s.result||'')}</div>`;});
+    h+=`<div class="agent-output" style="margin-top:.5rem"><div class="output-label">Result</div><div class="output-content">${esc(d.result||d.output||'Orchestration complete')}</div></div>`;
+    show('orchR',h);
+  }catch(e){show('orchR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* ========================================================================
+   === MEMORY === */
+async function doMemStore(){
+  try{const d=await api('/tech/memory/store','POST',{content:document.getElementById('mCon').value,memory_type:document.getElementById('mType').value,importance:parseFloat(document.getElementById('mImp').value),tags:[]});
+    show('memSR',agentCard('&#128190;','Memory Stored','status-healthy',`ID: ${d.memory_id||d.id||'saved'}`,`Status: ${d.status||'Stored'} &middot; Type: ${d.memory_type||document.getElementById('mType').value}`));
+  }catch(e){show('memSR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+async function doMemRecall(){
+  try{const d=await api('/tech/memory/recall','POST',{query:document.getElementById('mQ').value,memory_type:'user_preference'});
+    let h=agentCard('&#128269;','Memory Recall','status-healthy',`${d.memories?.length||d.results?.length||0} memories found`,'');
+    const memories=d.memories||d.results||[];
+    memories.forEach(m=>{h+=`<div class="agent-output" style="margin-top:.3rem"><div class="output-content">${esc((m.content||m.text||'').slice(0,200))} <span style="color:var(--muted);font-size:.7rem">(score: ${((m.score||m.similarity||0)*100).toFixed(1)}%)</span></div></div>`;});
+    show('memRR',h);
+  }catch(e){show('memRR',agentCard('&#10060;','Error','status-error','',esc(e.message)));}
+}
+
+/* === INIT === */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildTechGrid();
+  buildIndCards();
+  initIndChart();
+  initKPIChart();
+  doMetrics();
+});
+</script>
+</body>
+</html>
