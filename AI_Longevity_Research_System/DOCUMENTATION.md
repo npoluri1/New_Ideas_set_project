@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Longevity Research System
 
 > **Project Directory:** `AI_Longevity_Research_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.298419
+> **Last Generated:** 2026-05-30T19:57:20.515625
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Longevity Research System
+AI-powered longevity research platform for aging clock analysis, biological age assessment, drug target discovery for aging, and personalized longevity intervention recommendations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 66 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,125 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-longevity-research-system/optimize` | optimize |
+| `POST` | `/api/v1/longevity/biological-age` | biological_age |
+| `POST` | `/api/v1/longevity/aging-clock` | aging_clock |
+| `POST` | `/api/v1/longevity/targets` | identify_targets |
+| `POST` | `/api/v1/longevity/interventions` | screen_interventions |
+| `POST` | `/api/v1/longevity/biomarkers` | analyze_biomarkers |
+| `POST` | `/api/v1/longevity/plan` | longevity_plan |
+| `POST` | `/api/v1/longevity/lifespan-predict` | predict_lifespan |
+| `GET` | `/api/v1/longevity/report` | longevity_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>biological_age</b> — <code>/api/v1/longevity/biological-age</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Longevity Research System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/longevity/biological-age")
+async def biological_age(req: BioAgeRequest):
+    calculated_age = req.chronological_age - 2 + sum(v * 0.05 if isinstance(v, (int, float)) else 0 for v in req.biomarkers.values()) / max(len(req.biomarkers), 1)
+    return {"status": "success", "result": {"chronological_age": req.chronological_age, "biological_age": round(calculated_age, 1), "age_delta": round(calculated_age - req.chronological_age, 1), "aging_rate": "slower_than_average" if calculated_age < req.chronological_age else "faster_than_average", "age_estimators": [{"method": "Homeostatic dysregulation", "age": round(calculated_age + 1, 1)}, {"method": "Inflammatory clock", "age": round(calculated_age - 1, 1)}], "recommendations": ["Consider intermittent fasting", "Increase NAD+ precursors"]}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-longevity-research-system/optimize</code></summary>
+<summary><b>aging_clock</b> — <code>/api/v1/longevity/aging-clock</code></summary>
 
 ```python
-@app.post("/api/v1/ai-longevity-research-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "endpoint": "/api/v1/ai-longevity-research-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Longevity Research System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/longevity/aging-clock")
+async def aging_clock(req: ClockRequest):
+    return {"status": "success", "result": {"tissue": req.tissue_type, "dna_methylation_age": 52.5, "horvath_clock": 53.2, "hannum_clock": 51.8, "grimage": 55.1, "phenoage": 50.5, "age_acceleration": 2.5, "epigenetic_age_analysis": ["Age acceleration detected in immune system pathways"], "interventions_to_slow": ["Rapamycin analogs", "Metformin"]}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>identify_targets</b> — <code>/api/v1/longevity/targets</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/longevity/targets")
+async def identify_targets(omics_data: dict):
+    return {"status": "success", "result": {"longevity_targets": [{"gene": "mTOR", "pathway": "Nutrient sensing", "druggable": True, "evidence_level": "strong"}, {"gene": "SIRT1", "pathway": "NAD+ metabolism", "druggable": True, "evidence_level": "moderate"}, {"gene": "FOXO3", "pathway": "Stress resistance", "druggable": False}], "top_hits": [{"target": "mTORC1 inhibition", "estimated_lifespan_extension": 0.12}]}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (66 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Longevity Research System",
-    description="API for AI Longevity Research System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Longevity Research System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class BioAgeRequest(BaseModel):
+    chronological_age: int
+    biomarkers: dict
+    lifestyle_factors: Optional[dict] = None
+    genetic_data: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ClockRequest(BaseModel):
+    methylation_data: dict
+    tissue_type: str = "blood"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class InterventionRequest(BaseModel):
+    compound_smiles: str
+    target: Optional[str] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class PlanRequest(BaseModel):
+    bio_age: int
+    chrono_age: int
+    goals: List[str]
+    preferences: Optional[dict] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Longevity Research System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/longevity/biological-age")
+async def biological_age(req: BioAgeRequest):
+    calculated_age = req.chronological_age - 2 + sum(v * 0.05 if isinstance(v, (int, float)) else 0 for v in req.biomarkers.values()) / max(len(req.biomarkers), 1)
+    return {"status": "success", "result": {"chronological_age": req.chronological_age, "biological_age": round(calculated_age, 1), "age_delta": round(calculated_age - req.chronological_age, 1), "aging_rate": "slower_than_average" if calculated_age < req.chronological_age else "faster_than_average", "age_estimators": [{"method": "Homeostatic dysregulation", "age": round(calculated_age + 1, 1)}, {"method": "Inflammatory clock", "age": round(calculated_age - 1, 1)}], "recommendations": ["Consider intermittent fasting", "Increase NAD+ precursors"]}}
 
+@app.post("/api/v1/longevity/aging-clock")
+async def aging_clock(req: ClockRequest):
+    return {"status": "success", "result": {"tissue": req.tissue_type, "dna_methylation_age": 52.5, "horvath_clock": 53.2, "hannum_clock": 51.8, "grimage": 55.1, "phenoage": 50.5, "age_acceleration": 2.5, "epigenetic_age_analysis": ["Age acceleration detected in immune system pathways"], "interventions_to_slow": ["Rapamycin analogs", "Metformin"]}}
 
-@app.post("/api/v1/ai-longevity-research-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "endpoint": "/api/v1/ai-longevity-research-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Longevity Research System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-longevity-research-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "endpoint": "/api/v1/ai-longevity-research-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Longevity Research System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-longevity-research-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-longevity-research-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-longevity-research-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "endpoint": "/api/v1/ai-longevity-research-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Longevity Research System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-longevity-research-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-longevity-research-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Longevity Research System",
-        "endpoint": "/api/v1/ai-longevity-research-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Longevity Research System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/longevity/targets")
+async def identify_targets(omics_data: dict):
+    return {"status": "success", "result": {"longevity_targets": [{"gene": "mTOR", "pathway": "Nutrient sensing", "druggable": True, "evidence_level": "strong"}, {"gene": "SIRT1", "pathway": "NAD+ metabolism", "druggable": True, "evidence_level": "moderate"}, {"gene": "FOXO3", "pathway": "Stress resistance", "druggable": False}], "top_hits": [{"target": "mTORC1 inhibition", "estimated_lifespan_extension": 0.12}]}}
+
+@app.post("/api/v1/longevity/interventions")
+async def screen_interventions(req: InterventionRequest):
+    return {"status": "success", "result": {"compound": req.compound_smiles, "target": req.target, "anti_aging_score": 0.72, "mechanisms": ["mTOR inhibition", "Autophagy activation", "Senolytic activity"], "predicted_effect": {"lifespan_extension_pct": 15, "healthspan_extension_pct": 22}, "toxicity_score": 0.15, "known_drug": True, "clinical_trials": ["NCT05203324 - Rapamycin and aging"]}}
+
+@app.post("/api/v1/longevity/biomarkers")
+async def analyze_biomarkers(biomarker_data: dict):
+    return {"status": "success", "result": {"biomarker_analysis": [{"marker": "Telomere length", "value": "6.5 kb", "percentile": 65, "trend": "declining"}, {"marker": "NAD+ levels", "value": "35 uM", "percentile": 40, "trend": "low"}, {"marker": "hsCRP", "value": "1.2 mg/L", "percentile": 75, "trend": "normal"}], "overall_biological_health_score": 72, "inflammatory_score": 0.25, "oxidative_stress_score": 0.35}}
+
+@app.post("/api/v1/longevity/plan")
+async def longevity_plan(req: PlanRequest):
+    return {"status": "success", "result": {"plan_id": f"LONG-{datetime.now().strftime('%Y%m%d%H%M%S')}", "biological_age": req.bio_age, "goals": req.goals, "interventions": [{"category": "Supplement", "name": "NMN", "dosage": "500mg daily", "evidence": "NAD+ precursor"}, {"category": "Lifestyle", "name": "Time-restricted feeding", "protocol": "16:8 schedule"}, {"category": "Medication", "name": "Metformin", "dosage": "500mg BID", "note": "Requires prescription"}], "projected_impact": {"age_slowdown": "Slow biological aging by 15%", "healthspan_extension": "5-7 years"}}}
+
+@app.post("/api/v1/longevity/lifespan-predict")
+async def predict_lifespan(health_data: dict):
+    return {"status": "success", "result": {"predicted_lifespan": 85, "predicted_healthspan": 78, "lifespan_healthspan_gap": 7, "mortality_risk_10yr": 0.08, "top_modifiable_risk_factors": ["Smoking cessation could add 8 years", "BMI optimization could add 3 years"], "genetic_score_percentile": 72}}
+
+@app.get("/api/v1/longevity/report")
+async def longevity_report(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "report_type": "longevity_assessment", "generated_at": datetime.now().isoformat(), "biological_age": 52.5, "chronological_age": 50, "summary": "Biological age is 2.5 years above chronological age. Interventions recommended.", "key_findings": ["Elevated inflammatory markers", "Suboptimal NAD+ levels", "Good telomere length"], "recommendations": ["NMN supplementation", "Anti-inflammatory diet", "Strength training 3x/week"]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9115)
+    uvicorn.run(app, host="0.0.0.0", port=8188)
 
 ```
 
@@ -1167,8 +1048,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1059,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Longevity Research System
+# AI Longevity Research System
 
 ## Description
-AI-powered Longevity Research platform for intelligent monitoring, control, and automated operations
+AI-powered longevity research platform for aging clock analysis, biological age assessment, drug target discovery for aging, and personalized longevity intervention recommendations.
 
 ## Architecture
-
-The AI Longevity Research System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-longevity-research-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Aging Clocks**: DNA methylation, transcriptomic, proteomic aging models
+- **Target Discovery**: Drug target identification for aging pathways
+- **Intervention Testing**: In silico screening of longevity compounds
+- **Biomarker Analysis**: Biological age and healthspan biomarkers
+- **Personalized Longevity**: Tailored intervention recommendations
 
 
 ## Unified Tech Stack
@@ -1222,16 +1097,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-longevity-research-system/process | Process input data and return results |
-| POST | /api/v1/ai-longevity-research-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-longevity-research-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-longevity-research-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-longevity-research-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-longevity-research-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-longevity-research-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/longevity/biological-age` | POST | Calculate biological age |
+| `/api/v1/longevity/aging-clock` | POST | DNA methylation age clock |
+| `/api/v1/longevity/targets` | POST | Identify longevity targets |
+| `/api/v1/longevity/interventions` | POST | Screen interventions |
+| `/api/v1/longevity/biomarkers` | POST | Analyze aging biomarkers |
+| `/api/v1/longevity/plan` | POST | Personalized longevity plan |
+| `/api/v1/longevity/lifespan-predict` | POST | Predict lifespan/healthspan |
+| `/api/v1/longevity/report` | GET | Generate longevity report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1212,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Longevity Research System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Longevity Research platform for intelligent monitoring, control, and automated operations.
+You are the AI Longevity Research System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Biological Age: Calculate biological age using multi-omic aging clocks.
+2. Epigenetic Clocks: Analyze DNA methylation patterns for aging.
+3. Target Discovery: Identify genes and pathways for longevity intervention.
+4. Drug Screening: Test compounds for anti-aging potential in silico.
+5. Biomarker Analysis: Measure and interpret aging biomarkers.
+6. Personalized Plans: Create tailored longevity intervention plans.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9115/api/v1/ai-longevity-research-system/
+Guidelines:
+- Use multiple aging clocks for robust biological age estimation.
+- Base recommendations on peer-reviewed longevity research.
+- Differentiate between lifespan and healthspan interventions.
+- Consider genetic, epigenetic, and lifestyle factors.
+- Recommend evidence-based interventions with risk/benefit analysis.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1341,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/longevity/biological-age`
 
-**Description:** health_check
+**Description:** biological_age
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/longevity/biological-age \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for biological_age"}'
 ```
 
-#### `POST /api/v1/ai-longevity-research-system/optimize`
+#### `POST /api/v1/longevity/aging-clock`
 
-**Description:** optimize
+**Description:** aging_clock
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-longevity-research-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/longevity/aging-clock \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for aging_clock"}'
+```
+
+#### `POST /api/v1/longevity/targets`
+
+**Description:** identify_targets
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/longevity/targets \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for identify_targets"}'
+```
+
+#### `POST /api/v1/longevity/interventions`
+
+**Description:** screen_interventions
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/longevity/interventions \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for screen_interventions"}'
+```
+
+#### `POST /api/v1/longevity/biomarkers`
+
+**Description:** analyze_biomarkers
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/longevity/biomarkers \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_biomarkers"}'
+```
+
+#### `POST /api/v1/longevity/plan`
+
+**Description:** longevity_plan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/longevity/plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for longevity_plan"}'
+```
+
+#### `POST /api/v1/longevity/lifespan-predict`
+
+**Description:** predict_lifespan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/longevity/lifespan-predict \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_lifespan"}'
+```
+
+#### `GET /api/v1/longevity/report`
+
+**Description:** longevity_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/longevity/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1521,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Longevity Research System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai longevity research system
 
 ### Logging
@@ -1648,13 +1580,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:25:00.584971 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.647937 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.445882 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:35.647937 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:35.655252 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.658339 |
+| `src/main.py` | 5315 bytes | 2026-05-30T16:24:59.574457 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.534557 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:02:08.820356 |
+| `README.md` | 6562 bytes | 2026-05-30T19:56:35.535567 |
+| `prompts/system-prompt.md` | 4585 bytes | 2026-05-30T19:56:35.535567 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.535567 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Longevity Research System — part of the 507-project AI catalog.*

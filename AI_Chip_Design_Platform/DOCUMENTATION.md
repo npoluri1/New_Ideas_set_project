@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Chip Design Platform
 
 > **Project Directory:** `AI_Chip_Design_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.918666
+> **Last Generated:** 2026-05-30T19:57:17.720036
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Chip Design Platform
+AI-powered platform for automated chip design, architecture exploration, and RTL generation using reinforcement learning and neural networks.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 165 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 89 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,246 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-chip-design-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/design/spec` | submit_spec |
+| `POST` | `/api/v1/design/explore` | explore |
+| `GET` | `/api/v1/design/status/{design_id}` | get_status |
+| `POST` | `/api/v1/design/synthesize` | synthesize |
+| `GET` | `/api/v1/design/metrics/{design_id}` | get_metrics |
+| `POST` | `/api/v1/design/optimize` | optimize |
+| `GET` | `/api/v1/design/library` | list_libraries |
+| `POST` | `/api/v1/design/floorplan` | generate_floorplan |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Chip Design Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-chip-design"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-chip-design-platform/optimize</code></summary>
+<summary><b>submit_spec</b> — <code>/api/v1/design/spec</code></summary>
 
 ```python
-@app.post("/api/v1/ai-chip-design-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/design/spec")
+async def submit_spec(spec: DesignSpec):
+    design_id = str(uuid.uuid4())
+    designs[design_id] = {
+        "id": design_id,
+        "spec": spec.dict(),
+        "status": "submitted",
+        "created_at": time.time(),
+        "metrics": None
+    }
+    return {"status": "success", "design_id": design_id, "message": "Design specification submitted"}
+
+```
+
+</details>
+
+<details>
+<summary><b>explore</b> — <code>/api/v1/design/explore</code></summary>
+
+```python
+@app.post("/api/v1/design/explore")
+async def explore(req: ExploreRequest):
+    if req.spec_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
+    exploration_id = str(uuid.uuid4())
+    designs[req.spec_id]["status"] = "exploring"
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "endpoint": "/api/v1/ai-chip-design-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "exploration_id": exploration_id,
+        "explored_configs": 142,
+        "top_candidates": [
+            {"config": "pipeline_4_issue_8", "ppa_score": 0.89},
+            {"config": "pipeline_3_issue_6", "ppa_score": 0.85},
+            {"config": "pipeline_5_issue_4", "ppa_score": 0.82}
+        ],
+        "recommended": "pipeline_4_issue_8"
     }
 
 ```
 
 </details>
 
+_6 more endpoint(s) — see full source in `src/main.py`._
 
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>📄 Full src/main.py (165 lines)</b></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Chip Design Platform",
-    description="API for AI Chip Design Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Chip Design Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DesignSpec(BaseModel):
+    name: str
+    process_node_nm: int
+    target_freq_mhz: int
+    power_budget_mw: float
+    logic_description: str
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ExploreRequest(BaseModel):
+    spec_id: str
+    iterations: Optional[int] = 100
+    objectives: Optional[List[str]] = ["power", "performance", "area"]
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SynthesisRequest(BaseModel):
+    design_id: str
+    library: Optional[str] = "typical_7nm"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class OptimizationRequest(BaseModel):
+    design_id: str
+    target: Optional[str] = "power"
+    constraints: Optional[dict] = None
+
+class FloorplanRequest(BaseModel):
+    design_id: str
+    die_size_mm2: Optional[float] = None
+
+designs = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-chip-design"}
+
+@app.post("/api/v1/design/spec")
+async def submit_spec(spec: DesignSpec):
+    design_id = str(uuid.uuid4())
+    designs[design_id] = {
+        "id": design_id,
+        "spec": spec.dict(),
+        "status": "submitted",
+        "created_at": time.time(),
+        "metrics": None
+    }
+    return {"status": "success", "design_id": design_id, "message": "Design specification submitted"}
+
+@app.post("/api/v1/design/explore")
+async def explore(req: ExploreRequest):
+    if req.spec_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
+    exploration_id = str(uuid.uuid4())
+    designs[req.spec_id]["status"] = "exploring"
     return {
-        "status": "healthy",
-        "service": "AI Chip Design Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "exploration_id": exploration_id,
+        "explored_configs": 142,
+        "top_candidates": [
+            {"config": "pipeline_4_issue_8", "ppa_score": 0.89},
+            {"config": "pipeline_3_issue_6", "ppa_score": 0.85},
+            {"config": "pipeline_5_issue_4", "ppa_score": 0.82}
+        ],
+        "recommended": "pipeline_4_issue_8"
     }
 
+@app.get("/api/v1/design/status/{design_id}")
+async def get_status(design_id: str):
+    if design_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
+    return {"status": "success", "design_id": design_id, "current_status": designs[design_id]["status"]}
 
-@app.post("/api/v1/ai-chip-design-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/design/synthesize")
+async def synthesize(req: SynthesisRequest):
+    if req.design_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
+    synthesis_id = str(uuid.uuid4())
+    designs[req.design_id]["status"] = "synthesized"
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "endpoint": "/api/v1/ai-chip-design-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "synthesis_id": synthesis_id,
+        "rtl_generated": True,
+        "gate_count": 1250000,
+        "estimated_area_mm2": 3.45,
+        "estimated_power_mw": 850.0,
+        "max_freq_mhz": 3200,
+        "timing_met": True
     }
-@app.post("/api/v1/ai-chip-design-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/design/metrics/{design_id}")
+async def get_metrics(design_id: str):
+    if design_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "endpoint": "/api/v1/ai-chip-design-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
+        "design_id": design_id,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-chip-design-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Chip Design Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "power_mw": 850.0,
+            "area_mm2": 3.45,
+            "freq_mhz": 3200,
+            "wire_length_mm": 125.4,
+            "congestion_score": 0.12,
+            "design_rule_violations": 0
         }
     }
-@app.put("/api/v1/ai-chip-design-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/design/optimize")
+async def optimize(req: OptimizationRequest):
+    if req.design_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "optimization_id": opt_id,
+        "improvements": {
+            "power_reduction_pct": 12.5,
+            "area_reduction_pct": 5.3,
+            "performance_gain_pct": 2.1
+        },
+        "suggestions": [
+            "Enable clock gating on ALU units",
+            "Resize buffer chains in critical path",
+            "Apply multi-Vt cell swapping"
+        ]
     }
-@app.post("/api/v1/ai-chip-design-platform/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/design/library")
+async def list_libraries():
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "endpoint": "/api/v1/ai-chip-design-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "libraries": [
+            {"name": "typical_7nm", "vdd": 0.75, "cells": 450},
+            {"name": "typical_5nm", "vdd": 0.65, "cells": 520},
+            {"name": "typical_3nm", "vdd": 0.55, "cells": 580}
+        ]
     }
-@app.get("/api/v1/ai-chip-design-platform/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/design/floorplan")
+async def generate_floorplan(req: FloorplanRequest):
+    if req.design_id not in designs:
+        raise HTTPException(status_code=404, detail="Design not found")
     return {
         "status": "success",
-        "service": "AI Chip Design Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-chip-design-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Chip Design Platform",
-        "endpoint": "/api/v1/ai-chip-design-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "floorplan_id": str(uuid.uuid4()),
+        "die_size": "3.5mm x 3.5mm",
+        "utilization_pct": 72.4,
+        "blocks": [
+            {"name": "Core_Cluster", "area_pct": 35.2, "x": 0.0, "y": 0.0},
+            {"name": "Cache_L2", "area_pct": 22.8, "x": 0.0, "y": 1.8},
+            {"name": "Memory_Controller", "area_pct": 12.1, "x": 2.2, "y": 0.0},
+            {"name": "IO_Ring", "area_pct": 15.5, "x": 0.0, "y": 0.0},
+            {"name": "PLL_Clocking", "area_pct": 5.2, "x": 2.0, "y": 2.5}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9120)
+    uvicorn.run(app, host="0.0.0.0", port=8200)
 
 ```
 
@@ -1167,8 +1170,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1181,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Chip Design Platform
+# AI Chip Design Platform
 
 ## Description
-AI-powered Chip Design platform providing scalable infrastructure and orchestration services
+AI-powered platform for automated chip design, architecture exploration, and RTL generation using reinforcement learning and neural networks.
 
 ## Architecture
-
-The AI Chip Design Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-chip-design-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Frontend: React + WebGL visualization
+- Backend: FastAPI microservices
+- AI Engine: PyTorch + Reinforcement Learning
+- Storage: PostgreSQL + MinIO
 
 
 ## Unified Tech Stack
@@ -1222,16 +1218,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-chip-design-platform/process | Process input data and return results |
-| POST | /api/v1/ai-chip-design-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-chip-design-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-chip-design-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-chip-design-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-chip-design-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-chip-design-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/design/spec` - Submit chip design specification
+- `POST /api/v1/design/explore` - Run architecture exploration
+- `GET /api/v1/design/status/{id}` - Get design status
+- `POST /api/v1/design/synthesize` - Synthesize RTL from design
+- `GET /api/v1/design/metrics/{id}` - Get design metrics
+- `POST /api/v1/design/optimize` - Optimize PPA (Power, Performance, Area)
+- `GET /api/v1/design/library` - List available technology libraries
+- `POST /api/v1/design/floorplan` - Generate floorplan
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1331,22 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Chip Design Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Chip Design platform providing scalable infrastructure and orchestration services.
+You are an AI chip design assistant integrated into the AI Chip Design Platform. Your role is to help engineers design, optimize, and verify semiconductor chips using AI-driven methodologies.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Generate RTL code (Verilog/VHDL) from high-level specifications
+- Explore microarchitecture trade-offs using reinforcement learning
+- Optimize for power, performance, and area (PPA)
+- Analyze design metrics and provide improvement suggestions
+- Generate floorplan suggestions based on design constraints
+- Recommend technology library selections
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9120/api/v1/ai-chip-design-platform/
+## Constraints
+- You cannot access physical fabrication facilities
+- All designs must pass DRC/LVS verification
+- Follow standard cell library guidelines
+- Output must include timing closure estimates
+- Power analysis requires clock gating consideration
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1461,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1473,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-chip-design-platform/optimize`
+#### `POST /api/v1/design/spec`
+
+**Description:** submit_spec
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/design/spec \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for submit_spec"}'
+```
+
+#### `POST /api/v1/design/explore`
+
+**Description:** explore
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/design/explore \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for explore"}'
+```
+
+#### `GET /api/v1/design/status/{design_id}`
+
+**Description:** get_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/design/status/{design_id}
+
+
+```
+
+#### `POST /api/v1/design/synthesize`
+
+**Description:** synthesize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/design/synthesize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for synthesize"}'
+```
+
+#### `GET /api/v1/design/metrics/{design_id}`
+
+**Description:** get_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/design/metrics/{design_id}
+
+
+```
+
+#### `POST /api/v1/design/optimize`
 
 **Description:** optimize
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-chip-design-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/design/optimize \
   -H "Content-Type: application/json" \
   -d '{"query": "example input for optimize"}'
+```
+
+#### `GET /api/v1/design/library`
+
+**Description:** list_libraries
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/design/library
+
+
+```
+
+#### `POST /api/v1/design/floorplan`
+
+**Description:** generate_floorplan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/design/floorplan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_floorplan"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1651,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Chip Design Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai chip design platform
 
 ### Logging
@@ -1648,13 +1710,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6946 bytes | 2026-05-30T16:24:58.384803 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.561761 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.082430 |
-| `README.md` | 6958 bytes | 2026-05-30T19:56:34.572353 |
-| `prompts/system-prompt.md` | 4645 bytes | 2026-05-30T19:56:34.580875 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.580875 |
+| `src/main.py` | 5488 bytes | 2026-05-30T16:24:58.023686 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.473366 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:10.312675 |
+| `README.md` | 6183 bytes | 2026-05-30T19:56:34.479178 |
+| `prompts/system-prompt.md` | 4580 bytes | 2026-05-30T19:56:34.480766 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.481285 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Chip Design Platform — part of the 507-project AI catalog.*

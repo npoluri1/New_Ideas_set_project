@@ -1,19 +1,13 @@
-﻿# AI Industrial Digital Twin
+# AI Industrial Digital Twin
 
 ## Description
-AI-powered Industrial Digital platform for digital simulation, modeling, and real-time mirroring
+AI-powered digital twin platform for manufacturing that creates virtual replicas of physical systems for simulation, monitoring, and optimization.
 
 ## Architecture
-
-The AI Industrial Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-industrial-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- Simulation: 3D physics engine
+- AI: ML for behavior modeling
+- Storage: TimescaleDB + S3
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-industrial-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-industrial-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-industrial-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-industrial-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-industrial-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-industrial-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-industrial-digital-twin/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/twin/create` - Create digital twin
+- `GET /api/v1/twin/{twin_id}` - Get twin state
+- `POST /api/v1/twin/simulate` - Run simulation
+- `POST /api/v1/twin/sync` - Synchronize with physical asset
+- `POST /api/v1/twin/calibrate` - Calibrate twin model
+- `GET /api/v1/twin/comparison/{twin_id}` - Compare physical vs digital
+- `POST /api/v1/twin/what-if` - What-if scenario on twin
+- `GET /api/v1/twin/visualization/{twin_id}` - Get visualization data
 
 ## Real-Time AI Integration
 

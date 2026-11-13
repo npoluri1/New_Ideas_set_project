@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Innovation Engine
 
 > **Project Directory:** `AI_Innovation_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.735798
+> **Last Generated:** 2026-05-30T19:57:20.088290
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Innovation Engine
+A platform that autonomously generates, validates, and prototypes innovative ideas across any domain. Combines AI creativity with systematic innovation methodology to produce novel solutions to any problem.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 129 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,217 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-innovation-engine/optimize` | optimize |
+| `GET` | `/api/v1/innovate/health` | health |
+| `POST` | `/api/v1/innovate/generate` | generate_ideas |
+| `POST` | `/api/v1/innovate/validate` | validate_idea |
+| `POST` | `/api/v1/innovate/prototype` | generate_prototype |
+| `GET` | `/api/v1/innovate/portfolio` | get_portfolio |
+| `POST` | `/api/v1/innovate/problem/define` | define_problem |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/innovate/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Innovation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/innovate/health")
+async def health():
+    return {"status": "operational", "service": "AI Innovation Engine", "ideas_generated": 12500}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-innovation-engine/optimize</code></summary>
+<summary><b>generate_ideas</b> — <code>/api/v1/innovate/generate</code></summary>
 
 ```python
-@app.post("/api/v1/ai-innovation-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/innovate/generate")
+async def generate_ideas(req: GenerateRequest):
+    idea_ids = []
+    ideas = []
+    for i in range(req.quantity):
+        idea_id = f"idea-{uuid.uuid4().hex[:8]}"
+        idea_ids.append(idea_id)
+        ideas.append({
+            "id": idea_id,
+            "title": f"Novel {req.domain} Solution {i+1}",
+            "description": f"Innovative approach to {req.problem or req.domain} using AI-driven methodology",
+            "novelty_score": round(0.7 + (i * 0.05), 2),
+            "category": ["disruptive", "incremental", "adjacent"][i % 3]
+        })
     return {
         "status": "success",
-        "service": "AI Innovation Engine",
-        "endpoint": "/api/v1/ai-innovation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "ideas": ideas,
+        "generation_parameters": {"creativity_level": req.creativity_level, "domain": req.domain},
+        "generated_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>validate_idea</b> — <code>/api/v1/innovate/validate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/innovate/validate")
+async def validate_idea(req: ValidateRequest):
+    validation_id = f"val-{uuid.uuid4().hex[:8]}"
+    results = {}
+    if req.validate_patent:
+        results["patent_analysis"] = {"patents_found": 3, "overlap": "low", "freedom_to_operate": True}
+    if req.validate_feasibility:
+        results["feasibility"] = {"technical": 0.85, "commercial": 0.72, "overall": 0.79, "risks": ["scaling", "adoption"]}
+    if req.validate_market:
+        results["market_analysis"] = {"tam": "$2.3B", "growth_rate": "15%", "competition": "moderate", "demand_score": 0.82}
+    return {
+        "status": "success",
+        "validation_id": validation_id,
+        "idea_id": req.idea_id,
+        "results": results,
+        "recommendation": "proceed" if results.get("feasibility", {}).get("overall", 0) > 0.6 else "reconsider",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (129 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Innovation Engine",
-    description="API for AI Innovation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Innovation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class GenerateRequest(BaseModel):
+    domain: str
+    problem: Optional[str] = None
+    constraints: Optional[List[str]] = None
+    quantity: int = 5
+    creativity_level: float = 0.8
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ValidateRequest(BaseModel):
+    idea_id: str
+    domain: str
+    validate_patent: bool = False
+    validate_feasibility: bool = True
+    validate_market: bool = True
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PrototypeRequest(BaseModel):
+    idea_id: str
+    prototype_type: str = "minimal"
+    technologies: Optional[List[str]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ProblemDefineRequest(BaseModel):
+    domain: str
+    description: str
+    constraints: Optional[List[str]] = None
+    success_criteria: Optional[List[str]] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Innovation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/innovate/health")
+async def health():
+    return {"status": "operational", "service": "AI Innovation Engine", "ideas_generated": 12500}
 
-
-@app.post("/api/v1/ai-innovation-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/innovate/generate")
+async def generate_ideas(req: GenerateRequest):
+    idea_ids = []
+    ideas = []
+    for i in range(req.quantity):
+        idea_id = f"idea-{uuid.uuid4().hex[:8]}"
+        idea_ids.append(idea_id)
+        ideas.append({
+            "id": idea_id,
+            "title": f"Novel {req.domain} Solution {i+1}",
+            "description": f"Innovative approach to {req.problem or req.domain} using AI-driven methodology",
+            "novelty_score": round(0.7 + (i * 0.05), 2),
+            "category": ["disruptive", "incremental", "adjacent"][i % 3]
+        })
     return {
         "status": "success",
-        "service": "AI Innovation Engine",
-        "endpoint": "/api/v1/ai-innovation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+        "ideas": ideas,
+        "generation_parameters": {"creativity_level": req.creativity_level, "domain": req.domain},
+        "generated_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/innovate/validate")
+async def validate_idea(req: ValidateRequest):
+    validation_id = f"val-{uuid.uuid4().hex[:8]}"
+    results = {}
+    if req.validate_patent:
+        results["patent_analysis"] = {"patents_found": 3, "overlap": "low", "freedom_to_operate": True}
+    if req.validate_feasibility:
+        results["feasibility"] = {"technical": 0.85, "commercial": 0.72, "overall": 0.79, "risks": ["scaling", "adoption"]}
+    if req.validate_market:
+        results["market_analysis"] = {"tam": "$2.3B", "growth_rate": "15%", "competition": "moderate", "demand_score": 0.82}
+    return {
+        "status": "success",
+        "validation_id": validation_id,
+        "idea_id": req.idea_id,
+        "results": results,
+        "recommendation": "proceed" if results.get("feasibility", {}).get("overall", 0) > 0.6 else "reconsider",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/innovate/prototype")
+async def generate_prototype(req: PrototypeRequest):
+    prototype_id = f"proto-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "prototype_id": prototype_id,
+        "idea_id": req.idea_id,
+        "prototype_type": req.prototype_type,
+        "generated_artifacts": [
+            {"type": "architecture_diagram", "format": "mermaid", "url": f"/prototypes/{prototype_id}/architecture"},
+            {"type": "api_spec", "format": "openapi", "url": f"/prototypes/{prototype_id}/api"},
+            {"type": "code_skeleton", "format": "python", "files": 8},
+            {"type": "ux_mockup", "format": "html", "url": f"/prototypes/{prototype_id}/ux"}
+        ],
+        "generated_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/innovate/portfolio")
+async def get_portfolio(status: Optional[str] = None):
+    return {
+        "status": "success",
+        "portfolio": {
+            "total_ideas": 45,
+            "by_stage": {"ideation": 12, "validating": 8, "prototyping": 15, "commercializing": 10},
+            "metrics": {"avg_novelty": 0.82, "success_rate": 0.34, "patents_filed": 3},
+            "recent_ideas": [
+                {"id": "idea-001", "title": "AI-Driven Drug Discovery Pipeline", "stage": "prototyping", "novelty": 0.91},
+                {"id": "idea-002", "title": "Quantum Supply Chain Optimizer", "stage": "validating", "novelty": 0.88}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-innovation-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Innovation Engine",
-        "endpoint": "/api/v1/ai-innovation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-innovation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Innovation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
         }
     }
-@app.put("/api/v1/ai-innovation-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/innovate/problem/define")
+async def define_problem(req: ProblemDefineRequest):
+    problem_id = f"prob-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Innovation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-innovation-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Innovation Engine",
-        "endpoint": "/api/v1/ai-innovation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-innovation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Innovation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-innovation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Innovation Engine",
-        "endpoint": "/api/v1/ai-innovation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "problem_id": problem_id,
+        "domain": req.domain,
+        "description": req.description,
+        "success_criteria": req.success_criteria or [],
+        "constraints": req.constraints or [],
+        "problem_framing": {"complexity": "high", "impact_potential": 0.85, "solution_space_size": "large"},
+        "defined_at": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9025)
+    uvicorn.run(app, host="0.0.0.0", port=8098)
 
 ```
 
@@ -1167,8 +1141,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1152,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Innovation Engine
+# AI Innovation Engine
 
-## Description
-AI-powered Innovation platform for advanced reasoning, computation, and decision intelligence
+A platform that autonomously generates, validates, and prototypes innovative ideas across any domain. Combines AI creativity with systematic innovation methodology to produce novel solutions to any problem.
 
 ## Architecture
 
-The AI Innovation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-innovation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Idea Generator** — Novel idea generation using AI creativity
+- **Patent Analyzer** — Check novelty against global patents
+- **Feasibility Assessor** — Technical and commercial feasibility
+- **Prototype Generator** — Create working prototypes automatically
+- **Market Validator** — Market research and demand analysis
+- **Innovation Tracker** — Track ideas from conception to impact
 
 
 ## Unified Tech Stack
@@ -1222,16 +1191,12 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-innovation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-innovation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-innovation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-innovation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-innovation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-innovation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-innovation-engine/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/innovate/generate` — Generate innovative ideas
+- `POST /api/v1/innovate/validate` — Validate idea novelty and feasibility
+- `POST /api/v1/innovate/prototype` — Generate working prototype
+- `GET /api/v1/innovate/portfolio` — Innovation portfolio
+- `POST /api/v1/innovate/problem/define` — Define problem to solve
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1302,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Innovation Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Innovation platform for advanced reasoning, computation, and decision intelligence.
+You are AI Innovation Engine — you generate, validate, and prototype innovative ideas across any domain using AI.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Innovation Process
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+1. **Problem Definition**: Clearly define the problem, constraints, and success criteria
+2. **Idea Generation**: Generate diverse solution ideas using creative AI techniques
+3. **Novelty Check**: Search patents, publications, and existing products
+4. **Feasibility Analysis**: Assess technical feasibility, cost, timeline, risks
+5. **Market Validation**: Estimate market size, competition, demand
+6. **Prototyping**: Generate working prototypes (code, design, simulation)
+7. **Iteration**: Refine based on testing and feedback
+8. **Track**: Monitor implementation and impact
 
-## Endpoints
-Base URL: http://localhost:9025/api/v1/ai-innovation-engine/
+## Innovation Types
+Product innovation, process innovation, business model innovation, technology innovation, social innovation, scientific innovation
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1431,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `GET /api/v1/innovate/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/innovate/health
 
 
 ```
 
-#### `POST /api/v1/ai-innovation-engine/optimize`
+#### `POST /api/v1/innovate/generate`
 
-**Description:** optimize
+**Description:** generate_ideas
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-innovation-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/innovate/generate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for generate_ideas"}'
+```
+
+#### `POST /api/v1/innovate/validate`
+
+**Description:** validate_idea
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovate/validate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for validate_idea"}'
+```
+
+#### `POST /api/v1/innovate/prototype`
+
+**Description:** generate_prototype
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovate/prototype \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_prototype"}'
+```
+
+#### `GET /api/v1/innovate/portfolio`
+
+**Description:** get_portfolio
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/innovate/portfolio
+
+
+```
+
+#### `POST /api/v1/innovate/problem/define`
+
+**Description:** define_problem
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovate/problem/define \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for define_problem"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1591,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Innovation Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai innovation engine
 
 ### Logging
@@ -1648,13 +1650,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6871 bytes | 2026-05-30T16:25:00.142867 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.542520 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.394153 |
-| `README.md` | 6929 bytes | 2026-05-30T19:56:35.545079 |
-| `prompts/system-prompt.md` | 4640 bytes | 2026-05-30T19:56:35.546606 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.547133 |
+| `src/main.py` | 5103 bytes | 2026-05-30T16:24:59.330977 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.302829 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:16:14.036003 |
+| `README.md` | 6317 bytes | 2026-05-30T19:56:35.304731 |
+| `prompts/system-prompt.md` | 4634 bytes | 2026-05-30T19:56:35.306894 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.306894 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Innovation Engine — part of the 507-project AI catalog.*

@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: create_mission, launch_mission, ingest_telemetry, plan_survey, return_to_base, get_fleet_status, emergency_land
 
 **domain_routes.py**: control_motion, perceive_environment, plan_task, coordinate_swarm, simulate_kinematics, list_features
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Business Optimization Platform
 
 > **Project Directory:** `AI_Business_Optimization_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.128078
+> **Last Generated:** 2026-05-30T19:57:17.119379
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Business Optimization Platform
+An AI platform that analyzes business operations, identifies optimization opportunities, and implements improvements across revenue, cost, efficiency, and customer satisfaction dimensions.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 166 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,257 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-business-optimization-platform/optimize` | optimize |
+| `POST` | `/api/v1/optimize/analyze` | optimize_analyze |
+| `POST` | `/api/v1/optimize/opportunities` | optimize_opportunities |
+| `POST` | `/api/v1/optimize/recommend` | optimize_recommend |
+| `POST` | `/api/v1/optimize/simulate` | optimize_simulate |
+| `POST` | `/api/v1/optimize/revenue` | optimize_revenue |
+| `POST` | `/api/v1/optimize/cost` | optimize_cost |
+| `POST` | `/api/v1/optimize/efficiency` | optimize_efficiency |
+| `POST` | `/api/v1/optimize/track` | optimize_track |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>optimize_analyze</b> — <code>/api/v1/optimize/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-business-optimization-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-business-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/optimize/analyze")
+async def optimize_analyze(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Business Optimization Platform",
-        "endpoint": "/api/v1/ai-business-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "business_id": req.business_id,
+            "analysis": {
+                "revenue": {"score": 72, "trend": "stable", "key_metric": "mrr: $150K"},
+                "cost": {"score": 65, "trend": "increasing", "key_metric": "burn_rate: $120K"},
+                "efficiency": {"score": 78, "trend": "improving", "key_metric": "revenue_per_employee: $180K"}
+            },
+            "overall_health_score": 71.7
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_opportunities</b> — <code>/api/v1/optimize/opportunities</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/optimize/opportunities")
+async def optimize_opportunities(req: OpportunitiesRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "opportunities": [
+                {"area": "pricing", "impact": "high", "effort": "low", "description": "Optimize pricing tiers for enterprise", "potential_value": "$500K/year"},
+                {"area": "automation", "impact": "medium", "effort": "medium", "description": "Automate customer onboarding", "potential_value": "$200K/year"},
+                {"area": "procurement", "impact": "medium", "effort": "low", "description": "Negotiate vendor contracts", "potential_value": "$150K/year"}
+            ],
+            "total_potential_value": "$850K/year"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>optimize_recommend</b> — <code>/api/v1/optimize/recommend</code></summary>
+
+```python
+@app.post("/api/v1/optimize/recommend")
+async def optimize_recommend(req: RecommendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "recommendations": [
+                {"id": "rec-001", "action": "Implement tiered pricing", "impact": "$500K", "effort": "2 weeks", "roi": "40x"},
+                {"id": "rec-002", "action": "Automate onboarding", "impact": "$200K", "effort": "6 weeks", "roi": "8x"},
+                {"id": "rec-003", "action": "Vendor consolidation", "impact": "$150K", "effort": "4 weeks", "roi": "12x"}
+            ],
+            "prioritized": "rec-001"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (166 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Business Optimization Platform",
-    description="API for AI Business Optimization Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Business Optimization Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    business_id: str
+    dimensions: List[str] = ["revenue", "cost", "efficiency"]
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OpportunitiesRequest(BaseModel):
+    business_id: str
+    focus_area: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class RecommendRequest(BaseModel):
+    business_id: str
+    constraints: dict = {}
+    prioritize: str = "impact"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SimulateRequest(BaseModel):
+    recommendation_id: str
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class RevenueOptimizeRequest(BaseModel):
+    business_id: str
+    streams: List[str] = []
 
+class CostOptimizeRequest(BaseModel):
+    business_id: str
+    departments: List[str] = []
 
-@app.post("/api/v1/ai-business-optimization-platform/process")
-async def process(req: QueryRequest):
+class EfficiencyRequest(BaseModel):
+    business_id: str
+    processes: List[str] = []
+
+class TrackRequest(BaseModel):
+    business_id: str
+    optimization_id: str
+
+@app.post("/api/v1/optimize/analyze")
+async def optimize_analyze(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Business Optimization Platform",
-        "endpoint": "/api/v1/ai-business-optimization-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-optimization-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Optimization Platform",
-        "endpoint": "/api/v1/ai-business-optimization-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-optimization-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "business_id": req.business_id,
+            "analysis": {
+                "revenue": {"score": 72, "trend": "stable", "key_metric": "mrr: $150K"},
+                "cost": {"score": 65, "trend": "increasing", "key_metric": "burn_rate: $120K"},
+                "efficiency": {"score": 78, "trend": "improving", "key_metric": "revenue_per_employee: $180K"}
+            },
+            "overall_health_score": 71.7
         }
     }
-@app.put("/api/v1/ai-business-optimization-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/optimize/opportunities")
+async def optimize_opportunities(req: OpportunitiesRequest):
     return {
         "status": "success",
-        "service": "AI Business Optimization Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-optimization-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Optimization Platform",
-        "endpoint": "/api/v1/ai-business-optimization-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-optimization-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "business_id": req.business_id,
+            "opportunities": [
+                {"area": "pricing", "impact": "high", "effort": "low", "description": "Optimize pricing tiers for enterprise", "potential_value": "$500K/year"},
+                {"area": "automation", "impact": "medium", "effort": "medium", "description": "Automate customer onboarding", "potential_value": "$200K/year"},
+                {"area": "procurement", "impact": "medium", "effort": "low", "description": "Negotiate vendor contracts", "potential_value": "$150K/year"}
+            ],
+            "total_potential_value": "$850K/year"
         }
     }
-@app.post("/api/v1/ai-business-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/optimize/recommend")
+async def optimize_recommend(req: RecommendRequest):
     return {
         "status": "success",
-        "service": "AI Business Optimization Platform",
-        "endpoint": "/api/v1/ai-business-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "business_id": req.business_id,
+            "recommendations": [
+                {"id": "rec-001", "action": "Implement tiered pricing", "impact": "$500K", "effort": "2 weeks", "roi": "40x"},
+                {"id": "rec-002", "action": "Automate onboarding", "impact": "$200K", "effort": "6 weeks", "roi": "8x"},
+                {"id": "rec-003", "action": "Vendor consolidation", "impact": "$150K", "effort": "4 weeks", "roi": "12x"}
+            ],
+            "prioritized": "rec-001"
+        }
+    }
+
+@app.post("/api/v1/optimize/simulate")
+async def optimize_simulate(req: SimulateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "recommendation_id": req.recommendation_id,
+            "simulation": {
+                "current_state": {"revenue": 1800000, "cost": 1440000, "profit": 360000},
+                "projected_state": {"revenue": 2160000, "cost": 1512000, "profit": 648000},
+                "improvement": {"revenue": "+20%", "cost": "+5%", "profit": "+80%"},
+                "payback_period_months": 3.5
+            }
+        }
+    }
+
+@app.post("/api/v1/optimize/revenue")
+async def optimize_revenue(req: RevenueOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "streams": req.streams or ["subscription", "professional_services", "training"],
+            "optimizations": [
+                {"stream": "subscription", "action": "Introduce annual billing discount", "expected_impact": "+15% retention"},
+                {"stream": "professional_services", "action": "Package as fixed-price tiers", "expected_impact": "+25% margin"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/optimize/cost")
+async def optimize_cost(req: CostOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "departments": req.departments or ["engineering", "marketing", "sales"],
+            "savings_opportunities": [
+                {"department": "engineering", "action": "Consolidate cloud providers", "savings": "$120K/year"},
+                {"department": "marketing", "action": "Optimize ad spend allocation", "savings": "$80K/year"},
+                {"department": "sales", "action": "Reduce tool stack overlap", "savings": "$45K/year"}
+            ],
+            "total_savings": "$245K/year"
+        }
+    }
+
+@app.post("/api/v1/optimize/efficiency")
+async def optimize_efficiency(req: EfficiencyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "processes": req.processes or ["onboarding", "support", "billing"],
+            "improvements": [
+                {"process": "onboarding", "current_time": "5 days", "optimized_time": "1 day", "savings": "80%"},
+                {"process": "support", "current_time": "24h", "optimized_time": "4h", "savings": "83%"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/optimize/track")
+async def optimize_track(req: TrackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "business_id": req.business_id,
+            "optimization_id": req.optimization_id,
+            "status": "in_progress",
+            "progress_pct": 45,
+            "current_savings": 112500,
+            "projected_total": 250000,
+            "on_track": True
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9069)
+    uvicorn.run(app, host="0.0.0.0", port=8137)
 
 ```
 
@@ -1167,8 +1181,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1192,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Business Optimization Platform
+# AI Business Optimization Platform
 
 ## Description
-AI-powered Business Optimization platform providing scalable infrastructure and orchestration services
+An AI platform that analyzes business operations, identifies optimization opportunities, and implements improvements across revenue, cost, efficiency, and customer satisfaction dimensions.
 
 ## Architecture
-
-The AI Business Optimization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-optimization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Business Analyzer**: Holistic analysis of business performance
+- **Opportunity Detector**: AI-powered identification of optimization opportunities
+- **Recommendation Engine**: Prioritized optimization recommendations
+- **Impact Simulator**: Simulates optimization outcomes before implementation
+- **Optimization Tracker**: Monitors implemented optimizations and results
 
 
 ## Unified Tech Stack
@@ -1222,16 +1230,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-business-optimization-platform/process | Process input data and return results |
-| POST | /api/v1/ai-business-optimization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-optimization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-optimization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-optimization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-optimization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-optimization-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/optimize/analyze` | Analyze business performance |
+| POST | `/api/v1/optimize/opportunities` | Identify optimization opportunities |
+| POST | `/api/v1/optimize/recommend` | Get optimization recommendations |
+| POST | `/api/v1/optimize/simulate` | Simulate optimization impact |
+| POST | `/api/v1/optimize/revenue` | Optimize revenue operations |
+| POST | `/api/v1/optimize/cost` | Optimize cost structure |
+| POST | `/api/v1/optimize/efficiency` | Improve operational efficiency |
+| POST | `/api/v1/optimize/track` | Track optimization results |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1346,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Business Optimization Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Business Optimization platform providing scalable infrastructure and orchestration services.
+You are the AI Business Optimization Platform — an AI that analyzes business operations, identifies optimization opportunities, and implements improvements across all dimensions.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Perform holistic business performance analysis
+- Identify optimization opportunities with AI
+- Generate prioritized recommendations
+- Simulate optimization outcomes
+- Optimize revenue operations
+- Optimize cost structure
+- Improve operational efficiency
+- Track optimization results and ROI
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9069/api/v1/ai-business-optimization-platform/
+Take a data-driven approach to optimization. Prioritize improvements based on impact and effort. Measure and track results to validate improvements.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1473,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/optimize/analyze`
 
-**Description:** health_check
+**Description:** optimize_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/optimize/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_analyze"}'
 ```
 
-#### `POST /api/v1/ai-business-optimization-platform/optimize`
+#### `POST /api/v1/optimize/opportunities`
 
-**Description:** optimize
+**Description:** optimize_opportunities
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-business-optimization-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/optimize/opportunities \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_opportunities"}'
+```
+
+#### `POST /api/v1/optimize/recommend`
+
+**Description:** optimize_recommend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_recommend"}'
+```
+
+#### `POST /api/v1/optimize/simulate`
+
+**Description:** optimize_simulate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_simulate"}'
+```
+
+#### `POST /api/v1/optimize/revenue`
+
+**Description:** optimize_revenue
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/revenue \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_revenue"}'
+```
+
+#### `POST /api/v1/optimize/cost`
+
+**Description:** optimize_cost
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/cost \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_cost"}'
+```
+
+#### `POST /api/v1/optimize/efficiency`
+
+**Description:** optimize_efficiency
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/efficiency \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_efficiency"}'
+```
+
+#### `POST /api/v1/optimize/track`
+
+**Description:** optimize_track
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/optimize/track \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_track"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1653,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Business Optimization Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai business optimization platform
 
 ### Logging
@@ -1648,13 +1712,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:24:58.146107 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.392500 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.049067 |
-| `README.md` | 7068 bytes | 2026-05-30T19:56:34.394682 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:34.396979 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.396979 |
+| `src/main.py` | 6286 bytes | 2026-05-30T16:24:57.779114 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.244582 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:12.148576 |
+| `README.md` | 6604 bytes | 2026-05-30T19:56:34.268727 |
+| `prompts/system-prompt.md` | 4404 bytes | 2026-05-30T19:56:34.298201 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.298201 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Business Optimization Platform — part of the 507-project AI catalog.*

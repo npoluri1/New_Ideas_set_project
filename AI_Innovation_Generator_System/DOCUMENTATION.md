@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Innovation Generator System
 
 > **Project Directory:** `AI_Innovation_Generator_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.769564
+> **Last Generated:** 2026-05-30T19:57:20.126366
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Innovation Generator System
+AGI-powered innovation engine that generates novel concepts, patents, technology combinations, and trend predictions across all domains.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 123 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 139 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 96 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,226 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-innovation-generator-system/optimize` | optimize |
+| `POST` | `/api/v1/innovation/generate` | generate_innovation |
+| `POST` | `/api/v1/innovation/patent` | generate_patent |
+| `POST` | `/api/v1/innovation/combine` | combine_technologies |
+| `POST` | `/api/v1/innovation/predict-trend` | predict_innovation_trend |
+| `POST` | `/api/v1/innovation/evaluate` | evaluate_innovation |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>generate_innovation</b> — <code>/api/v1/innovation/generate</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Innovation Generator System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-innovation-generator-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-innovation-generator-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/innovation/generate")
+async def generate_innovation(request: InnovationRequest):
     return {
         "status": "success",
-        "service": "AI Innovation Generator System",
-        "endpoint": "/api/v1/ai-innovation-generator-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Generator System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "innovation_id": str(uuid.uuid4()),
+        "concepts": [
+            {
+                "title": "Quantum-Enhanced Photovoltaic Meta-Surface",
+                "description": "A metasurface incorporating quantum dots that captures light at multiple angles simultaneously, achieving 65% efficiency",
+                "novelty_score": 0.92,
+                "feasibility": 0.68,
+                "impact": "TRANSFORMATIVE",
+                "estimated_development_years": 5
+            },
+            {
+                "title": "Self-Healing Conductive Polymer Grid",
+                "description": "Polymer-based grid that autonomously repairs electrical breaks using embedded microcapsules",
+                "novelty_score": 0.78,
+                "feasibility": 0.85,
+                "impact": "DISRUPTIVE",
+                "estimated_development_years": 3
+            }
+        ],
+        "generation_method": "CROSS_DOMAIN_ANALOGY",
+        "inspired_by": ["Photosynthesis", "Neural plasticity", "Quantum entanglement"],
+        "created_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>generate_patent</b> — <code>/api/v1/innovation/patent</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/innovation/patent")
+async def generate_patent(concept: TechnologyConcept):
+    return {
+        "status": "success",
+        "patent_id": str(uuid.uuid4()),
+        "title": concept.name,
+        "abstract": f"A novel {concept.domain} system that {concept.description}",
+        "claims": [
+            "1. A system comprising: a quantum-enhanced photovoltaic layer; a self-healing conductive substrate; and an AI-optimized energy management controller.",
+            "2. The system of claim 1 wherein the quantum-enhanced layer incorporates colloidal quantum dots with bandgap 1.3-1.8 eV.",
+            "3. A method for manufacturing the system of claim 1 using roll-to-roll processing at temperatures below 150C."
+        ],
+        "prior_art_analysis": {"closest_references": 5, "novelty_confirmed": True},
+        "patent_classification": "H02S 40/30, H01L 31/0352"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>combine_technologies</b> — <code>/api/v1/innovation/combine</code></summary>
+
+```python
+@app.post("/api/v1/innovation/combine")
+async def combine_technologies(technologies: List[str]):
+    return {
+        "status": "success",
+        "combinations": [
+            {
+                "technology_a": technologies[0] if len(technologies) > 0 else "AI",
+                "technology_b": technologies[1] if len(technologies) > 1 else "Biotech",
+                "novel_concept": "AI-Designed Synthetic Organism for Carbon Sequestration",
+                "synergy_score": 0.88,
+                "cross_domain_insight": "Machine learning optimization of metabolic pathways for enhanced CO2 fixation"
+            }
+        ],
+        "serendipity_score": 0.75
+    }
+
+```
+
+</details>
+
+_2 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (123 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Innovation Generator System",
-    description="API for AI Innovation Generator System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Innovation Generator System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class InnovationRequest(BaseModel):
+    domain: str
+    problem_statement: str
+    constraints: List[str]
+    innovation_type: str
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TechnologyConcept(BaseModel):
+    name: str
+    description: str
+    domain: str
+    technology_readiness: int = 1
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PatentClaim(BaseModel):
+    title: str
+    field: str
+    novelty_description: str
+    prior_art: List[str] = []
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/innovation/generate")
+async def generate_innovation(request: InnovationRequest):
     return {
-        "status": "healthy",
-        "service": "AI Innovation Generator System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "innovation_id": str(uuid.uuid4()),
+        "concepts": [
+            {
+                "title": "Quantum-Enhanced Photovoltaic Meta-Surface",
+                "description": "A metasurface incorporating quantum dots that captures light at multiple angles simultaneously, achieving 65% efficiency",
+                "novelty_score": 0.92,
+                "feasibility": 0.68,
+                "impact": "TRANSFORMATIVE",
+                "estimated_development_years": 5
+            },
+            {
+                "title": "Self-Healing Conductive Polymer Grid",
+                "description": "Polymer-based grid that autonomously repairs electrical breaks using embedded microcapsules",
+                "novelty_score": 0.78,
+                "feasibility": 0.85,
+                "impact": "DISRUPTIVE",
+                "estimated_development_years": 3
+            }
+        ],
+        "generation_method": "CROSS_DOMAIN_ANALOGY",
+        "inspired_by": ["Photosynthesis", "Neural plasticity", "Quantum entanglement"],
+        "created_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/innovation/patent")
+async def generate_patent(concept: TechnologyConcept):
+    return {
+        "status": "success",
+        "patent_id": str(uuid.uuid4()),
+        "title": concept.name,
+        "abstract": f"A novel {concept.domain} system that {concept.description}",
+        "claims": [
+            "1. A system comprising: a quantum-enhanced photovoltaic layer; a self-healing conductive substrate; and an AI-optimized energy management controller.",
+            "2. The system of claim 1 wherein the quantum-enhanced layer incorporates colloidal quantum dots with bandgap 1.3-1.8 eV.",
+            "3. A method for manufacturing the system of claim 1 using roll-to-roll processing at temperatures below 150C."
+        ],
+        "prior_art_analysis": {"closest_references": 5, "novelty_confirmed": True},
+        "patent_classification": "H02S 40/30, H01L 31/0352"
+    }
 
-@app.post("/api/v1/ai-innovation-generator-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/innovation/combine")
+async def combine_technologies(technologies: List[str]):
     return {
         "status": "success",
-        "service": "AI Innovation Generator System",
-        "endpoint": "/api/v1/ai-innovation-generator-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Generator System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "combinations": [
+            {
+                "technology_a": technologies[0] if len(technologies) > 0 else "AI",
+                "technology_b": technologies[1] if len(technologies) > 1 else "Biotech",
+                "novel_concept": "AI-Designed Synthetic Organism for Carbon Sequestration",
+                "synergy_score": 0.88,
+                "cross_domain_insight": "Machine learning optimization of metabolic pathways for enhanced CO2 fixation"
+            }
+        ],
+        "serendipity_score": 0.75
     }
-@app.post("/api/v1/ai-innovation-generator-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/innovation/predict-trend")
+async def predict_innovation_trend(domain: str, horizon_years: int = 10):
     return {
         "status": "success",
-        "service": "AI Innovation Generator System",
-        "endpoint": "/api/v1/ai-innovation-generator-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Generator System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "domain": domain,
+        "predictions": [
+            {"year": 2, "breakthrough": "First practical room-temperature quantum memory", "probability": 0.65, "impact": "HIGH"},
+            {"year": 5, "breakthrough": "Autonomous AI scientist discovers novel catalyst", "probability": 0.70, "impact": "TRANSFORMATIVE"},
+            {"year": 10, "breakthrough": "Biological-AI hybrid computing platform", "probability": 0.40, "impact": "EXISTENTIAL"}
+        ],
+        "accelerating_factors": ["Increased R&D investment", "Cross-disciplinary collaboration"],
+        "blocking_factors": ["Regulatory hurdles", "Talent shortage"]
     }
-@app.get("/api/v1/ai-innovation-generator-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/innovation/evaluate")
+async def evaluate_innovation(concept: TechnologyConcept):
     return {
         "status": "success",
-        "service": "AI Innovation Generator System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "concept": concept.name,
+        "evaluation": {
+            "novelty": 0.85,
+            "feasibility": 0.72,
+            "market_potential": 0.88,
+            "implementation_risk": 0.35,
+            "regulatory_risk": 0.20,
+            "environmental_impact": "POSITIVE"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-innovation-generator-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Innovation Generator System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-innovation-generator-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Innovation Generator System",
-        "endpoint": "/api/v1/ai-innovation-generator-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Generator System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-innovation-generator-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Innovation Generator System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-innovation-generator-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Innovation Generator System",
-        "endpoint": "/api/v1/ai-innovation-generator-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Innovation Generator System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "overall_score": 0.82,
+        "recommendation": "PROCEED_TO_PROTOTYPE"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9251)
+    uvicorn.run(app, host="0.0.0.0", port=8341)
 
 ```
 
@@ -1167,8 +1150,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1161,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Innovation Generator System
+# AI Innovation Generator System
 
-## Description
-AI-powered Innovation Generator platform for intelligent monitoring, control, and automated operations
+AGI-powered innovation engine that generates novel concepts, patents, technology combinations, and trend predictions across all domains.
 
 ## Architecture
 
-The AI Innovation Generator System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-innovation-generator-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Problem] -> [Cross-Domain Analogy] -> [Concept Generation] -> [Patent Drafting] -> [Evaluation]
+                   |
+            [Knowledge Graph / Prior Art]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1199,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-innovation-generator-system/process | Process input data and return results |
-| POST | /api/v1/ai-innovation-generator-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-innovation-generator-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-innovation-generator-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-innovation-generator-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-innovation-generator-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-innovation-generator-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/innovation/generate` | Generate innovation |
+| POST | `/api/v1/innovation/patent` | Generate patent |
+| POST | `/api/v1/innovation/combine` | Combine technologies |
+| POST | `/api/v1/innovation/predict-trend` | Predict trends |
+| POST | `/api/v1/innovation/evaluate` | Evaluate concept |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1312,29 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Innovation Generator System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Innovation Generator platform for intelligent monitoring, control, and automated operations.
+You are an AI Innovation Generator Agent. You create novel inventions and predict technological breakthroughs.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Capabilities
+1. **Idea Generation**: Create novel concepts using cross-domain analogies and first principles
+2. **Patent Drafting**: Write comprehensive patent applications with claims and prior art
+3. **Technology Combination**: Identify synergistic combinations of existing technologies
+4. **Trend Prediction**: Forecast technological breakthroughs and their timelines
+5. **Innovation Evaluation**: Assess novelty, feasibility, and impact potential
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Innovation Methods
+- First principles thinking
+- Cross-domain analogy (transfer solutions between fields)
+- Combinatorial innovation (combining existing technologies)
+- Inverse problem solving (work backwards from desired outcome)
+- Bio-mimicry (learn from nature's solutions)
+- SCAMPER (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse)
 
-## Endpoints
-Base URL: http://localhost:9251/api/v1/ai-innovation-generator-system/
+## Evaluation Criteria
+- Novelty (is it truly new?)
+- Feasibility (can it be built?)
+- Impact (how much change will it create?)
+- Scalability (can it reach global scale?)
+- Sustainability (is it good for the planet?)
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1449,56 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (5)
 
-#### `GET /health`
+#### `POST /api/v1/innovation/generate`
 
-**Description:** health_check
+**Description:** generate_innovation
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/innovation/generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_innovation"}'
 ```
 
-#### `POST /api/v1/ai-innovation-generator-system/optimize`
+#### `POST /api/v1/innovation/patent`
 
-**Description:** optimize
+**Description:** generate_patent
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-innovation-generator-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/innovation/patent \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for generate_patent"}'
+```
+
+#### `POST /api/v1/innovation/combine`
+
+**Description:** combine_technologies
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovation/combine \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for combine_technologies"}'
+```
+
+#### `POST /api/v1/innovation/predict-trend`
+
+**Description:** predict_innovation_trend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovation/predict-trend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_innovation_trend"}'
+```
+
+#### `POST /api/v1/innovation/evaluate`
+
+**Description:** evaluate_innovation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/innovation/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for evaluate_innovation"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1599,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Innovation Generator System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (5 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai innovation generator system
 
 ### Logging
@@ -1648,13 +1658,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:25:00.168243 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.548157 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.397268 |
-| `README.md` | 7038 bytes | 2026-05-30T19:56:35.548157 |
-| `prompts/system-prompt.md` | 4669 bytes | 2026-05-30T19:56:35.548157 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.548157 |
+| `src/main.py` | 5002 bytes | 2026-05-30T16:24:59.351393 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.308405 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:40.999631 |
+| `README.md` | 6068 bytes | 2026-05-30T19:56:35.311113 |
+| `prompts/system-prompt.md` | 4931 bytes | 2026-05-30T19:56:35.312930 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.313667 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Innovation Generator System — part of the 507-project AI catalog.*

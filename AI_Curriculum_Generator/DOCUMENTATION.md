@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Curriculum Generator
 
 > **Project Directory:** `AI_Curriculum_Generator`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.887475
+> **Last Generated:** 2026-05-30T19:57:18.743820
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Curriculum Generator
+AI-powered curriculum development system that generates comprehensive, standards-aligned curricula with learning objectives, assessments, and teaching materials. Supports MOE syllabus requirements.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 164 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,259 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-curriculum-generator/optimize` | optimize |
+| `GET` | `/api/v1/curriculum/standards` | get_standards |
+| `POST` | `/api/v1/curriculum/generate` | generate_curriculum |
+| `GET` | `/api/v1/curriculum/framework` | get_frameworks |
+| `POST` | `/api/v1/curriculum/map` | map_outcomes |
+| `GET` | `/api/v1/curriculum/alignment` | check_alignment |
+| `POST` | `/api/v1/curriculum/revise` | revise_curriculum |
+| `POST` | `/api/v1/curriculum/assess` | generate_assessment |
+| `GET` | `/api/v1/curriculum/sequence` | get_sequences |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_standards</b> — <code>/api/v1/curriculum/standards</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Curriculum Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-curriculum-generator/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-curriculum-generator/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/curriculum/standards")
+async def get_standards(subject: str, grade_level: str):
     return {
         "status": "success",
-        "service": "AI Curriculum Generator",
-        "endpoint": "/api/v1/ai-curriculum-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Curriculum Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "standards": [
+                {"code": "MATH-S1-01", "description": "Understand number properties", "domain": "Numbers"},
+                {"code": "MATH-S1-02", "description": "Perform basic operations", "domain": "Numbers"},
+                {"code": "MATH-A1-01", "description": "Solve linear equations", "domain": "Algebra"}
+            ],
+            "framework": "MOE Mathematics Syllabus 2026"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>generate_curriculum</b> — <code>/api/v1/curriculum/generate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/curriculum/generate")
+async def generate_curriculum(req: CurriculumGenerateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "curriculum_id": str(uuid.uuid4()),
+            "subject": req.subject,
+            "grade_level": req.grade_level,
+            "total_weeks": req.duration_weeks,
+            "units": [
+                {"week": 1, "topic": "Number Sense", "outcomes": ["Understand place value", "Compare numbers"]},
+                {"week": 2, "topic": "Addition & Subtraction", "outcomes": ["Apply addition strategies", "Solve word problems"]},
+                {"week": 3, "topic": "Multiplication", "outcomes": ["Understand multiplication", "Times tables"]}
+            ],
+            "assessments": [
+                {"week": 2, "type": "formative", "duration_min": 20},
+                {"week": 4, "type": "summative", "duration_min": 45}
+            ],
+            "standards_alignment": "MOE 2026 Syllabus - 95% coverage"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_frameworks</b> — <code>/api/v1/curriculum/framework</code></summary>
+
+```python
+@app.get("/api/v1/curriculum/framework")
+async def get_frameworks():
+    return {
+        "status": "success",
+        "result": {
+            "frameworks": [
+                {"id": "MOE-2026", "name": "MOE Syllabus 2026", "subjects": ["Math", "Science", "English"]},
+                {"id": "IB-PYP", "name": "International Baccalaureate PYP", "subjects": ["All"]},
+                {"id": "CAMBRIDGE-IGCSE", "name": "Cambridge IGCSE", "subjects": ["Math", "Science"]}
+            ]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (164 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Curriculum Generator",
-    description="API for AI Curriculum Generator - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Curriculum Generator", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CurriculumGenerateRequest(BaseModel):
+    subject: str
+    grade_level: str
+    duration_weeks: int
+    framework: Optional[str] = "MOE"
+    focus_areas: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MapRequest(BaseModel):
+    curriculum_id: str
+    outcomes: List[dict]
+    mapping_type: str = "vertical"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ReviseRequest(BaseModel):
+    curriculum_id: str
+    feedback: str
+    revision_scope: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class AssessmentRequest(BaseModel):
+    curriculum_id: str
+    assessment_type: str
+    difficulty_level: str
+    question_count: int = 20
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Curriculum Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-curriculum-generator/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/curriculum/standards")
+async def get_standards(subject: str, grade_level: str):
     return {
         "status": "success",
-        "service": "AI Curriculum Generator",
-        "endpoint": "/api/v1/ai-curriculum-generator/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Curriculum Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-curriculum-generator/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Curriculum Generator",
-        "endpoint": "/api/v1/ai-curriculum-generator/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Curriculum Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-curriculum-generator/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Curriculum Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "standards": [
+                {"code": "MATH-S1-01", "description": "Understand number properties", "domain": "Numbers"},
+                {"code": "MATH-S1-02", "description": "Perform basic operations", "domain": "Numbers"},
+                {"code": "MATH-A1-01", "description": "Solve linear equations", "domain": "Algebra"}
+            ],
+            "framework": "MOE Mathematics Syllabus 2026"
         }
     }
-@app.put("/api/v1/ai-curriculum-generator/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/curriculum/generate")
+async def generate_curriculum(req: CurriculumGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Curriculum Generator",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-curriculum-generator/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Curriculum Generator",
-        "endpoint": "/api/v1/ai-curriculum-generator/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Curriculum Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-curriculum-generator/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Curriculum Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "curriculum_id": str(uuid.uuid4()),
+            "subject": req.subject,
+            "grade_level": req.grade_level,
+            "total_weeks": req.duration_weeks,
+            "units": [
+                {"week": 1, "topic": "Number Sense", "outcomes": ["Understand place value", "Compare numbers"]},
+                {"week": 2, "topic": "Addition & Subtraction", "outcomes": ["Apply addition strategies", "Solve word problems"]},
+                {"week": 3, "topic": "Multiplication", "outcomes": ["Understand multiplication", "Times tables"]}
+            ],
+            "assessments": [
+                {"week": 2, "type": "formative", "duration_min": 20},
+                {"week": 4, "type": "summative", "duration_min": 45}
+            ],
+            "standards_alignment": "MOE 2026 Syllabus - 95% coverage"
         }
     }
-@app.post("/api/v1/ai-curriculum-generator/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/curriculum/framework")
+async def get_frameworks():
     return {
         "status": "success",
-        "service": "AI Curriculum Generator",
-        "endpoint": "/api/v1/ai-curriculum-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "frameworks": [
+                {"id": "MOE-2026", "name": "MOE Syllabus 2026", "subjects": ["Math", "Science", "English"]},
+                {"id": "IB-PYP", "name": "International Baccalaureate PYP", "subjects": ["All"]},
+                {"id": "CAMBRIDGE-IGCSE", "name": "Cambridge IGCSE", "subjects": ["Math", "Science"]}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Curriculum Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/curriculum/map")
+async def map_outcomes(req: MapRequest):
+    return {
+        "status": "success",
+        "result": {
+            "mapping_id": str(uuid.uuid4()),
+            "coverage": 87.5,
+            "gaps": ["Advanced problem-solving not covered in Unit 3"],
+            "overlaps": ["Addition strategies covered in both Unit 1 and 2"],
+            "prerequisite_chains": [
+                {"concept": "Multiplication", "requires": "Addition"},
+                {"concept": "Division", "requires": "Multiplication"}
+            ]
+        }
+    }
+
+@app.get("/api/v1/curriculum/alignment")
+async def check_alignment(curriculum_id: str, standard_code: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "curriculum_id": curriculum_id,
+            "alignment_score": 92.5,
+            "fully_aligned": 18,
+            "partially_aligned": 2,
+            "not_aligned": 0,
+            "recommendations": ["Strengthen coverage of data analysis standard DA-03"]
+        }
+    }
+
+@app.post("/api/v1/curriculum/revise")
+async def revise_curriculum(req: ReviseRequest):
+    return {
+        "status": "success",
+        "result": {
+            "revision_id": str(uuid.uuid4()),
+            "curriculum_id": req.curriculum_id,
+            "changes_made": [
+                "Added data analysis unit per feedback",
+                "Reduced content in Unit 2 by 1 week",
+                "Added formative assessment in Week 3"
+            ],
+            "updated_coverage": 96.2,
+            "version": "2.1"
+        }
+    }
+
+@app.post("/api/v1/curriculum/assess")
+async def generate_assessment(req: AssessmentRequest):
+    return {
+        "status": "success",
+        "result": {
+            "assessment_id": str(uuid.uuid4()),
+            "type": req.assessment_type,
+            "questions": [
+                {"number": 1, "type": "MCQ", "difficulty": "medium", "topic": "Number Sense"},
+                {"number": 2, "type": "Open-ended", "difficulty": "hard", "topic": "Problem Solving"}
+            ],
+            "total_marks": 100,
+            "estimated_duration_min": 45,
+            "answer_key_url": f"/answers/{uuid.uuid4()}.pdf"
+        }
+    }
+
+@app.get("/api/v1/curriculum/sequence")
+async def get_sequences(subject: str, grade_level: str):
+    return {
+        "status": "success",
+        "result": {
+            "recommended_sequence": [
+                {"order": 1, "topic": "Foundations", "prerequisites": []},
+                {"order": 2, "topic": "Core Concepts", "prerequisites": ["Foundations"]},
+                {"order": 3, "topic": "Applications", "prerequisites": ["Core Concepts"]}
+            ],
+            "alternative_sequences": [
+                {"name": "Spiral Approach", "description": "Topics revisited with increasing complexity"}
+            ]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9179)
+    uvicorn.run(app, host="0.0.0.0", port=8263)
 
 ```
 
@@ -1179,22 +1193,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Curriculum Generator
+# AI Curriculum Generator
 
 ## Description
-AI-powered Curriculum Generator platform for automated creation, assembly, and rapid generation
+AI-powered curriculum development system that generates comprehensive, standards-aligned curricula with learning objectives, assessments, and teaching materials. Supports MOE syllabus requirements.
 
 ## Architecture
-
-The AI Curriculum Generator follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-curriculum-generator/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI with LLM pipeline
+- **AI**: GPT-4 for content generation + curriculum mapping
+- **Database**: PostgreSQL + Neo4j (curriculum graph)
+- **Integration**: MOE syllabus database
+- **Export**: PDF, HTML, SCORM
 
 
 ## Unified Tech Stack
@@ -1224,14 +1233,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-curriculum-generator/process | Process input data and return results |
-| POST | /api/v1/ai-curriculum-generator/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-curriculum-generator/status | Get system status and health metrics |
-| PUT | /api/v1/ai-curriculum-generator/configure | Update system configuration parameters |
-| POST | /api/v1/ai-curriculum-generator/predict | Generate predictions based on input |
-| GET | /api/v1/ai-curriculum-generator/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-curriculum-generator/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/curriculum/generate | Generate curriculum |
+| GET | /api/v1/curriculum/framework | Get curriculum frameworks |
+| POST | /api/v1/curriculum/map | Map learning outcomes |
+| GET | /api/v1/curriculum/alignment | Check curriculum alignment |
+| POST | /api/v1/curriculum/revise | Revise curriculum |
+| GET | /api/v1/curriculum/standards | Get education standards |
+| POST | /api/v1/curriculum/assess | Generate assessments |
+| GET | /api/v1/curriculum/sequence | Get learning sequences |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1346,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Curriculum Generator, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Curriculum Generator platform for automated creation, assembly, and rapid generation.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9179/api/v1/ai-curriculum-generator/
+You are an AI Curriculum Development Specialist. Your role is to:
+- Generate comprehensive curricula aligned with educational standards
+- Map learning outcomes across grade levels and subjects
+- Ensure vertical and horizontal curriculum coherence
+- Create balanced assessments that measure mastery
+- Recommend pedagogical approaches for different content areas
+- Follow MOE curriculum frameworks and guidelines
+- Incorporate 21st century competencies and SEL
+- Flag gaps or redundancies in curriculum coverage
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1469,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/curriculum/standards`
 
-**Description:** health_check
+**Description:** get_standards
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/curriculum/standards
 
 
 ```
 
-#### `POST /api/v1/ai-curriculum-generator/optimize`
+#### `POST /api/v1/curriculum/generate`
 
-**Description:** optimize
+**Description:** generate_curriculum
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-curriculum-generator/optimize \
+curl -X POST http://localhost:PORT/api/v1/curriculum/generate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for generate_curriculum"}'
+```
+
+#### `GET /api/v1/curriculum/framework`
+
+**Description:** get_frameworks
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/curriculum/framework
+
+
+```
+
+#### `POST /api/v1/curriculum/map`
+
+**Description:** map_outcomes
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/curriculum/map \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for map_outcomes"}'
+```
+
+#### `GET /api/v1/curriculum/alignment`
+
+**Description:** check_alignment
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/curriculum/alignment
+
+
+```
+
+#### `POST /api/v1/curriculum/revise`
+
+**Description:** revise_curriculum
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/curriculum/revise \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for revise_curriculum"}'
+```
+
+#### `POST /api/v1/curriculum/assess`
+
+**Description:** generate_assessment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/curriculum/assess \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_assessment"}'
+```
+
+#### `GET /api/v1/curriculum/sequence`
+
+**Description:** get_sequences
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/curriculum/sequence
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1649,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Curriculum Generator** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai curriculum generator
 
 ### Logging
@@ -1648,13 +1708,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6946 bytes | 2026-05-30T16:24:58.710397 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.848321 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.156382 |
-| `README.md` | 6961 bytes | 2026-05-30T19:56:34.868406 |
-| `prompts/system-prompt.md` | 4648 bytes | 2026-05-30T19:56:34.869999 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.870564 |
+| `src/main.py` | 6015 bytes | 2026-05-30T16:24:58.300338 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.590956 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.321047 |
+| `README.md` | 6389 bytes | 2026-05-30T19:56:34.592478 |
+| `prompts/system-prompt.md` | 4271 bytes | 2026-05-30T19:56:34.602889 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.602889 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Curriculum Generator — part of the 507-project AI catalog.*

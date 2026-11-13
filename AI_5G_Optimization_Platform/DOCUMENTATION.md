@@ -1,14 +1,14 @@
-# Install dependencies
+# AI 5G Optimization Platform
 
 > **Project Directory:** `AI_5G_Optimization_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.540010
+> **Last Generated:** 2026-05-30T19:57:16.432380
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI 5G Optimization Platform
+AI-powered 5G network optimization platform for beamforming, MIMO configuration, spectrum efficiency, and quality of service optimization. Maximizes 5G network performance while minimizing operational costs.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 159 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,257 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-5g-optimization-platform/optimize` | optimize |
+| `GET` | `/api/v1/5g/performance` | get_5g_performance |
+| `POST` | `/api/v1/5g/optimize-beam` | optimize_beamforming |
+| `POST` | `/api/v1/5g/optimize-mimo` | optimize_mimo |
+| `GET` | `/api/v1/5g/spectrum` | get_spectrum |
+| `POST` | `/api/v1/5g/qos` | configure_qos |
+| `GET` | `/api/v1/5g/slicing` | get_slicing |
+| `POST` | `/api/v1/5g/energy` | optimize_energy |
+| `GET` | `/api/v1/5g/coverage` | get_coverage |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_5g_performance</b> — <code>/api/v1/5g/performance</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI 5G Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-5g-optimization-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-5g-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/5g/performance")
+async def get_5g_performance(cell_id: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "endpoint": "/api/v1/ai-5g-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 5G Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "avg_throughput_mbps": 850,
+            "peak_throughput_mbps": 2450,
+            "latency_ms": 8.5,
+            "connection_density_per_km2": 125000,
+            "spectral_efficiency_bps_hz": 4.5,
+            "cells_active": 2450,
+            "availability": 99.985
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_beamforming</b> — <code>/api/v1/5g/optimize-beam</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/5g/optimize-beam")
+async def optimize_beamforming(req: BeamRequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization_id": str(uuid.uuid4()),
+            "cell_id": req.cell_id,
+            "beam_configuration": {
+                "beam_width": 15,
+                "tilt": -2.5,
+                "azimuth": 180,
+                "power_dbm": 43
+            },
+            "expected_improvement": {
+                "coverage": "+18%",
+                "interference": "-12%",
+                "throughput_edge": "+25%"
+            }
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>optimize_mimo</b> — <code>/api/v1/5g/optimize-mimo</code></summary>
+
+```python
+@app.post("/api/v1/5g/optimize-mimo")
+async def optimize_mimo(req: MIMORequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization_id": str(uuid.uuid4()),
+            "recommended_mimo_layers": 4,
+            "precoding_scheme": "ZF",
+            "rank_adaptation": True,
+            "expected_improvement": {
+                "spectral_efficiency": "+22%",
+                "user_throughput": "+18%"
+            }
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (159 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI 5G Optimization Platform",
-    description="API for AI 5G Optimization Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI 5G Optimization Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class BeamRequest(BaseModel):
+    cell_id: str
+    optimization_target: str = "coverage"
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MIMORequest(BaseModel):
+    cell_id: str
+    traffic_pattern: str
+    optimization_target: str = "throughput"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class QoSRequest(BaseModel):
+    slice_id: str
+    qos_profile: dict
+    service_type: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class EnergyRequest(BaseModel):
+    cell_cluster: str
+    optimization_mode: str = "balanced"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI 5G Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-5g-optimization-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/5g/performance")
+async def get_5g_performance(cell_id: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "endpoint": "/api/v1/ai-5g-optimization-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 5G Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-5g-optimization-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "endpoint": "/api/v1/ai-5g-optimization-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 5G Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-5g-optimization-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "avg_throughput_mbps": 850,
+            "peak_throughput_mbps": 2450,
+            "latency_ms": 8.5,
+            "connection_density_per_km2": 125000,
+            "spectral_efficiency_bps_hz": 4.5,
+            "cells_active": 2450,
+            "availability": 99.985
         }
     }
-@app.put("/api/v1/ai-5g-optimization-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/5g/optimize-beam")
+async def optimize_beamforming(req: BeamRequest):
     return {
         "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-5g-optimization-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "endpoint": "/api/v1/ai-5g-optimization-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 5G Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-5g-optimization-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "optimization_id": str(uuid.uuid4()),
+            "cell_id": req.cell_id,
+            "beam_configuration": {
+                "beam_width": 15,
+                "tilt": -2.5,
+                "azimuth": 180,
+                "power_dbm": 43
+            },
+            "expected_improvement": {
+                "coverage": "+18%",
+                "interference": "-12%",
+                "throughput_edge": "+25%"
+            }
         }
     }
-@app.post("/api/v1/ai-5g-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/5g/optimize-mimo")
+async def optimize_mimo(req: MIMORequest):
     return {
         "status": "success",
-        "service": "AI 5G Optimization Platform",
-        "endpoint": "/api/v1/ai-5g-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "optimization_id": str(uuid.uuid4()),
+            "recommended_mimo_layers": 4,
+            "precoding_scheme": "ZF",
+            "rank_adaptation": True,
+            "expected_improvement": {
+                "spectral_efficiency": "+22%",
+                "user_throughput": "+18%"
+            }
+        }
+    }
+
+@app.get("/api/v1/5g/spectrum")
+async def get_spectrum(cell_id: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "spectrum_bands": [
+                {"band": "n78 (3.5GHz)", "utilization": 72.5, "efficiency_bps_hz": 4.5, "interference_level": "low"},
+                {"band": "n257 (28GHz)", "utilization": 45.2, "efficiency_bps_hz": 6.2, "interference_level": "medium"}
+            ],
+            "overall_spectrum_utilization": 62.8
+        }
+    }
+
+@app.post("/api/v1/5g/qos")
+async def configure_qos(req: QoSRequest):
+    return {
+        "status": "success",
+        "result": {
+            "slice_id": req.slice_id,
+            "qos_profile": {
+                "type": req.qos_profile.get("type", "URLLC"),
+                "latency_budget_ms": 5,
+                "reliability": "99.999%",
+                "guaranteed_bitrate_mbps": 100
+            },
+            "resource_allocation_pct": 25,
+            "status": "active"
+        }
+    }
+
+@app.get("/api/v1/5g/slicing")
+async def get_slicing():
+    return {
+        "status": "success",
+        "result": {
+            "slices": [
+                {"id": "SLICE-001", "type": "eMBB", "subscribers": 1250000, "load": 68.5, "status": "active"},
+                {"id": "SLICE-002", "type": "URLLC", "subscribers": 25000, "load": 42.0, "status": "active"},
+                {"id": "SLICE-003", "type": "mMTC", "subscribers": 5000000, "load": 35.2, "status": "active"}
+            ],
+            "available_capacity": 42.5
+        }
+    }
+
+@app.post("/api/v1/5g/energy")
+async def optimize_energy(req: EnergyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization_id": str(uuid.uuid4()),
+            "current_consumption_kwh": 12500,
+            "optimized_consumption_kwh": 10250,
+            "savings_pct": 18.0,
+            "actions_taken": [
+                "Sleep mode on low-load cells",
+                "Beam power optimization",
+                "Carrier shutdown during off-peak"
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 5G Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.get("/api/v1/5g/coverage")
+async def get_coverage(area: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "area": area or "nationwide",
+            "coverage_pct": 98.5,
+            "indoor_coverage_pct": 95.2,
+            "gap_areas": [
+                {"location": "Jurong Industrial Area", "type": "indoor", "severity": "low"}
+            ],
+            "rsrp_distribution": {"good": 72, "fair": 22, "poor": 6}
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9201)
+    uvicorn.run(app, host="0.0.0.0", port=8285)
 
 ```
 
@@ -1179,22 +1191,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI 5G Optimization Platform
+# AI 5G Optimization Platform
 
 ## Description
-AI-powered 5G Optimization platform providing scalable infrastructure and orchestration services
+AI-powered 5G network optimization platform for beamforming, MIMO configuration, spectrum efficiency, and quality of service optimization. Maximizes 5G network performance while minimizing operational costs.
 
 ## Architecture
-
-The AI 5G Optimization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-5g-optimization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Deep reinforcement learning for beamforming
+- **Database**: Time-series + PostgreSQL
+- **Integration**: RAN controllers, OSS
+- **Messaging**: Kafka, MQTT
 
 
 ## Unified Tech Stack
@@ -1224,14 +1231,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-5g-optimization-platform/process | Process input data and return results |
-| POST | /api/v1/ai-5g-optimization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-5g-optimization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-5g-optimization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-5g-optimization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-5g-optimization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-5g-optimization-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/5g/performance | Get 5G performance |
+| POST | /api/v1/5g/optimize-beam | Optimize beamforming |
+| POST | /api/v1/5g/optimize-mimo | Optimize MIMO config |
+| GET | /api/v1/5g/spectrum | Get spectrum efficiency |
+| POST | /api/v1/5g/qos | Configure QoS policies |
+| GET | /api/v1/5g/slicing | Get network slice status |
+| POST | /api/v1/5g/energy | Optimize energy saving |
+| GET | /api/v1/5g/coverage | Get coverage analysis |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1344,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI 5G Optimization Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered 5G Optimization platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9201/api/v1/ai-5g-optimization-platform/
+You are an AI 5G Network Optimization Specialist. Your role is to:
+- Optimize 5G beamforming and massive MIMO configurations
+- Maximize spectrum efficiency and throughput
+- Configure network slices for diverse service requirements
+- Optimize energy consumption across the RAN
+- Analyze coverage and identify optimization opportunities
+- Ensure QoS for different service classes
+- Never adjust safety-critical RF parameters
+- Support multi-vendor RAN environments
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1467,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/5g/performance`
 
-**Description:** health_check
+**Description:** get_5g_performance
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/5g/performance
 
 
 ```
 
-#### `POST /api/v1/ai-5g-optimization-platform/optimize`
+#### `POST /api/v1/5g/optimize-beam`
 
-**Description:** optimize
+**Description:** optimize_beamforming
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-5g-optimization-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/5g/optimize-beam \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_beamforming"}'
+```
+
+#### `POST /api/v1/5g/optimize-mimo`
+
+**Description:** optimize_mimo
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/5g/optimize-mimo \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_mimo"}'
+```
+
+#### `GET /api/v1/5g/spectrum`
+
+**Description:** get_spectrum
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/5g/spectrum
+
+
+```
+
+#### `POST /api/v1/5g/qos`
+
+**Description:** configure_qos
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/5g/qos \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for configure_qos"}'
+```
+
+#### `GET /api/v1/5g/slicing`
+
+**Description:** get_slicing
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/5g/slicing
+
+
+```
+
+#### `POST /api/v1/5g/energy`
+
+**Description:** optimize_energy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/5g/energy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_energy"}'
+```
+
+#### `GET /api/v1/5g/coverage`
+
+**Description:** get_coverage
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/5g/coverage
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1647,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI 5G Optimization Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai 5g optimization platform
 
 ### Logging
@@ -1648,13 +1706,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:24:57.776550 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.855055 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:42.997701 |
-| `README.md` | 7002 bytes | 2026-05-30T19:56:33.914145 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:33.918910 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.919963 |
+| `src/main.py` | 5019 bytes | 2026-05-30T16:24:57.595458 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.690836 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:15.307312 |
+| `README.md` | 6321 bytes | 2026-05-30T19:56:33.732501 |
+| `prompts/system-prompt.md` | 4224 bytes | 2026-05-30T19:56:33.740141 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.740659 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI 5G Optimization Platform — part of the 507-project AI catalog.*

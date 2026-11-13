@@ -1,180 +1,171 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Microservices Generator",
-    description="API for AI Microservices Generator - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Microservices Generator", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DecomposeRequest(BaseModel):
+    specification: str
+    domain: str = "ecommerce"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class GenerateRequest(BaseModel):
+    services: List[dict]
+    base_path: str = "./generated"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ContractRequest(BaseModel):
+    service_name: str
+    endpoints: List[str] = []
+    format: str = "openapi"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CommunicationRequest(BaseModel):
+    services: List[str]
+    patterns: List[str] = ["sync", "async"]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Microservices Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class InfrastructureRequest(BaseModel):
+    services: List[dict]
+    platform: str = "kubernetes"
 
+class ScaffoldRequest(BaseModel):
+    service_name: str
+    language: str = "python"
+    framework: str = "fastapi"
 
-@app.post("/api/v1/ai-microservices-generator/process")
-async def process(req: QueryRequest):
+class DependenciesRequest(BaseModel):
+    services: List[dict]
+    depth: int = 2
+
+class DeployRequest(BaseModel):
+    services: List[str]
+    environment: str = "staging"
+
+@app.post("/api/v1/microservices/decompose")
+async def microservices_decompose(req: DecomposeRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-microservices-generator/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-microservices-generator/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "services": [
+                {"name": "user-service", "responsibilities": ["User CRUD", "Auth", "Profile"], "boundaries": "user context"},
+                {"name": "order-service", "responsibilities": ["Order management", "Cart", "Checkout"], "boundaries": "order context"},
+                {"name": "payment-service", "responsibilities": ["Payment processing", "Refunds", "Invoicing"], "boundaries": "payment context"},
+                {"name": "notification-service", "responsibilities": ["Email", "SMS", "Push"], "boundaries": "notification context"}
+            ],
+            "decomposition_rationale": "Domain-driven design based on bounded contexts"
         }
     }
-@app.put("/api/v1/ai-microservices-generator/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/microservices/generate")
+async def microservices_generate(req: GenerateRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-microservices-generator/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-microservices-generator/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "generated_path": req.base_path,
+            "services": [
+                {"name": s.get("name"), "files": 8, "endpoints": 5} for s in req.services
+            ],
+            "total_files": len(req.services) * 8,
+            "generated_at": datetime.now().isoformat()
         }
     }
-@app.post("/api/v1/ai-microservices-generator/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/microservices/contract")
+async def microservices_contract(req: ContractRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "service": req.service_name,
+            "contract": {
+                "openapi": "3.1.0",
+                "info": {"title": req.service_name},
+                "paths": {f"/api/v1/{req.service_name}/items": {"get": {"summary": "List items"}}}
+            },
+            "endpoints": len(req.endpoints) or 5
+        }
+    }
+
+@app.post("/api/v1/microservices/communication")
+async def microservices_communication(req: CommunicationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "sync_calls": [
+                {"from": "api-gateway", "to": "user-service", "protocol": "gRPC"},
+                {"from": "order-service", "to": "user-service", "protocol": "REST"}
+            ],
+            "async_events": [
+                {"event": "OrderCreated", "publisher": "order-service", "subscribers": ["payment-service", "notification-service"]},
+                {"event": "PaymentProcessed", "publisher": "payment-service", "subscribers": ["order-service", "notification-service"]}
+            ],
+            "message_broker": "Kafka"
+        }
+    }
+
+@app.post("/api/v1/microservices/infrastructure")
+async def microservices_infrastructure(req: InfrastructureRequest):
+    return {
+        "status": "success",
+        "result": {
+            "kubernetes": {
+                "manifests": [f"{s.get('name', 'svc')}-deployment.yaml" for s in req.services],
+                "services": [f"{s.get('name', 'svc')}-service.yaml" for s in req.services]
+            },
+            "docker": {s.get('name', 'svc'): {"build": f"./{s.get('name', 'svc')}", "port": 8080} for s in req.services},
+            "ci_cd": {
+                "pipeline": ".github/workflows/deploy.yml",
+                "strategy": "monorepo_with_path_filters"
+            }
+        }
+    }
+
+@app.post("/api/v1/microservices/scaffold")
+async def microservices_scaffold(req: ScaffoldRequest):
+    return {
+        "status": "success",
+        "result": {
+            "service": req.service_name,
+            "files": [
+                f"src/{req.service_name}/main.py",
+                f"src/{req.service_name}/models.py",
+                f"src/{req.service_name}/routes.py",
+                f"src/{req.service_name}/services.py",
+                f"src/{req.service_name}/requirements.txt",
+                f"src/{req.service_name}/Dockerfile"
+            ],
+            "framework": req.framework
+        }
+    }
+
+@app.post("/api/v1/microservices/dependencies")
+async def microservices_dependencies(req: DependenciesRequest):
+    return {
+        "status": "success",
+        "result": {
+            "dependency_graph": {
+                "nodes": [s.get("name") for s in req.services],
+                "edges": [
+                    {"from": "api-gateway", "to": "user-service", "type": "sync"},
+                    {"from": "order-service", "to": "payment-service", "type": "async"}
+                ]
+            },
+            "circular_dependencies": []
+        }
+    }
+
+@app.post("/api/v1/microservices/deploy")
+async def microservices_deploy(req: DeployRequest):
+    return {
+        "status": "success",
+        "result": {
+            "manifests": [f"{s}-deployment.yaml" for s in req.services],
+            "environment": req.environment,
+            "deployment_order": req.services,
+            "rolling_update_strategy": {"maxUnavailable": 1, "maxSurge": 1}
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9051)
+    uvicorn.run(app, host="0.0.0.0", port=8119)

@@ -1,19 +1,14 @@
-﻿# AI Network Digital Twin
+# AI Network Digital Twin
 
 ## Description
-AI-powered Digital platform for digital simulation, modeling, and real-time mirroring
+Digital twin platform for telecom networks that creates real-time virtual replicas of physical network infrastructure. Enables what-if analysis, capacity planning, and network optimization without impacting live operations.
 
 ## Architecture
-
-The AI Network Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-network-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + simulation engine
+- **AI**: Graph neural networks + behavioral models
+- **Database**: PostgreSQL + Neo4j (topology)
+- **Integration**: Live network APIs, NMS
+- **Visualization**: 3D WebGL dashboard
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-network-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-network-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-network-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-network-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-network-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-network-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-network-digital-twin/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/digital-twin/create | Create digital twin |
+| GET | /api/v1/digital-twin/status | Get twin status |
+| POST | /api/v1/digital-twin/simulate | Run simulation |
+| POST | /api/v1/digital-twin/what-if | What-if analysis |
+| GET | /api/v1/digital-twin/snapshot | Get network snapshot |
+| POST | /api/v1/digital-twin/validate | Validate twin accuracy |
+| GET | /api/v1/digital-twin/history | Get simulation history |
+| POST | /api/v1/digital-twin/sync | Sync with live network |
 
 ## Real-Time AI Integration
 

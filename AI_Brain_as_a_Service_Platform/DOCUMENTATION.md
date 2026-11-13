@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Brain as a Service Platform (ABP)
 
 > **Project Directory:** `AI_Brain_as_a_Service_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.058150
+> **Last Generated:** 2026-05-30T19:57:17.006275
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Brain as a Service Platform
+A "Brain as a Service" platform offering domain-specific AI cognition on demand. Subscribe to specialized AI brains — Financial Brain, Medical Brain, Legal Brain, Engineering Brain, Creative Brain — each pre-trained with deep domain knowledge.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 130 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 74 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,204 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-brain-as-a-service-platform/optimize` | optimize |
+| `GET` | `/api/v1/abp/health` | health |
+| `GET` | `/api/v1/abp/brains` | list_brains |
+| `POST` | `/api/v1/abp/brains/create` | create_brain |
+| `POST` | `/api/v1/abp/brains/{brain_id}/query` | query_brain |
+| `POST` | `/api/v1/abp/brains/{brain_id}/subscribe` | subscribe_brain |
+| `POST` | `/api/v1/abp/brains/{brain_id}/knowledge/inject` | inject_knowledge |
+| `GET` | `/api/v1/abp/brains/{brain_id}/performance` | get_brain_performance |
+| `POST` | `/api/v1/abp/brains/mesh` | create_brain_mesh |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/abp/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Brain as a Service Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/abp/health")
+async def health():
+    return {"status": "operational", "service": "ABP", "brains_available": 12}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-brain-as-a-service-platform/optimize</code></summary>
+<summary><b>list_brains</b> — <code>/api/v1/abp/brains</code></summary>
 
 ```python
-@app.post("/api/v1/ai-brain-as-a-service-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/abp/brains")
+async def list_brains(domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "endpoint": "/api/v1/ai-brain-as-a-service-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Brain as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "brains": [
+            {"id": "brain-fin-001", "name": "Financial Brain", "domain": "finance", "version": "3.2", "accuracy": 0.94, "subscriptions": 1240},
+            {"id": "brain-med-001", "name": "Medical Brain", "domain": "healthcare", "version": "2.8", "accuracy": 0.92, "subscriptions": 890},
+            {"id": "brain-leg-001", "name": "Legal Brain", "domain": "legal", "version": "1.5", "accuracy": 0.89, "subscriptions": 567},
+            {"id": "brain-eng-001", "name": "Engineering Brain", "domain": "engineering", "version": "2.1", "accuracy": 0.91, "subscriptions": 723}
+        ],
+        "total": 12
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>create_brain</b> — <code>/api/v1/abp/brains/create</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/abp/brains/create")
+async def create_brain(req: BrainCreateRequest):
+    brain_id = f"brain-{req.domain[:3]}-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "brain_id": brain_id, "name": req.name,
+        "domain": req.domain, "version": "1.0.0",
+        "knowledge_sources": req.knowledge_sources or ["default_domain_knowledge"],
+        "training_progress": {"status": "training", "estimated_completion_min": 30},
+        "created_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (130 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Brain as a Service Platform",
-    description="API for AI Brain as a Service Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Brain as a Service Platform (ABP)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class BrainCreateRequest(BaseModel):
+    name: str
+    domain: str
+    knowledge_sources: Optional[List[str]] = None
+    config: Optional[Dict[str, Any]] = None
+
+class BrainQueryRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    context: Optional[Dict[str, Any]] = None
+    temperature: Optional[float] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SubscribeRequest(BaseModel):
+    tier: str = "professional"
+    duration_months: int = 1
+    auto_renew: bool = True
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class KnowledgeInjectRequest(BaseModel):
+    documents: List[Dict[str, Any]]
+    source_type: str = "document"
+    priority: int = 1
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class BrainMeshRequest(BaseModel):
+    brain_ids: List[str]
+    query: str
+    synthesis_method: str = "weighted"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Brain as a Service Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/abp/health")
+async def health():
+    return {"status": "operational", "service": "ABP", "brains_available": 12}
 
-
-@app.post("/api/v1/ai-brain-as-a-service-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/abp/brains")
+async def list_brains(domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "endpoint": "/api/v1/ai-brain-as-a-service-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "brains": [
+            {"id": "brain-fin-001", "name": "Financial Brain", "domain": "finance", "version": "3.2", "accuracy": 0.94, "subscriptions": 1240},
+            {"id": "brain-med-001", "name": "Medical Brain", "domain": "healthcare", "version": "2.8", "accuracy": 0.92, "subscriptions": 890},
+            {"id": "brain-leg-001", "name": "Legal Brain", "domain": "legal", "version": "1.5", "accuracy": 0.89, "subscriptions": 567},
+            {"id": "brain-eng-001", "name": "Engineering Brain", "domain": "engineering", "version": "2.1", "accuracy": 0.91, "subscriptions": 723}
+        ],
+        "total": 12
+    }
+
+@app.post("/api/v1/abp/brains/create")
+async def create_brain(req: BrainCreateRequest):
+    brain_id = f"brain-{req.domain[:3]}-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "brain_id": brain_id, "name": req.name,
+        "domain": req.domain, "version": "1.0.0",
+        "knowledge_sources": req.knowledge_sources or ["default_domain_knowledge"],
+        "training_progress": {"status": "training", "estimated_completion_min": 30},
+        "created_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/abp/brains/{brain_id}/query")
+async def query_brain(brain_id: str = Path(...), req: Optional[BrainQueryRequest] = None):
+    return {
+        "status": "success", "brain_id": brain_id,
+        "response": {
+            "answer": "Domain-specific analysis from brain knowledge base",
+            "confidence": 0.91,
+            "sources": ["domain_knowledge_base", "training_data"],
+            "reasoning_path": ["knowledge_retrieval", "domain_reasoning", "validation"]
         },
+        "processing_time_ms": 1230
+    }
+
+@app.post("/api/v1/abp/brains/{brain_id}/subscribe")
+async def subscribe_brain(brain_id: str = Path(...), req: Optional[SubscribeRequest] = None):
+    subscription_id = f"sub-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "subscription_id": subscription_id, "brain_id": brain_id,
+        "tier": req.tier if req else "professional",
+        "features": {"queries_per_month": 50000, "priority_support": True, "custom_knowledge": True},
+        "monthly_cost": 199.99, "status": "active",
+        "next_billing": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/abp/brains/{brain_id}/knowledge/inject")
+async def inject_knowledge(brain_id: str = Path(...), req: Optional[KnowledgeInjectRequest] = None):
+    injection_id = f"inj-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "injection_id": injection_id, "brain_id": brain_id,
+        "documents_processed": len(req.documents) if req else 0,
+        "knowledge_units_added": 245,
+        "accuracy_improvement": "+2.3%",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/abp/brains/{brain_id}/performance")
+async def get_brain_performance(brain_id: str = Path(...)):
+    return {
+        "status": "success", "brain_id": brain_id,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Brain as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-brain-as-a-service-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "endpoint": "/api/v1/ai-brain-as-a-service-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Brain as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-brain-as-a-service-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "accuracy": 0.93, "avg_latency_ms": 1240,
+            "queries_processed": 45600, "uptime_pct": 99.95,
+            "knowledge_base_size": 125000,
+            "improvement_trend": "+0.5% weekly",
+            "subscription_count": 890
         }
     }
-@app.put("/api/v1/ai-brain-as-a-service-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/abp/brains/mesh")
+async def create_brain_mesh(req: BrainMeshRequest):
+    mesh_id = f"mesh-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-brain-as-a-service-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "endpoint": "/api/v1/ai-brain-as-a-service-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "status": "success", "mesh_id": mesh_id,
+        "brains_connected": req.brain_ids,
+        "synthesis_result": {
+            "answer": "Cross-domain synthesized response from " + ", ".join(req.brain_ids),
+            "contributions": {bid: {"confidence": round(0.85 + i*0.03, 2)} for i, bid in enumerate(req.brain_ids)},
+            "overall_confidence": 0.90
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Brain as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-brain-as-a-service-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-brain-as-a-service-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Brain as a Service Platform",
-        "endpoint": "/api/v1/ai-brain-as-a-service-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Brain as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "processing_time_ms": 3450
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9028)
+    uvicorn.run(app, host="0.0.0.0", port=8351)
 
 ```
 
@@ -1167,8 +1128,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1139,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Brain as a Service Platform
+# AI Brain as a Service Platform (ABP)
 
-## Description
-AI-powered as a Service platform providing scalable infrastructure and orchestration services
+A "Brain as a Service" platform offering domain-specific AI cognition on demand. Subscribe to specialized AI brains — Financial Brain, Medical Brain, Legal Brain, Engineering Brain, Creative Brain — each pre-trained with deep domain knowledge.
 
 ## Architecture
 
-The AI Brain as a Service Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-brain-as-a-service-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Domain Brains** — Pre-trained specialized AI systems for each domain
+- **Brain Factory** — Create custom domain brains from knowledge sources
+- **Subscription Manager** — Tiered access and usage management
+- **Brain Mesh** — Connect multiple brains for cross-domain reasoning
+- **Knowledge Injector** — Inject proprietary knowledge into any brain
+- **Performance Monitor** — Track accuracy, latency, and improvement
 
 
 ## Unified Tech Stack
@@ -1222,16 +1178,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-brain-as-a-service-platform/process | Process input data and return results |
-| POST | /api/v1/ai-brain-as-a-service-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-brain-as-a-service-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-brain-as-a-service-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-brain-as-a-service-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-brain-as-a-service-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-brain-as-a-service-platform/optimize | Optimize system resources and parameters |
 
+- `GET /api/v1/abp/brains` — List available domain brains
+- `POST /api/v1/abp/brains/create` — Create custom brain
+- `POST /api/v1/abp/brains/{id}/query` — Query a domain brain
+- `POST /api/v1/abp/brains/{id}/subscribe` — Subscribe to a brain
+- `POST /api/v1/abp/brains/{id}/knowledge/inject` — Inject knowledge
+- `GET /api/v1/abp/brains/{id}/performance` — Brain performance metrics
+- `POST /api/v1/abp/brains/mesh` — Create brain mesh for multi-domain reasoning
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1291,7 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Brain as a Service Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered as a Service platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9028/api/v1/ai-brain-as-a-service-platform/
+You are AI Brain as a Service Platform (ABP) — a Brain-as-a-Service platform offering domain-specific AI cognition. Subscribe to specialized brains for finance, medical, legal, engineering, and creative domains.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1406,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/abp/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/abp/health
 
 
 ```
 
-#### `POST /api/v1/ai-brain-as-a-service-platform/optimize`
+#### `GET /api/v1/abp/brains`
 
-**Description:** optimize
+**Description:** list_brains
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-brain-as-a-service-platform/optimize \
+curl -X GET http://localhost:PORT/api/v1/abp/brains
+
+
+```
+
+#### `POST /api/v1/abp/brains/create`
+
+**Description:** create_brain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/abp/brains/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_brain"}'
+```
+
+#### `POST /api/v1/abp/brains/{brain_id}/query`
+
+**Description:** query_brain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/abp/brains/{brain_id}/query \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for query_brain"}'
+```
+
+#### `POST /api/v1/abp/brains/{brain_id}/subscribe`
+
+**Description:** subscribe_brain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/abp/brains/{brain_id}/subscribe \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for subscribe_brain"}'
+```
+
+#### `POST /api/v1/abp/brains/{brain_id}/knowledge/inject`
+
+**Description:** inject_knowledge
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/abp/brains/{brain_id}/knowledge/inject \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for inject_knowledge"}'
+```
+
+#### `GET /api/v1/abp/brains/{brain_id}/performance`
+
+**Description:** get_brain_performance
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/abp/brains/{brain_id}/performance
+
+
+```
+
+#### `POST /api/v1/abp/brains/mesh`
+
+**Description:** create_brain_mesh
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/abp/brains/mesh \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_brain_mesh"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1586,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Brain as a Service Platform (ABP)** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai brain as a service platform
 
 ### Logging
@@ -1648,13 +1645,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:24:58.072090 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.370896 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.037824 |
-| `README.md` | 7029 bytes | 2026-05-30T19:56:34.371595 |
-| `prompts/system-prompt.md` | 4660 bytes | 2026-05-30T19:56:34.372615 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.372615 |
+| `src/main.py` | 5261 bytes | 2026-05-30T16:24:57.752340 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.155222 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:18:00.968683 |
+| `README.md` | 6550 bytes | 2026-05-30T19:56:34.160025 |
+| `prompts/system-prompt.md` | 3967 bytes | 2026-05-30T19:56:34.168092 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.168633 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Brain as a Service Platform (ABP) — part of the 507-project AI catalog.*

@@ -1,180 +1,64 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Human Body Digital Twin",
-    description="API for AI Human Body Digital Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Human Body Digital Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CreateTwinRequest(BaseModel):
+    patient_id: str
+    demographics: dict
+    medical_history: Optional[List[str]] = None
+    available_data: List[str]
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OrganRequest(BaseModel):
+    patient_id: str
+    organ: str
+    simulation_params: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PredictRequest(BaseModel):
+    patient_id: str
+    prediction_type: str
+    time_horizon_years: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+twins_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Human Body Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/create")
+async def create_twin(req: CreateTwinRequest):
+    twin_id = f"DT-{len(twins_db)+1:08d}"
+    twins_db[twin_id] = {"patient_id": req.patient_id, "created_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"twin_id": twin_id, "patient_id": req.patient_id, "data_sources_integrated": req.available_data, "completeness_score": 0.85, "organs_modeled": ["Heart", "Lungs", "Liver", "Kidneys", "Brain"], "simulation_ready": True}}
 
+@app.post("/api/v1/digitaltwin/update")
+async def update_twin(patient_id: str, new_data: dict):
+    return {"status": "success", "result": {"patient_id": patient_id, "updated_fields": list(new_data.keys()), "updated_at": datetime.now().isoformat(), "model_version": "v2.3", "recalibration_needed": True}}
 
-@app.post("/api/v1/ai-human-body-digital-twin/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-human-body-digital-twin/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-human-body-digital-twin/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-human-body-digital-twin/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/heart")
+async def heart_simulation(req: OrganRequest):
+    return {"status": "success", "result": {"organ": "heart", "parameters": {"heart_rate": 72, "blood_pressure": "120/80", "ejection_fraction": 0.62, "cardiac_output": 5.2}, "simulation": {"hemodynamics": {"ao_pressure": 120, "lv_pressure": 125, "la_pressure": 8}, "electrophysiology": {"ecg": "normal_sinus", "qt_interval": 380, "risk_of_arrhythmia": 0.02}}, "age_predicted_risk": {"heart_failure_10yr": 0.03, "cad_risk": 0.08}}}
+
+@app.post("/api/v1/digitaltwin/lungs")
+async def lung_simulation(req: OrganRequest):
+    return {"status": "success", "result": {"organ": "lungs", "parameters": {"fev1": 3.2, "fvc": 4.1, "ratio": 0.78, "dlco": 85}, "simulation": {"ventilation_perfusion": {"vq_match": 0.92}, "gas_exchange": {"pao2": 95, "paco2": 40, "spo2": 0.98}}, "risk_assessment": {"copd_risk": 0.05, "pulmonary_hypertension_risk": 0.01}}}
+
+@app.post("/api/v1/digitaltwin/predict")
+async def predict_health(req: PredictRequest):
+    return {"status": "success", "result": {"patient_id": req.patient_id, "prediction_type": req.prediction_type, "time_horizon": f"{req.time_horizon_years} years", "predicted_outcomes": [{"condition": "Type 2 Diabetes", "risk": 0.12, "preventive_actions": ["HbA1c monitoring", "Weight management"]}, {"condition": "Hypertension", "risk": 0.25}], "overall_health_score": 82, "health_score_trend": "stable"}}
+
+@app.post("/api/v1/digitaltwin/treat")
+async def test_treatment(patient_id: str, treatment_plan: dict):
+    return {"status": "success", "result": {"patient_id": patient_id, "treatment": treatment_plan.get("name"), "simulated_outcomes": {"efficacy": 0.75, "side_effects": [{"effect": "Nausea", "probability": 0.15, "severity": "mild"}], "projected_biomarker_response": ["LDL reduction of 35%", "HbA1c reduction of 1.2%"]}, "alternative_treatments": [{"name": "Alternative A", "efficacy": 0.68, "side_effect_profile": "better"}]}}
+
+@app.get("/api/v1/digitaltwin/monitor")
+async def health_monitoring(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "last_updated": datetime.now().isoformat(), "vital_signs": {"heart_rate": 72, "blood_pressure": "120/80", "spo2": 0.98, "glucose": 95}, "wearable_data": {"steps": 8500, "sleep_hours": 7.2, "hrv": 45}, "alerts": [], "trends": {"weight": "stable", "activity": "increasing"}}}
+
+@app.get("/api/v1/digitaltwin/report")
+async def twin_health_report(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "report_type": "digital_twin_health", "generated_at": datetime.now().isoformat(), "overall_health_score": 82, "organ_summary": [{"organ": "Heart", "health_score": 85, "risk": "low"}, {"organ": "Lungs", "health_score": 88, "risk": "low"}, {"organ": "Liver", "health_score": 78, "risk": "moderate"}], "predictive_insights": ["Diabetes risk stable", "Cardiovascular risk decreasing with activity"], "recommendations": ["Maintain current exercise regimen", "Increase fiber intake"]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9116)
+    uvicorn.run(app, host="0.0.0.0", port=8189)

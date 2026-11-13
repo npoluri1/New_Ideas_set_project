@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Decision Intelligence Engine**
+**AI Decision Intelligence Engine (ADIE)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, model_decision, evaluate_decision, simulate_decision, optimize_decision, get_risk, get_analytics, create_rule
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

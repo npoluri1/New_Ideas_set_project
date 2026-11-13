@@ -1,180 +1,136 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Documentation Generator",
-    description="API for AI Documentation Generator - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Documentation Generator", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CodeDocsRequest(BaseModel):
+    code: str
+    language: str = "python"
+    style: str = "google"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ApiDocsRequest(BaseModel):
+    spec: dict
+    format: str = "markdown"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ArchDocsRequest(BaseModel):
+    architecture: dict
+    format: str = "markdown"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class UserGuideRequest(BaseModel):
+    product_name: str
+    features: List[str]
+    audience: str = "end_user"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Documentation Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class ChangelogRequest(BaseModel):
+    git_history: Optional[List[dict]] = None
+    version: str = "1.0.0"
 
+class ReadmeRequest(BaseModel):
+    project_name: str
+    description: str
+    features: List[str] = []
+    tech_stack: List[str] = []
 
-@app.post("/api/v1/ai-documentation-generator/process")
-async def process(req: QueryRequest):
+class UpdateRequest(BaseModel):
+    existing_doc: str
+    changes: List[str]
+
+class TranslateRequest(BaseModel):
+    content: str
+    target_language: str
+
+@app.post("/api/v1/docs/code")
+async def docs_code(req: CodeDocsRequest):
     return {
         "status": "success",
-        "service": "AI Documentation Generator",
-        "endpoint": "/api/v1/ai-documentation-generator/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Documentation Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-documentation-generator/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Documentation Generator",
-        "endpoint": "/api/v1/ai-documentation-generator/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Documentation Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-documentation-generator/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Documentation Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "documented_code": "def process_request(data):\n    \"\"\"Process incoming request data.\n\n    Args:\n        data: Request payload dictionary\n\n    Returns:\n        Processed result dictionary\n\n    Raises:\n        ValueError: If data is empty\n    \"\"\"\n    pass",
+            "style": req.style,
+            "doc_coverage": 100
         }
     }
-@app.put("/api/v1/ai-documentation-generator/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/docs/api")
+async def docs_api(req: ApiDocsRequest):
     return {
         "status": "success",
-        "service": "AI Documentation Generator",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-documentation-generator/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Documentation Generator",
-        "endpoint": "/api/v1/ai-documentation-generator/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Documentation Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-documentation-generator/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Documentation Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "documentation": "# API Reference\n\n## Authentication\nAll endpoints require Bearer token authentication.\n\n## Users\n### GET /users\nList all users with pagination.\n\n### POST /users\nCreate a new user.\n\n## Error Codes\n- 400: Bad Request\n- 401: Unauthorized",
+            "endpoints_documented": 12,
+            "format": req.format
         }
     }
-@app.post("/api/v1/ai-documentation-generator/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/docs/architecture")
+async def docs_architecture(req: ArchDocsRequest):
     return {
         "status": "success",
-        "service": "AI Documentation Generator",
-        "endpoint": "/api/v1/ai-documentation-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Documentation Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "documentation": "# Architecture Documentation\n\n## System Overview\nThe application follows a microservices architecture with event-driven communication.\n\n## Component Diagram\n- API Gateway: Entry point for all client requests\n- User Service: Handles user management\n- Order Service: Processes orders\n- Payment Service: Manages payments",
+            "sections": ["Overview", "Components", "Data Flow", "Deployment", "Security"],
+            "word_count": 3200
+        }
+    }
+
+@app.post("/api/v1/docs/user-guide")
+async def docs_user_guide(req: UserGuideRequest):
+    return {
+        "status": "success",
+        "result": {
+            "guide": f"# {req.product_name} User Guide\n\n## Getting Started\nWelcome to {req.product_name}! This guide will help you get started.\n\n## Features\n" + "\n".join(f"- {f}" for f in req.features),
+            "sections": ["Getting Started", "Features", "Troubleshooting", "FAQ"],
+            "reading_time_minutes": 15
+        }
+    }
+
+@app.post("/api/v1/docs/changelog")
+async def docs_changelog(req: ChangelogRequest):
+    return {
+        "status": "success",
+        "result": {
+            "changelog": f"# Changelog\n\n## v{req.version} (2026-05-30)\n### Added\n- New pagination API endpoint\n- Support for OAuth2 authentication\n\n### Fixed\n- Memory leak in payment processing\n- Timeout issue in file upload",
+            "version": req.version
+        }
+    }
+
+@app.post("/api/v1/docs/readme")
+async def docs_readme(req: ReadmeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "readme": f"# {req.project_name}\n\n{req.description}\n\n## Features\n" + "\n".join(f"- {f}" for f in req.features) + "\n\n## Tech Stack\n" + "\n".join(f"- {t}" for t in req.tech_stack),
+            "sections": ["Title", "Description", "Features", "Tech Stack", "Installation", "Usage"]
+        }
+    }
+
+@app.post("/api/v1/docs/update")
+async def docs_update(req: UpdateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "updated_content": req.existing_doc + "\n\n## Updated Section\n" + "\n".join(f"- {c}" for c in req.changes),
+            "changes_applied": len(req.changes),
+            "version_bump": "patch"
+        }
+    }
+
+@app.post("/api/v1/docs/translate")
+async def docs_translate(req: TranslateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "translated_content": f"[Translated to {req.target_language}]\n\n" + req.content[:200] + "...",
+            "source_language": "en",
+            "target_language": req.target_language,
+            "quality_score": 0.93
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9059)
+    uvicorn.run(app, host="0.0.0.0", port=8127)

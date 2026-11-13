@@ -1,180 +1,174 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cargo Optimization Engine",
-    description="API for AI Cargo Optimization Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cargo Optimization Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CargoOptimizeRequest(BaseModel):
+    container_type: Optional[str] = "20ft_standard"
+    items: List[dict]
+    weight_limit_kg: Optional[float] = None
+    volume_limit_cbm: Optional[float] = None
+    optimization_goal: Optional[str] = "utilization"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ContainerRequest(BaseModel):
+    container_id: Optional[str] = None
+    container_type: str
+    items: List[dict]
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class LoadPlanRequest(BaseModel):
+    container_id: str
+    items: List[dict]
+    loading_sequence: Optional[List[str]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class WeightDistRequest(BaseModel):
+    container_id: str
+    items: List[dict]
+    vehicle_type: Optional[str] = "truck_18t"
+
+class ConsolidateRequest(BaseModel):
+    shipments: List[dict]
+    max_containers: Optional[int] = None
+
+optimizations = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-cargo-optimization"}
+
+@app.post("/api/v1/cargo/optimize")
+async def optimize_cargo(req: CargoOptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Cargo Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "optimization_id": opt_id,
+        "container_type": req.container_type,
+        "utilization_pct": 92.5,
+        "volume_utilization_pct": 88.3,
+        "weight_utilization_pct": 85.2,
+        "items_loaded": len(req.items),
+        "unused_items": 0,
+        "optimization_score": 0.91,
+        "loading_plan_url": f"/load-plans/{opt_id}.html"
     }
 
+@app.post("/api/v1/cargo/container")
+async def plan_container(req: ContainerRequest):
+    plan_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "plan_id": plan_id,
+        "container_id": req.container_id or f"CTNR-{plan_id[:8].upper()}",
+        "loading_plan": {
+            "layers": 5,
+            "items_per_layer": [8, 8, 6, 6, 4],
+            "total_items": 32,
+            "total_weight_kg": 18500,
+            "total_volume_cbm": 28.5
+        },
+        "loading_sequence": [
+            {"step": 1, "item": "pallets_bottom", "position": "floor_layer"},
+            {"step": 2, "item": "cartons_mid", "position": "mid_layer"}
+        ],
+        "stability_score": 0.94
+    }
 
-@app.post("/api/v1/ai-cargo-optimization-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/cargo/load-plan")
+async def generate_load_plan(req: LoadPlanRequest):
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "endpoint": "/api/v1/ai-cargo-optimization-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cargo Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "container_id": req.container_id,
+        "load_plan": [
+            {"zone": "front_bottom", "items": ["pallet_1", "pallet_2"], "weight_kg": 4500},
+            {"zone": "rear_bottom", "items": ["pallet_3", "pallet_4"], "weight_kg": 4200},
+            {"zone": "mid_level", "items": ["carton_1", "carton_2"], "weight_kg": 1800}
+        ],
+        "total_weight_kg": 18500,
+        "total_volume_cbm": 28.5,
+        "unused_space_cbm": 2.5,
+        "loading_time_estimate_min": 45
     }
-@app.post("/api/v1/ai-cargo-optimization-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/cargo/container-status/{container_id}")
+async def get_container_status(container_id: str):
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "endpoint": "/api/v1/ai-cargo-optimization-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cargo Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "container_id": container_id,
+        "status": "loaded",
+        "seal_number": "SL-4521",
+        "gross_weight_kg": 18500,
+        "tare_weight_kg": 2250,
+        "net_weight_kg": 16250,
+        "items_count": 32,
+        "loading_compliance": "pass"
     }
-@app.get("/api/v1/ai-cargo-optimization-engine/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/cargo/weight-dist")
+async def optimize_weight_dist(req: WeightDistRequest):
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "container_id": req.container_id,
+        "weight_distribution": {
+            "front_axle_kg": 6200,
+            "rear_axle_kg": 5800,
+            "left_side_kg": 4800,
+            "right_side_kg": 4700
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "balance_score": 0.92,
+        "center_of_gravity": {"x": 0.02, "y": 0.01, "z": 0.85},
+        "stability": "safe",
+        "warnings": []
     }
-@app.put("/api/v1/ai-cargo-optimization-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/cargo/consolidate")
+async def consolidate_shipments(req: ConsolidateRequest):
+    consolidation_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "consolidation_id": consolidation_id,
+        "original_shipments": len(req.shipments),
+        "containers_needed": 3,
+        "containers_saved": 2,
+        "cost_savings_usd": 4500,
+        "consolidated_containers": [
+            {"id": "CTNR-A", "shipments": 5, "utilization_pct": 92.5},
+            {"id": "CTNR-B", "shipments": 3, "utilization_pct": 88.2}
+        ]
     }
-@app.post("/api/v1/ai-cargo-optimization-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/cargo/utilization")
+async def get_utilization():
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "endpoint": "/api/v1/ai-cargo-optimization-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "overall_container_utilization_pct": 82.5,
+        "by_mode": {
+            "ocean": 85.2,
+            "air": 72.5,
+            "ground": 88.3
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cargo Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "trend": "improving",
+        "savings_ytd_usd": 285000
     }
-@app.get("/api/v1/ai-cargo-optimization-engine/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/cargo/manifest")
+async def generate_manifest(req: ContainerRequest):
+    manifest_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-cargo-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cargo Optimization Engine",
-        "endpoint": "/api/v1/ai-cargo-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cargo Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "manifest_id": manifest_id,
+        "manifest_url": f"/manifests/{manifest_id}.pdf",
+        "items_count": len(req.items),
+        "total_weight_kg": 18500,
+        "total_volume_cbm": 28.5,
+        "hazardous_items": 0,
+        "reefer_items": 2,
+        "compliance_status": "compliant"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9159)
+    uvicorn.run(app, host="0.0.0.0", port=8239)

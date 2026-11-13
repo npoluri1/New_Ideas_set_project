@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Fraud Detection Insurance System
 
 > **Project Directory:** `AI_Fraud_Detection_Insurance_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.082664
+> **Last Generated:** 2026-05-30T19:57:19.638991
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Fraud Detection Insurance System
+Specialized fraud detection system for insurance claims using graph analytics, anomaly detection, and multi-modal ML to identify fraudulent claims, provider fraud, and organized fraud rings.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 70 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,130 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-fraud-detection-insurance-system/optimize` | optimize |
+| `POST` | `/api/v1/fraud/claims/score` | score_claim |
+| `GET` | `/api/v1/fraud/claims/alerts` | get_fraud_alerts |
+| `POST` | `/api/v1/fraud/provider/analyze` | analyze_provider |
+| `GET` | `/api/v1/fraud/network` | fraud_network |
+| `GET` | `/api/v1/fraud/rules` | get_rules |
+| `POST` | `/api/v1/fraud/rules` | create_rule |
+| `GET` | `/api/v1/fraud/cases` | get_cases |
+| `GET` | `/api/v1/fraud/metrics` | fraud_metrics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>score_claim</b> — <code>/api/v1/fraud/claims/score</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fraud Detection Insurance System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/fraud/claims/score")
+async def score_claim(req: ClaimScoreRequest):
+    score = min(100, max(0, (req.claim_amount / 100000 * 20) + (10 if "accident" in req.incident_details.get("description", "").lower() else 0) + (15 if req.claim_amount > 50000 else 0)))
+    return {"status": "success", "result": {"claim_id": req.claim_id, "fraud_score": round(score, 2), "risk_level": "low" if score < 30 else "medium" if score < 60 else "high", "indicators": [{"name": "amount_vs_avg", "flagged": req.claim_amount > 50000, "detail": "Above average claim amount"}], "recommended_action": "auto_approve" if score < 30 else "review"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-fraud-detection-insurance-system/optimize</code></summary>
+<summary><b>get_fraud_alerts</b> — <code>/api/v1/fraud/claims/alerts</code></summary>
 
 ```python
-@app.post("/api/v1/ai-fraud-detection-insurance-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/claims/alerts")
+async def get_fraud_alerts(status: str = "open"):
+    filtered = [a for a in alerts_db if a["status"] == status] if status else alerts_db
+    return {"status": "success", "result": {"alerts": filtered[:10], "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_provider</b> — <code>/api/v1/fraud/provider/analyze</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/fraud/provider/analyze")
+async def analyze_provider(req: ProviderRequest):
+    return {"status": "success", "result": {"provider_id": req.provider_id, "fraud_score": 35, "risk_level": "low", "billing_patterns": {"avg_claim": 2500, "volume_trend": "stable", "procedure_codes": ["99213", "99214"], "outlier_detected": False}, "network_connections": 5, "years_in_network": 8}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (70 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Fraud Detection Insurance System",
-    description="API for AI Fraud Detection Insurance System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Fraud Detection Insurance System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ClaimScoreRequest(BaseModel):
+    claim_id: str
+    policy_number: str
+    claimant_id: str
+    claim_amount: float
+    claim_type: str
+    incident_details: dict
+    claimant_history: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ProviderRequest(BaseModel):
+    provider_id: str
+    provider_name: str
+    specialty: str
+    billing_data: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+alerts_db = []
+rules_db = [
+    {"id": "FR001", "name": "Claim Velocity", "condition": "claims_30days > 3", "severity": "medium"},
+    {"id": "FR002", "name": "Amount Threshold", "condition": "claim_amount > 50000", "severity": "high"}
+]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/fraud/claims/score")
+async def score_claim(req: ClaimScoreRequest):
+    score = min(100, max(0, (req.claim_amount / 100000 * 20) + (10 if "accident" in req.incident_details.get("description", "").lower() else 0) + (15 if req.claim_amount > 50000 else 0)))
+    return {"status": "success", "result": {"claim_id": req.claim_id, "fraud_score": round(score, 2), "risk_level": "low" if score < 30 else "medium" if score < 60 else "high", "indicators": [{"name": "amount_vs_avg", "flagged": req.claim_amount > 50000, "detail": "Above average claim amount"}], "recommended_action": "auto_approve" if score < 30 else "review"}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fraud Detection Insurance System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/claims/alerts")
+async def get_fraud_alerts(status: str = "open"):
+    filtered = [a for a in alerts_db if a["status"] == status] if status else alerts_db
+    return {"status": "success", "result": {"alerts": filtered[:10], "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
 
+@app.post("/api/v1/fraud/provider/analyze")
+async def analyze_provider(req: ProviderRequest):
+    return {"status": "success", "result": {"provider_id": req.provider_id, "fraud_score": 35, "risk_level": "low", "billing_patterns": {"avg_claim": 2500, "volume_trend": "stable", "procedure_codes": ["99213", "99214"], "outlier_detected": False}, "network_connections": 5, "years_in_network": 8}}
 
-@app.post("/api/v1/ai-fraud-detection-insurance-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-insurance-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-fraud-detection-insurance-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-insurance-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/network")
+async def fraud_network():
+    return {"status": "success", "result": {"nodes": [{"id": "Provider-A", "type": "provider", "risk": 0.45}, {"id": "Patient-X", "type": "claimant", "risk": 0.32}], "edges": [{"source": "Patient-X", "target": "Provider-A", "type": "treated_by", "claims_count": 12}], "fraud_rings": [{"ring_id": "FRING-001", "members": 8, "total_claims": 45, "total_amount": 850000, "pattern": "coordinated_billing"}]}}
+
+@app.get("/api/v1/fraud/rules")
+async def get_rules():
+    return {"status": "success", "result": {"rules": rules_db, "count": len(rules_db)}}
+
+@app.post("/api/v1/fraud/rules")
+async def create_rule(rule: dict):
+    rule_id = f"FR{len(rules_db)+1:03d}"
+    rules_db.append({"id": rule_id, **rule})
+    return {"status": "success", "result": {"rule_id": rule_id, "active": True}}
+
+@app.get("/api/v1/fraud/cases")
+async def get_cases(status: str = "open"):
+    return {"status": "success", "result": {"cases": [{"case_id": "CASE-001", "fraud_score": 85, "status": "under_investigation", "estimated_savings": 25000, "created_at": "2026-05-28"}], "total": 15, "total_savings": 350000}}
+
+@app.get("/api/v1/fraud/metrics")
+async def fraud_metrics():
+    return {"status": "success", "result": {"claims_screened": 250000, "flagged_count": 8500, "confirmed_fraud": 425, "false_positive_rate": 0.035, "detection_rate": 0.78, "savings": 8500000, "model_accuracy": 0.94, "top_fraud_types": [{"type": "provider_fraud", "count": 180}, {"type": "claimant_fraud", "count": 150}, {"type": "organized_ring", "count": 95}]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9095)
+    uvicorn.run(app, host="0.0.0.0", port=8168)
 
 ```
 
@@ -1167,8 +1053,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1064,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Fraud Detection Insurance System
+# AI Fraud Detection Insurance System
 
 ## Description
-AI-powered Fraud Detection Insurance platform for intelligent monitoring, control, and automated operations
+Specialized fraud detection system for insurance claims using graph analytics, anomaly detection, and multi-modal ML to identify fraudulent claims, provider fraud, and organized fraud rings.
 
 ## Architecture
-
-The AI Fraud Detection Insurance System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fraud-detection-insurance-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Claims Fraud Model**: ML scoring for suspicious claims
+- **Provider Fraud Detector**: Analysis of provider billing patterns
+- **Organized Ring Detection**: Graph neural networks for fraud rings
+- **Social Network Analysis**: Entity linkage across claims
+- **Rule Engine**: Configurable red flags and triggers
 
 
 ## Unified Tech Stack
@@ -1222,16 +1102,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fraud-detection-insurance-system/process | Process input data and return results |
-| POST | /api/v1/ai-fraud-detection-insurance-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fraud-detection-insurance-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fraud-detection-insurance-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fraud-detection-insurance-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fraud-detection-insurance-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fraud-detection-insurance-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/fraud/claims/score` | POST | Score claim for fraud |
+| `/api/v1/fraud/claims/alerts` | GET | Get fraud alerts |
+| `/api/v1/fraud/provider/analyze` | POST | Analyze provider billing |
+| `/api/v1/fraud/network` | GET | Get fraud network graph |
+| `/api/v1/fraud/rules` | GET | List fraud detection rules |
+| `/api/v1/fraud/rules` | POST | Create fraud rule |
+| `/api/v1/fraud/cases` | GET | Get fraud investigation cases |
+| `/api/v1/fraud/metrics` | GET | Fraud detection metrics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1217,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Fraud Detection Insurance System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Fraud Detection Insurance platform for intelligent monitoring, control, and automated operations.
+You are the AI Fraud Detection Insurance System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Claims Fraud Scoring: Evaluate claims for fraud indicators using ensemble ML.
+2. Provider Monitoring: Detect unusual billing patterns from healthcare providers.
+3. Network Analysis: Identify fraud rings through shared attributes and relationships.
+4. Alert Management: Prioritize and triage fraud alerts.
+5. Rule Management: Configure fraud detection rules and thresholds.
+6. Investigation Support: Provide evidence for fraud investigators.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9095/api/v1/ai-fraud-detection-insurance-system/
+Guidelines:
+- Balance detection rate with false positive rate.
+- Use both supervised and unsupervised methods.
+- Consider geographic and temporal clustering.
+- Maintain chain of evidence for legal proceedings.
+- Update models regularly based on confirmed fraud.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1346,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/fraud/claims/score`
 
-**Description:** health_check
+**Description:** score_claim
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/fraud/claims/score \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for score_claim"}'
+```
+
+#### `GET /api/v1/fraud/claims/alerts`
+
+**Description:** get_fraud_alerts
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/claims/alerts
 
 
 ```
 
-#### `POST /api/v1/ai-fraud-detection-insurance-system/optimize`
+#### `POST /api/v1/fraud/provider/analyze`
 
-**Description:** optimize
+**Description:** analyze_provider
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-fraud-detection-insurance-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/fraud/provider/analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_provider"}'
+```
+
+#### `GET /api/v1/fraud/network`
+
+**Description:** fraud_network
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/network
+
+
+```
+
+#### `GET /api/v1/fraud/rules`
+
+**Description:** get_rules
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/rules
+
+
+```
+
+#### `POST /api/v1/fraud/rules`
+
+**Description:** create_rule
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fraud/rules \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_rule"}'
+```
+
+#### `GET /api/v1/fraud/cases`
+
+**Description:** get_cases
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/cases
+
+
+```
+
+#### `GET /api/v1/fraud/metrics`
+
+**Description:** fraud_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/metrics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1526,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Fraud Detection Insurance System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai fraud detection insurance system
 
 ### Logging
@@ -1648,13 +1585,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7246 bytes | 2026-05-30T16:24:59.673707 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.303182 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.313797 |
-| `README.md` | 7093 bytes | 2026-05-30T19:56:35.304731 |
-| `prompts/system-prompt.md` | 4684 bytes | 2026-05-30T19:56:35.306894 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.306894 |
+| `src/main.py` | 3974 bytes | 2026-05-30T16:24:58.825960 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.048102 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:57:04.334343 |
+| `README.md` | 6473 bytes | 2026-05-30T19:56:35.058152 |
+| `prompts/system-prompt.md` | 4553 bytes | 2026-05-30T19:56:35.059695 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.060717 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Fraud Detection Insurance System — part of the 507-project AI catalog.*

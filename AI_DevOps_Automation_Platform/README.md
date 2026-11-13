@@ -1,19 +1,14 @@
-﻿# AI DevOps Automation Platform
+# AI DevOps Automation Platform
 
 ## Description
-AI-powered DevOps Automation platform providing scalable infrastructure and orchestration services
+An intelligent DevOps automation platform that leverages AI to automate CI/CD pipelines, infrastructure provisioning, configuration management, and deployment workflows. Reduces manual DevOps toil through intelligent automation.
 
 ## Architecture
-
-The AI DevOps Automation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-devops-automation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Pipeline Optimizer**: AI-driven CI/CD pipeline analysis and optimization
+- **Infra Provisioner**: Automated infrastructure-as-code generation and management
+- **Config Manager**: Intelligent configuration drift detection and correction
+- **Deployment Coordinator**: Canary, blue-green, and rollback orchestration
+- **DevOps Dashboard**: Unified view of all DevOps workflows and metrics
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-devops-automation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-devops-automation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-devops-automation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-devops-automation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-devops-automation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-devops-automation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-devops-automation-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/pipeline/optimize` | Analyze and optimize CI/CD pipeline |
+| POST | `/api/v1/infra/provision` | Provision infrastructure from spec |
+| POST | `/api/v1/config/drift` | Detect and correct configuration drift |
+| POST | `/api/v1/deploy/execute` | Execute deployment with strategy |
+| POST | `/api/v1/deploy/rollback` | Rollback deployment to previous version |
+| POST | `/api/v1/pipeline/status` | Get pipeline execution status |
+| POST | `/api/v1/config/validate` | Validate configuration files |
+| POST | `/api/v1/devops/metrics` | Get DevOps workflow metrics |
 
 ## Real-Time AI Integration
 

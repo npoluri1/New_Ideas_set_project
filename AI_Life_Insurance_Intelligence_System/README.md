@@ -1,19 +1,14 @@
-﻿# AI Life Insurance Intelligence System
+# AI Life Insurance Intelligence System
 
 ## Description
-AI-powered Life Insurance platform for intelligent monitoring, control, and automated operations
+Comprehensive AI platform for life insurance operations including mortality modeling, policy administration, claims processing, and actuarial analysis for life and annuity products.
 
 ## Architecture
-
-The AI Life Insurance Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-life-insurance-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Mortality Model**: ML-enhanced mortality and longevity risk models
+- **Policy Admin**: Intelligent policy servicing and administration
+- **Claims Processor**: Automated death claims adjudication
+- **Actuarial Engine**: Reserve calculation, cash flow testing, ALM
+- **Product Designer**: AI-assisted product development and pricing
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-life-insurance-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-life-insurance-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-life-insurance-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-life-insurance-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-life-insurance-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-life-insurance-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-life-insurance-intelligence-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/life/mortality/assess` | POST | Assess mortality risk |
+| `/api/v1/life/policy/issue` | POST | Issue life policy |
+| `/api/v1/life/policy/{id}` | GET | Get policy details |
+| `/api/v1/life/claims/submit` | POST | Submit death claim |
+| `/api/v1/life/claims/{id}` | GET | Get claim status |
+| `/api/v1/life/actuarial/reserve` | POST | Calculate reserves |
+| `/api/v1/life/product/design` | POST | Design new product |
+| `/api/v1/life/analytics` | GET | Life portfolio analytics |
 
 ## Real-Time AI Integration
 

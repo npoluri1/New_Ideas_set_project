@@ -1,180 +1,148 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Electronics Manufacturing Brain",
-    description="API for AI Electronics Manufacturing Brain - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Electronics Manufacturing Brain", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ProcessRequest(BaseModel):
+    line_id: str
+    product_id: str
+    batch_size: int
+    parameters: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    line_id: str
+    target: Optional[str] = "throughput"
+    constraints: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SetupRequest(BaseModel):
+    line_id: str
+    product_id: str
+    setup_params: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+lines_db = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-electronics-manufacturing"}
+
+@app.post("/api/v1/manufacturing/process")
+async def submit_process(req: ProcessRequest):
+    process_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Electronics Manufacturing Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "process_id": process_id,
+        "predicted_yield_pct": 98.5,
+        "estimated_cycle_time_sec": 45.2,
+        "quality_prediction": "pass"
     }
 
+@app.get("/api/v1/manufacturing/quality/{line_id}")
+async def get_quality(line_id: str):
+    return {
+        "status": "success",
+        "line_id": line_id,
+        "overall_yield_pct": 98.2,
+        "first_pass_yield_pct": 96.5,
+        "defect_rate_ppm": 185,
+        "top_defects": ["solder_bridge", "missing_component", "misalignment"],
+        "quality_score": 0.92,
+        "trend": "stable"
+    }
 
-@app.post("/api/v1/ai-electronics-manufacturing-brain/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/manufacturing/optimize")
+async def optimize_line(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "endpoint": "/api/v1/ai-electronics-manufacturing-brain/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Electronics Manufacturing Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-electronics-manufacturing-brain/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "endpoint": "/api/v1/ai-electronics-manufacturing-brain/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Electronics Manufacturing Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-electronics-manufacturing-brain/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "optimization_id": opt_id,
+        "recommendations": [
+            {"action": "Adjust reflow profile zone 3 temp +5C", "expected_gain": "2.3% yield", "confidence": 0.85},
+            {"action": "Optimize pick-and-place speed", "expected_gain": "12% throughput", "confidence": 0.90},
+            {"action": "Calibrate AOI camera", "expected_gain": "15% false call reduction", "confidence": 0.88}
+        ],
+        "optimized_params": {
+            "reflow_peak_temp_c": 248,
+            "conveyor_speed_cm_min": 85,
+            "paste_thickness_um": 125
         }
     }
-@app.put("/api/v1/ai-electronics-manufacturing-brain/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/manufacturing/pcb-inspect/{panel_id}")
+async def inspect_pcb(panel_id: str):
     return {
         "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "panel_id": panel_id,
+        "defects_found": 2,
+        "defects": [
+            {"type": "solder_bridge", "location": {"x": 12.5, "y": 45.2}, "severity": "high"},
+            {"type": "component_missing", "location": {"x": 78.1, "y": 23.8}, "refdes": "R105", "severity": "critical"}
+        ],
+        "inspection_result": "fail",
+        "aoi_confidence": 0.97
     }
-@app.post("/api/v1/ai-electronics-manufacturing-brain/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/manufacturing/setup")
+async def setup_line(req: SetupRequest):
+    setup_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "endpoint": "/api/v1/ai-electronics-manufacturing-brain/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Electronics Manufacturing Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "setup_id": setup_id,
+        "changeover_time_min": 12.5,
+        "feeder_assignments": {"feeder_1": "R100-1K", "feeder_2": "C200-100nF"},
+        "setup_verified": True,
+        "estimated_first_article_minutes": 8.0
     }
-@app.get("/api/v1/ai-electronics-manufacturing-brain/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/manufacturing/oee")
+async def get_oee():
     return {
         "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "oee": {
+            "overall": 0.82,
+            "availability": 0.90,
+            "performance": 0.92,
+            "quality": 0.99
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "losses": [
+            {"category": "planned_maintenance", "hours": 12.5},
+            {"category": "setup_changeover", "hours": 8.2},
+            {"category": "speed_loss", "hours": 5.1}
+        ]
     }
-@app.post("/api/v1/ai-electronics-manufacturing-brain/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/manufacturing/schedule")
+async def schedule_production(req: ProcessRequest):
+    schedule_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Electronics Manufacturing Brain",
-        "endpoint": "/api/v1/ai-electronics-manufacturing-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Electronics Manufacturing Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "schedule_id": schedule_id,
+        "start_time": "2026-05-30T08:00:00Z",
+        "end_time": "2026-05-30T16:00:00Z",
+        "efficiency_pct": 92.5,
+        "bottleneck": "reflow_oven",
+        "optimized_sequence": ["product_b", "product_a", "product_c"]
+    }
+
+@app.get("/api/v1/manufacturing/dashboard")
+async def get_dashboard():
+    return {
+        "status": "success",
+        "active_lines": 5,
+        "total_output_today": 12500,
+        "average_yield_pct": 98.2,
+        "oee_average": 0.82,
+        "lines": [
+            {"id": "line_01", "product": "product_a", "status": "running", "output": 3200, "yield_pct": 98.5},
+            {"id": "line_02", "product": "product_b", "status": "running", "output": 2800, "yield_pct": 97.8},
+            {"id": "line_03", "product": "product_c", "status": "changeover", "output": 0, "yield_pct": 0}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9128)
+    uvicorn.run(app, host="0.0.0.0", port=8208)

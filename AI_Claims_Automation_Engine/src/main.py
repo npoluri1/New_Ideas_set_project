@@ -1,180 +1,77 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Claims Automation Engine",
-    description="API for AI Claims Automation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Claims Automation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FNOLRequest(BaseModel):
+    policy_number: str
+    claimant_name: str
+    incident_type: str
+    incident_date: str
+    description: str
+    estimated_loss: Optional[float] = None
+    contact_info: dict
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DamageRequest(BaseModel):
+    claim_id: str
+    damage_type: str
+    images: Optional[List[str]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+claims_db = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/claims/fnol")
+async def file_fnol(req: FNOLRequest):
+    claim_id = f"CLM-{len(claims_db)+1:08d}"
+    claims_db[claim_id] = {"status": "filed", "claimant": req.claimant_name, "incident_type": req.incident_type, "filed_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"claim_id": claim_id, "status": "filed", "estimated_processing_time": "24 hours", "next_steps": ["Upload damage photos", "Schedule adjuster inspection"], "auto_assign_adjuster": True}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Claims Automation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/claims/{claim_id}/status")
+async def claim_status(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "status": claims_db[claim_id]["status"], "last_updated": datetime.now().isoformat(), "timeline": [{"date": "2026-05-30", "event": "FNOL Filed"}, {"date": "2026-05-30", "event": "Auto-adjuster assigned"}]}}
 
+@app.post("/api/v1/claims/{claim_id}/assess")
+async def assess_damage(claim_id: str, req: DamageRequest):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "assessed"
+    return {"status": "success", "result": {"claim_id": claim_id, "damage_assessment": {"severity": "moderate", "estimated_repair_cost": 4500, "damage_areas": ["front_bumper", "headlight"], "parts_needed": ["bumper_assembly", "headlight_assembly"], "labor_hours": 12}, "confidence": 0.89, "inspection_required": False}}
 
-@app.post("/api/v1/ai-claims-automation-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-claims-automation-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-claims-automation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-claims-automation-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-claims-automation-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-claims-automation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-claims-automation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/claims/{claim_id}/estimate")
+async def get_estimate(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "estimate": {"parts_cost": 1800, "labor_cost": 2400, "tax": 300, "total": 4500, "deductible": 500, "net_payout": 4000}, "breakdown": [{"item": "Bumper assembly", "cost": 800, "type": "part"}, {"item": "Headlight assembly", "cost": 1000, "type": "part"}, {"item": "Body labor (8 hrs)", "cost": 1600, "type": "labor"}, {"item": "Paint labor (4 hrs)", "cost": 800, "type": "labor"}], "valid_until": "2026-07-30"}}
+
+@app.post("/api/v1/claims/{claim_id}/fraud-check")
+async def fraud_check(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "fraud_score": 12, "risk_level": "low", "indicators_checked": [{"check": "claim_history", "result": "clean", "weight": 0.3}, {"check": "incident_timing", "result": "normal", "weight": 0.2}, {"check": "documentation_quality", "result": "good", "weight": 0.2}], "recommended_action": "auto_approve"}}
+
+@app.post("/api/v1/claims/{claim_id}/approve")
+async def approve_claim(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "approved"
+    return {"status": "success", "result": {"claim_id": claim_id, "status": "approved", "approved_amount": 4000, "approved_by": "AI_Adjuster", "approval_note": "Auto-approved - low risk, within threshold", "next_action": "payment_processing"}}
+
+@app.post("/api/v1/claims/{claim_id}/payment")
+async def process_payment(claim_id: str, payment_method: str = "ach"):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "paid"
+    return {"status": "success", "result": {"claim_id": claim_id, "payment_id": f"PAY-{datetime.now().strftime('%Y%m%d%H%M%S')}", "amount": 4000, "method": payment_method, "status": "initiated", "estimated_arrival": "T+2"}}
+
+@app.get("/api/v1/claims/analytics")
+async def claims_analytics():
+    return {"status": "success", "result": {"total_claims": 25000, "avg_processing_time_hours": 8.5, "auto_adjudication_rate": 0.72, "avg_claim_cost": 4500, "loss_ratio": 0.65, "top_claim_types": [{"type": "auto_collision", "count": 8500}, {"type": "property_damage", "count": 6200}], "fraud_savings": 1250000}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9094)
+    uvicorn.run(app, host="0.0.0.0", port=8167)

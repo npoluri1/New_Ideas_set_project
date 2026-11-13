@@ -1,19 +1,14 @@
-﻿# AGI Robotics Operating System
+# AGI Robotics Operating System
 
-## Description
-AGI-driven Robotics Operating platform for intelligent monitoring, control, and automated operations
+Next-generation robotics OS with AGI capabilities: abstract reasoning, skill learning, cross-platform transfer, and world modeling.
 
 ## Architecture
 
-The AGI Robotics Operating System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-robotics-operating-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Abstract Task] -> [AGI Reasoner] -> [Skill Manager] -> [Robot Abstraction Layer] -> [Hardware]
+                       |
+                 [World Model / Knowledge Graph]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/agi-robotics-operating-system/process | Process input data and return results |
-| POST | /api/v1/agi-robotics-operating-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-robotics-operating-system/status | Get system status and health metrics |
-| PUT | /api/v1/agi-robotics-operating-system/configure | Update system configuration parameters |
-| POST | /api/v1/agi-robotics-operating-system/predict | Generate predictions based on input |
-| GET | /api/v1/agi-robotics-operating-system/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-robotics-operating-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/agi-ros/reason` | Reason about abstract task |
+| POST | `/api/v1/agi-ros/learn-skill` | Learn new skill |
+| POST | `/api/v1/agi-ros/simulate` | Simulate task execution |
+| POST | `/api/v1/agi-ros/transfer` | Transfer skill to another robot |
+| POST | `/api/v1/agi-ros/world-model` | Update world model |
+| GET | `/api/v1/agi-ros/capabilities` | List AGI capabilities |
 
 ## Real-Time AI Integration
 

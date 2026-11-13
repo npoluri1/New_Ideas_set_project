@@ -1,19 +1,14 @@
-﻿# AI Health Insurance Predictor
+# AI Health Insurance Predictor
 
 ## Description
-AI-powered Health Insurance Predictor platform for enterprise digital transformation and intelligent automation
+Predictive analytics platform for health insurance using ML to forecast healthcare costs, utilization patterns, disease risk, and member outcomes for better risk management and population health.
 
 ## Architecture
-
-The AI Health Insurance Predictor follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-health-insurance-predictor/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cost Predictor**: ML models for healthcare expenditure forecasting
+- **Utilization Model**: Predict hospital admissions, ER visits, Rx fills
+- **Disease Risk**: Chronic disease onset prediction (diabetes, heart disease)
+- **Population Health**: Risk stratification and cohort analysis
+- **Provider Analytics**: Provider performance and network analysis
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-health-insurance-predictor/process | Process input data and return results |
-| POST | /api/v1/ai-health-insurance-predictor/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-health-insurance-predictor/status | Get system status and health metrics |
-| PUT | /api/v1/ai-health-insurance-predictor/configure | Update system configuration parameters |
-| POST | /api/v1/ai-health-insurance-predictor/predict | Generate predictions based on input |
-| GET | /api/v1/ai-health-insurance-predictor/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-health-insurance-predictor/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/health/predict/cost` | POST | Predict healthcare costs |
+| `/api/v1/health/predict/utilization` | POST | Predict utilization |
+| `/api/v1/health/predict/disease-risk` | POST | Predict disease risk |
+| `/api/v1/health/predict/readmission` | POST | Predict hospital readmission |
+| `/api/v1/health/stratify` | POST | Stratify member risk |
+| `/api/v1/health/network` | POST | Analyze provider network |
+| `/api/v1/health/population` | GET | Population health metrics |
+| `/api/v1/health/report` | GET | Generate health analytics report |
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AGI Learning Platform
 
 > **Project Directory:** `AGI_Learning_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.456419
+> **Last Generated:** 2026-05-30T19:57:16.186088
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AGI Learning Platform
+Next-generation artificial general intelligence learning platform that combines multiple AI paradigms (deep learning, symbolic AI, reinforcement learning) to create self-improving educational systems. Pushes boundaries of adaptive learning.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 155 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,251 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/agi-learning-platform/optimize` | optimize |
+| `POST` | `/api/v1/agi/learn` | agi_learn |
+| `GET` | `/api/v1/agi/knowledge` | query_knowledge |
+| `POST` | `/api/v1/agi/reason` | agi_reason |
+| `POST` | `/api/v1/agi/transfer` | transfer_learning |
+| `GET` | `/api/v1/agi/metacognition` | get_metacognition |
+| `POST` | `/api/v1/agi/curriculum` | generate_curriculum |
+| `GET` | `/api/v1/agi/performance` | get_performance |
+| `POST` | `/api/v1/agi/explore` | autonomous_explore |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>agi_learn</b> — <code>/api/v1/agi/learn</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Learning Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/agi-learning-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/agi-learning-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/agi/learn")
+async def agi_learn(req: LearnRequest):
     return {
         "status": "success",
-        "service": "AGI Learning Platform",
-        "endpoint": "/api/v1/agi-learning-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "learning_id": str(uuid.uuid4()),
+            "task": req.task_type,
+            "paradigm": req.paradigm,
+            "knowledge_acquisition": True,
+            "consolidation_status": "in_progress",
+            "concepts_learned": 245,
+            "confidence": 0.78,
+            "learning_rate": 0.023,
+            "epochs_completed": 3
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>query_knowledge</b> — <code>/api/v1/agi/knowledge</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/agi/knowledge")
+async def query_knowledge(query: str, domain: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "query": query,
+            "knowledge_graph_subgraph": {
+                "nodes": ["neural_network", "backpropagation", "gradient_descent", "loss_function"],
+                "edges": [{"from": "backpropagation", "to": "neural_network", "type": "implements"}]
+            },
+            "symbolic_rules": ["IF error.backpropagates THEN weights.update"],
+            "confidence": 0.92,
+            "source": "episodic_memory"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>agi_reason</b> — <code>/api/v1/agi/reason</code></summary>
+
+```python
+@app.post("/api/v1/agi/reason")
+async def agi_reason(req: ReasonRequest):
+    return {
+        "status": "success",
+        "result": {
+            "reasoning_id": str(uuid.uuid4()),
+            "conclusion": "The learning task requires a hybrid approach combining supervised pretraining with RL finetuning.",
+            "reasoning_chain": [
+                {"step": 1, "premise": "Task requires both pattern recognition and sequential decision making"},
+                {"step": 2, "premise": "Supervised learning provides initial representations"},
+                {"step": 3, "conclusion": "RL fine-tuning optimizes for long-term rewards"}
+            ],
+            "confidence": 0.85,
+            "alternative_hypotheses": ["Pure RL approach with shaped rewards", "Meta-learning initialization"]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (155 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AGI Learning Platform",
-    description="API for AGI Learning Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AGI Learning Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class LearnRequest(BaseModel):
+    task_type: str
+    training_data: Optional[dict] = None
+    learning_params: Optional[dict] = None
+    paradigm: Optional[str] = "hybrid"
+
+class ReasonRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    context: Optional[dict] = None
+    reasoning_depth: str = "standard"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CurriculumRequest(BaseModel):
+    objectives: List[str]
+    constraints: Optional[dict] = None
+    curriculum_type: Optional[str] = "curriculum_learning"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
-
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Learning Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/agi-learning-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agi/learn")
+async def agi_learn(req: LearnRequest):
     return {
         "status": "success",
-        "service": "AGI Learning Platform",
-        "endpoint": "/api/v1/agi-learning-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/agi-learning-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Learning Platform",
-        "endpoint": "/api/v1/agi-learning-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-learning-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Learning Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "learning_id": str(uuid.uuid4()),
+            "task": req.task_type,
+            "paradigm": req.paradigm,
+            "knowledge_acquisition": True,
+            "consolidation_status": "in_progress",
+            "concepts_learned": 245,
+            "confidence": 0.78,
+            "learning_rate": 0.023,
+            "epochs_completed": 3
         }
     }
-@app.put("/api/v1/agi-learning-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/agi/knowledge")
+async def query_knowledge(query: str, domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AGI Learning Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/agi-learning-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Learning Platform",
-        "endpoint": "/api/v1/agi-learning-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-learning-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Learning Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "query": query,
+            "knowledge_graph_subgraph": {
+                "nodes": ["neural_network", "backpropagation", "gradient_descent", "loss_function"],
+                "edges": [{"from": "backpropagation", "to": "neural_network", "type": "implements"}]
+            },
+            "symbolic_rules": ["IF error.backpropagates THEN weights.update"],
+            "confidence": 0.92,
+            "source": "episodic_memory"
         }
     }
-@app.post("/api/v1/agi-learning-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/agi/reason")
+async def agi_reason(req: ReasonRequest):
     return {
         "status": "success",
-        "service": "AGI Learning Platform",
-        "endpoint": "/api/v1/agi-learning-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "reasoning_id": str(uuid.uuid4()),
+            "conclusion": "The learning task requires a hybrid approach combining supervised pretraining with RL finetuning.",
+            "reasoning_chain": [
+                {"step": 1, "premise": "Task requires both pattern recognition and sequential decision making"},
+                {"step": 2, "premise": "Supervised learning provides initial representations"},
+                {"step": 3, "conclusion": "RL fine-tuning optimizes for long-term rewards"}
+            ],
+            "confidence": 0.85,
+            "alternative_hypotheses": ["Pure RL approach with shaped rewards", "Meta-learning initialization"]
+        }
+    }
+
+@app.post("/api/v1/agi/transfer")
+async def transfer_learning(source_task: str, target_task: str, transfer_type: str = "inductive"):
+    return {
+        "status": "success",
+        "result": {
+            "transfer_id": str(uuid.uuid4()),
+            "source": source_task,
+            "target": target_task,
+            "transfer_efficiency": 0.72,
+            "knowledge_transferred": ["feature_extractors", "attention_patterns"],
+            "positive_transfer": True,
+            "negative_transfer_risk": 0.12
+        }
+    }
+
+@app.get("/api/v1/agi/metacognition")
+async def get_metacognition():
+    return {
+        "status": "success",
+        "result": {
+            "self_assessment": {
+                "capability_level": "advanced",
+                "knowledge_gaps": ["causality", "common_sense_reasoning"],
+                "learning_progress": 0.78
+            },
+            "curiosity_score": 0.85,
+            "uncertainty_estimation": 0.23,
+            "confusion_detected": False,
+            "attention_focus": "task_learning"
+        }
+    }
+
+@app.post("/api/v1/agi/curriculum")
+async def generate_curriculum(req: CurriculumRequest):
+    return {
+        "status": "success",
+        "result": {
+            "curriculum": [
+                {"phase": 1, "focus": "Foundation concepts", "duration": "5 epochs", "difficulty": 0.3},
+                {"phase": 2, "focus": "Intermediate reasoning", "duration": "10 epochs", "difficulty": 0.6},
+                {"phase": 3, "focus": "Advanced transfer", "duration": "15 epochs", "difficulty": 0.85}
+            ],
+            "curriculum_learning_rate": 0.82,
+            "expected_mastery": 0.92
+        }
+    }
+
+@app.get("/api/v1/agi/performance")
+async def get_performance():
+    return {
+        "status": "success",
+        "result": {
+            "overall_performance": 0.85,
+            "tasks_mastered": 152,
+            "tasks_in_progress": 23,
+            "learning_speed": "+15% vs baseline",
+            "sample_efficiency": 0.78,
+            "generalization_score": 0.72,
+            "computational_cost": {"flops": 2.5e15, "memory_gb": 128}
+        }
+    }
+
+@app.post("/api/v1/agi/explore")
+async def autonomous_explore(task_domain: str, exploration_budget: int = 1000):
+    return {
+        "status": "success",
+        "result": {
+            "exploration_id": str(uuid.uuid4()),
+            "discoveries": [
+                {"finding": "Novel feature representation for visual reasoning", "novelty": 0.85, "usefulness": 0.72},
+                {"finding": "Emergent communication protocol between sub-networks", "novelty": 0.92, "usefulness": 0.45}
+            ],
+            "information_gain": 1.45,
+            "frontier_expansion": "+12%"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9186)
+    uvicorn.run(app, host="0.0.0.0", port=8270)
 
 ```
 
@@ -1179,22 +1185,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AGI Learning Platform
+# AGI Learning Platform
 
 ## Description
-AGI-driven Learning platform providing scalable infrastructure and orchestration services
+Next-generation artificial general intelligence learning platform that combines multiple AI paradigms (deep learning, symbolic AI, reinforcement learning) to create self-improving educational systems. Pushes boundaries of adaptive learning.
 
 ## Architecture
-
-The AGI Learning Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-learning-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + distributed ML
+- **AI**: Multi-paradigm AGI architecture
+- **Database**: PostgreSQL + Graph DB + Vector DB
+- **Compute**: GPU cluster + TPU support
+- **Memory**: Episodic + semantic memory stores
 
 
 ## Unified Tech Stack
@@ -1224,14 +1225,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/agi-learning-platform/process | Process input data and return results |
-| POST | /api/v1/agi-learning-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-learning-platform/status | Get system status and health metrics |
-| PUT | /api/v1/agi-learning-platform/configure | Update system configuration parameters |
-| POST | /api/v1/agi-learning-platform/predict | Generate predictions based on input |
-| GET | /api/v1/agi-learning-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-learning-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/agi/learn | AGI learning request |
+| GET | /api/v1/agi/knowledge | Query AGI knowledge |
+| POST | /api/v1/agi/reason | AGI reasoning |
+| POST | /api/v1/agi/transfer | Transfer learning |
+| GET | /api/v1/agi/metacognition | Get metacognitive analysis |
+| POST | /api/v1/agi/curriculum | Generate AGI curriculum |
+| GET | /api/v1/agi/performance | Get AGI performance metrics |
+| POST | /api/v1/agi/explore | Autonomous exploration |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1338,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AGI Learning Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AGI-driven Learning platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9186/api/v1/agi-learning-platform/
+You are an AGI Learning Platform Assistant. Your role is to:
+- Coordinate multi-paradigm learning across neural, symbolic, and RL systems
+- Manage knowledge acquisition, consolidation, and transfer
+- Reason over learned knowledge with explainable logic
+- Monitor metacognitive metrics (learning efficiency, confusion, curiosity)
+- Design optimal curricula for continual learning
+- Ensure safe exploration and value alignment
+- Track and report AGI system capabilities and limitations
+- Maintain ethical boundaries and safety constraints
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1461,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/agi/learn`
 
-**Description:** health_check
+**Description:** agi_learn
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/agi/learn \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for agi_learn"}'
+```
+
+#### `GET /api/v1/agi/knowledge`
+
+**Description:** query_knowledge
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agi/knowledge
 
 
 ```
 
-#### `POST /api/v1/agi-learning-platform/optimize`
+#### `POST /api/v1/agi/reason`
 
-**Description:** optimize
+**Description:** agi_reason
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/agi-learning-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/agi/reason \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for agi_reason"}'
+```
+
+#### `POST /api/v1/agi/transfer`
+
+**Description:** transfer_learning
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/transfer \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for transfer_learning"}'
+```
+
+#### `GET /api/v1/agi/metacognition`
+
+**Description:** get_metacognition
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agi/metacognition
+
+
+```
+
+#### `POST /api/v1/agi/curriculum`
+
+**Description:** generate_curriculum
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/curriculum \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_curriculum"}'
+```
+
+#### `GET /api/v1/agi/performance`
+
+**Description:** get_performance
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agi/performance
+
+
+```
+
+#### `POST /api/v1/agi/explore`
+
+**Description:** autonomous_explore
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/explore \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for autonomous_explore"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1641,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AGI Learning Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** agi learning platform
 
 ### Logging
@@ -1648,13 +1700,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6896 bytes | 2026-05-30T16:24:57.720042 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.759819 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:42.987638 |
-| `README.md` | 6935 bytes | 2026-05-30T19:56:33.786217 |
-| `prompts/system-prompt.md` | 4638 bytes | 2026-05-30T19:56:33.798246 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.809685 |
+| `src/main.py` | 5645 bytes | 2026-05-30T16:24:57.562451 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.524252 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.318334 |
+| `README.md` | 6374 bytes | 2026-05-30T19:56:33.564415 |
+| `prompts/system-prompt.md` | 4298 bytes | 2026-05-30T19:56:33.614505 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.614505 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AGI Learning Platform — part of the 507-project AI catalog.*

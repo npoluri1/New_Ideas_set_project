@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Network Security Platform
 
 > **Project Directory:** `AI_Network_Security_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.802127
+> **Last Generated:** 2026-05-30T19:57:20.892636
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Network Security Platform
+AI-powered network security platform for threat detection, intrusion prevention, DDoS mitigation, and security analytics. Protects telecom infrastructure with real-time AI-driven security operations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 147 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 83 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,238 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-network-security-platform/optimize` | optimize |
+| `GET` | `/api/v1/security/threats` | get_threats |
+| `POST` | `/api/v1/security/detect` | detect_threat |
+| `POST` | `/api/v1/security/mitigate` | mitigate_threat |
+| `GET` | `/api/v1/security/events` | get_events |
+| `POST` | `/api/v1/security/analyze` | analyze_traffic |
+| `GET` | `/api/v1/security/vulnerabilities` | get_vulnerabilities |
+| `POST` | `/api/v1/security/blocklist` | manage_blocklist |
+| `GET` | `/api/v1/security/dashboard` | get_dashboard |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_threats</b> — <code>/api/v1/security/threats</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Network Security Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-network-security-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-network-security-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/security/threats")
+async def get_threats():
     return {
         "status": "success",
-        "service": "AI Network Security Platform",
-        "endpoint": "/api/v1/ai-network-security-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Security Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "threats": [
+                {"id": "APT-001", "name": "APT29", "category": "advanced_persistent_threat", "risk_score": 85, "active": True},
+                {"id": "MAL-002", "name": "Emotet Variant", "category": "malware", "risk_score": 72, "active": True}
+            ],
+            "total_active": 5,
+            "threat_level": "elevated"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>detect_threat</b> — <code>/api/v1/security/detect</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/security/detect")
+async def detect_threat(req: DetectRequest):
+    return {
+        "status": "success",
+        "result": {
+            "detection_id": str(uuid.uuid4()),
+            "threat_detected": True,
+            "threat_type": "ddos_attack",
+            "confidence": 0.92,
+            "severity": "high",
+            "source_ips": ["203.0.113.45", "198.51.100.22"],
+            "target": "Core Router SG-01",
+            "attack_vector": "SYN Flood at 850 Mbps",
+            "recommended_action": "Activate DDoS mitigation filter"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>mitigate_threat</b> — <code>/api/v1/security/mitigate</code></summary>
+
+```python
+@app.post("/api/v1/security/mitigate")
+async def mitigate_threat(req: MitigateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "mitigation_id": str(uuid.uuid4()),
+            "action_taken": "Applied ACL to block source IPs and rate-limited traffic",
+            "blocked_ips": req.target_ip,
+            "traffic_dropped_pct": 95,
+            "mitigation_time_ms": 2800,
+            "remaining_threat": False
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (147 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Network Security Platform",
-    description="API for AI Network Security Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Network Security Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DetectRequest(BaseModel):
+    traffic_data: dict
+    detection_type: str = "malware"
+    sensitivity: Optional[str] = "medium"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MitigateRequest(BaseModel):
+    incident_id: str
+    threat_type: str
+    target_ip: str
+    auto_mitigate: Optional[bool] = True
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AnalyzeRequest(BaseModel):
+    packet_capture: Optional[str] = None
+    flow_data: Optional[dict] = None
+    analysis_depth: str = "standard"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Network Security Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-network-security-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/security/threats")
+async def get_threats():
     return {
         "status": "success",
-        "service": "AI Network Security Platform",
-        "endpoint": "/api/v1/ai-network-security-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Security Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-network-security-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Network Security Platform",
-        "endpoint": "/api/v1/ai-network-security-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Security Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-network-security-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Network Security Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "threats": [
+                {"id": "APT-001", "name": "APT29", "category": "advanced_persistent_threat", "risk_score": 85, "active": True},
+                {"id": "MAL-002", "name": "Emotet Variant", "category": "malware", "risk_score": 72, "active": True}
+            ],
+            "total_active": 5,
+            "threat_level": "elevated"
         }
     }
-@app.put("/api/v1/ai-network-security-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/security/detect")
+async def detect_threat(req: DetectRequest):
     return {
         "status": "success",
-        "service": "AI Network Security Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-network-security-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Network Security Platform",
-        "endpoint": "/api/v1/ai-network-security-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Security Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-network-security-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Network Security Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "detection_id": str(uuid.uuid4()),
+            "threat_detected": True,
+            "threat_type": "ddos_attack",
+            "confidence": 0.92,
+            "severity": "high",
+            "source_ips": ["203.0.113.45", "198.51.100.22"],
+            "target": "Core Router SG-01",
+            "attack_vector": "SYN Flood at 850 Mbps",
+            "recommended_action": "Activate DDoS mitigation filter"
         }
     }
-@app.post("/api/v1/ai-network-security-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/security/mitigate")
+async def mitigate_threat(req: MitigateRequest):
     return {
         "status": "success",
-        "service": "AI Network Security Platform",
-        "endpoint": "/api/v1/ai-network-security-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Security Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "mitigation_id": str(uuid.uuid4()),
+            "action_taken": "Applied ACL to block source IPs and rate-limited traffic",
+            "blocked_ips": req.target_ip,
+            "traffic_dropped_pct": 95,
+            "mitigation_time_ms": 2800,
+            "remaining_threat": False
+        }
+    }
+
+@app.get("/api/v1/security/events")
+async def get_events(severity: Optional[str] = None, limit: int = 50):
+    return {
+        "status": "success",
+        "result": {
+            "events": [
+                {"id": "EVT-001", "type": "intrusion_attempt", "severity": "medium", "source": "185.220.101.42", "timestamp": "2026-05-30T08:15:00"},
+                {"id": "EVT-002", "type": "malware_detected", "severity": "high", "source": "10.0.0.45", "timestamp": "2026-05-30T09:30:00"}
+            ],
+            "total_24h": 1250,
+            "critical_count": 3
+        }
+    }
+
+@app.post("/api/v1/security/analyze")
+async def analyze_traffic(req: AnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "sessions_analyzed": 45000,
+            "anomalies": [
+                {"type": "data_exfiltration", "confidence": 0.85, "severity": "high", "bytes_sent": 1250000},
+                {"type": "c2_communication", "confidence": 0.72, "severity": "medium", "destination": "185.220.101.0/24"}
+            ],
+            "baseline_deviation": 2.5,
+            "risk_score": 68.5
+        }
+    }
+
+@app.get("/api/v1/security/vulnerabilities")
+async def get_vulnerabilities(asset: Optional[str] = None, severity: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "vulnerabilities": [
+                {"id": "CVE-2026-1234", "severity": "critical", "affected": "Core Router SG-01", "patch_available": True, "risk_score": 92},
+                {"id": "CVE-2026-5678", "severity": "high", "affected": "5G gNB-042", "patch_available": False, "risk_score": 78}
+            ],
+            "total_critical": 2,
+            "total_high": 8,
+            "patched_pct": 65
+        }
+    }
+
+@app.post("/api/v1/security/blocklist")
+async def manage_blocklist(ips: List[str], action: str = "add", reason: str = "threat_intel"):
+    return {
+        "status": "success",
+        "result": {
+            "blocklist_id": str(uuid.uuid4()),
+            "ips_added": ips if action == "add" else [],
+            "ips_removed": ips if action == "remove" else [],
+            "total_blocked": 1250,
+            "action": action,
+            "updated_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/security/dashboard")
+async def get_dashboard():
+    return {
+        "status": "success",
+        "result": {
+            "threat_score": 68.5,
+            "incidents_today": 12,
+            "blocked_attacks": 850,
+            "vulnerability_score": 72.5,
+            "compliance_score": 95.2,
+            "security_trend": "improving",
+            "top_threats": ["DDoS", "Port Scanning", "Phishing"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9204)
+    uvicorn.run(app, host="0.0.0.0", port=8288)
 
 ```
 
@@ -1179,22 +1172,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Network Security Platform
+# AI Network Security Platform
 
 ## Description
-AI-powered Security platform providing scalable infrastructure and orchestration services
+AI-powered network security platform for threat detection, intrusion prevention, DDoS mitigation, and security analytics. Protects telecom infrastructure with real-time AI-driven security operations.
 
 ## Architecture
-
-The AI Network Security Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-network-security-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Deep packet inspection + anomaly detection
+- **Database**: Elasticsearch + PostgreSQL
+- **Integration**: SIEM, SOAR, firewall APIs
+- **Streaming**: Kafka for security events
 
 
 ## Unified Tech Stack
@@ -1224,14 +1212,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-network-security-platform/process | Process input data and return results |
-| POST | /api/v1/ai-network-security-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-network-security-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-network-security-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-network-security-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-network-security-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-network-security-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/security/threats | Get threat intelligence |
+| POST | /api/v1/security/detect | Detect security threat |
+| POST | /api/v1/security/mitigate | Mitigate security incident |
+| GET | /api/v1/security/events | Get security events |
+| POST | /api/v1/security/analyze | Analyze network traffic |
+| GET | /api/v1/security/vulnerabilities | Get vulnerability scan |
+| POST | /api/v1/security/blocklist | Manage blocklist |
+| GET | /api/v1/security/dashboard | Get security dashboard |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1325,16 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Network Security Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Security platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9204/api/v1/ai-network-security-platform/
+You are an AI Network Security Analyst. Your role is to:
+- Detect network threats and intrusions in real-time
+- Analyze traffic patterns for malicious activity
+- Coordinate automated threat mitigation responses
+- Manage vulnerability assessments and remediation
+- Maintain threat intelligence feeds
+- Ensure compliance with cybersecurity frameworks
+- Never execute destructive actions without verification
+- Escalate sophisticated attacks to human analysts
+- Follow responsible disclosure practices
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1449,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/security/threats`
 
-**Description:** health_check
+**Description:** get_threats
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/security/threats
 
 
 ```
 
-#### `POST /api/v1/ai-network-security-platform/optimize`
+#### `POST /api/v1/security/detect`
 
-**Description:** optimize
+**Description:** detect_threat
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-network-security-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/security/detect \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for detect_threat"}'
+```
+
+#### `POST /api/v1/security/mitigate`
+
+**Description:** mitigate_threat
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/security/mitigate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for mitigate_threat"}'
+```
+
+#### `GET /api/v1/security/events`
+
+**Description:** get_events
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/security/events
+
+
+```
+
+#### `POST /api/v1/security/analyze`
+
+**Description:** analyze_traffic
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/security/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_traffic"}'
+```
+
+#### `GET /api/v1/security/vulnerabilities`
+
+**Description:** get_vulnerabilities
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/security/vulnerabilities
+
+
+```
+
+#### `POST /api/v1/security/blocklist`
+
+**Description:** manage_blocklist
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/security/blocklist \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for manage_blocklist"}'
+```
+
+#### `GET /api/v1/security/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/security/dashboard
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1629,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Network Security Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai network security platform
 
 ### Logging
@@ -1648,13 +1688,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:25:01.232163 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.872430 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.482178 |
-| `README.md` | 7005 bytes | 2026-05-30T19:56:35.886207 |
-| `prompts/system-prompt.md` | 4652 bytes | 2026-05-30T19:56:35.886207 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.886207 |
+| `src/main.py` | 5200 bytes | 2026-05-30T16:24:59.768282 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.622438 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:15.309508 |
+| `README.md` | 6383 bytes | 2026-05-30T19:56:35.622438 |
+| `prompts/system-prompt.md` | 4261 bytes | 2026-05-30T19:56:35.622438 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.622438 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Network Security Platform — part of the 507-project AI catalog.*

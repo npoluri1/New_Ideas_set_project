@@ -38,6 +38,7 @@
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
 | LangChain | LLM orchestration and chain composition |
+| Docker | Container runtime and packaging |
 | MCP | Model Context Protocol for tool execution |
 | Neo4j | Graph database for relationships |
 | FastAPI | High-performance Python API framework |
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: pipeline_optimize, infra_provision, config_drift, deploy_execute, deploy_rollback, pipeline_status, config_validate, devops_metrics
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

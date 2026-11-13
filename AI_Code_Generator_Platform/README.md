@@ -1,19 +1,14 @@
-﻿# AI Code Generator Platform
+# AI Code Generator Platform
 
 ## Description
-AI-powered Code Generator platform providing scalable infrastructure and orchestration services
+An AI-powered code generation platform that produces production-ready code from natural language descriptions, specifications, or pseudocode. Supports multiple languages and frameworks with built-in testing and validation.
 
 ## Architecture
-
-The AI Code Generator Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-code-generator-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Spec Interpreter**: Converts natural language to code specifications
+- **Code Generator**: Multi-language code generation engine
+- **Validator**: Syntax and style checking with auto-fix
+- **Test Generator**: Automatically creates unit tests for generated code
+- **Template Manager**: Manages code templates and boilerplate patterns
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-code-generator-platform/process | Process input data and return results |
-| POST | /api/v1/ai-code-generator-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-code-generator-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-code-generator-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-code-generator-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-code-generator-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-code-generator-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/code/generate` | Generate code from specification |
+| POST | `/api/v1/code/optimize` | Optimize existing code |
+| POST | `/api/v1/code/refactor` | Refactor code with improvements |
+| POST | `/api/v1/code/explain` | Explain code in natural language |
+| POST | `/api/v1/code/convert` | Convert code between languages |
+| POST | `/api/v1/code/review` | Review code for issues |
+| POST | `/api/v1/code/test-generate` | Generate tests for code |
+| POST | `/api/v1/code/template` | Manage code templates |
 
 ## Real-Time AI Integration
 

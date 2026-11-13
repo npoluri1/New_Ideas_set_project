@@ -1,19 +1,15 @@
-﻿# AI Digital Intelligence Fabric
+# AI Digital Intelligence Fabric (ADIF)
 
-## Description
-AI-powered Digital platform providing scalable infrastructure and orchestration services
+A distributed intelligence fabric that weaves together AI agents, data sources, ML models, and business systems into a unified, real-time intelligence layer. Provides a digital nervous system for organizations with event-driven intelligence, automated insights, and adaptive decision-making.
 
 ## Architecture
 
-The AI Digital Intelligence Fabric follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-digital-intelligence-fabric/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Intelligence Mesh** — Distributed agent and model mesh
+- **Event Intelligence** — Real-time event processing and analysis
+- **Data Weave** — Connect and unify any data source
+- **Adaptive Learning** — Continuous model improvement from data
+- **Insight Engine** — Automated insight generation and alerting
+- **Fabric Orchestrator** — End-to-end intelligence pipeline management
 
 
 ## Unified Tech Stack
@@ -41,16 +37,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-digital-intelligence-fabric/process | Process input data and return results |
-| POST | /api/v1/ai-digital-intelligence-fabric/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-digital-intelligence-fabric/status | Get system status and health metrics |
-| PUT | /api/v1/ai-digital-intelligence-fabric/configure | Update system configuration parameters |
-| POST | /api/v1/ai-digital-intelligence-fabric/predict | Generate predictions based on input |
-| GET | /api/v1/ai-digital-intelligence-fabric/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-digital-intelligence-fabric/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/adif/fabric/weave` — Weave data sources into fabric
+- `POST /api/v1/adif/intelligence/process` — Process intelligence event
+- `POST /api/v1/adif/insights/generate` — Generate automated insights
+- `GET /api/v1/adif/fabric/status` — Fabric health and status
+- `POST /api/v1/adif/models/deploy` — Deploy ML model to fabric
+- `GET /api/v1/adif/intelligence/stream` — Stream intelligence events
+- `POST /api/v1/adif/fabric/optimize` — Optimize fabric performance
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Customer Behavior Platform
 
 > **Project Directory:** `AI_Customer_Behavior_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.923443
+> **Last Generated:** 2026-05-30T19:57:18.774140
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Customer Behavior Platform
+Comprehensive AI platform for understanding, predicting, and influencing customer behavior across digital and physical channels.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 157 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 90 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,243 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-customer-behavior-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/behavior/analyze` | analyze_behavior |
+| `GET` | `/api/v1/behavior/journey/{customer_id}` | get_journey |
+| `POST` | `/api/v1/behavior/predict-churn` | predict_churn |
+| `POST` | `/api/v1/behavior/segment` | segment_customers |
+| `POST` | `/api/v1/behavior/sentiment` | analyze_sentiment |
+| `GET` | `/api/v1/behavior/insights` | get_insights |
+| `POST` | `/api/v1/behavior/next-best-action` | next_best_action |
+| `GET` | `/api/v1/behavior/dashboard` | get_dashboard |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Customer Behavior Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-customer-behavior"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-customer-behavior-platform/optimize</code></summary>
+<summary><b>analyze_behavior</b> — <code>/api/v1/behavior/analyze</code></summary>
 
 ```python
-@app.post("/api/v1/ai-customer-behavior-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/behavior/analyze")
+async def analyze_behavior(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "endpoint": "/api/v1/ai-customer-behavior-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "customer_id": req.customer_id,
+        "behavioral_profile": {
+            "visit_frequency": "4.2 visits/week",
+            "avg_session_duration_min": 12.5,
+            "preferred_channel": "mobile_app",
+            "purchase_frequency": "monthly",
+            "avg_basket_size_usd": 85.00,
+            "product_categories": ["electronics", "accessories"],
+            "price_sensitivity": "medium",
+            "loyalty_score": 72.5
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Behavior Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "lifecycle_stage": "growth",
+        "predicted_ltv_usd": 1250
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_journey</b> — <code>/api/v1/behavior/journey/{customer_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/behavior/journey/{customer_id}")
+async def get_journey(customer_id: str):
+    return {
+        "status": "success",
+        "customer_id": customer_id,
+        "journey_map": [
+            {"stage": "awareness", "channel": "social_media", "date": "2026-04-15", "actions": 3},
+            {"stage": "consideration", "channel": "website", "date": "2026-04-20", "actions": 8},
+            {"stage": "purchase", "channel": "mobile_app", "date": "2026-04-25", "actions": 1},
+            {"stage": "support", "channel": "chat", "date": "2026-05-01", "actions": 2},
+            {"stage": "repeat", "channel": "mobile_app", "date": "2026-05-15", "actions": 1}
+        ],
+        "drop_off_points": ["checkout_page_exit"],
+        "time_to_conversion_days": 10
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (157 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Customer Behavior Platform",
-    description="API for AI Customer Behavior Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Customer Behavior Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    customer_id: str
+    timeframe_days: Optional[int] = 90
+    metrics: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ChurnPredictRequest(BaseModel):
+    customer_id: str
+    features: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SegmentRequest(BaseModel):
+    criteria: Optional[dict] = None
+    algorithm: Optional[str] = "rfm"
+    num_segments: Optional[int] = 4
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SentimentRequest(BaseModel):
+    text: str
+    source: Optional[str] = "review"
+    customer_id: Optional[str] = None
+
+class NextBestActionRequest(BaseModel):
+    customer_id: str
+    context: Optional[dict] = None
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-customer-behavior"}
+
+@app.post("/api/v1/behavior/analyze")
+async def analyze_behavior(req: AnalyzeRequest):
     return {
-        "status": "healthy",
-        "service": "AI Customer Behavior Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "customer_id": req.customer_id,
+        "behavioral_profile": {
+            "visit_frequency": "4.2 visits/week",
+            "avg_session_duration_min": 12.5,
+            "preferred_channel": "mobile_app",
+            "purchase_frequency": "monthly",
+            "avg_basket_size_usd": 85.00,
+            "product_categories": ["electronics", "accessories"],
+            "price_sensitivity": "medium",
+            "loyalty_score": 72.5
+        },
+        "lifecycle_stage": "growth",
+        "predicted_ltv_usd": 1250
     }
 
+@app.get("/api/v1/behavior/journey/{customer_id}")
+async def get_journey(customer_id: str):
+    return {
+        "status": "success",
+        "customer_id": customer_id,
+        "journey_map": [
+            {"stage": "awareness", "channel": "social_media", "date": "2026-04-15", "actions": 3},
+            {"stage": "consideration", "channel": "website", "date": "2026-04-20", "actions": 8},
+            {"stage": "purchase", "channel": "mobile_app", "date": "2026-04-25", "actions": 1},
+            {"stage": "support", "channel": "chat", "date": "2026-05-01", "actions": 2},
+            {"stage": "repeat", "channel": "mobile_app", "date": "2026-05-15", "actions": 1}
+        ],
+        "drop_off_points": ["checkout_page_exit"],
+        "time_to_conversion_days": 10
+    }
 
-@app.post("/api/v1/ai-customer-behavior-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/behavior/predict-churn")
+async def predict_churn(req: ChurnPredictRequest):
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "endpoint": "/api/v1/ai-customer-behavior-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Behavior Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "customer_id": req.customer_id,
+        "churn_probability": 0.23,
+        "risk_level": "low",
+        "key_factors": [
+            {"factor": "purchase_frequency_decrease", "impact": 0.35},
+            {"factor": "support_ticket_increase", "impact": 0.25},
+            {"factor": "price_sensitivity", "impact": 0.15}
+        ],
+        "recommended_actions": ["Send re-engagement offer", "Proactive support outreach"],
+        "predicted_churn_timeframe_days": 60
     }
-@app.post("/api/v1/ai-customer-behavior-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/behavior/segment")
+async def segment_customers(req: SegmentRequest):
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "endpoint": "/api/v1/ai-customer-behavior-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Behavior Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "segments": [
+            {"name": "Champions", "size": 15000, "avg_ltv_usd": 2500, "characteristics": "high frequency, high value"},
+            {"name": "Loyal", "size": 25000, "avg_ltv_usd": 1200, "characteristics": "regular purchases"},
+            {"name": "At Risk", "size": 8000, "avg_ltv_usd": 450, "characteristics": "declining engagement"},
+            {"name": "New", "size": 12000, "avg_ltv_usd": 150, "characteristics": "single purchase"}
+        ],
+        "algorithm": req.algorithm,
+        "silhouette_score": 0.65
     }
-@app.get("/api/v1/ai-customer-behavior-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/behavior/sentiment")
+async def analyze_sentiment(req: SentimentRequest):
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "sentiment": "positive",
+        "score": 0.82,
+        "confidence": 0.92,
+        "aspects": [
+            {"aspect": "product_quality", "sentiment": "positive", "score": 0.85},
+            {"aspect": "delivery", "sentiment": "neutral", "score": 0.55},
+            {"aspect": "customer_service", "sentiment": "positive", "score": 0.78}
+        ],
+        "key_phrases": ["great product", "fast shipping", "excellent quality"]
     }
-@app.put("/api/v1/ai-customer-behavior-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/behavior/insights")
+async def get_insights():
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "insights": [
+            {"finding": "Mobile app users have 30% higher LTV", "confidence": 0.95, "actionable": True},
+            {"finding": "Tuesday evening has highest conversion rate", "confidence": 0.88, "actionable": True},
+            {"finding": "Chat support interaction increases retention by 25%", "confidence": 0.82, "actionable": True}
+        ]
     }
-@app.post("/api/v1/ai-customer-behavior-platform/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/behavior/next-best-action")
+async def next_best_action(req: NextBestActionRequest):
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "endpoint": "/api/v1/ai-customer-behavior-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Behavior Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "customer_id": req.customer_id,
+        "next_best_action": "send_personalized_recommendation",
+        "channel": "email",
+        "content": "Based on your recent interest in wireless audio",
+        "expected_impact": {"conversion_probability": 0.28, "revenue_usd": 85},
+        "alt_actions": ["offer_loyalty_discount", "request_review"]
     }
-@app.get("/api/v1/ai-customer-behavior-platform/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/behavior/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-customer-behavior-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Customer Behavior Platform",
-        "endpoint": "/api/v1/ai-customer-behavior-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Behavior Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "active_customers": 45000,
+        "churn_rate_pct": 5.2,
+        "customer_satisfaction_score": 4.2,
+        "net_promoter_score": 42,
+        "repeat_purchase_rate_pct": 35.2,
+        "average_ltv_usd": 850,
+        "engagement_score": 72.5
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9146)
+    uvicorn.run(app, host="0.0.0.0", port=8226)
 
 ```
 
@@ -1167,8 +1167,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1178,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Customer Behavior Platform
+# AI Customer Behavior Platform
 
 ## Description
-AI-powered Customer Behavior platform providing scalable infrastructure and orchestration services
+Comprehensive AI platform for understanding, predicting, and influencing customer behavior across digital and physical channels.
 
 ## Architecture
-
-The AI Customer Behavior Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-customer-behavior-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + streaming
+- AI: Behavioral models, clustering, NLP
+- Data: Clickstream, transactions, support
+- Storage: PostgreSQL + Elasticsearch + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1215,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-customer-behavior-platform/process | Process input data and return results |
-| POST | /api/v1/ai-customer-behavior-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-customer-behavior-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-customer-behavior-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-customer-behavior-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-customer-behavior-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-customer-behavior-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/behavior/analyze` - Analyze customer behavior
+- `GET /api/v1/behavior/journey/{id}` - Get customer journey
+- `POST /api/v1/behavior/predict-churn` - Predict churn risk
+- `POST /api/v1/behavior/segment` - Segment customers
+- `POST /api/v1/behavior/sentiment` - Analyze customer sentiment
+- `GET /api/v1/behavior/insights` - Get behavioral insights
+- `POST /api/v1/behavior/next-best-action` - Predict next best action
+- `GET /api/v1/behavior/dashboard` - Behavior analytics dashboard
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1328,23 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Customer Behavior Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Customer Behavior platform providing scalable infrastructure and orchestration services.
+You are an AI customer behavior specialist. Your role is to analyze, predict, and influence customer behavior patterns.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Analyze customer behavior across channels and touchpoints
+- Map customer journeys and identify drop-off points
+- Predict churn risk with explainable factors
+- Segment customers by behavioral patterns
+- Analyze customer sentiment from feedback and support
+- Predict next best actions for engagement
+- Generate behavioral insights and recommendations
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9146/api/v1/ai-customer-behavior-platform/
+## Constraints
+- All analysis must be privacy-compliant
+- Behavioral predictions are probabilistic
+- Segments must be actionable for marketing
+- Journey data requires proper instrumentation
+- Sentiment analysis accuracy depends on data quality
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1459,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1471,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-customer-behavior-platform/optimize`
+#### `POST /api/v1/behavior/analyze`
 
-**Description:** optimize
+**Description:** analyze_behavior
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-customer-behavior-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/behavior/analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_behavior"}'
+```
+
+#### `GET /api/v1/behavior/journey/{customer_id}`
+
+**Description:** get_journey
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/behavior/journey/{customer_id}
+
+
+```
+
+#### `POST /api/v1/behavior/predict-churn`
+
+**Description:** predict_churn
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/behavior/predict-churn \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_churn"}'
+```
+
+#### `POST /api/v1/behavior/segment`
+
+**Description:** segment_customers
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/behavior/segment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for segment_customers"}'
+```
+
+#### `POST /api/v1/behavior/sentiment`
+
+**Description:** analyze_sentiment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/behavior/sentiment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_sentiment"}'
+```
+
+#### `GET /api/v1/behavior/insights`
+
+**Description:** get_insights
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/behavior/insights
+
+
+```
+
+#### `POST /api/v1/behavior/next-best-action`
+
+**Description:** next_best_action
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/behavior/next-best-action \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for next_best_action"}'
+```
+
+#### `GET /api/v1/behavior/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/behavior/dashboard
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1649,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Customer Behavior Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai customer behavior platform
 
 ### Logging
@@ -1648,13 +1708,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:58.732558 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.871097 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.159400 |
-| `README.md` | 7024 bytes | 2026-05-30T19:56:34.872606 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:34.872606 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.872606 |
+| `src/main.py` | 5891 bytes | 2026-05-30T16:24:58.346500 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.608115 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:23.109402 |
+| `README.md` | 6185 bytes | 2026-05-30T19:56:34.609635 |
+| `prompts/system-prompt.md` | 4502 bytes | 2026-05-30T19:56:34.609635 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.609635 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Customer Behavior Platform — part of the 507-project AI catalog.*

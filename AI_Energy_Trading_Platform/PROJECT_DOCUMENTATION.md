@@ -31,16 +31,18 @@
 
 | Technology | Functionality |
 |-----------|---------------|
-| LangGraph | Stateful multi-step agent workflows |
-| React | UI component library |
 | ChromaDB | Lightweight vector database |
-| Qdrant | Vector similarity search |
-| MQTT | IoT device telemetry |
-| Python | Core application logic and API development |
-| LangChain | LLM orchestration and chain composition |
 | MCP | Model Context Protocol for tool execution |
-| Neo4j | Graph database for relationships |
 | FastAPI | High-performance Python API framework |
+| Redis | In-memory caching and pub/sub |
+| MQTT | IoT device telemetry |
+| React | UI component library |
+| LangChain | LLM orchestration and chain composition |
+| LangGraph | Stateful multi-step agent workflows |
+| Qdrant | Vector similarity search |
+| Python | Core application logic and API development |
+| PostgreSQL | Relational data persistence |
+| Neo4j | Graph database for relationships |
 | PyTorch | Deep learning framework |
 
 
@@ -83,7 +85,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: price_forecast, create_strategy, execute_trade, get_portfolio, get_risk, trade_recs, get_trading_history, get_market_data
 
 **domain_routes.py**: forecast_demand, optimize_smart_grid, predict_renewable, trade_energy, monitor_emissions, list_features
 

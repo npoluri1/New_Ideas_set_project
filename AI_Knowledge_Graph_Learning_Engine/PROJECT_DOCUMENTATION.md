@@ -35,6 +35,7 @@
 | React | UI component library |
 | ChromaDB | Lightweight vector database |
 | Qdrant | Vector similarity search |
+| PostgreSQL | Relational data persistence |
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
 | LangChain | LLM orchestration and chain composition |
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: add_concept, get_relationships, find_path, reason_over_graph, recommend_concepts, query_graph, get_graph_metrics, generate_embeddings
 
 **domain_routes.py**: personalize_learning, generate_curriculum, assess_knowledge, generate_questions, predict_performance, list_features
 

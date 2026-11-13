@@ -1,19 +1,14 @@
-﻿# AI App Factory
+# AI App Factory
 
 ## Description
-AI-powered App platform for automated creation, assembly, and rapid generation
+An autonomous application factory that mass-produces software applications from standardized templates and configurations. Enables rapid, consistent application creation with built-in quality, security, and compliance checks.
 
 ## Architecture
-
-The AI App Factory follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-app-factory/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Blueprint Manager**: Maintains application blueprints and templates
+- **App Generator**: Mass-produces applications from blueprints
+- **Quality Gate**: Automated quality, security, and compliance checks
+- **Customization Engine**: Applies project-specific customizations
+- **Factory Dashboard**: Monitors production pipeline and metrics
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-app-factory/process | Process input data and return results |
-| POST | /api/v1/ai-app-factory/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-app-factory/status | Get system status and health metrics |
-| PUT | /api/v1/ai-app-factory/configure | Update system configuration parameters |
-| POST | /api/v1/ai-app-factory/predict | Generate predictions based on input |
-| GET | /api/v1/ai-app-factory/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-app-factory/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/factory/blueprint` | Create or update blueprint |
+| POST | `/api/v1/factory/generate` | Generate app from blueprint |
+| POST | `/api/v1/factory/customize` | Customize generated app |
+| POST | `/api/v1/factory/quality-check` | Run quality checks |
+| POST | `/api/v1/factory/deploy` | Deploy generated app |
+| POST | `/api/v1/factory/blueprint/list` | List available blueprints |
+| POST | `/api/v1/factory/metrics` | Get factory production metrics |
+| POST | `/api/v1/factory/batch` | Batch generate multiple apps |
 
 ## Real-Time AI Integration
 

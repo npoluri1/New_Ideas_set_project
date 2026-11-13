@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: 'ai-os-core'
+    static_configs:
+      - targets: ['ai-os-core:8000']
+
+  - job_name: 'spring-boot'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'identity-service:8080'
+          - 'workflow-service:8080'
+          - 'billing-service:8080'
+          - 'tenant-service:8080'
+          - 'api-gateway:8080'
+
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['kafka:9092']
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']

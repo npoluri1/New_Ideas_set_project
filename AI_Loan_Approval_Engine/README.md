@@ -1,19 +1,14 @@
-﻿# AI Loan Approval Engine
+# AI Loan Approval Engine
 
 ## Description
-AI-powered Loan Approval platform for advanced reasoning, computation, and decision intelligence
+Intelligent loan approval system using machine learning models to assess creditworthiness, predict default risk, and automate lending decisions with explainable AI reasoning.
 
 ## Architecture
-
-The AI Loan Approval Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-loan-approval-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Application Layer**: FastAPI REST API with async processing
+- **Decision Engine**: Ensemble ML models (XGBoost, Random Forest, Neural Network)
+- **Risk Calculator**: Multi-factor risk scoring with alternative data
+- **Document Processor**: OCR + NLP for document verification
+- **Approval Pipeline**: Multi-stage (pre-screening -> underwriting -> approval)
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-loan-approval-engine/process | Process input data and return results |
-| POST | /api/v1/ai-loan-approval-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-loan-approval-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-loan-approval-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-loan-approval-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-loan-approval-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-loan-approval-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/loans/apply` | POST | Submit loan application |
+| `/api/v1/loans/{id}/status` | GET | Check application status |
+| `/api/v1/loans/{id}/decision` | GET | Get detailed decision report |
+| `/api/v1/loans/pre-qualify` | POST | Pre-qualification check |
+| `/api/v1/loans/{id}/documents` | POST | Upload supporting documents |
+| `/api/v1/loans/calculate-emi` | POST | Calculate EMI for loan terms |
+| `/api/v1/loans/{id}/offer` | GET | Get loan offer details |
+| `/api/v1/loans/{id}/accept` | POST | Accept loan offer |
 
 ## Real-Time AI Integration
 

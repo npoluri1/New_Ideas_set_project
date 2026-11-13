@@ -1,19 +1,14 @@
-﻿# AI Power Plant Intelligence System
+# AI Power Plant Intelligence System
 
 ## Description
-AI-powered Power Plant platform for intelligent monitoring, control, and automated operations
+Comprehensive AI system for power plant operations, predictive maintenance, combustion optimization, and emissions monitoring. Reduces downtime, improves efficiency, and ensures regulatory compliance.
 
 ## Architecture
-
-The AI Power Plant Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-power-plant-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **IoT**: Turbine sensors, emissions monitors
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Predictive models + computer vision (flame analysis)
+- **Database**: Time-series + PostgreSQL
+- **SCADA**: DCS integration
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-power-plant-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-power-plant-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-power-plant-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-power-plant-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-power-plant-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-power-plant-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-power-plant-intelligence-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/plant/predictive | Predictive maintenance |
+| GET | /api/v1/plant/performance | Get plant performance |
+| POST | /api/v1/plant/optimize | Optimize combustion |
+| GET | /api/v1/plant/emissions | Get emissions data |
+| POST | /api/v1/plant/anomaly | Detect plant anomalies |
+| GET | /api/v1/plant/efficiency | Get efficiency metrics |
+| POST | /api/v1/plant/schedule | Schedule maintenance |
+| GET | /api/v1/plant/compliance | Get compliance status |
 
 ## Real-Time AI Integration
 

@@ -1,180 +1,169 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Infrastructure Self Healing System",
-    description="API for AI Infrastructure Self Healing System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Infrastructure Self-Healing System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class InfraHealthRequest(BaseModel):
+    layer: str = "all"
+    components: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
+class DiagnoseRequest(BaseModel):
+    component: str
+    symptoms: List[str]
+
+class RemediateRequest(BaseModel):
+    component: str
+    issue: str
     action: str
-    payload: Optional[Dict[str, Any]] = None
+    parameters: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class VerifyRequest(BaseModel):
+    remediation_id: str
+    component: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SelfHealRequest(BaseModel):
+    component: str
+    auto_approve: bool = False
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Infrastructure Self Healing System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class HistoryRequest(BaseModel):
+    component: Optional[str] = None
+    limit: int = 20
 
+class PredictRequest(BaseModel):
+    component: str
+    days_ahead: int = 7
 
-@app.post("/api/v1/ai-infrastructure-self-healing-system/process")
-async def process(req: QueryRequest):
+class ConfigRequest(BaseModel):
+    policy_name: str
+    enabled: bool = True
+    threshold: Optional[float] = None
+
+@app.post("/api/v1/infra/health")
+async def infra_health(req: InfraHealthRequest):
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-infrastructure-self-healing-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "overall": "healthy",
+            "layers": {
+                "compute": {"status": "healthy", "cpu_avg": 42.5, "memory_avg": 68.3},
+                "network": {"status": "healthy", "throughput": "2.4 Gbps", "packet_loss": 0.01},
+                "storage": {"status": "degraded", "usage_pct": 87.2, "iops": 3400}
+            },
+            "timestamp": datetime.now().isoformat()
         }
     }
-@app.put("/api/v1/ai-infrastructure-self-healing-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/infra/diagnose")
+async def infra_diagnose(req: DiagnoseRequest):
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-infrastructure-self-healing-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "diagnosis_id": f"diag-{datetime.now().timestamp():.0f}",
+            "component": req.component,
+            "root_cause": "disk_space_critical",
+            "details": "Storage volume /dev/sda1 at 94% capacity",
+            "confidence": 0.95,
+            "recommended_action": "clean_temp_files_or_expand_volume"
         }
     }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/infra/remediate")
+async def infra_remediate(req: RemediateRequest):
+    rem_id = f"rem-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "remediation_id": rem_id,
+            "component": req.component,
+            "action": req.action,
+            "status": "executed",
+            "output": f"Successfully executed {req.action} on {req.component}"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
+        "message": f"Remediation {rem_id} executed"
+    }
+
+@app.post("/api/v1/infra/verify")
+async def infra_verify(req: VerifyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "remediation_id": req.remediation_id,
+            "component": req.component,
+            "post_health": "healthy",
+            "metrics_recovered": True,
+            "verification_status": "passed",
+            "duration_seconds": 32
         },
-        "timestamp": datetime.now().isoformat()
+        "message": "Remediation verified successfully"
+    }
+
+@app.post("/api/v1/infra/self-heal")
+async def infra_self_heal(req: SelfHealRequest):
+    return {
+        "status": "success",
+        "result": {
+            "workflow_id": f"sh-{datetime.now().timestamp():.0f}",
+            "component": req.component,
+            "stages": [
+                {"step": "detect", "status": "completed"},
+                {"step": "diagnose", "status": "completed", "finding": "disk_space_critical"},
+                {"step": "remediate", "status": "in_progress", "action": "clean_temp_files"},
+                {"step": "verify", "status": "pending"}
+            ],
+            "auto_approved": req.auto_approve
+        }
+    }
+
+@app.post("/api/v1/infra/history")
+async def infra_history(req: HistoryRequest):
+    return {
+        "status": "success",
+        "result": {
+            "total_events": 234,
+            "auto_healed": 218,
+            "success_rate": 93.2,
+            "events": [
+                {"id": "sh-001", "component": "web-server-01", "issue": "disk_space", "status": "resolved", "time": "2026-05-30T08:00:00Z"},
+                {"id": "sh-002", "component": "db-primary", "issue": "replication_lag", "status": "resolved", "time": "2026-05-30T07:30:00Z"}
+            ][:req.limit],
+            "limit": req.limit
+        }
+    }
+
+@app.post("/api/v1/infra/predict")
+async def infra_predict(req: PredictRequest):
+    return {
+        "status": "success",
+        "result": {
+            "component": req.component,
+            "days_ahead": req.days_ahead,
+            "risk_score": 0.35,
+            "predicted_issues": [
+                {"day": 3, "issue": "disk_space_warning", "probability": 0.42},
+                {"day": 6, "issue": "memory_pressure", "probability": 0.28}
+            ],
+            "recommendations": ["cleanup_logs", "schedule_maintenance"]
+        }
+    }
+
+@app.post("/api/v1/infra/config")
+async def infra_config(req: ConfigRequest):
+    return {
+        "status": "success",
+        "result": {
+            "policy": req.policy_name,
+            "enabled": req.enabled,
+            "threshold": req.threshold,
+            "configured": True
+        },
+        "message": f"Policy '{req.policy_name}' configured"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9040)
+    uvicorn.run(app, host="0.0.0.0", port=8108)

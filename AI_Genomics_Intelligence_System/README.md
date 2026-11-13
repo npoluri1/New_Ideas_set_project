@@ -1,19 +1,14 @@
-﻿# AI Genomics Intelligence System
+# AI Genomics Intelligence System
 
 ## Description
-AI-powered Genomics platform for intelligent monitoring, control, and automated operations
+Advanced genomics analysis platform using deep learning for variant calling, genome annotation, population genetics, pharmacogenomics, and personalized medicine based on genomic data.
 
 ## Architecture
-
-The AI Genomics Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-genomics-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Variant Caller**: Deep learning-based SNV/indel/CNV detection
+- **Genome Annotator**: Functional annotation and impact prediction
+- **Population Genetics**: GWAS, PRS, and ancestry analysis
+- **Pharmacogenomics**: Drug-gene interaction and response prediction
+- **Clinical Genomics**: Variant interpretation and reporting
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-genomics-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-genomics-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-genomics-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-genomics-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-genomics-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-genomics-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-genomics-intelligence-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/genomics/variant-call` | POST | Call variants from sequencing data |
+| `/api/v1/genomics/annotate` | POST | Annotate genomic variants |
+| `/api/v1/genomics/polygenic-risk` | POST | Calculate polygenic risk score |
+| `/api/v1/genomics/pharmacogenomics` | POST | Analyze drug-gene interactions |
+| `/api/v1/genomics/interpret` | POST | Clinical variant interpretation |
+| `/api/v1/genomics/population` | POST | Population genetics analysis |
+| `/api/v1/genomics/report` | GET | Generate genomics report |
+| `/api/v1/genomics/compare` | POST | Compare genomes |
 
 ## Real-Time AI Integration
 

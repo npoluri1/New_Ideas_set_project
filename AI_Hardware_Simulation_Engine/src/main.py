@@ -1,180 +1,159 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Hardware Simulation Engine",
-    description="API for AI Hardware Simulation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Hardware Simulation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SimRunRequest(BaseModel):
+    architecture_config: dict
+    workload: str
+    simulation_type: Optional[str] = "cycle_accurate"
+    max_cycles: Optional[int] = 1000000
+    power_analysis: Optional[bool] = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class WorkloadRequest(BaseModel):
+    name: str
+    description: str
+    trace_format: Optional[str] = "instruction"
+    inputs: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CompareRequest(BaseModel):
+    configs: List[dict]
+    workload: str
+    metrics: Optional[List[str]] = ["ipc", "power", "area"]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+sim_jobs = {}
+workloads = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-hardware-simulation"}
+
+@app.post("/api/v1/simulate/run")
+async def run_simulation(req: SimRunRequest):
+    job_id = str(uuid.uuid4())
+    sim_jobs[job_id] = {"status": "running", "progress": 0, "created": time.time()}
+    # Simulate completion
+    sim_jobs[job_id] = {"status": "completed", "progress": 100}
     return {
-        "status": "healthy",
-        "service": "AI Hardware Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "job_id": job_id,
+        "message": "Simulation started",
+        "estimated_duration_seconds": 120
     }
 
+@app.get("/api/v1/simulate/status/{job_id}")
+async def get_sim_status(job_id: str):
+    if job_id not in sim_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return {
+        "status": "success",
+        "job_id": job_id,
+        "state": sim_jobs[job_id]["status"],
+        "progress_pct": sim_jobs[job_id]["progress"],
+        "elapsed_seconds": 85
+    }
 
-@app.post("/api/v1/ai-hardware-simulation-engine/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/simulate/results/{job_id}")
+async def get_sim_results(job_id: str):
+    if job_id not in sim_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "job_id": job_id,
+        "results": {
+            "cycles_executed": 985000,
+            "instructions_committed": 2450000,
+            "ipc": 2.49,
+            "branch_mispredict_rate": 0.032,
+            "cache_hit_rate_l1": 0.95,
+            "cache_hit_rate_l2": 0.88,
+            "dram_accesses": 125000,
+            "avg_memory_latency_cycles": 42.5,
+            "power_dynamic_mw": 425.0,
+            "power_static_mw": 85.0,
+            "total_energy_mj": 510.0
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "bottlenecks": [
+            {"component": "L2_cache", "utilization": 0.92, "stall_cycles": 45000},
+            {"component": "load_store_unit", "utilization": 0.78, "stall_cycles": 12000}
+        ]
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/simulate/workload")
+async def define_workload(req: WorkloadRequest):
+    wid = str(uuid.uuid4())
+    workloads[wid] = req.dict()
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hardware-simulation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "workload_id": wid,
+        "characteristics": {
+            "instruction_mix": {"alu": 0.35, "load": 0.25, "store": 0.15, "branch": 0.15, "fp": 0.10},
+            "ilp": 3.2,
+            "memory_footprint_mb": 128.0,
+            "compute_intensity": 2.5
         }
     }
-@app.put("/api/v1/ai-hardware-simulation-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/simulate/compare")
+async def compare_configs(req: CompareRequest):
+    comparison_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "comparison_id": comparison_id,
+        "results": [
+            {
+                "config": req.configs[0] if len(req.configs) > 0 else {},
+                "metrics": {"ipc": 2.49, "power_mw": 510.0, "area_mm2": 4.2}
+            },
+            {
+                "config": req.configs[1] if len(req.configs) > 1 else {},
+                "metrics": {"ipc": 2.85, "power_mw": 580.0, "area_mm2": 5.1}
+            }
+        ],
+        "recommendation": "config_2 offers 14% better IPC with 14% more power"
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/simulate/performance")
+async def get_performance():
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hardware-simulation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "predictions": {
+            "dhrystone_mips": 42500,
+            "coremark": 18.5,
+            "specint_rate": 32.4,
+            "specfp_rate": 28.1,
+            "ml_performance_tops": 12.8
         }
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/simulate/trace")
+async def upload_trace():
+    trace_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "trace_id": trace_id,
+        "instructions": 5000000,
+        "unique_pcs": 24500,
+        "loops_detected": 450,
+        "trace_quality": "good"
+    }
+
+@app.get("/api/v1/simulate/models")
+async def list_models():
+    return {
+        "status": "success",
+        "models": [
+            {"name": "cycle_accurate_v3", "type": "cycle_accurate", "accuracy": 0.98, "supported_isas": ["riscv", "arm"]},
+            {"name": "performance_model_v2", "type": "analytical", "accuracy": 0.92, "supported_isas": ["riscv", "arm", "x86"]},
+            {"name": "power_model_v1", "type": "ml_based", "accuracy": 0.90, "supported_nodes": ["7nm", "5nm", "3nm"]}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9125)
+    uvicorn.run(app, host="0.0.0.0", port=8205)

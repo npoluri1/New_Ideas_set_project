@@ -1,19 +1,14 @@
-﻿# AI Financial Advisor Agent
+# AI Financial Advisor Agent
 
 ## Description
-AI-powered Financial Advisor platform for autonomous agent execution and orchestration
+Conversational AI financial advisor providing personalized financial planning, investment advice, retirement planning, tax optimization, and debt management through natural language interaction.
 
 ## Architecture
-
-The AI Financial Advisor Agent follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-financial-advisor-agent/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Conversation Engine**: LLM-powered multi-turn dialogue management
+- **Financial Planner**: Goal-based planning with Monte Carlo simulation
+- **Budget Optimizer**: ML-based spending analysis and savings recommendations
+- **Tax Advisor**: Tax-efficient investment and withdrawal strategies
+- **Knowledge Base**: Financial regulations, products, and strategies
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-financial-advisor-agent/process | Process input data and return results |
-| POST | /api/v1/ai-financial-advisor-agent/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-financial-advisor-agent/status | Get system status and health metrics |
-| PUT | /api/v1/ai-financial-advisor-agent/configure | Update system configuration parameters |
-| POST | /api/v1/ai-financial-advisor-agent/predict | Generate predictions based on input |
-| GET | /api/v1/ai-financial-advisor-agent/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-financial-advisor-agent/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/advisor/chat` | POST | Chat with financial advisor AI |
+| `/api/v1/advisor/plan` | POST | Generate financial plan |
+| `/api/v1/advisor/budget` | POST | Analyze budget and savings |
+| `/api/v1/advisor/retirement` | POST | Retirement readiness check |
+| `/api/v1/advisor/debt` | POST | Debt optimization strategy |
+| `/api/v1/advisor/tax` | POST | Tax optimization suggestions |
+| `/api/v1/advisor/goals` | GET | Track financial goals |
+| `/api/v1/advisor/profile` | POST | Update financial profile |
 
 ## Real-Time AI Integration
 

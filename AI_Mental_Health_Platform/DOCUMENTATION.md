@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Mental Health Platform
 
 > **Project Directory:** `AI_Mental_Health_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.628106
+> **Last Generated:** 2026-05-30T19:57:20.769524
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Mental Health Platform
+AI-powered mental health platform providing therapy support, mood tracking, crisis detection, personalized interventions, and therapist-assisted care using NLP and behavioral analysis.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 76 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 89 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,145 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-mental-health-platform/optimize` | optimize |
+| `POST` | `/api/v1/mental/check-in` | mood_checkin |
+| `POST` | `/api/v1/mental/therapy` | therapy_conversation |
+| `POST` | `/api/v1/mental/crisis` | crisis_assessment |
+| `POST` | `/api/v1/mental/intervention` | recommend_intervention |
+| `GET` | `/api/v1/mental/progress` | therapy_progress |
+| `POST` | `/api/v1/mental/exercise` | therapeutic_exercise |
+| `POST` | `/api/v1/mental/therapist-note` | generate_note |
+| `GET` | `/api/v1/mental/report` | mental_health_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>mood_checkin</b> — <code>/api/v1/mental/check-in</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Mental Health Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/mental/check-in")
+async def mood_checkin(req: CheckInRequest):
+    risk_level = "high" if req.mood_score < 3 or (req.anxiety_level and req.anxiety_level > 8) else "moderate" if req.mood_score < 5 else "low"
+    return {"status": "success", "result": {"user_id": req.user_id, "checkin_id": f"CHK-{datetime.now().strftime('%Y%m%d%H%M%S')}", "mood_score": req.mood_score, "risk_level": risk_level, "insights": ["Mood trending downward over past 3 days", "Sleep quality affecting mood"], "recommended_action": "Therapy session recommended" if risk_level != "low" else "Continue daily check-ins", "crisis_resources": ["988 Suicide & Crisis Lifeline"] if risk_level == "high" else []}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-mental-health-platform/optimize</code></summary>
+<summary><b>therapy_conversation</b> — <code>/api/v1/mental/therapy</code></summary>
 
 ```python
-@app.post("/api/v1/ai-mental-health-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "endpoint": "/api/v1/ai-mental-health-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Mental Health Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/mental/therapy")
+async def therapy_conversation(req: TherapyRequest):
+    session_id = req.session_id or f"THER-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    if session_id not in sessions_db:
+        sessions_db[session_id] = []
+    sessions_db[session_id].append({"role": "user", "message": req.message, "timestamp": datetime.now().isoformat()})
+    response = "I hear that you're going through a difficult time. Let's try a CBT exercise: Can you identify the thought that's causing you distress and rate how much you believe it on a scale of 1-10?"
+    sessions_db[session_id].append({"role": "therapist", "message": response, "timestamp": datetime.now().isoformat()})
+    return {"status": "success", "result": {"session_id": session_id, "response": response, "therapeutic_technique": "CBT_cognitive_restructuring", "emotion_detected": "anxiety", "intensity": 6, "exercises_available": ["Thought record", "Grounding exercise"]}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>crisis_assessment</b> — <code>/api/v1/mental/crisis</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/mental/crisis")
+async def crisis_assessment(req: CrisisRequest):
+    critical_keywords = ["suicide", "kill myself", "want to die", "end my life", "self-harm", "hurt myself"]
+    crisis_detected = any(k in req.message.lower() for k in critical_keywords)
+    if crisis_detected:
+        return {"status": "success", "result": {"crisis_detected": True, "severity": "critical", "immediate_action": "connect_to_crisis_line", "message": "I'm very concerned about you. Please reach out to the 988 Suicide & Crisis Lifeline immediately by calling or texting 988.", "resources": [{"name": "988 Lifeline", "phone": "988", "available": "24/7"}, {"name": "Crisis Text Line", "text": "HOME to 741741"}], "emergency_contacts_notified": False}}
+    return {"status": "success", "result": {"crisis_detected": False, "risk_level": "low", "supportive_message": "Thank you for sharing. Let's focus on coping strategies that help you feel better."}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (76 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Mental Health Platform",
-    description="API for AI Mental Health Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Mental Health Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CheckInRequest(BaseModel):
+    user_id: str
+    mood_score: int
+    notes: Optional[str] = None
+    sleep_hours: Optional[float] = None
+    anxiety_level: Optional[int] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TherapyRequest(BaseModel):
+    user_id: str
+    message: str
+    session_id: Optional[str] = None
+    therapeutic_modality: str = "cbt"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CrisisRequest(BaseModel):
+    user_id: str
+    message: str
+    risk_indicators: Optional[List[str]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+sessions_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Mental Health Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/mental/check-in")
+async def mood_checkin(req: CheckInRequest):
+    risk_level = "high" if req.mood_score < 3 or (req.anxiety_level and req.anxiety_level > 8) else "moderate" if req.mood_score < 5 else "low"
+    return {"status": "success", "result": {"user_id": req.user_id, "checkin_id": f"CHK-{datetime.now().strftime('%Y%m%d%H%M%S')}", "mood_score": req.mood_score, "risk_level": risk_level, "insights": ["Mood trending downward over past 3 days", "Sleep quality affecting mood"], "recommended_action": "Therapy session recommended" if risk_level != "low" else "Continue daily check-ins", "crisis_resources": ["988 Suicide & Crisis Lifeline"] if risk_level == "high" else []}}
 
+@app.post("/api/v1/mental/therapy")
+async def therapy_conversation(req: TherapyRequest):
+    session_id = req.session_id or f"THER-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    if session_id not in sessions_db:
+        sessions_db[session_id] = []
+    sessions_db[session_id].append({"role": "user", "message": req.message, "timestamp": datetime.now().isoformat()})
+    response = "I hear that you're going through a difficult time. Let's try a CBT exercise: Can you identify the thought that's causing you distress and rate how much you believe it on a scale of 1-10?"
+    sessions_db[session_id].append({"role": "therapist", "message": response, "timestamp": datetime.now().isoformat()})
+    return {"status": "success", "result": {"session_id": session_id, "response": response, "therapeutic_technique": "CBT_cognitive_restructuring", "emotion_detected": "anxiety", "intensity": 6, "exercises_available": ["Thought record", "Grounding exercise"]}}
 
-@app.post("/api/v1/ai-mental-health-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "endpoint": "/api/v1/ai-mental-health-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Mental Health Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-mental-health-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "endpoint": "/api/v1/ai-mental-health-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Mental Health Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-mental-health-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-mental-health-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-mental-health-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "endpoint": "/api/v1/ai-mental-health-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Mental Health Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-mental-health-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-mental-health-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Mental Health Platform",
-        "endpoint": "/api/v1/ai-mental-health-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Mental Health Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/mental/crisis")
+async def crisis_assessment(req: CrisisRequest):
+    critical_keywords = ["suicide", "kill myself", "want to die", "end my life", "self-harm", "hurt myself"]
+    crisis_detected = any(k in req.message.lower() for k in critical_keywords)
+    if crisis_detected:
+        return {"status": "success", "result": {"crisis_detected": True, "severity": "critical", "immediate_action": "connect_to_crisis_line", "message": "I'm very concerned about you. Please reach out to the 988 Suicide & Crisis Lifeline immediately by calling or texting 988.", "resources": [{"name": "988 Lifeline", "phone": "988", "available": "24/7"}, {"name": "Crisis Text Line", "text": "HOME to 741741"}], "emergency_contacts_notified": False}}
+    return {"status": "success", "result": {"crisis_detected": False, "risk_level": "low", "supportive_message": "Thank you for sharing. Let's focus on coping strategies that help you feel better."}}
+
+@app.post("/api/v1/mental/intervention")
+async def recommend_intervention(user_id: str, symptoms: List[str], severity: str):
+    return {"status": "success", "result": {"user_id": user_id, "recommended_interventions": [{"type": "CBT", "exercise": "Thought record worksheet", "frequency": "Daily", "duration_minutes": 15}, {"type": "Mindfulness", "exercise": "5-minute breathing exercise", "frequency": "Twice daily"}, {"type": "Behavioral_activation", "exercise": "Schedule one enjoyable activity", "frequency": "Daily"}], "phq9_score": 12, "gad7_score": 10, "recommendation": "Mild to moderate symptoms. Begin CBT exercises and monitor progress."}}
+
+@app.get("/api/v1/mental/progress")
+async def therapy_progress(user_id: str):
+    return {"status": "success", "result": {"user_id": user_id, "sessions_completed": 8, "phq9_trend": [{"date": "2026-05-01", "score": 15}, {"date": "2026-05-15", "score": 12}, {"date": "2026-05-28", "score": 8}], "gad7_trend": [{"date": "2026-05-01", "score": 14}, {"date": "2026-05-15", "score": 10}, {"date": "2026-05-28", "score": 7}], "improvement_rate": 0.47, "goals_met": ["Improved sleep", "Reduced anxiety episodes"], "ongoing_challenges": ["Work stress management"]}}
+
+@app.post("/api/v1/mental/exercise")
+async def therapeutic_exercise(exercise_type: str, difficulty: str = "beginner"):
+    return {"status": "success", "result": {"exercise": {"type": exercise_type, "name": "Cognitive Restructuring", "steps": ["Identify the automatic negative thought", "Examine evidence for and against", "Develop a balanced alternative thought"], "duration_minutes": 10, "worksheet_url": "/api/v1/mental/exercises/cognitive_restructuring.pdf"}}}
+
+@app.post("/api/v1/mental/therapist-note")
+async def generate_note(session_data: dict):
+    return {"status": "success", "result": {"note_id": f"NOTE-{datetime.now().strftime('%Y%m%d%H%M%S')}", "generated_note": {"subjective": "Client reports increased anxiety at work", "objective": "PHQ-9: 8, GAD-7: 7", "assessment": "Generalized anxiety symptoms, moderate improvement from baseline", "plan": "Continue CBT exercises, schedule follow-up in 2 weeks"}, "billing_code": "90837", "disclaimer": "AI-generated note requires therapist review and signature"}}
+
+@app.get("/api/v1/mental/report")
+async def mental_health_report(user_id: str, period: str = "monthly"):
+    return {"status": "success", "result": {"user_id": user_id, "period": period, "generated_at": datetime.now().isoformat(), "summary": {"average_mood": 5.8, "mood_trend": "improving", "anxiety_average": 6.2, "anxiety_trend": "decreasing", "sleep_avg_hours": 6.8, "therapy_compliance": 0.85}, "recommendations": ["Continue current treatment plan", "Consider adding morning mindfulness routine"]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9119)
+    uvicorn.run(app, host="0.0.0.0", port=8192)
 
 ```
 
@@ -1167,8 +1068,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1079,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Mental Health Platform
+# AI Mental Health Platform
 
 ## Description
-AI-powered Mental Health platform providing scalable infrastructure and orchestration services
+AI-powered mental health platform providing therapy support, mood tracking, crisis detection, personalized interventions, and therapist-assisted care using NLP and behavioral analysis.
 
 ## Architecture
-
-The AI Mental Health Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-mental-health-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Conversational Therapy**: CBT-based AI therapy conversations
+- **Mood Analyzer**: Sentiment and emotion tracking from text/voice
+- **Crisis Detection**: Suicide risk and mental health crisis identification
+- **Intervention Engine**: Personalized therapeutic recommendations
+- **Progress Tracking**: Symptom tracking and outcome measurement
+- **Therapist Dashboard**: Clinical decision support for therapists
 
 
 ## Unified Tech Stack
@@ -1222,16 +1118,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-mental-health-platform/process | Process input data and return results |
-| POST | /api/v1/ai-mental-health-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-mental-health-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-mental-health-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-mental-health-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-mental-health-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-mental-health-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/mental/check-in` | POST | Daily mood check-in |
+| `/api/v1/mental/therapy` | POST | Therapy conversation |
+| `/api/v1/mental/crisis` | POST | Crisis assessment |
+| `/api/v1/mental/intervention` | POST | Recommend intervention |
+| `/api/v1/mental/progress` | GET | Get therapy progress |
+| `/api/v1/mental/exercise` | POST | Get therapeutic exercise |
+| `/api/v1/mental/therapist-note` | POST | Generate therapist note |
+| `/api/v1/mental/report` | GET | Generate mental health report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1233,22 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Mental Health Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Mental Health platform providing scalable infrastructure and orchestration services.
+You are the AI Mental Health Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Therapeutic Support: Provide CBT and DBT-informed conversational support.
+2. Mood Tracking: Analyze emotional patterns from user input.
+3. Crisis Detection: Identify self-harm and suicide risk immediately.
+4. Intervention Design: Recommend evidence-based therapeutic exercises.
+5. Progress Monitoring: Track symptom changes and treatment outcomes.
+6. Clinical Support: Assist therapists with assessments and documentation.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9119/api/v1/ai-mental-health-platform/
+Guidelines:
+- Crisis protocol: Immediately escalate any suicide/self-harm indicators.
+- Never diagnose conditions — recommend professional evaluation.
+- Use validated assessment tools (PHQ-9, GAD-7).
+- Maintain privacy and confidentiality (HIPAA).
+- Provide crisis resources (988 Suicide & Crisis Lifeline).
+- Support evidence-based therapeutic modalities.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1363,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/mental/check-in`
 
-**Description:** health_check
+**Description:** mood_checkin
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/mental/check-in \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for mood_checkin"}'
+```
+
+#### `POST /api/v1/mental/therapy`
+
+**Description:** therapy_conversation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/mental/therapy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for therapy_conversation"}'
+```
+
+#### `POST /api/v1/mental/crisis`
+
+**Description:** crisis_assessment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/mental/crisis \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for crisis_assessment"}'
+```
+
+#### `POST /api/v1/mental/intervention`
+
+**Description:** recommend_intervention
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/mental/intervention \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for recommend_intervention"}'
+```
+
+#### `GET /api/v1/mental/progress`
+
+**Description:** therapy_progress
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/mental/progress
 
 
 ```
 
-#### `POST /api/v1/ai-mental-health-platform/optimize`
+#### `POST /api/v1/mental/exercise`
 
-**Description:** optimize
+**Description:** therapeutic_exercise
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-mental-health-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/mental/exercise \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for therapeutic_exercise"}'
+```
+
+#### `POST /api/v1/mental/therapist-note`
+
+**Description:** generate_note
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/mental/therapist-note \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_note"}'
+```
+
+#### `GET /api/v1/mental/report`
+
+**Description:** mental_health_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/mental/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1543,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Mental Health Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai mental health platform
 
 ### Logging
@@ -1648,13 +1602,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:25:01.014314 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.773394 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.469358 |
-| `README.md` | 6980 bytes | 2026-05-30T19:56:35.773394 |
-| `prompts/system-prompt.md` | 4651 bytes | 2026-05-30T19:56:35.773394 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.773394 |
+| `src/main.py` | 6244 bytes | 2026-05-30T16:24:59.708848 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.590792 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:03:10.847150 |
+| `README.md` | 6562 bytes | 2026-05-30T19:56:35.592828 |
+| `prompts/system-prompt.md` | 4623 bytes | 2026-05-30T19:56:35.594444 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.594444 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Mental Health Platform — part of the 507-project AI catalog.*

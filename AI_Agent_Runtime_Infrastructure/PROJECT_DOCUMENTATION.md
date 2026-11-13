@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Agent Runtime Infrastructure**
+**AI Agent Runtime Infrastructure (AARI)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, create_runtime, deploy_version, rollback, get_runtime_metrics, scale_runtime, get_logs
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

@@ -1,19 +1,13 @@
-﻿# AI Manufacturing Execution System
+# AI Manufacturing Execution System
 
 ## Description
-AI-powered Manufacturing Execution platform for intelligent monitoring, control, and automated operations
+AI-augmented Manufacturing Execution System (MES) that provides real-time production tracking, quality management, and performance analytics.
 
 ## Architecture
-
-The AI Manufacturing Execution System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-manufacturing-execution-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: ML for real-time decision support
+- Integration: PLC, SCADA, ERP
+- Storage: PostgreSQL + TimescaleDB
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-manufacturing-execution-system/process | Process input data and return results |
-| POST | /api/v1/ai-manufacturing-execution-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-manufacturing-execution-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-manufacturing-execution-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-manufacturing-execution-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-manufacturing-execution-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-manufacturing-execution-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/mes/order` - Create production order
+- `GET /api/v1/mes/order/{order_id}` - Get order status
+- `POST /api/v1/mes/track` - Track production event
+- `GET /api/v1/mes/performance` - Get performance metrics
+- `POST /api/v1/mes/quality` - Record quality data
+- `GET /api/v1/mes/trace/{lot_id}` - Trace lot history
+- `POST /api/v1/mes/downtime` - Report downtime
+- `GET /api/v1/mes/dashboard` - MES dashboard
 
 ## Real-Time AI Integration
 

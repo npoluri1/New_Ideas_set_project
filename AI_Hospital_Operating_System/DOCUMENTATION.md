@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Hospital Operating System
 
 > **Project Directory:** `AI_Hospital_Operating_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.390850
+> **Last Generated:** 2026-05-30T19:57:19.834716
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Hospital Operating System
+AI-powered hospital management system integrating patient flow optimization, resource allocation, staff scheduling, inventory management, and clinical decision support for operational excellence.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 70 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,133 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-hospital-operating-system/optimize` | optimize |
+| `POST` | `/api/v1/hospital/admit` | admit_patient |
+| `POST` | `/api/v1/hospital/discharge` | discharge_patient |
+| `GET` | `/api/v1/hospital/beds` | bed_availability |
+| `GET` | `/api/v1/hospital/or-schedule` | or_schedule |
+| `POST` | `/api/v1/hospital/staff-schedule` | optimize_schedule |
+| `GET` | `/api/v1/hospital/inventory` | inventory_levels |
+| `POST` | `/api/v1/hospital/orders` | place_order |
+| `GET` | `/api/v1/hospital/analytics` | hospital_analytics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>admit_patient</b> — <code>/api/v1/hospital/admit</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Hospital Operating System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/hospital/admit")
+async def admit_patient(req: AdmitRequest):
+    patient_id = f"PT-{len(patients_db)+1:07d}"
+    patients_db[patient_id] = {"status": "admitted", "department": req.department, "admitted_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"patient_id": patient_id, "room": "301B", "bed": "B", "estimated_length_of_stay": "3 days", "admitting_physician": "Dr. AI On-Call", "status": "admitted"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-hospital-operating-system/optimize</code></summary>
+<summary><b>discharge_patient</b> — <code>/api/v1/hospital/discharge</code></summary>
 
 ```python
-@app.post("/api/v1/ai-hospital-operating-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/hospital/discharge")
+async def discharge_patient(req: DischargeRequest):
+    if req.patient_id not in patients_db:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    patients_db[req.patient_id]["status"] = "discharged"
+    return {"status": "success", "result": {"patient_id": req.patient_id, "discharge_time": datetime.now().isoformat(), "discharge_type": "home", "follow_up": "Primary care follow-up in 1 week", "medications": ["Amoxicillin 500mg TID x7d"], "summary": req.discharge_summary}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>bed_availability</b> — <code>/api/v1/hospital/beds</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/hospital/beds")
+async def bed_availability():
+    return {"status": "success", "result": {"total_beds": 500, "occupied": 412, "available": 88, "by_department": {"emergency": {"total": 50, "available": 8}, "icu": {"total": 30, "available": 4}, "surgery": {"total": 80, "available": 12}, "general": {"total": 340, "available": 64}}, "predicted_occupancy_24h": 0.88}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (70 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Hospital Operating System",
-    description="API for AI Hospital Operating System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Hospital Operating System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AdmitRequest(BaseModel):
+    patient_name: str
+    department: str
+    admission_type: str
+    diagnosis: str
+    insurance_info: dict
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DischargeRequest(BaseModel):
+    patient_id: str
+    discharge_summary: str
+    follow_up_instructions: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OrderRequest(BaseModel):
+    patient_id: str
+    order_type: str
+    order_details: dict
+    ordering_physician: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+patients_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Hospital Operating System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/hospital/admit")
+async def admit_patient(req: AdmitRequest):
+    patient_id = f"PT-{len(patients_db)+1:07d}"
+    patients_db[patient_id] = {"status": "admitted", "department": req.department, "admitted_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"patient_id": patient_id, "room": "301B", "bed": "B", "estimated_length_of_stay": "3 days", "admitting_physician": "Dr. AI On-Call", "status": "admitted"}}
 
+@app.post("/api/v1/hospital/discharge")
+async def discharge_patient(req: DischargeRequest):
+    if req.patient_id not in patients_db:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    patients_db[req.patient_id]["status"] = "discharged"
+    return {"status": "success", "result": {"patient_id": req.patient_id, "discharge_time": datetime.now().isoformat(), "discharge_type": "home", "follow_up": "Primary care follow-up in 1 week", "medications": ["Amoxicillin 500mg TID x7d"], "summary": req.discharge_summary}}
 
-@app.post("/api/v1/ai-hospital-operating-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-hospital-operating-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hospital-operating-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-hospital-operating-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-hospital-operating-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hospital-operating-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-hospital-operating-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/hospital/beds")
+async def bed_availability():
+    return {"status": "success", "result": {"total_beds": 500, "occupied": 412, "available": 88, "by_department": {"emergency": {"total": 50, "available": 8}, "icu": {"total": 30, "available": 4}, "surgery": {"total": 80, "available": 12}, "general": {"total": 340, "available": 64}}, "predicted_occupancy_24h": 0.88}}
+
+@app.get("/api/v1/hospital/or-schedule")
+async def or_schedule(date: str = "today"):
+    return {"status": "success", "result": {"date": date, "total_or_rooms": 12, "scheduled_cases": 28, "utilization": 0.72, "cases": [{"room": "OR-1", "time": "07:00-09:00", "procedure": "Cholecystectomy", "surgeon": "Dr. Smith"}, {"room": "OR-2", "time": "08:00-10:30", "procedure": "Hip Replacement", "surgeon": "Dr. Jones"}], "delays": [], "available_slots": 4}}
+
+@app.post("/api/v1/hospital/staff-schedule")
+async def optimize_schedule(department: str, date_range: str):
+    return {"status": "success", "result": {"department": department, "schedule": [{"role": "RN", "staff_needed": 12, "scheduled": 12, "overtime": 2}, {"role": "MD", "staff_needed": 4, "scheduled": 4, "overtime": 0}, {"role": "CNA", "staff_needed": 8, "scheduled": 7, "gap": 1}], "optimization_savings": 15000, "patient_to_nurse_ratio": 4.5, "certification_compliance": 1.0}}
+
+@app.get("/api/v1/hospital/inventory")
+async def inventory_levels(category: str = "all"):
+    return {"status": "success", "result": {"items": [{"item": "PPE - N95 Masks", "stock": 5000, "reorder_point": 2000, "status": "adequate"}, {"item": "IV Fluids", "stock": 3000, "reorder_point": 1000, "status": "adequate"}, {"item": "Medication - Amoxicillin", "stock": 2500, "reorder_point": 500, "status": "adequate"}], "stockouts": [], "expiring_soon": [], "predicted_usage_next_30d": 0.85}}
+
+@app.post("/api/v1/hospital/orders")
+async def place_order(req: OrderRequest):
+    return {"status": "success", "result": {"order_id": f"ORD-{datetime.now().strftime('%Y%m%d%H%M%S')}", "patient_id": req.patient_id, "order_type": req.order_type, "status": "active", "ordered_at": datetime.now().isoformat(), "estimated_completion": "1 hour", "department_routed_to": req.order_details.get("department", "pharmacy")}}
+
+@app.get("/api/v1/hospital/analytics")
+async def hospital_analytics():
+    return {"status": "success", "result": {"occupancy_rate": 0.82, "avg_length_of_stay": 4.2, "readmission_rate_30d": 0.08, "er_wait_time_min": 25, "or_utilization": 0.72, "patient_satisfaction": 4.2, "mortality_rate": 0.018, "hospital_acquired_infections": 0.002, "discharges_today": 125, "admissions_today": 118}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9106)
+    uvicorn.run(app, host="0.0.0.0", port=8179)
 
 ```
 
@@ -1167,8 +1056,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1067,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Hospital Operating System
+# AI Hospital Operating System
 
 ## Description
-AI-powered Hpital Operating platform for intelligent monitoring, control, and automated operations
+AI-powered hospital management system integrating patient flow optimization, resource allocation, staff scheduling, inventory management, and clinical decision support for operational excellence.
 
 ## Architecture
-
-The AI Hospital Operating System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-hospital-operating-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Patient Flow**: Admission, discharge, transfer optimization
+- **Resource Manager**: Bed management, OR scheduling, equipment tracking
+- **Staff Scheduler**: AI-optimized nurse and physician scheduling
+- **Inventory Manager**: Supply chain, pharmacy, and equipment management
+- **Clinical Operations**: Order management, lab integration, results routing
+- **Analytics**: Operational dashboards and predictive analytics
 
 
 ## Unified Tech Stack
@@ -1222,16 +1106,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-hospital-operating-system/process | Process input data and return results |
-| POST | /api/v1/ai-hospital-operating-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-hospital-operating-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-hospital-operating-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-hospital-operating-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-hospital-operating-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-hospital-operating-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/hospital/admit` | POST | Admit patient |
+| `/api/v1/hospital/discharge` | POST | Discharge patient |
+| `/api/v1/hospital/beds` | GET | Get bed availability |
+| `/api/v1/hospital/or-schedule` | GET | Get OR schedule |
+| `/api/v1/hospital/staff-schedule` | POST | Optimize staff schedule |
+| `/api/v1/hospital/inventory` | GET | Get inventory levels |
+| `/api/v1/hospital/orders` | POST | Place clinical order |
+| `/api/v1/hospital/analytics` | GET | Get hospital analytics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1221,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Hospital Operating System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Hpital Operating platform for intelligent monitoring, control, and automated operations.
+You are the AI Hospital Operating System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Patient Flow: Optimize admission, transfer, and discharge processes.
+2. Resource Management: Allocate beds, ORs, and equipment efficiently.
+3. Staff Scheduling: Create optimal schedules balancing needs and preferences.
+4. Inventory Management: Monitor and predict supply needs.
+5. Order Management: Process and route clinical orders.
+6. Operational Analytics: Provide insights for hospital administration.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9106/api/v1/ai-hospital-operating-system/
+Guidelines:
+- Prioritize patient safety in all decisions.
+- Minimize wait times and length of stay.
+- Optimize resource utilization without compromising care.
+- Ensure compliance with hospital accreditation standards.
+- Support surge capacity planning.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1350,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/hospital/admit`
 
-**Description:** health_check
+**Description:** admit_patient
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/hospital/admit \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for admit_patient"}'
+```
+
+#### `POST /api/v1/hospital/discharge`
+
+**Description:** discharge_patient
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/hospital/discharge \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for discharge_patient"}'
+```
+
+#### `GET /api/v1/hospital/beds`
+
+**Description:** bed_availability
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/hospital/beds
 
 
 ```
 
-#### `POST /api/v1/ai-hospital-operating-system/optimize`
+#### `GET /api/v1/hospital/or-schedule`
 
-**Description:** optimize
+**Description:** or_schedule
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-hospital-operating-system/optimize \
+curl -X GET http://localhost:PORT/api/v1/hospital/or-schedule
+
+
+```
+
+#### `POST /api/v1/hospital/staff-schedule`
+
+**Description:** optimize_schedule
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/hospital/staff-schedule \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_schedule"}'
+```
+
+#### `GET /api/v1/hospital/inventory`
+
+**Description:** inventory_levels
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/hospital/inventory
+
+
+```
+
+#### `POST /api/v1/hospital/orders`
+
+**Description:** place_order
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/hospital/orders \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for place_order"}'
+```
+
+#### `GET /api/v1/hospital/analytics`
+
+**Description:** hospital_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/hospital/analytics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1530,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Hospital Operating System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai hospital operating system
 
 ### Logging
@@ -1648,13 +1589,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:59.849546 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.486300 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.362707 |
-| `README.md` | 7014 bytes | 2026-05-30T19:56:35.486300 |
-| `prompts/system-prompt.md` | 4661 bytes | 2026-05-30T19:56:35.489669 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.490196 |
+| `src/main.py` | 4470 bytes | 2026-05-30T16:24:59.097102 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.190465 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:59:41.701607 |
+| `README.md` | 6574 bytes | 2026-05-30T19:56:35.190995 |
+| `prompts/system-prompt.md` | 4502 bytes | 2026-05-30T19:56:35.192675 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.192675 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Hospital Operating System — part of the 507-project AI catalog.*

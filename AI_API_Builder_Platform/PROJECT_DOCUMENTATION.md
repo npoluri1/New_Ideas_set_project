@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: api_design, api_generate_server, api_generate_client, api_document, api_generate_tests, test_list_users, test_create_user, api_validate, api_version, api_mock
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

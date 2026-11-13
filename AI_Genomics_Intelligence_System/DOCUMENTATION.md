@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Genomics Intelligence System
 
 > **Project Directory:** `AI_Genomics_Intelligence_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.200370
+> **Last Generated:** 2026-05-30T19:57:19.704509
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Genomics Intelligence System
+Advanced genomics analysis platform using deep learning for variant calling, genome annotation, population genetics, pharmacogenomics, and personalized medicine based on genomic data.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 62 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,120 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-genomics-intelligence-system/optimize` | optimize |
+| `POST` | `/api/v1/genomics/variant-call` | variant_calling |
+| `POST` | `/api/v1/genomics/annotate` | annotate_variants |
+| `POST` | `/api/v1/genomics/polygenic-risk` | polygenic_risk |
+| `POST` | `/api/v1/genomics/pharmacogenomics` | pharmacogenomics |
+| `POST` | `/api/v1/genomics/interpret` | interpret_variant |
+| `POST` | `/api/v1/genomics/population` | population_analysis |
+| `GET` | `/api/v1/genomics/report` | genomics_report |
+| `POST` | `/api/v1/genomics/compare` | compare_genomes |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>variant_calling</b> — <code>/api/v1/genomics/variant-call</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Genomics Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/genomics/variant-call")
+async def variant_calling(req: VariantCallRequest):
+    return {"status": "success", "result": {"sample_id": req.sample_id, "total_variants": 4500000, "snvs": 4200000, "indels": 280000, "cnvs": 45, "quality_metrics": {"mean_depth": 35, "q30_rate": 0.92, "ts_tv_ratio": 2.05, "novel_variants": 12500}, "clinically_relevant": [{"gene": "BRCA1", "variant": "c.5266dupC", "impact": "pathogenic"}]}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-genomics-intelligence-system/optimize</code></summary>
+<summary><b>annotate_variants</b> — <code>/api/v1/genomics/annotate</code></summary>
 
 ```python
-@app.post("/api/v1/ai-genomics-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "endpoint": "/api/v1/ai-genomics-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Genomics Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/genomics/annotate")
+async def annotate_variants(req: AnnotationRequest):
+    return {"status": "success", "result": {"annotated_variants": [{"chrom": "17", "pos": 43092983, "ref": "C", "alt": "T", "gene": "BRCA1", "consequence": "missense_variant", "impact": "MODERATE", "sift": 0.01, "polyphen": 0.95, "gnomad_af": 0.0001, "clinvar": "pathogenic", "acmg_classification": "Pathogenic (Class 5)"} for _ in req.variants[:5]], "annotation_summary": {"total_annotated": len(req.variants), "pathogenic": 2, "likely_pathogenic": 5, "vus": 45, "benign": 448}}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>polygenic_risk</b> — <code>/api/v1/genomics/polygenic-risk</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/genomics/polygenic-risk")
+async def polygenic_risk(req: RiskScoreRequest):
+    return {"status": "success", "result": {"sample_id": req.sample_id, "scores": [{"phenotype": p, "prs_percentile": round(60 + hash(p) % 35, 1), "risk_category": "average" if 30 < hash(p) % 100 < 70 else "elevated", "risk_ratio": round(1.2 + (hash(p) % 10) / 10, 2)} for p in req.phenotypes], "method": "clumping_and_thresholding", "reference_population": "1000_Genomes"}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (62 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Genomics Intelligence System",
-    description="API for AI Genomics Intelligence System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Genomics Intelligence System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class VariantCallRequest(BaseModel):
+    sample_id: str
+    reference_genome: str = "GRCh38"
+    sequencing_type: str = "wgs"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class AnnotationRequest(BaseModel):
+    variants: List[dict]
+    genome_build: str = "GRCh38"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class RiskScoreRequest(BaseModel):
+    sample_id: str
+    phenotypes: List[str]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class PGxRequest(BaseModel):
+    sample_id: str
+    medications: List[str]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Genomics Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/genomics/variant-call")
+async def variant_calling(req: VariantCallRequest):
+    return {"status": "success", "result": {"sample_id": req.sample_id, "total_variants": 4500000, "snvs": 4200000, "indels": 280000, "cnvs": 45, "quality_metrics": {"mean_depth": 35, "q30_rate": 0.92, "ts_tv_ratio": 2.05, "novel_variants": 12500}, "clinically_relevant": [{"gene": "BRCA1", "variant": "c.5266dupC", "impact": "pathogenic"}]}}
 
+@app.post("/api/v1/genomics/annotate")
+async def annotate_variants(req: AnnotationRequest):
+    return {"status": "success", "result": {"annotated_variants": [{"chrom": "17", "pos": 43092983, "ref": "C", "alt": "T", "gene": "BRCA1", "consequence": "missense_variant", "impact": "MODERATE", "sift": 0.01, "polyphen": 0.95, "gnomad_af": 0.0001, "clinvar": "pathogenic", "acmg_classification": "Pathogenic (Class 5)"} for _ in req.variants[:5]], "annotation_summary": {"total_annotated": len(req.variants), "pathogenic": 2, "likely_pathogenic": 5, "vus": 45, "benign": 448}}}
 
-@app.post("/api/v1/ai-genomics-intelligence-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "endpoint": "/api/v1/ai-genomics-intelligence-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Genomics Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-genomics-intelligence-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "endpoint": "/api/v1/ai-genomics-intelligence-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Genomics Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-genomics-intelligence-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-genomics-intelligence-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-genomics-intelligence-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "endpoint": "/api/v1/ai-genomics-intelligence-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Genomics Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-genomics-intelligence-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-genomics-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Genomics Intelligence System",
-        "endpoint": "/api/v1/ai-genomics-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Genomics Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/genomics/polygenic-risk")
+async def polygenic_risk(req: RiskScoreRequest):
+    return {"status": "success", "result": {"sample_id": req.sample_id, "scores": [{"phenotype": p, "prs_percentile": round(60 + hash(p) % 35, 1), "risk_category": "average" if 30 < hash(p) % 100 < 70 else "elevated", "risk_ratio": round(1.2 + (hash(p) % 10) / 10, 2)} for p in req.phenotypes], "method": "clumping_and_thresholding", "reference_population": "1000_Genomes"}}
+
+@app.post("/api/v1/genomics/pharmacogenomics")
+async def pharmacogenomics(req: PGxRequest):
+    return {"status": "success", "result": {"sample_id": req.sample_id, "drug_responses": [{"medication": m, "gene": "CYP2D6", "phenotype": "intermediate_metabolizer", "recommendation": "Reduce dose by 50%", "evidence_level": "1A"} for m in req.medications], "actionable_variants": [{"gene": "CYP2C19", "variant": "*2", "phenotype": "poor_metabolizer", "affected_drugs": ["clopidogrel"]}], "genetic_testing_recommended": ["HLA-B*5701 before abacavir"]}}
+
+@app.post("/api/v1/genomics/interpret")
+async def interpret_variant(variant: dict):
+    return {"status": "success", "result": {"variant": variant, "acmg_classification": "Pathogenic", "acmg_criteria": ["PVS1", "PS1", "PM2", "PP3"], "clinical_significance": "Disease-causing", "associated_conditions": ["Hereditary Breast and Ovarian Cancer"], "penetrance": "high", "actionable": True, "recommendation": "Genetic counseling recommended"}}
+
+@app.post("/api/v1/genomics/population")
+async def population_analysis(samples: List[str], analysis_type: str = "pca"):
+    return {"status": "success", "result": {"analysis_type": analysis_type, "samples": len(samples), "population_structure": {"components": [{"pc1": 0.025, "pc2": 0.018}, {"pc1": -0.015, "pc2": 0.022}], "clusters": 3}, "ancestry_inference": [{"sample": samples[0], "ancestry": "European", "confidence": 0.95}], "fst_statistics": {"observed_vs_expected": 0.012}}}
+
+@app.get("/api/v1/genomics/report")
+async def genomics_report(sample_id: str):
+    return {"status": "success", "result": {"sample_id": sample_id, "report_type": "clinical_genome", "generated_at": datetime.now().isoformat(), "summary": {"total_variants": 4500000, "pathogenic": 2, "likely_pathogenic": 5, "pharmacogenomic": 3, "carrier_status": 12}, "actionable_findings": [{"condition": "BRCA1-associated cancer risk", "gene": "BRCA1", "variant": "c.5266dupC", "recommendation": "Genetic counseling, increased screening"}], "recommendations": ["Genetic counseling for BRCA1 findings", "Review medication list for PGx interactions"]}}
+
+@app.post("/api/v1/genomics/compare")
+async def compare_genomes(sample_ids: List[str]):
+    return {"status": "success", "result": {"samples": sample_ids, "comparison": {"shared_variants": 4200000, "private_variants_sample1": 150000, "private_variants_sample2": 125000, "genetic_similarity": 0.998}, "relatedness": {"relationship": "unrelated" if len(sample_ids) != 2 else "parent_child", "ibs0": 0.001, "pi_hat": 0.0}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9108)
+    uvicorn.run(app, host="0.0.0.0", port=8181)
 
 ```
 
@@ -1167,8 +1043,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1054,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Genomics Intelligence System
+# AI Genomics Intelligence System
 
 ## Description
-AI-powered Genomics platform for intelligent monitoring, control, and automated operations
+Advanced genomics analysis platform using deep learning for variant calling, genome annotation, population genetics, pharmacogenomics, and personalized medicine based on genomic data.
 
 ## Architecture
-
-The AI Genomics Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-genomics-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Variant Caller**: Deep learning-based SNV/indel/CNV detection
+- **Genome Annotator**: Functional annotation and impact prediction
+- **Population Genetics**: GWAS, PRS, and ancestry analysis
+- **Pharmacogenomics**: Drug-gene interaction and response prediction
+- **Clinical Genomics**: Variant interpretation and reporting
 
 
 ## Unified Tech Stack
@@ -1222,16 +1092,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-genomics-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-genomics-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-genomics-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-genomics-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-genomics-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-genomics-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-genomics-intelligence-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/genomics/variant-call` | POST | Call variants from sequencing data |
+| `/api/v1/genomics/annotate` | POST | Annotate genomic variants |
+| `/api/v1/genomics/polygenic-risk` | POST | Calculate polygenic risk score |
+| `/api/v1/genomics/pharmacogenomics` | POST | Analyze drug-gene interactions |
+| `/api/v1/genomics/interpret` | POST | Clinical variant interpretation |
+| `/api/v1/genomics/population` | POST | Population genetics analysis |
+| `/api/v1/genomics/report` | GET | Generate genomics report |
+| `/api/v1/genomics/compare` | POST | Compare genomes |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1207,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Genomics Intelligence System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Genomics platform for intelligent monitoring, control, and automated operations.
+You are the AI Genomics Intelligence System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Variant Calling: Detect genetic variants from NGS data with high accuracy.
+2. Variant Annotation: Predict functional impact of genetic variants.
+3. Polygenic Risk: Calculate genetic predisposition scores for diseases.
+4. Pharmacogenomics: Predict drug response based on genetic profile.
+5. Clinical Interpretation: Classify variants per ACMG guidelines.
+6. Population Analysis: Analyze population structure and ancestry.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9108/api/v1/ai-genomics-intelligence-system/
+Guidelines:
+- Follow ACMG/AMP guidelines for variant interpretation.
+- Report variants with quality scores and coverage metrics.
+- Consider population allele frequencies in interpretation.
+- Ensure data privacy and consent compliance.
+- Support both WGS and WES analysis.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1336,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/genomics/variant-call`
 
-**Description:** health_check
+**Description:** variant_calling
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/genomics/variant-call \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for variant_calling"}'
+```
+
+#### `POST /api/v1/genomics/annotate`
+
+**Description:** annotate_variants
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/genomics/annotate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for annotate_variants"}'
+```
+
+#### `POST /api/v1/genomics/polygenic-risk`
+
+**Description:** polygenic_risk
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/genomics/polygenic-risk \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for polygenic_risk"}'
+```
+
+#### `POST /api/v1/genomics/pharmacogenomics`
+
+**Description:** pharmacogenomics
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/genomics/pharmacogenomics \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for pharmacogenomics"}'
+```
+
+#### `POST /api/v1/genomics/interpret`
+
+**Description:** interpret_variant
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/genomics/interpret \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for interpret_variant"}'
+```
+
+#### `POST /api/v1/genomics/population`
+
+**Description:** population_analysis
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/genomics/population \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for population_analysis"}'
+```
+
+#### `GET /api/v1/genomics/report`
+
+**Description:** genomics_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/genomics/report
 
 
 ```
 
-#### `POST /api/v1/ai-genomics-intelligence-system/optimize`
+#### `POST /api/v1/genomics/compare`
 
-**Description:** optimize
+**Description:** compare_genomes
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-genomics-intelligence-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/genomics/compare \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for compare_genomes"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1516,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Genomics Intelligence System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai genomics intelligence system
 
 ### Logging
@@ -1648,13 +1575,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7146 bytes | 2026-05-30T16:24:59.725878 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.322183 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.332896 |
-| `README.md` | 7036 bytes | 2026-05-30T19:56:35.322183 |
-| `prompts/system-prompt.md` | 4659 bytes | 2026-05-30T19:56:35.322183 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.322183 |
+| `src/main.py` | 4830 bytes | 2026-05-30T16:24:58.926252 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.068510 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:00:14.047046 |
+| `README.md` | 6553 bytes | 2026-05-30T19:56:35.070456 |
+| `prompts/system-prompt.md` | 4539 bytes | 2026-05-30T19:56:35.070976 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.070976 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Genomics Intelligence System — part of the 507-project AI catalog.*

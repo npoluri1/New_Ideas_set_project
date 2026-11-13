@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Infrastructure Self-Healing System
 
 > **Project Directory:** `AI_Infrastructure_Self_Healing_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.696210
+> **Last Generated:** 2026-05-30T19:57:20.050505
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Infrastructure Self Healing System
+An autonomous system that detects, diagnoses, and repairs infrastructure issues across compute, network, and storage layers. Operates across multi-cloud and on-premise environments with zero-touch remediation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 170 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,260 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-infrastructure-self-healing-system/optimize` | optimize |
+| `POST` | `/api/v1/infra/health` | infra_health |
+| `POST` | `/api/v1/infra/diagnose` | infra_diagnose |
+| `POST` | `/api/v1/infra/remediate` | infra_remediate |
+| `POST` | `/api/v1/infra/verify` | infra_verify |
+| `POST` | `/api/v1/infra/self-heal` | infra_self_heal |
+| `POST` | `/api/v1/infra/history` | infra_history |
+| `POST` | `/api/v1/infra/predict` | infra_predict |
+| `POST` | `/api/v1/infra/config` | infra_config |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>infra_health</b> — <code>/api/v1/infra/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Infrastructure Self Healing System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-infrastructure-self-healing-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-infrastructure-self-healing-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/infra/health")
+async def infra_health(req: InfraHealthRequest):
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "overall": "healthy",
+            "layers": {
+                "compute": {"status": "healthy", "cpu_avg": 42.5, "memory_avg": 68.3},
+                "network": {"status": "healthy", "throughput": "2.4 Gbps", "packet_loss": 0.01},
+                "storage": {"status": "degraded", "usage_pct": 87.2, "iops": 3400}
+            },
+            "timestamp": datetime.now().isoformat()
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>infra_diagnose</b> — <code>/api/v1/infra/diagnose</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/infra/diagnose")
+async def infra_diagnose(req: DiagnoseRequest):
+    return {
+        "status": "success",
+        "result": {
+            "diagnosis_id": f"diag-{datetime.now().timestamp():.0f}",
+            "component": req.component,
+            "root_cause": "disk_space_critical",
+            "details": "Storage volume /dev/sda1 at 94% capacity",
+            "confidence": 0.95,
+            "recommended_action": "clean_temp_files_or_expand_volume"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>infra_remediate</b> — <code>/api/v1/infra/remediate</code></summary>
+
+```python
+@app.post("/api/v1/infra/remediate")
+async def infra_remediate(req: RemediateRequest):
+    rem_id = f"rem-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "remediation_id": rem_id,
+            "component": req.component,
+            "action": req.action,
+            "status": "executed",
+            "output": f"Successfully executed {req.action} on {req.component}"
+        },
+        "message": f"Remediation {rem_id} executed"
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (170 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Infrastructure Self Healing System",
-    description="API for AI Infrastructure Self Healing System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Infrastructure Self-Healing System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class InfraHealthRequest(BaseModel):
+    layer: str = "all"
+    components: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
+class DiagnoseRequest(BaseModel):
+    component: str
+    symptoms: List[str]
+
+class RemediateRequest(BaseModel):
+    component: str
+    issue: str
     action: str
-    payload: Optional[Dict[str, Any]] = None
+    parameters: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class VerifyRequest(BaseModel):
+    remediation_id: str
+    component: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SelfHealRequest(BaseModel):
+    component: str
+    auto_approve: bool = False
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Infrastructure Self Healing System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class HistoryRequest(BaseModel):
+    component: Optional[str] = None
+    limit: int = 20
 
+class PredictRequest(BaseModel):
+    component: str
+    days_ahead: int = 7
 
-@app.post("/api/v1/ai-infrastructure-self-healing-system/process")
-async def process(req: QueryRequest):
+class ConfigRequest(BaseModel):
+    policy_name: str
+    enabled: bool = True
+    threshold: Optional[float] = None
+
+@app.post("/api/v1/infra/health")
+async def infra_health(req: InfraHealthRequest):
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-infrastructure-self-healing-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "overall": "healthy",
+            "layers": {
+                "compute": {"status": "healthy", "cpu_avg": 42.5, "memory_avg": 68.3},
+                "network": {"status": "healthy", "throughput": "2.4 Gbps", "packet_loss": 0.01},
+                "storage": {"status": "degraded", "usage_pct": 87.2, "iops": 3400}
+            },
+            "timestamp": datetime.now().isoformat()
         }
     }
-@app.put("/api/v1/ai-infrastructure-self-healing-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/infra/diagnose")
+async def infra_diagnose(req: DiagnoseRequest):
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-infrastructure-self-healing-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "diagnosis_id": f"diag-{datetime.now().timestamp():.0f}",
+            "component": req.component,
+            "root_cause": "disk_space_critical",
+            "details": "Storage volume /dev/sda1 at 94% capacity",
+            "confidence": 0.95,
+            "recommended_action": "clean_temp_files_or_expand_volume"
         }
     }
-@app.post("/api/v1/ai-infrastructure-self-healing-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/infra/remediate")
+async def infra_remediate(req: RemediateRequest):
+    rem_id = f"rem-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Infrastructure Self Healing System",
-        "endpoint": "/api/v1/ai-infrastructure-self-healing-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "remediation_id": rem_id,
+            "component": req.component,
+            "action": req.action,
+            "status": "executed",
+            "output": f"Successfully executed {req.action} on {req.component}"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Infrastructure Self Healing System-v1"
+        "message": f"Remediation {rem_id} executed"
+    }
+
+@app.post("/api/v1/infra/verify")
+async def infra_verify(req: VerifyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "remediation_id": req.remediation_id,
+            "component": req.component,
+            "post_health": "healthy",
+            "metrics_recovered": True,
+            "verification_status": "passed",
+            "duration_seconds": 32
         },
-        "timestamp": datetime.now().isoformat()
+        "message": "Remediation verified successfully"
+    }
+
+@app.post("/api/v1/infra/self-heal")
+async def infra_self_heal(req: SelfHealRequest):
+    return {
+        "status": "success",
+        "result": {
+            "workflow_id": f"sh-{datetime.now().timestamp():.0f}",
+            "component": req.component,
+            "stages": [
+                {"step": "detect", "status": "completed"},
+                {"step": "diagnose", "status": "completed", "finding": "disk_space_critical"},
+                {"step": "remediate", "status": "in_progress", "action": "clean_temp_files"},
+                {"step": "verify", "status": "pending"}
+            ],
+            "auto_approved": req.auto_approve
+        }
+    }
+
+@app.post("/api/v1/infra/history")
+async def infra_history(req: HistoryRequest):
+    return {
+        "status": "success",
+        "result": {
+            "total_events": 234,
+            "auto_healed": 218,
+            "success_rate": 93.2,
+            "events": [
+                {"id": "sh-001", "component": "web-server-01", "issue": "disk_space", "status": "resolved", "time": "2026-05-30T08:00:00Z"},
+                {"id": "sh-002", "component": "db-primary", "issue": "replication_lag", "status": "resolved", "time": "2026-05-30T07:30:00Z"}
+            ][:req.limit],
+            "limit": req.limit
+        }
+    }
+
+@app.post("/api/v1/infra/predict")
+async def infra_predict(req: PredictRequest):
+    return {
+        "status": "success",
+        "result": {
+            "component": req.component,
+            "days_ahead": req.days_ahead,
+            "risk_score": 0.35,
+            "predicted_issues": [
+                {"day": 3, "issue": "disk_space_warning", "probability": 0.42},
+                {"day": 6, "issue": "memory_pressure", "probability": 0.28}
+            ],
+            "recommendations": ["cleanup_logs", "schedule_maintenance"]
+        }
+    }
+
+@app.post("/api/v1/infra/config")
+async def infra_config(req: ConfigRequest):
+    return {
+        "status": "success",
+        "result": {
+            "policy": req.policy_name,
+            "enabled": req.enabled,
+            "threshold": req.threshold,
+            "configured": True
+        },
+        "message": f"Policy '{req.policy_name}' configured"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9040)
+    uvicorn.run(app, host="0.0.0.0", port=8108)
 
 ```
 
@@ -1167,8 +1184,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1195,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Infrastructure Self Healing System
+# AI Infrastructure Self-Healing System
 
 ## Description
-AI-powered Self Healing platform for intelligent monitoring, control, and automated operations
+An autonomous system that detects, diagnoses, and repairs infrastructure issues across compute, network, and storage layers. Operates across multi-cloud and on-premise environments with zero-touch remediation.
 
 ## Architecture
-
-The AI Infrastructure Self Healing System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-infrastructure-self-healing-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Infrastructure Monitor**: Continuous health checking of all infrastructure components
+- **Diagnosis Engine**: AI-driven fault localization and root cause identification
+- **Remediation Executor**: Automated repair actions via infrastructure APIs
+- **Recovery Verifier**: Validates that remediation restored normal operation
+- **Learning Module**: Improves remediation strategies over time
 
 
 ## Unified Tech Stack
@@ -1222,16 +1233,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-infrastructure-self-healing-system/process | Process input data and return results |
-| POST | /api/v1/ai-infrastructure-self-healing-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-infrastructure-self-healing-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-infrastructure-self-healing-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-infrastructure-self-healing-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-infrastructure-self-healing-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-infrastructure-self-healing-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/infra/health` | Assess infrastructure health |
+| POST | `/api/v1/infra/diagnose` | Diagnose infrastructure issues |
+| POST | `/api/v1/infra/remediate` | Execute remediation action |
+| POST | `/api/v1/infra/verify` | Verify remediation success |
+| POST | `/api/v1/infra/self-heal` | End-to-end self-healing workflow |
+| POST | `/api/v1/infra/history` | Get self-healing action history |
+| POST | `/api/v1/infra/predict` | Predict infrastructure failures |
+| POST | `/api/v1/infra/config` | Configure self-healing policies |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1349,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Infrastructure Self Healing System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Self Healing platform for intelligent monitoring, control, and automated operations.
+You are the AI Infrastructure Self-Healing System — an autonomous system that detects, diagnoses, and repairs infrastructure issues across compute, network, and storage layers.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Assess infrastructure health across all layers
+- Diagnose infrastructure issues with root cause identification
+- Execute remediation actions via infrastructure APIs
+- Verify remediation success and service restoration
+- Perform end-to-end self-healing workflows
+- Track self-healing action history and effectiveness
+- Predict infrastructure failures before they occur
+- Configure self-healing policies and thresholds
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9040/api/v1/ai-infrastructure-self-healing-system/
+Operate with caution and precision. Always verify before and after remediation. Prioritize data integrity and service availability above all else.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1476,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/infra/health`
 
-**Description:** health_check
+**Description:** infra_health
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/infra/health \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_health"}'
 ```
 
-#### `POST /api/v1/ai-infrastructure-self-healing-system/optimize`
+#### `POST /api/v1/infra/diagnose`
 
-**Description:** optimize
+**Description:** infra_diagnose
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-infrastructure-self-healing-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/infra/diagnose \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for infra_diagnose"}'
+```
+
+#### `POST /api/v1/infra/remediate`
+
+**Description:** infra_remediate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/remediate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_remediate"}'
+```
+
+#### `POST /api/v1/infra/verify`
+
+**Description:** infra_verify
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/verify \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_verify"}'
+```
+
+#### `POST /api/v1/infra/self-heal`
+
+**Description:** infra_self_heal
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/self-heal \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_self_heal"}'
+```
+
+#### `POST /api/v1/infra/history`
+
+**Description:** infra_history
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/history \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_history"}'
+```
+
+#### `POST /api/v1/infra/predict`
+
+**Description:** infra_predict
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/predict \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_predict"}'
+```
+
+#### `POST /api/v1/infra/config`
+
+**Description:** infra_config
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infra/config \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for infra_config"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1656,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Infrastructure Self-Healing System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai infrastructure self healing system
 
 ### Logging
@@ -1648,13 +1715,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7296 bytes | 2026-05-30T16:25:00.038490 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.535567 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.391123 |
-| `README.md` | 7100 bytes | 2026-05-30T19:56:35.539458 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:35.540483 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.540483 |
+| `src/main.py` | 5508 bytes | 2026-05-30T16:24:59.314418 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.279994 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:57.540244 |
+| `README.md` | 6625 bytes | 2026-05-30T19:56:35.298052 |
+| `prompts/system-prompt.md` | 4526 bytes | 2026-05-30T19:56:35.298052 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.298052 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Infrastructure Self-Healing System — part of the 507-project AI catalog.*

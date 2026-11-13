@@ -1,19 +1,14 @@
-﻿# AI Disaster Risk Engine
+# AI Disaster Risk Engine
 
 ## Description
-AI-powered Disaster Risk platform for advanced reasoning, computation, and decision intelligence
+AI-powered natural disaster risk modeling platform providing real-time hazard monitoring, exposure analysis, loss estimation, and climate risk forecasting for insurance portfolios.
 
 ## Architecture
-
-The AI Disaster Risk Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-disaster-risk-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Hazard Models**: Hurricane, earthquake, flood, wildfire, tornado models
+- **Exposure Manager**: Geocoded policy exposure aggregation
+- **Loss Estimator**: Real-time loss projection during events
+- **Climate Module**: Long-term climate change risk assessment
+- **Early Warning**: Real-time hazard alerts and automated responses
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-disaster-risk-engine/process | Process input data and return results |
-| POST | /api/v1/ai-disaster-risk-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-disaster-risk-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-disaster-risk-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-disaster-risk-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-disaster-risk-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-disaster-risk-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/disaster/hazard` | POST | Analyze hazard risk |
+| `/api/v1/disaster/exposure` | GET | Get exposure at risk |
+| `/api/v1/disaster/loss-estimate` | POST | Estimate disaster losses |
+| `/api/v1/disaster/alerts` | GET | Get active disaster alerts |
+| `/api/v1/disaster/climate-risk` | POST | Climate risk assessment |
+| `/api/v1/disaster/historical` | GET | Historical disaster data |
+| `/api/v1/disaster/scenario` | POST | Run disaster scenario |
+| `/api/v1/disaster/report` | GET | Generate risk report |
 
 ## Real-Time AI Integration
 

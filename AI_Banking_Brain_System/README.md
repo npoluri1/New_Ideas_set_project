@@ -1,19 +1,14 @@
-﻿# AI Banking Brain System
+# AI Banking Brain System
 
 ## Description
-AI-powered Banking platform for intelligent monitoring, control, and automated operations
+Centralized AI brain for banking operations providing real-time analytics, predictive modeling, and intelligent automation across all banking functions. Serves as the cognitive layer connecting retail, corporate, and investment banking.
 
 ## Architecture
-
-The AI Banking Brain System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-banking-brain-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **AI Core**: LLM-based reasoning engine + specialized ML models
+- **Integration Layer**: Kafka event bus connecting to core banking systems
+- **Knowledge Graph**: Entity relationship mapping for customers, accounts, transactions
+- **Analytics Engine**: Real-time and batch processing pipelines
+- **API Gateway**: Unified API for all banking AI capabilities
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-banking-brain-system/process | Process input data and return results |
-| POST | /api/v1/ai-banking-brain-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-banking-brain-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-banking-brain-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-banking-brain-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-banking-brain-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-banking-brain-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/brain/query` | POST | Natural language query about banking data |
+| `/api/v1/brain/analyze` | POST | Analyze customer behavior patterns |
+| `/api/v1/brain/predict` | POST | Predict churn, spending, or risk |
+| `/api/v1/brain/recommend` | POST | Get product recommendations |
+| `/api/v1/brain/anomalies` | GET | Detect anomalies across operations |
+| `/api/v1/brain/report` | POST | Generate automated reports |
+| `/api/v1/brain/knowledge` | POST | Query knowledge graph |
+| `/api/v1/brain/decisions` | GET | View AI decision audit log |
 
 ## Real-Time AI Integration
 

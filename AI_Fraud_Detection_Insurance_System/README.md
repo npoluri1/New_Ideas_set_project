@@ -1,19 +1,14 @@
-﻿# AI Fraud Detection Insurance System
+# AI Fraud Detection Insurance System
 
 ## Description
-AI-powered Fraud Detection Insurance platform for intelligent monitoring, control, and automated operations
+Specialized fraud detection system for insurance claims using graph analytics, anomaly detection, and multi-modal ML to identify fraudulent claims, provider fraud, and organized fraud rings.
 
 ## Architecture
-
-The AI Fraud Detection Insurance System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fraud-detection-insurance-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Claims Fraud Model**: ML scoring for suspicious claims
+- **Provider Fraud Detector**: Analysis of provider billing patterns
+- **Organized Ring Detection**: Graph neural networks for fraud rings
+- **Social Network Analysis**: Entity linkage across claims
+- **Rule Engine**: Configurable red flags and triggers
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fraud-detection-insurance-system/process | Process input data and return results |
-| POST | /api/v1/ai-fraud-detection-insurance-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fraud-detection-insurance-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fraud-detection-insurance-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fraud-detection-insurance-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fraud-detection-insurance-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fraud-detection-insurance-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/fraud/claims/score` | POST | Score claim for fraud |
+| `/api/v1/fraud/claims/alerts` | GET | Get fraud alerts |
+| `/api/v1/fraud/provider/analyze` | POST | Analyze provider billing |
+| `/api/v1/fraud/network` | GET | Get fraud network graph |
+| `/api/v1/fraud/rules` | GET | List fraud detection rules |
+| `/api/v1/fraud/rules` | POST | Create fraud rule |
+| `/api/v1/fraud/cases` | GET | Get fraud investigation cases |
+| `/api/v1/fraud/metrics` | GET | Fraud detection metrics |
 
 ## Real-Time AI Integration
 

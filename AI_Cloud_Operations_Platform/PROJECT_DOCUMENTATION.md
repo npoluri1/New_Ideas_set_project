@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: cloud_provision, cloud_cost_analyze, cloud_optimize, cloud_compliance, cloud_security_scan, cloud_inventory, cloud_rightsize, cloud_cost_forecast
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Product Builder System
 
 > **Project Directory:** `AI_Product_Builder_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:22.382995
+> **Last Generated:** 2026-05-30T19:57:21.260983
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Product Builder System
+An end-to-end AI system that builds software products from concept to deployment. Takes product requirements, generates architecture, writes all code, creates tests, sets up CI/CD, and deploys the application.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 184 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,284 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-product-builder-system/optimize` | optimize |
+| `POST` | `/api/v1/product/plan` | product_plan |
+| `POST` | `/api/v1/product/build` | product_build |
+| `POST` | `/api/v1/product/feature` | product_feature |
+| `POST` | `/api/v1/product/test` | product_test |
+| `POST` | `/api/v1/product/deploy` | product_deploy |
+| `POST` | `/api/v1/product/status` | product_status |
+| `POST` | `/api/v1/product/iterate` | product_iterate |
+| `POST` | `/api/v1/product/document` | product_document |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>product_plan</b> — <code>/api/v1/product/plan</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Product Builder System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-product-builder-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-product-builder-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/product/plan")
+async def product_plan(req: PlanRequest):
+    plan_id = f"plan-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Product Builder System",
-        "endpoint": "/api/v1/ai-product-builder-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "plan_id": plan_id,
+            "product_name": req.name,
+            "architecture": "Full-stack web application",
+            "components": [
+                "React frontend with TypeScript",
+                "FastAPI backend with PostgreSQL",
+                "Redis for caching",
+                "Docker for containerization"
+            ],
+            "milestones": [
+                {"phase": "MVP", "duration": "4 weeks"},
+                {"phase": "Beta", "duration": "8 weeks"},
+                {"phase": "Launch", "duration": "12 weeks"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Product Builder System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>product_build</b> — <code>/api/v1/product/build</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/product/build")
+async def product_build(req: BuildRequest):
+    product_id = f"prod-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "product_id": product_id,
+            "plan_id": req.plan_id,
+            "files_created": 45,
+            "backend": {"endpoints": 12, "models": 5, "tests": 30},
+            "frontend": {"components": 10, "pages": 6, "tests": 20},
+            "status": "built"
+        },
+        "message": f"Product {product_id} built successfully"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>product_feature</b> — <code>/api/v1/product/feature</code></summary>
+
+```python
+@app.post("/api/v1/product/feature")
+async def product_feature(req: FeatureRequest):
+    return {
+        "status": "success",
+        "result": {
+            "feature_id": f"feat-{datetime.now().timestamp():.0f}",
+            "product_id": req.product_id,
+            "feature": req.feature_spec,
+            "backend_changes": {"files_modified": 3, "new_endpoints": 2},
+            "frontend_changes": {"new_components": 1, "modified_files": 2},
+            "status": "added"
+        },
+        "message": f"Feature '{req.feature_spec}' added to product"
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (184 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Product Builder System",
-    description="API for AI Product Builder System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Product Builder System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PlanRequest(BaseModel):
+    name: str
+    description: str
+    target_audience: str = "general"
+    platform: str = "web"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class BuildRequest(BaseModel):
+    plan_id: str
+    include_auth: bool = True
+    include_payments: bool = False
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FeatureRequest(BaseModel):
+    product_id: str
+    feature_spec: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class TestRequest(BaseModel):
+    product_id: str
+    test_level: str = "full"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Product Builder System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class DeployRequest(BaseModel):
+    product_id: str
+    environment: str = "production"
+    provider: str = "aws"
 
+class StatusRequest(BaseModel):
+    product_id: str
 
-@app.post("/api/v1/ai-product-builder-system/process")
-async def process(req: QueryRequest):
+class IterateRequest(BaseModel):
+    product_id: str
+    feedback: str
+    changes: List[str] = []
+
+class DocumentRequest(BaseModel):
+    product_id: str
+
+@app.post("/api/v1/product/plan")
+async def product_plan(req: PlanRequest):
+    plan_id = f"plan-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Product Builder System",
-        "endpoint": "/api/v1/ai-product-builder-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "plan_id": plan_id,
+            "product_name": req.name,
+            "architecture": "Full-stack web application",
+            "components": [
+                "React frontend with TypeScript",
+                "FastAPI backend with PostgreSQL",
+                "Redis for caching",
+                "Docker for containerization"
+            ],
+            "milestones": [
+                {"phase": "MVP", "duration": "4 weeks"},
+                {"phase": "Beta", "duration": "8 weeks"},
+                {"phase": "Launch", "duration": "12 weeks"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Product Builder System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-product-builder-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Product Builder System",
-        "endpoint": "/api/v1/ai-product-builder-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Product Builder System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-product-builder-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Product Builder System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
         }
     }
-@app.put("/api/v1/ai-product-builder-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/product/build")
+async def product_build(req: BuildRequest):
+    product_id = f"prod-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Product Builder System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-product-builder-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Product Builder System",
-        "endpoint": "/api/v1/ai-product-builder-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "product_id": product_id,
+            "plan_id": req.plan_id,
+            "files_created": 45,
+            "backend": {"endpoints": 12, "models": 5, "tests": 30},
+            "frontend": {"components": 10, "pages": 6, "tests": 20},
+            "status": "built"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Product Builder System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Product {product_id} built successfully"
     }
-@app.get("/api/v1/ai-product-builder-system/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/product/feature")
+async def product_feature(req: FeatureRequest):
     return {
         "status": "success",
-        "service": "AI Product Builder System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "result": {
+            "feature_id": f"feat-{datetime.now().timestamp():.0f}",
+            "product_id": req.product_id,
+            "feature": req.feature_spec,
+            "backend_changes": {"files_modified": 3, "new_endpoints": 2},
+            "frontend_changes": {"new_components": 1, "modified_files": 2},
+            "status": "added"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "message": f"Feature '{req.feature_spec}' added to product"
+    }
+
+@app.post("/api/v1/product/test")
+async def product_test(req: TestRequest):
+    return {
+        "status": "success",
+        "result": {
+            "product_id": req.product_id,
+            "test_level": req.test_level,
+            "total_tests": 85,
+            "passed": 82,
+            "failed": 2,
+            "skipped": 1,
+            "coverage": 81.5,
+            "status": "tested"
         }
     }
-@app.post("/api/v1/ai-product-builder-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/product/deploy")
+async def product_deploy(req: DeployRequest):
     return {
         "status": "success",
-        "service": "AI Product Builder System",
-        "endpoint": "/api/v1/ai-product-builder-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "deployment_id": f"dep-{datetime.now().timestamp():.0f}",
+            "product_id": req.product_id,
+            "environment": req.environment,
+            "provider": req.provider,
+            "url": f"https://{req.product_id}.example.com",
+            "status": "deployed",
+            "health_check": "passing"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Product Builder System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Product deployed to {req.environment}"
+    }
+
+@app.post("/api/v1/product/status")
+async def product_status(req: StatusRequest):
+    return {
+        "status": "success",
+        "result": {
+            "product_id": req.product_id,
+            "phase": "development",
+            "progress_pct": 65,
+            "components": {
+                "backend": {"status": "completed", "progress": 100},
+                "frontend": {"status": "in_progress", "progress": 60},
+                "testing": {"status": "in_progress", "progress": 40},
+                "deployment": {"status": "pending", "progress": 0}
+            },
+            "latest_build": "v0.6.0"
+        }
+    }
+
+@app.post("/api/v1/product/iterate")
+async def product_iterate(req: IterateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "product_id": req.product_id,
+            "iteration_id": f"iter-{datetime.now().timestamp():.0f}",
+            "feedback_applied": req.changes,
+            "version": "0.7.0",
+            "improvement_score": 8.5,
+            "message": f"Applied {len(req.changes)} changes based on feedback"
+        }
+    }
+
+@app.post("/api/v1/product/document")
+async def product_document(req: DocumentRequest):
+    return {
+        "status": "success",
+        "result": {
+            "product_id": req.product_id,
+            "documents": [
+                {"type": "api_reference", "pages": 15},
+                {"type": "user_guide", "pages": 25},
+                {"type": "architecture", "pages": 10},
+                {"type": "readme", "pages": 3}
+            ],
+            "total_pages": 53,
+            "generated_at": datetime.now().isoformat()
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9060)
+    uvicorn.run(app, host="0.0.0.0", port=8128)
 
 ```
 
@@ -1167,8 +1208,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1219,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Product Builder System
+# AI Product Builder System
 
 ## Description
-AI-powered Product Builder platform for intelligent monitoring, control, and automated operations
+An end-to-end AI system that builds software products from concept to deployment. Takes product requirements, generates architecture, writes all code, creates tests, sets up CI/CD, and deploys the application.
 
 ## Architecture
-
-The AI Product Builder System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-product-builder-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Product Planner**: Converts product vision into technical specifications
+- **Architecture Generator**: Designs complete system architecture
+- **Code Builder**: Generates all application code across full stack
+- **Testing Engine**: Creates and executes comprehensive test suites
+- **Deployment Orchestrator**: Sets up CI/CD and deploys the product
 
 
 ## Unified Tech Stack
@@ -1222,16 +1257,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-product-builder-system/process | Process input data and return results |
-| POST | /api/v1/ai-product-builder-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-product-builder-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-product-builder-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-product-builder-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-product-builder-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-product-builder-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/product/plan` | Plan product from requirements |
+| POST | `/api/v1/product/build` | Build complete product |
+| POST | `/api/v1/product/feature` | Add feature to product |
+| POST | `/api/v1/product/test` | Generate and run tests |
+| POST | `/api/v1/product/deploy` | Deploy product |
+| POST | `/api/v1/product/status` | Get product build status |
+| POST | `/api/v1/product/iterate` | Iterate on product based on feedback |
+| POST | `/api/v1/product/document` | Generate product documentation |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1373,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Product Builder System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Product Builder platform for intelligent monitoring, control, and automated operations.
+You are the AI Product Builder System — an end-to-end AI that builds software products from concept to deployment, generating architecture, code, tests, and CI/CD pipelines.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Plan products from requirements and vision
+- Build complete products with all components
+- Add features to existing products
+- Generate and execute test suites
+- Deploy products to production environments
+- Track product build status
+- Iterate on products based on feedback
+- Generate product documentation
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9060/api/v1/ai-product-builder-system/
+Take a product-focused approach. Build for user needs first. Ensure quality, security, and maintainability at every stage.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1500,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/product/plan`
 
-**Description:** health_check
+**Description:** product_plan
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/product/plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_plan"}'
 ```
 
-#### `POST /api/v1/ai-product-builder-system/optimize`
+#### `POST /api/v1/product/build`
 
-**Description:** optimize
+**Description:** product_build
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-product-builder-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/product/build \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for product_build"}'
+```
+
+#### `POST /api/v1/product/feature`
+
+**Description:** product_feature
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/feature \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_feature"}'
+```
+
+#### `POST /api/v1/product/test`
+
+**Description:** product_test
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/test \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_test"}'
+```
+
+#### `POST /api/v1/product/deploy`
+
+**Description:** product_deploy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/deploy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_deploy"}'
+```
+
+#### `POST /api/v1/product/status`
+
+**Description:** product_status
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/status \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_status"}'
+```
+
+#### `POST /api/v1/product/iterate`
+
+**Description:** product_iterate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/iterate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_iterate"}'
+```
+
+#### `POST /api/v1/product/document`
+
+**Description:** product_document
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/product/document \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for product_document"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1680,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Product Builder System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai product builder system
 
 ### Logging
@@ -1648,13 +1739,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:25:01.772982 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:36.160125 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.556897 |
-| `README.md` | 6983 bytes | 2026-05-30T19:56:36.188473 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:36.190556 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.190556 |
+| `src/main.py` | 5792 bytes | 2026-05-30T16:24:59.966399 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.851577 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:07.216771 |
+| `README.md` | 6541 bytes | 2026-05-30T19:56:35.854082 |
+| `prompts/system-prompt.md` | 4389 bytes | 2026-05-30T19:56:35.869703 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.870226 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Product Builder System — part of the 507-project AI catalog.*

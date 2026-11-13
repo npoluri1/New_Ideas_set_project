@@ -1,19 +1,15 @@
-﻿# AI Clinical Trial Optimization Engine
+# AI Clinical Trial Optimization Engine
 
 ## Description
-AI-powered Clinical Trial Optimization platform for advanced reasoning, computation, and decision intelligence
+AI-powered clinical trial optimization platform for patient recruitment, site selection, protocol optimization, real-world evidence analysis, and trial outcome prediction to accelerate drug development.
 
 ## Architecture
-
-The AI Clinical Trial Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-clinical-trial-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Patient Matching**: AI-driven patient-trial matching using EHR data
+- **Site Selection**: Optimal trial site identification and feasibility
+- **Protocol Optimizer**: Trial design optimization and simulation
+- **Monitoring System**: Real-time trial data quality and safety monitoring
+- **Outcome Predictor**: ML-based trial outcome prediction
+- **RWE Integration**: Real-world evidence analysis
 
 
 ## Unified Tech Stack
@@ -41,16 +37,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-clinical-trial-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-clinical-trial-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-clinical-trial-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-clinical-trial-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/trial/match-patients` | POST | Match patients to trials |
+| `/api/v1/trial/sites` | POST | Recommend trial sites |
+| `/api/v1/trial/optimize-protocol` | POST | Optimize trial protocol |
+| `/api/v1/trial/predict-outcome` | POST | Predict trial outcome |
+| `/api/v1/trial/monitor` | POST | Monitor trial safety |
+| `/api/v1/trial/real-world-evidence` | POST | Analyze real-world data |
+| `/api/v1/trial/enrollment` | GET | Enrollment dashboard |
+| `/api/v1/trial/report` | GET | Generate trial report |
 
 ## Real-Time AI Integration
 

@@ -35,6 +35,7 @@
 | React | UI component library |
 | ChromaDB | Lightweight vector database |
 | Qdrant | Vector similarity search |
+| PostgreSQL | Relational data persistence |
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
 | LangChain | LLM orchestration and chain composition |
@@ -76,14 +77,14 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8139)
+    run_app(app, host="0.0.0.0", port=8138)
 ```
 
 ---
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: predictive_maintenance, get_performance, optimize_combustion, get_emissions, detect_anomaly, get_efficiency, schedule_maintenance, get_compliance
 
 **domain_routes.py**: forecast_demand, optimize_smart_grid, predict_renewable, trade_energy, monitor_emissions, list_features
 

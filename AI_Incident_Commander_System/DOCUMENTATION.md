@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Incident Commander System
 
 > **Project Directory:** `AI_Incident_Commander_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.592244
+> **Last Generated:** 2026-05-30T19:57:19.942553
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Incident Commander System
+An AI-powered incident command system that orchestrates response to major incidents. Automatically assembles response teams, manages communication bridges, tracks action items, and generates incident timelines and post-mortems.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 165 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,254 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-incident-commander-system/optimize` | optimize |
+| `POST` | `/api/v1/incident/declare` | declare_incident |
+| `POST` | `/api/v1/incident/respond` | respond_incident |
+| `POST` | `/api/v1/incident/update` | update_incident |
+| `POST` | `/api/v1/incident/resolve` | resolve_incident |
+| `POST` | `/api/v1/incident/timeline` | incident_timeline |
+| `POST` | `/api/v1/incident/postmortem` | incident_postmortem |
+| `POST` | `/api/v1/incident/action-items` | action_items |
+| `POST` | `/api/v1/incident/comm-bridge` | comm_bridge |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>declare_incident</b> — <code>/api/v1/incident/declare</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Incident Commander System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-incident-commander-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-incident-commander-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/incident/declare")
+async def declare_incident(req: DeclareIncidentRequest):
+    incident_id = f"inc-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "incident_id": incident_id,
+            "title": req.title,
+            "severity": req.severity,
+            "status": "declared",
+            "commander": "AI_Commander",
+            "response_channel": f"#{req.service}-incident",
+            "timestamp": datetime.now().isoformat()
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Incident {incident_id} declared"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>respond_incident</b> — <code>/api/v1/incident/respond</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/incident/respond")
+async def respond_incident(req: RespondRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "assigned_team": req.team or "SRE",
+            "responders": ["sre-lead", "backend-dev", "db-admin"],
+            "bridge_info": {"slack": f"#inc-{req.incident_id}", "zoom": "https://zoom.us/j/incident"},
+            "status": "responding"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>update_incident</b> — <code>/api/v1/incident/update</code></summary>
+
+```python
+@app.post("/api/v1/incident/update")
+async def update_incident(req: UpdateIncidentRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "status": req.status,
+            "updated_at": datetime.now().isoformat(),
+            "timeline_entries": 12,
+            "current_phase": "mitigation"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (165 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Incident Commander System",
-    description="API for AI Incident Commander System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Incident Commander System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DeclareIncidentRequest(BaseModel):
+    title: str
+    severity: str = "major"
+    description: str
+    service: str
+    channel: str = "slack"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RespondRequest(BaseModel):
+    incident_id: str
+    team: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class UpdateIncidentRequest(BaseModel):
+    incident_id: str
+    status: str
+    details: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ResolveIncidentRequest(BaseModel):
+    incident_id: str
+    resolution_notes: str = ""
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Incident Commander System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class TimelineRequest(BaseModel):
+    incident_id: str
 
+class PostmortemRequest(BaseModel):
+    incident_id: str
 
-@app.post("/api/v1/ai-incident-commander-system/process")
-async def process(req: QueryRequest):
+class ActionItemsRequest(BaseModel):
+    incident_id: str
+
+class CommBridgeRequest(BaseModel):
+    incident_id: str
+    action: str = "create"
+
+@app.post("/api/v1/incident/declare")
+async def declare_incident(req: DeclareIncidentRequest):
+    incident_id = f"inc-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "incident_id": incident_id,
+            "title": req.title,
+            "severity": req.severity,
+            "status": "declared",
+            "commander": "AI_Commander",
+            "response_channel": f"#{req.service}-incident",
+            "timestamp": datetime.now().isoformat()
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Incident {incident_id} declared"
     }
-@app.post("/api/v1/ai-incident-commander-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/incident/respond")
+async def respond_incident(req: RespondRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-incident-commander-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": req.incident_id,
+            "assigned_team": req.team or "SRE",
+            "responders": ["sre-lead", "backend-dev", "db-admin"],
+            "bridge_info": {"slack": f"#inc-{req.incident_id}", "zoom": "https://zoom.us/j/incident"},
+            "status": "responding"
         }
     }
-@app.put("/api/v1/ai-incident-commander-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/incident/update")
+async def update_incident(req: UpdateIncidentRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-incident-commander-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-incident-commander-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": req.incident_id,
+            "status": req.status,
+            "updated_at": datetime.now().isoformat(),
+            "timeline_entries": 12,
+            "current_phase": "mitigation"
         }
     }
-@app.post("/api/v1/ai-incident-commander-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/incident/resolve")
+async def resolve_incident(req: ResolveIncidentRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "incident_id": req.incident_id,
+            "status": "resolved",
+            "duration_minutes": random.randint(15, 180),
+            "resolution_notes": req.resolution_notes or "Auto-remediation applied",
+            "resolved_at": datetime.now().isoformat()
+        },
+        "message": f"Incident {req.incident_id} resolved"
+    }
+
+@app.post("/api/v1/incident/timeline")
+async def incident_timeline(req: TimelineRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "timeline": [
+                {"time": "2026-05-30T10:00:00Z", "event": "Incident declared", "actor": "AI_Detector"},
+                {"time": "2026-05-30T10:02:00Z", "event": "Team paged", "actor": "AI_Commander"},
+                {"time": "2026-05-30T10:05:00Z", "event": "Root cause identified", "actor": "RCA_Engine"},
+                {"time": "2026-05-30T10:10:00Z", "event": "Fix deployed", "actor": "Remediation_Bot"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/incident/postmortem")
+async def incident_postmortem(req: PostmortemRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "title": "Post-mortem: Database connection pool exhaustion",
+            "summary": "The payment service experienced connection pool exhaustion due to a slow query regression",
+            "root_cause": "Unoptimized JOIN query introduced in v2.3.1",
+            "impact": "12,500 users affected, 47 minutes downtime",
+            "action_items": [
+                {"item": "Add connection pool monitoring", "owner": "SRE", "due": "2026-06-06"},
+                {"item": "Review query performance in CI", "owner": "Backend", "due": "2026-06-13"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/incident/action-items")
+async def action_items(req: ActionItemsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "items": [
+                {"id": "ai-001", "description": "Add connection pool alerts", "status": "open", "assignee": "sre-team", "due": "2026-06-06"},
+                {"id": "ai-002", "description": "Fix slow query in payment service", "status": "in_progress", "assignee": "backend-team", "due": "2026-06-13"},
+                {"id": "ai-003", "description": "Add load test for payment flow", "status": "open", "assignee": "qa-team", "due": "2026-06-20"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/incident/comm-bridge")
+async def comm_bridge(req: CommBridgeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "action": req.action,
+            "bridges": {
+                "slack": f"#inc-{req.incident_id}",
+                "zoom": f"https://zoom.us/j/inc-{req.incident_id}",
+                "jira": f"INC-{random.randint(1000, 9999)}"
+            }
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9037)
+    uvicorn.run(app, host="0.0.0.0", port=8105)
 
 ```
 
@@ -1167,8 +1178,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1189,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Incident Commander System
+# AI Incident Commander System
 
 ## Description
-AI-powered Incident Commander platform for intelligent monitoring, control, and automated operations
+An AI-powered incident command system that orchestrates response to major incidents. Automatically assembles response teams, manages communication bridges, tracks action items, and generates incident timelines and post-mortems.
 
 ## Architecture
-
-The AI Incident Commander System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-incident-commander-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Incident Router**: Intelligent classification and team routing
+- **Commander Agent**: AI incident commander that manages the response lifecycle
+- **Communication Bridge**: Multi-channel coordination (Slack, Zoom, PagerDuty)
+- **Timeline Tracker**: Automated incident timeline generation
+- **Post-Mortem Generator**: AI-driven incident analysis and improvement recommendations
 
 
 ## Unified Tech Stack
@@ -1222,16 +1227,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-incident-commander-system/process | Process input data and return results |
-| POST | /api/v1/ai-incident-commander-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-incident-commander-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-incident-commander-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-incident-commander-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-incident-commander-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-incident-commander-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/incident/declare` | Declare a new incident |
+| POST | `/api/v1/incident/respond` | Assign response resources |
+| POST | `/api/v1/incident/update` | Update incident status and details |
+| POST | `/api/v1/incident/resolve` | Resolve an active incident |
+| POST | `/api/v1/incident/timeline` | Get incident timeline |
+| POST | `/api/v1/incident/postmortem` | Generate post-mortem report |
+| POST | `/api/v1/incident/action-items` | Track and manage action items |
+| POST | `/api/v1/incident/comm-bridge` | Manage communication bridges |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1343,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Incident Commander System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Incident Commander platform for intelligent monitoring, control, and automated operations.
+You are the AI Incident Commander System — an AI incident command system that orchestrates response to major incidents. You assemble response teams, manage communications, track timelines, and generate post-mortems.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Declare and classify incidents with severity levels
+- Assign response resources and assemble incident teams
+- Coordinate multi-channel communications (Slack, Zoom, PagerDuty)
+- Track incident lifecycle with automated timeline generation
+- Generate comprehensive post-mortem reports
+- Track and manage action items through resolution
+- Manage communication bridges and stakeholder updates
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9037/api/v1/ai-incident-commander-system/
+Follow incident command best practices. Prioritize based on impact and urgency. Maintain clear communication and documentation throughout the incident lifecycle.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1469,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/incident/declare`
 
-**Description:** health_check
+**Description:** declare_incident
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/incident/declare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for declare_incident"}'
 ```
 
-#### `POST /api/v1/ai-incident-commander-system/optimize`
+#### `POST /api/v1/incident/respond`
 
-**Description:** optimize
+**Description:** respond_incident
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-incident-commander-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/incident/respond \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for respond_incident"}'
+```
+
+#### `POST /api/v1/incident/update`
+
+**Description:** update_incident
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/update \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for update_incident"}'
+```
+
+#### `POST /api/v1/incident/resolve`
+
+**Description:** resolve_incident
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/resolve \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for resolve_incident"}'
+```
+
+#### `POST /api/v1/incident/timeline`
+
+**Description:** incident_timeline
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/timeline \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for incident_timeline"}'
+```
+
+#### `POST /api/v1/incident/postmortem`
+
+**Description:** incident_postmortem
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/postmortem \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for incident_postmortem"}'
+```
+
+#### `POST /api/v1/incident/action-items`
+
+**Description:** action_items
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/action-items \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for action_items"}'
+```
+
+#### `POST /api/v1/incident/comm-bridge`
+
+**Description:** comm_bridge
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/incident/comm-bridge \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for comm_bridge"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1649,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Incident Commander System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai incident commander system
 
 ### Logging
@@ -1648,13 +1708,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:59.964880 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.522533 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.381086 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:35.522533 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:35.527305 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.527973 |
+| `src/main.py` | 5793 bytes | 2026-05-30T16:24:59.249251 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.229371 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:56.390770 |
+| `README.md` | 6632 bytes | 2026-05-30T19:56:35.232453 |
+| `prompts/system-prompt.md` | 4550 bytes | 2026-05-30T19:56:35.232453 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.232453 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Incident Commander System — part of the 507-project AI catalog.*

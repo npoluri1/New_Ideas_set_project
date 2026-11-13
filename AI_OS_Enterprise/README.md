@@ -1,19 +1,16 @@
-﻿# AI OS Enterprise
+# AI Operating System for Enterprises (AI-OS 2.0)
 
-## Description
-AI-powered Enterprise platform for enterprise digital transformation and intelligent automation
+Replace the entire enterprise software stack with an AI-native operating system. Every company gets AI HR, AI Finance, AI IT, AI Sales, AI Legal — all connected through one brain.
 
 ## Architecture
 
-The AI OS Enterprise follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-os-enterprise/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **AI HR** — Recruitment, onboarding, performance, payroll, learning
+- **AI Finance** — Accounting, budgeting, forecasting, compliance
+- **AI IT** — Infrastructure, security, support, asset management
+- **AI Sales** — CRM, pipeline, forecasting, proposals
+- **AI Legal** — Contracts, compliance, IP management, risk
+- **AI Operations** — Workflow automation, process optimization, analytics
+- **Unified Brain** — Knowledge graph connecting all departments
 
 
 ## Unified Tech Stack
@@ -41,16 +38,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-os-enterprise/process | Process input data and return results |
-| POST | /api/v1/ai-os-enterprise/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-os-enterprise/status | Get system status and health metrics |
-| PUT | /api/v1/ai-os-enterprise/configure | Update system configuration parameters |
-| POST | /api/v1/ai-os-enterprise/predict | Generate predictions based on input |
-| GET | /api/v1/ai-os-enterprise/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-os-enterprise/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aios/company/setup` — Set up company OS
+- `POST /api/v1/aios/department/{dept}/init` — Initialize department
+- `POST /api/v1/aios/workflow/create` — Create cross-dept workflow
+- `GET /api/v1/aios/intelligence/query` — Query company brain
+- `GET /api/v1/aios/dashboard` — Company-wide dashboard
+- `POST /api/v1/aios/compliance/check` — Cross-dept compliance check
 
 ## Real-Time AI Integration
 

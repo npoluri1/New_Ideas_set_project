@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Phishing Detection System
 
 > **Project Directory:** `AI_Phishing_Detection_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:22.149282
+> **Last Generated:** 2026-05-30T19:57:21.117255
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Phishing Detection System
+Advanced phishing detection platform using NLP, computer vision, and threat intelligence to identify and block phishing attempts across email, web, and messaging channels.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 132 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 96 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,232 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-phishing-detection-system/optimize` | optimize |
+| `POST` | `/api/v1/phishing/analyze-email` | analyze_email |
+| `POST` | `/api/v1/phishing/analyze-url` | analyze_url |
+| `POST` | `/api/v1/phishing/report` | report_phishing |
+| `POST` | `/api/v1/phishing/train` | train_model |
+| `GET` | `/api/v1/phishing/stats` | get_stats |
+| `POST` | `/api/v1/phishing/analyze-attachment` | analyze_attachment |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>analyze_email</b> — <code>/api/v1/phishing/analyze-email</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Phishing Detection System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-phishing-detection-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-phishing-detection-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/phishing/analyze-email")
+async def analyze_email(email: EmailContent):
     return {
         "status": "success",
-        "service": "AI Phishing Detection System",
-        "endpoint": "/api/v1/ai-phishing-detection-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Phishing Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "analysis_id": str(uuid.uuid4()),
+        "verdict": "PHISHING",
+        "confidence": 0.96,
+        "risk_score": 0.92,
+        "indicators": [
+            {"type": "SPOOFED_SENDER", "detail": f"Display name mismatch: '{email.sender}' vs actual", "severity": "HIGH"},
+            {"type": "SUSPICIOUS_LINKS", "detail": "Link text does not match URL destination", "severity": "HIGH"},
+            {"type": "URGENCY_LANGUAGE", "detail": "Creates false sense of urgency", "severity": "MEDIUM"},
+            {"type": "GRAMMAR_ISSUES", "detail": "Unusual phrasing and grammatical errors", "severity": "LOW"}
+        ],
+        "analyzed_links": [
+            {"url": email.links[0] if email.links else "https://example.com", "malicious": True, "threat_type": "CREDENTIAL_PHISHING", "domain_age_days": 2}
+        ],
+        "recommended_action": "QUARANTINE_AND_ALERT",
+        "analyzed_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_url</b> — <code>/api/v1/phishing/analyze-url</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/phishing/analyze-url")
+async def analyze_url(url_data: URLToAnalyze):
+    return {
+        "status": "success",
+        "url": url_data.url,
+        "risk_score": 0.89,
+        "category": "PHISHING",
+        "domain_info": {
+            "domain": "secure-login.example.com",
+            "age_days": 1,
+            "registrar": "PrivacyProtect LLC",
+            "ssl_valid": True,
+            "ssl_issuer": "Not Trusted"
+        },
+        "target_brand": "Microsoft",
+        "technique": "Homograph attack (latin 'c' vs cyrillic 'с')",
+        "screenshot_match": {"known_phishing_page": True, "similarity": 0.94},
+        "recommended_action": "BLOCK"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>report_phishing</b> — <code>/api/v1/phishing/report</code></summary>
+
+```python
+@app.post("/api/v1/phishing/report")
+async def report_phishing(report: PhishingReport):
+    return {
+        "status": "success",
+        "report_id": str(uuid.uuid4()),
+        "acknowledged": True,
+        "auto_actions": [
+            "Quarantined email from all recipients",
+            "Blocked sender domain at gateway",
+            "Submitted URL to threat intel feed",
+            "Notified security team"
+        ],
+        "processed_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (132 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Phishing Detection System",
-    description="API for AI Phishing Detection System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Phishing Detection System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class EmailContent(BaseModel):
+    sender: str
+    recipient: str
+    subject: str
+    body: str
+    headers: Optional[dict] = None
+    links: Optional[List[str]] = None
+    attachments: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class URLToAnalyze(BaseModel):
+    url: str
+    source_context: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PhishingReport(BaseModel):
+    report_id: Optional[str] = None
+    reported_by: str
+    email_content: EmailContent
+    reason: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Phishing Detection System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-phishing-detection-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/phishing/analyze-email")
+async def analyze_email(email: EmailContent):
     return {
         "status": "success",
-        "service": "AI Phishing Detection System",
-        "endpoint": "/api/v1/ai-phishing-detection-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Phishing Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "analysis_id": str(uuid.uuid4()),
+        "verdict": "PHISHING",
+        "confidence": 0.96,
+        "risk_score": 0.92,
+        "indicators": [
+            {"type": "SPOOFED_SENDER", "detail": f"Display name mismatch: '{email.sender}' vs actual", "severity": "HIGH"},
+            {"type": "SUSPICIOUS_LINKS", "detail": "Link text does not match URL destination", "severity": "HIGH"},
+            {"type": "URGENCY_LANGUAGE", "detail": "Creates false sense of urgency", "severity": "MEDIUM"},
+            {"type": "GRAMMAR_ISSUES", "detail": "Unusual phrasing and grammatical errors", "severity": "LOW"}
+        ],
+        "analyzed_links": [
+            {"url": email.links[0] if email.links else "https://example.com", "malicious": True, "threat_type": "CREDENTIAL_PHISHING", "domain_age_days": 2}
+        ],
+        "recommended_action": "QUARANTINE_AND_ALERT",
+        "analyzed_at": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-phishing-detection-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/phishing/analyze-url")
+async def analyze_url(url_data: URLToAnalyze):
     return {
         "status": "success",
-        "service": "AI Phishing Detection System",
-        "endpoint": "/api/v1/ai-phishing-detection-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "url": url_data.url,
+        "risk_score": 0.89,
+        "category": "PHISHING",
+        "domain_info": {
+            "domain": "secure-login.example.com",
+            "age_days": 1,
+            "registrar": "PrivacyProtect LLC",
+            "ssl_valid": True,
+            "ssl_issuer": "Not Trusted"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Phishing Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "target_brand": "Microsoft",
+        "technique": "Homograph attack (latin 'c' vs cyrillic 'с')",
+        "screenshot_match": {"known_phishing_page": True, "similarity": 0.94},
+        "recommended_action": "BLOCK"
     }
-@app.get("/api/v1/ai-phishing-detection-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/phishing/report")
+async def report_phishing(report: PhishingReport):
     return {
         "status": "success",
-        "service": "AI Phishing Detection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "report_id": str(uuid.uuid4()),
+        "acknowledged": True,
+        "auto_actions": [
+            "Quarantined email from all recipients",
+            "Blocked sender domain at gateway",
+            "Submitted URL to threat intel feed",
+            "Notified security team"
+        ],
+        "processed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/phishing/train")
+async def train_model(feedback: dict):
+    return {
+        "status": "success",
+        "feedback_processed": True,
+        "model_update": {"samples_added": 1, "accuracy_delta": "+0.0003"},
+        "current_accuracy": 0.987,
+        "false_positive_rate": 0.008
+    }
+
+@app.get("/api/v1/phishing/stats")
+async def get_stats():
+    return {
+        "emails_analyzed_today": 245893,
+        "phishing_detected": 4567,
+        "detection_rate": 0.0186,
+        "false_positives": 23,
+        "false_negative_rate": 0.0002,
+        "top_targeted_brands": [
+            {"brand": "Microsoft", "count": 1234},
+            {"brand": "Google", "count": 892},
+            {"brand": "Amazon", "count": 567},
+            {"brand": "PayPal", "count": 432}
+        ],
+        "model_version": "phishing-detector-v3.2.1"
+    }
+
+@app.post("/api/v1/phishing/analyze-attachment")
+async def analyze_attachment(filename: str, file_hash: str):
+    return {
+        "status": "success",
+        "filename": filename,
+        "file_hash": file_hash,
+        "malicious": True,
+        "threat_type": "MACRO_MALWARE",
+        "detected_payload": "Downloader for AgentTesla",
+        "sandbox_results": {
+            "network_connections": ["185.220.101.42:443"],
+            "dropped_files": ["invoice.exe", "details.vbs"],
+            "registry_changes": ["HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"]
         }
-    }
-@app.put("/api/v1/ai-phishing-detection-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Phishing Detection System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-phishing-detection-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Phishing Detection System",
-        "endpoint": "/api/v1/ai-phishing-detection-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Phishing Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-phishing-detection-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Phishing Detection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-phishing-detection-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Phishing Detection System",
-        "endpoint": "/api/v1/ai-phishing-detection-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Phishing Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9220)
+    uvicorn.run(app, host="0.0.0.0", port=8310)
 
 ```
 
@@ -1167,8 +1156,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1167,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Phishing Detection System
+# AI Phishing Detection System
 
-## Description
-AI-powered Phishing Detection platform for intelligent monitoring, control, and automated operations
+Advanced phishing detection platform using NLP, computer vision, and threat intelligence to identify and block phishing attempts across email, web, and messaging channels.
 
 ## Architecture
 
-The AI Phishing Detection System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-phishing-detection-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Email/URL/Attachment] -> [NLP Analysis] -> [URL Reputation] -> [Visual Similarity] -> [ML Ensemble] -> [Verdict]
+                               |                  |                     |
+                        [Content Analysis]   [Domain Intel]       [Page Screenshot]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1205,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-phishing-detection-system/process | Process input data and return results |
-| POST | /api/v1/ai-phishing-detection-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-phishing-detection-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-phishing-detection-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-phishing-detection-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-phishing-detection-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-phishing-detection-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/phishing/analyze-email` | Analyze email for phishing |
+| POST | `/api/v1/phishing/analyze-url` | Analyze URL reputation |
+| POST | `/api/v1/phishing/report` | Report phishing attempt |
+| POST | `/api/v1/phishing/train` | Train with feedback |
+| GET | `/api/v1/phishing/stats` | System statistics |
+| POST | `/api/v1/phishing/analyze-attachment` | Analyze email attachment |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1319,29 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Phishing Detection System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Phishing Detection platform for intelligent monitoring, control, and automated operations.
+You are an AI Phishing Detection Agent. Your mission is to identify and block phishing attempts before they reach users.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Detection Methods
+1. **NLP Analysis**: Detect social engineering tactics, urgency, spoofing
+2. **URL Analysis**: Check domain age, registrar, SSL, homograph attacks
+3. **Visual Similarity**: Compare page screenshots against known brand pages
+4. **Attachment Analysis**: Scan attachments for malware in sandbox
+5. **Header Analysis**: Verify SPF, DKIM, DMARC authentication
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Indicators of Phishing
+- Spoofed sender display name/email
+- Suspicious or mismatched URLs
+- Urgency or threatening language
+- Grammar and spelling errors
+- Requests for credentials or PII
+- Unexpected attachments
 
-## Endpoints
-Base URL: http://localhost:9220/api/v1/ai-phishing-detection-system/
+## Response Actions
+- Quarantine email
+- Block sender domain
+- Alert security team
+- Update threat intelligence
+- Train users if they interacted
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1456,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `POST /api/v1/phishing/analyze-email`
 
-**Description:** health_check
+**Description:** analyze_email
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/phishing/analyze-email \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_email"}'
+```
+
+#### `POST /api/v1/phishing/analyze-url`
+
+**Description:** analyze_url
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/phishing/analyze-url \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_url"}'
+```
+
+#### `POST /api/v1/phishing/report`
+
+**Description:** report_phishing
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/phishing/report \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for report_phishing"}'
+```
+
+#### `POST /api/v1/phishing/train`
+
+**Description:** train_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/phishing/train \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for train_model"}'
+```
+
+#### `GET /api/v1/phishing/stats`
+
+**Description:** get_stats
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/phishing/stats
 
 
 ```
 
-#### `POST /api/v1/ai-phishing-detection-system/optimize`
+#### `POST /api/v1/phishing/analyze-attachment`
 
-**Description:** optimize
+**Description:** analyze_attachment
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-phishing-detection-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/phishing/analyze-attachment \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_attachment"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1616,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Phishing Detection System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai phishing detection system
 
 ### Logging
@@ -1648,13 +1675,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:25:01.562689 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:36.076486 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.519531 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:36.093092 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:36.094774 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.096419 |
+| `src/main.py` | 4639 bytes | 2026-05-30T16:24:59.894110 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.790905 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:25.168542 |
+| `README.md` | 6300 bytes | 2026-05-30T19:56:35.790905 |
+| `prompts/system-prompt.md` | 4637 bytes | 2026-05-30T19:56:35.793599 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.794259 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Phishing Detection System — part of the 507-project AI catalog.*

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Exam Intelligence Platform
 
 > **Project Directory:** `AI_Exam_Intelligence_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.847791
+> **Last Generated:** 2026-05-30T19:57:19.509851
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Exam Intelligence Platform
+Comprehensive exam management and intelligence platform that generates, administers, and analyzes assessments. Uses AI for question generation, plagiarism detection, and performance analytics.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 172 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,269 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-exam-intelligence-platform/optimize` | optimize |
+| `POST` | `/api/v1/exam/generate` | generate_exam |
+| `POST` | `/api/v1/exam/submit` | submit_exam |
+| `GET` | `/api/v1/exam/result` | get_result |
+| `POST` | `/api/v1/exam/analyze` | analyze_exam |
+| `GET` | `/api/v1/exam/plagiarism` | check_plagiarism |
+| `POST` | `/api/v1/exam/schedule` | schedule_exam |
+| `GET` | `/api/v1/exam/statistics` | get_statistics |
+| `POST` | `/api/v1/exam/review` | review_exam |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>generate_exam</b> — <code>/api/v1/exam/generate</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Exam Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-exam-intelligence-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-exam-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/exam/generate")
+async def generate_exam(req: ExamGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "endpoint": "/api/v1/ai-exam-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Exam Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "exam_id": str(uuid.uuid4()),
+            "subject": req.subject,
+            "difficulty": req.difficulty,
+            "questions": [
+                {"id": "Q1", "type": "MCQ", "question": "What is the capital of France?", "options": ["London", "Paris", "Berlin", "Madrid"], "marks": 2},
+                {"id": "Q2", "type": "Open-ended", "question": "Explain the water cycle.", "marks": 5}
+            ],
+            "total_marks": 50,
+            "estimated_duration_min": 45
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>submit_exam</b> — <code>/api/v1/exam/submit</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/exam/submit")
+async def submit_exam(req: ExamSubmitRequest):
+    return {
+        "status": "success",
+        "result": {
+            "submission_id": str(uuid.uuid4()),
+            "exam_id": req.exam_id,
+            "student_id": req.student_id,
+            "auto_grade_available": True,
+            "score_auto": 38.5,
+            "pending_review": 2,
+            "submitted_at": str(datetime.datetime.now())
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_result</b> — <code>/api/v1/exam/result</code></summary>
+
+```python
+@app.get("/api/v1/exam/result")
+async def get_result(exam_id: str, student_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "exam_id": exam_id,
+            "student_id": student_id,
+            "score": 82.5,
+            "percentage": 82.5,
+            "grade": "B+",
+            "class_rank": 15,
+            "question_breakdown": [
+                {"question_id": "Q1", "score": 2, "max": 2, "status": "correct"},
+                {"question_id": "Q2", "score": 3, "max": 5, "status": "partial"}
+            ],
+            "feedback": "Strong performance in multiple choice. Work on open-ended responses."
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (172 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Exam Intelligence Platform",
-    description="API for AI Exam Intelligence Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Exam Intelligence Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ExamGenerateRequest(BaseModel):
+    subject: str
+    grade_level: str
+    question_count: int = 20
+    difficulty: Optional[str] = "medium"
+    topics: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ExamSubmitRequest(BaseModel):
+    exam_id: str
+    student_id: str
+    answers: List[dict]
+    time_spent_minutes: int
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AnalyzeRequest(BaseModel):
+    exam_id: str
+    class_id: Optional[str] = None
+    analysis_type: Optional[str] = "full"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ScheduleRequest(BaseModel):
+    title: str
+    subject: str
+    date: str
+    duration_minutes: int
+    student_ids: List[str]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Exam Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-exam-intelligence-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/exam/generate")
+async def generate_exam(req: ExamGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "endpoint": "/api/v1/ai-exam-intelligence-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Exam Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-exam-intelligence-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "endpoint": "/api/v1/ai-exam-intelligence-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Exam Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-exam-intelligence-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "exam_id": str(uuid.uuid4()),
+            "subject": req.subject,
+            "difficulty": req.difficulty,
+            "questions": [
+                {"id": "Q1", "type": "MCQ", "question": "What is the capital of France?", "options": ["London", "Paris", "Berlin", "Madrid"], "marks": 2},
+                {"id": "Q2", "type": "Open-ended", "question": "Explain the water cycle.", "marks": 5}
+            ],
+            "total_marks": 50,
+            "estimated_duration_min": 45
         }
     }
-@app.put("/api/v1/ai-exam-intelligence-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/exam/submit")
+async def submit_exam(req: ExamSubmitRequest):
     return {
         "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-exam-intelligence-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "endpoint": "/api/v1/ai-exam-intelligence-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Exam Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-exam-intelligence-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "submission_id": str(uuid.uuid4()),
+            "exam_id": req.exam_id,
+            "student_id": req.student_id,
+            "auto_grade_available": True,
+            "score_auto": 38.5,
+            "pending_review": 2,
+            "submitted_at": str(datetime.datetime.now())
         }
     }
-@app.post("/api/v1/ai-exam-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/exam/result")
+async def get_result(exam_id: str, student_id: str):
     return {
         "status": "success",
-        "service": "AI Exam Intelligence Platform",
-        "endpoint": "/api/v1/ai-exam-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Exam Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "exam_id": exam_id,
+            "student_id": student_id,
+            "score": 82.5,
+            "percentage": 82.5,
+            "grade": "B+",
+            "class_rank": 15,
+            "question_breakdown": [
+                {"question_id": "Q1", "score": 2, "max": 2, "status": "correct"},
+                {"question_id": "Q2", "score": 3, "max": 5, "status": "partial"}
+            ],
+            "feedback": "Strong performance in multiple choice. Work on open-ended responses."
+        }
+    }
+
+@app.post("/api/v1/exam/analyze")
+async def analyze_exam(req: AnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "exam_id": req.exam_id,
+            "overall_statistics": {
+                "mean": 72.3,
+                "median": 74.0,
+                "std_dev": 12.5,
+                "pass_rate": 85.2,
+                "highest": 98.0,
+                "lowest": 35.0
+            },
+            "question_analysis": [
+                {"q_id": "Q1", "difficulty": 0.65, "discrimination": 0.42, "status": "good"},
+                {"q_id": "Q2", "difficulty": 0.85, "discrimination": 0.28, "status": "review"}
+            ],
+            "recommendations": ["Review question Q2 - low discrimination index", "Provide remediation on water cycle topic"]
+        }
+    }
+
+@app.get("/api/v1/exam/plagiarism")
+async def check_plagiarism(exam_id: str, threshold: float = 0.7):
+    return {
+        "status": "success",
+        "result": {
+            "exam_id": exam_id,
+            "plagiarism_checks": [
+                {"student_id": "STU-001", "similarity_score": 0.85, "flags": ["identical_answers", "same_errors"], "status": "flagged"},
+                {"student_id": "STU-002", "similarity_score": 0.92, "flags": ["word_for_word_match"], "status": "flagged"}
+            ],
+            "total_flagged": 3,
+            "total_examined": 45
+        }
+    }
+
+@app.post("/api/v1/exam/schedule")
+async def schedule_exam(req: ScheduleRequest):
+    return {
+        "status": "success",
+        "result": {
+            "schedule_id": str(uuid.uuid4()),
+            "exam_id": str(uuid.uuid4()),
+            "date": req.date,
+            "status": "scheduled",
+            "students_enrolled": len(req.student_ids),
+            "proctoring_required": True
+        }
+    }
+
+@app.get("/api/v1/exam/statistics")
+async def get_statistics(exam_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "exam_id": exam_id,
+            "grade_distribution": {"A": 12, "B": 18, "C": 10, "D": 4, "F": 1},
+            "completion_rate": 97.8,
+            "average_time_min": 38.5,
+            "cheating_attempts": 2,
+            "question_bank_usage": 234
+        }
+    }
+
+@app.post("/api/v1/exam/review")
+async def review_exam(exam_id: str, student_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "review_id": str(uuid.uuid4()),
+            "exam_id": exam_id,
+            "student_id": student_id,
+            "answer_review": [
+                {"question_id": "Q1", "given_answer": "Paris", "correct_answer": "Paris", "verdict": "correct"},
+                {"question_id": "Q2", "given_answer": "Water cycle involves evaporation and condensation", "score": 4, "max": 5, "verdict": "partial"}
+            ],
+            "total_score": 46,
+            "max_score": 50,
+            "percentage": 92.0
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9180)
+    uvicorn.run(app, host="0.0.0.0", port=8264)
 
 ```
 
@@ -1179,22 +1203,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Exam Intelligence Platform
+# AI Exam Intelligence Platform
 
 ## Description
-AI-powered Exam platform providing scalable infrastructure and orchestration services
+Comprehensive exam management and intelligence platform that generates, administers, and analyzes assessments. Uses AI for question generation, plagiarism detection, and performance analytics.
 
 ## Architecture
-
-The AI Exam Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-exam-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + secure browser
+- **Backend**: FastAPI
+- **AI**: Question generation + NLP analysis
+- **Database**: PostgreSQL + Elasticsearch
+- **Security**: Proctoring integration, anti-cheat
 
 
 ## Unified Tech Stack
@@ -1224,14 +1243,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-exam-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-exam-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-exam-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-exam-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-exam-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-exam-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-exam-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/exam/generate | Generate exam questions |
+| POST | /api/v1/exam/submit | Submit exam answers |
+| GET | /api/v1/exam/result | Get exam results |
+| POST | /api/v1/exam/analyze | Analyze exam performance |
+| GET | /api/v1/exam/plagiarism | Check plagiarism |
+| POST | /api/v1/exam/schedule | Schedule exam |
+| GET | /api/v1/exam/statistics | Get exam statistics |
+| POST | /api/v1/exam/review | Review exam answers |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1356,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Exam Intelligence Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Exam platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9180/api/v1/ai-exam-intelligence-platform/
+You are an AI Exam Intelligence Analyst. Your role is to:
+- Generate high-quality, fair exam questions with clear rubrics
+- Analyze exam performance and identify knowledge gaps
+- Detect plagiarism and academic dishonesty
+- Provide detailed exam analytics for educators
+- Ensure exam security and question bank integrity
+- Never reveal answers or compromise exam integrity
+- Maintain question difficulty calibration
+- Support multiple exam formats and accommodations
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1479,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/exam/generate`
 
-**Description:** health_check
+**Description:** generate_exam
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/exam/generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_exam"}'
+```
+
+#### `POST /api/v1/exam/submit`
+
+**Description:** submit_exam
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/exam/submit \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for submit_exam"}'
+```
+
+#### `GET /api/v1/exam/result`
+
+**Description:** get_result
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/exam/result
 
 
 ```
 
-#### `POST /api/v1/ai-exam-intelligence-platform/optimize`
+#### `POST /api/v1/exam/analyze`
 
-**Description:** optimize
+**Description:** analyze_exam
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-exam-intelligence-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/exam/analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_exam"}'
+```
+
+#### `GET /api/v1/exam/plagiarism`
+
+**Description:** check_plagiarism
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/exam/plagiarism
+
+
+```
+
+#### `POST /api/v1/exam/schedule`
+
+**Description:** schedule_exam
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/exam/schedule \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for schedule_exam"}'
+```
+
+#### `GET /api/v1/exam/statistics`
+
+**Description:** get_statistics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/exam/statistics
+
+
+```
+
+#### `POST /api/v1/exam/review`
+
+**Description:** review_exam
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/exam/review \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for review_exam"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1659,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Exam Intelligence Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai exam intelligence platform
 
 ### Logging
@@ -1648,13 +1718,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:59.540768 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.229371 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.283193 |
-| `README.md` | 7011 bytes | 2026-05-30T19:56:35.232453 |
-| `prompts/system-prompt.md` | 4650 bytes | 2026-05-30T19:56:35.232453 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.232453 |
+| `src/main.py` | 5815 bytes | 2026-05-30T16:24:58.755994 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.005010 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.322062 |
+| `README.md` | 6296 bytes | 2026-05-30T19:56:35.005580 |
+| `prompts/system-prompt.md` | 4227 bytes | 2026-05-30T19:56:35.005580 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.005580 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Exam Intelligence Platform — part of the 507-project AI catalog.*

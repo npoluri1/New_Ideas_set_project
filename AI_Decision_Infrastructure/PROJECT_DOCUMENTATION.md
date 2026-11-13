@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Decision Infrastructure**
+**AI Decision Infrastructure Layer (ADIL)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, make_decision, simulate_decision, optimize_decision, decision_history, create_rule, get_analytics
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

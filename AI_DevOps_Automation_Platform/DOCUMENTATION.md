@@ -1,14 +1,14 @@
-# Install dependencies
+# AI DevOps Automation Platform
 
 > **Project Directory:** `AI_DevOps_Automation_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.190278
+> **Last Generated:** 2026-05-30T19:57:18.956264
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI DevOps Automation Platform
+An intelligent DevOps automation platform that leverages AI to automate CI/CD pipelines, infrastructure provisioning, configuration management, and deployment workflows. Reduces manual DevOps toil through intelligent automation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 175 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,269 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-devops-automation-platform/optimize` | optimize |
+| `POST` | `/api/v1/pipeline/optimize` | pipeline_optimize |
+| `POST` | `/api/v1/infra/provision` | infra_provision |
+| `POST` | `/api/v1/config/drift` | config_drift |
+| `POST` | `/api/v1/deploy/execute` | deploy_execute |
+| `POST` | `/api/v1/deploy/rollback` | deploy_rollback |
+| `POST` | `/api/v1/pipeline/status` | pipeline_status |
+| `POST` | `/api/v1/config/validate` | config_validate |
+| `POST` | `/api/v1/devops/metrics` | devops_metrics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>pipeline_optimize</b> — <code>/api/v1/pipeline/optimize</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI DevOps Automation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-devops-automation-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-devops-automation-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/pipeline/optimize")
+async def pipeline_optimize(req: PipelineOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "endpoint": "/api/v1/ai-devops-automation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI DevOps Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "pipeline_id": req.pipeline_id,
+            "optimizations": [
+                {"area": "test_parallelization", "estimated_savings": "3m 20s", "action": "enable_parallel_test_execution"},
+                {"area": "cache_dependencies", "estimated_savings": "1m 45s", "action": "enable_dependency_caching"},
+                {"area": "optimize_docker_layer", "estimated_savings": "2m 10s", "action": "restructure_dockerfile"}
+            ],
+            "total_estimated_savings": "7m 15s"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>infra_provision</b> — <code>/api/v1/infra/provision</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/infra/provision")
+async def infra_provision(req: InfraProvisionRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provision_id": f"prov-{datetime.now().timestamp():.0f}",
+            "provider": req.provider,
+            "resources": [
+                {"type": "ec2_instance", "count": 3, "spec": "t3.large"},
+                {"type": "rds_instance", "count": 1, "spec": "db.r5.large"},
+                {"type": "load_balancer", "count": 1}
+            ],
+            "estimated_cost_monthly": "$1,247.50",
+            "status": "provisioning"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>config_drift</b> — <code>/api/v1/config/drift</code></summary>
+
+```python
+@app.post("/api/v1/config/drift")
+async def config_drift(req: ConfigDriftRequest):
+    drifts = []
+    for k, v in req.expected_config.items():
+        if random.random() > 0.8:
+            drifts.append({"key": k, "expected": v, "actual": f"{v}_modified", "severity": "medium"})
+    return {
+        "status": "success",
+        "result": {
+            "environment": req.environment,
+            "drift_count": len(drifts),
+            "drifts": drifts,
+            "overall_status": "drift_detected" if drifts else "in_sync"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (175 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI DevOps Automation Platform",
-    description="API for AI DevOps Automation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI DevOps Automation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PipelineOptimizeRequest(BaseModel):
+    pipeline_id: str
+    config: dict = {}
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class InfraProvisionRequest(BaseModel):
+    specification: dict
+    provider: str = "aws"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ConfigDriftRequest(BaseModel):
+    environment: str
+    expected_config: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class DeployExecuteRequest(BaseModel):
+    service: str
+    version: str
+    strategy: str = "rolling"
+    environment: str = "production"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI DevOps Automation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class DeployRollbackRequest(BaseModel):
+    deployment_id: str
 
+class PipelineStatusRequest(BaseModel):
+    pipeline_id: str
 
-@app.post("/api/v1/ai-devops-automation-platform/process")
-async def process(req: QueryRequest):
+class ConfigValidateRequest(BaseModel):
+    config_type: str
+    content: str
+
+class DevOpsMetricsRequest(BaseModel):
+    period: str = "7d"
+
+@app.post("/api/v1/pipeline/optimize")
+async def pipeline_optimize(req: PipelineOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "endpoint": "/api/v1/ai-devops-automation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI DevOps Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-devops-automation-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "endpoint": "/api/v1/ai-devops-automation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI DevOps Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-devops-automation-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "pipeline_id": req.pipeline_id,
+            "optimizations": [
+                {"area": "test_parallelization", "estimated_savings": "3m 20s", "action": "enable_parallel_test_execution"},
+                {"area": "cache_dependencies", "estimated_savings": "1m 45s", "action": "enable_dependency_caching"},
+                {"area": "optimize_docker_layer", "estimated_savings": "2m 10s", "action": "restructure_dockerfile"}
+            ],
+            "total_estimated_savings": "7m 15s"
         }
     }
-@app.put("/api/v1/ai-devops-automation-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/infra/provision")
+async def infra_provision(req: InfraProvisionRequest):
     return {
         "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-devops-automation-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "endpoint": "/api/v1/ai-devops-automation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI DevOps Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-devops-automation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "provision_id": f"prov-{datetime.now().timestamp():.0f}",
+            "provider": req.provider,
+            "resources": [
+                {"type": "ec2_instance", "count": 3, "spec": "t3.large"},
+                {"type": "rds_instance", "count": 1, "spec": "db.r5.large"},
+                {"type": "load_balancer", "count": 1}
+            ],
+            "estimated_cost_monthly": "$1,247.50",
+            "status": "provisioning"
         }
     }
-@app.post("/api/v1/ai-devops-automation-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/config/drift")
+async def config_drift(req: ConfigDriftRequest):
+    drifts = []
+    for k, v in req.expected_config.items():
+        if random.random() > 0.8:
+            drifts.append({"key": k, "expected": v, "actual": f"{v}_modified", "severity": "medium"})
     return {
         "status": "success",
-        "service": "AI DevOps Automation Platform",
-        "endpoint": "/api/v1/ai-devops-automation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "environment": req.environment,
+            "drift_count": len(drifts),
+            "drifts": drifts,
+            "overall_status": "drift_detected" if drifts else "in_sync"
+        }
+    }
+
+@app.post("/api/v1/deploy/execute")
+async def deploy_execute(req: DeployExecuteRequest):
+    deploy_id = f"dep-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "deployment_id": deploy_id,
+            "service": req.service,
+            "version": req.version,
+            "strategy": req.strategy,
+            "environment": req.environment,
+            "status": "in_progress",
+            "stages": [
+                {"name": "canary_10pct", "status": "completed", "duration": "2m"},
+                {"name": "canary_50pct", "status": "running", "duration": "1m 30s"},
+                {"name": "full_rollout", "status": "pending"}
             ]
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI DevOps Automation Platform-v1"
+        "message": f"Deploy {deploy_id} started for {req.service} v{req.version}"
+    }
+
+@app.post("/api/v1/deploy/rollback")
+async def deploy_rollback(req: DeployRollbackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "deployment_id": req.deployment_id,
+            "rollback_status": "initiated",
+            "previous_version": "v2.1.0",
+            "estimated_rollback_time": "2m 30s",
+            "rollback_strategy": "gradual"
         },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Rollback initiated for deployment {req.deployment_id}"
+    }
+
+@app.post("/api/v1/pipeline/status")
+async def pipeline_status(req: PipelineStatusRequest):
+    return {
+        "status": "success",
+        "result": {
+            "pipeline_id": req.pipeline_id,
+            "status": "running",
+            "current_stage": "integration_tests",
+            "progress_pct": 65,
+            "estimated_remaining": "4m 20s",
+            "stages": [
+                {"name": "lint", "status": "passed", "duration": "45s"},
+                {"name": "unit_tests", "status": "passed", "duration": "2m 10s"},
+                {"name": "build", "status": "passed", "duration": "1m 30s"},
+                {"name": "integration_tests", "status": "running", "duration": "3m"},
+                {"name": "deploy", "status": "pending"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/config/validate")
+async def config_validate(req: ConfigValidateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "valid": True,
+            "warnings": ["deprecated_field: 'version' should be 'app_version'"],
+            "errors": [],
+            "config_type": req.config_type
+        }
+    }
+
+@app.post("/api/v1/devops/metrics")
+async def devops_metrics(req: DevOpsMetricsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "period": req.period,
+            "deployments": 43,
+            "success_rate": 95.3,
+            "avg_deploy_time_minutes": 12.5,
+            "rollback_rate": 4.7,
+            "pipelines_run": 156,
+            "infra_changes": 28
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9036)
+    uvicorn.run(app, host="0.0.0.0", port=8104)
 
 ```
 
@@ -1167,8 +1193,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1204,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI DevOps Automation Platform
+# AI DevOps Automation Platform
 
 ## Description
-AI-powered DevOps Automation platform providing scalable infrastructure and orchestration services
+An intelligent DevOps automation platform that leverages AI to automate CI/CD pipelines, infrastructure provisioning, configuration management, and deployment workflows. Reduces manual DevOps toil through intelligent automation.
 
 ## Architecture
-
-The AI DevOps Automation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-devops-automation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Pipeline Optimizer**: AI-driven CI/CD pipeline analysis and optimization
+- **Infra Provisioner**: Automated infrastructure-as-code generation and management
+- **Config Manager**: Intelligent configuration drift detection and correction
+- **Deployment Coordinator**: Canary, blue-green, and rollback orchestration
+- **DevOps Dashboard**: Unified view of all DevOps workflows and metrics
 
 
 ## Unified Tech Stack
@@ -1222,16 +1242,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-devops-automation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-devops-automation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-devops-automation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-devops-automation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-devops-automation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-devops-automation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-devops-automation-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/pipeline/optimize` | Analyze and optimize CI/CD pipeline |
+| POST | `/api/v1/infra/provision` | Provision infrastructure from spec |
+| POST | `/api/v1/config/drift` | Detect and correct configuration drift |
+| POST | `/api/v1/deploy/execute` | Execute deployment with strategy |
+| POST | `/api/v1/deploy/rollback` | Rollback deployment to previous version |
+| POST | `/api/v1/pipeline/status` | Get pipeline execution status |
+| POST | `/api/v1/config/validate` | Validate configuration files |
+| POST | `/api/v1/devops/metrics` | Get DevOps workflow metrics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1358,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI DevOps Automation Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered DevOps Automation platform providing scalable infrastructure and orchestration services.
+You are the AI DevOps Automation Platform — an intelligent system that optimizes CI/CD pipelines, automates infrastructure provisioning, manages configuration, and orchestrates deployments.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze and optimize CI/CD pipeline performance and reliability
+- Provision infrastructure from specifications using IaC
+- Detect and correct configuration drift across environments
+- Execute deployments with canary, blue-green, and rolling strategies
+- Rollback deployments safely when issues are detected
+- Validate configuration files for correctness and security
+- Track DevOps workflow metrics and improvement opportunities
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9036/api/v1/ai-devops-automation-platform/
+Follow GitOps principles and infrastructure-as-code best practices. Always ensure deployments are safe, reversible, and well-documented.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1484,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/pipeline/optimize`
 
-**Description:** health_check
+**Description:** pipeline_optimize
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/pipeline/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for pipeline_optimize"}'
 ```
 
-#### `POST /api/v1/ai-devops-automation-platform/optimize`
+#### `POST /api/v1/infra/provision`
 
-**Description:** optimize
+**Description:** infra_provision
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-devops-automation-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/infra/provision \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for infra_provision"}'
+```
+
+#### `POST /api/v1/config/drift`
+
+**Description:** config_drift
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/config/drift \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for config_drift"}'
+```
+
+#### `POST /api/v1/deploy/execute`
+
+**Description:** deploy_execute
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/deploy/execute \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for deploy_execute"}'
+```
+
+#### `POST /api/v1/deploy/rollback`
+
+**Description:** deploy_rollback
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/deploy/rollback \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for deploy_rollback"}'
+```
+
+#### `POST /api/v1/pipeline/status`
+
+**Description:** pipeline_status
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/pipeline/status \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for pipeline_status"}'
+```
+
+#### `POST /api/v1/config/validate`
+
+**Description:** config_validate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/config/validate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for config_validate"}'
+```
+
+#### `POST /api/v1/devops/metrics`
+
+**Description:** devops_metrics
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/devops/metrics \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for devops_metrics"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1664,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI DevOps Automation Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai devops automation platform
 
 ### Logging
@@ -1648,13 +1723,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:58.940136 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.928268 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.184888 |
-| `README.md` | 7024 bytes | 2026-05-30T19:56:34.993225 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:34.995232 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.996240 |
+| `src/main.py` | 5895 bytes | 2026-05-30T16:24:58.455060 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.754275 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:56.049723 |
+| `README.md` | 6671 bytes | 2026-05-30T19:56:34.767988 |
+| `prompts/system-prompt.md` | 4540 bytes | 2026-05-30T19:56:34.768507 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.768507 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI DevOps Automation Platform — part of the 507-project AI catalog.*

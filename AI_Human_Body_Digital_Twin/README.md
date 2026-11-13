@@ -1,19 +1,14 @@
-﻿# AI Human Body Digital Twin
+# AI Human Body Digital Twin
 
 ## Description
-AI-powered Human Body Digital platform for digital simulation, modeling, and real-time mirroring
+Personalized virtual replica of the human body integrating multi-omics data, medical imaging, wearable data, and physiological models for predictive health monitoring and personalized medicine.
 
 ## Architecture
-
-The AI Human Body Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-human-body-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Data Integration**: Multi-modal data fusion (genomics, proteomics, imaging, wearables)
+- **Organ Models**: Individual digital twins for heart, lungs, liver, kidneys, brain
+- **Physiological Simulation**: Whole-body physiology and pharmacokinetics
+- **Predictive Health**: Disease risk prediction and prevention
+- **Intervention Testing**: In silico treatment testing
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-human-body-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-human-body-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-human-body-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-human-body-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-human-body-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-human-body-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-human-body-digital-twin/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/digitaltwin/create` | POST | Create digital twin |
+| `/api/v1/digitaltwin/update` | POST | Update with new data |
+| `/api/v1/digitaltwin/heart` | POST | Heart model simulation |
+| `/api/v1/digitaltwin/lungs` | POST | Lung model simulation |
+| `/api/v1/digitaltwin/predict` | POST | Predict health outcome |
+| `/api/v1/digitaltwin/treat` | POST | In silico treatment test |
+| `/api/v1/digitaltwin/monitor` | GET | Health monitoring summary |
+| `/api/v1/digitaltwin/report` | GET | Digital twin health report |
 
 ## Real-Time AI Integration
 

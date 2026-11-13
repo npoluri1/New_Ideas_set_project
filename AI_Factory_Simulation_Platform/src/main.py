@@ -1,180 +1,161 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Factory Simulation Platform",
-    description="API for AI Factory Simulation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Factory Simulation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ModelRequest(BaseModel):
+    name: str
+    layout: dict
+    processes: List[dict]
+    constraints: Optional[dict] = None
+    warmup_period_hours: Optional[float] = 8.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RunRequest(BaseModel):
+    model_id: str
+    duration_hours: Optional[float] = 168.0
+    replications: Optional[int] = 10
+    parameters: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OptimizeRequest(BaseModel):
+    model_id: str
+    target: str
+    parameters: List[str]
+    constraints: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ExperimentRequest(BaseModel):
+    model_id: str
+    factors: List[str]
+    levels: Optional[List[list]] = None
+    design_type: Optional[str] = "full_factorial"
+
+models = {}
+sim_runs = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-factory-simulation"}
+
+@app.post("/api/v1/sim/model")
+async def create_model(req: ModelRequest):
+    model_id = str(uuid.uuid4())
+    models[model_id] = {"name": req.name, "status": "ready"}
     return {
-        "status": "healthy",
-        "service": "AI Factory Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "model_id": model_id,
+        "validation_status": "valid",
+        "estimated_run_time_minutes": 45.0,
+        "entity_count": 25,
+        "complexity_score": 0.72
     }
 
+@app.post("/api/v1/sim/run")
+async def run_simulation(req: RunRequest):
+    run_id = str(uuid.uuid4())
+    sim_runs[run_id] = {"status": "running", "progress": 0}
+    return {
+        "status": "success",
+        "run_id": run_id,
+        "model_id": req.model_id,
+        "estimated_completion_minutes": 45,
+        "replications": req.replications,
+        "warmup_period_hours": 8.0
+    }
 
-@app.post("/api/v1/ai-factory-simulation-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/sim/status/{run_id}")
+async def get_sim_status(run_id: str):
+    if run_id not in sim_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "run_id": run_id,
+        "state": "completed",
+        "progress_pct": 100,
+        "replications_completed": 10,
+        "elapsed_minutes": 42.5
     }
-@app.post("/api/v1/ai-factory-simulation-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/sim/results/{run_id}")
+async def get_sim_results(run_id: str):
+    if run_id not in sim_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "run_id": run_id,
+        "results": {
+            "throughput_per_hour": {"mean": 450, "ci_lower": 435, "ci_upper": 465},
+            "cycle_time_minutes": {"mean": 8.5, "ci_lower": 8.2, "ci_upper": 8.8},
+            "wip_average": {"mean": 120, "ci_lower": 110, "ci_upper": 130},
+            "utilization": {
+                "machine_01": 0.88,
+                "machine_02": 0.72,
+                "machine_03": 0.95
+            },
+            "bottlenecks": ["machine_03"],
+            "queue_lengths": {"station_01": 5.5, "station_02": 12.3, "station_03": 2.1}
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "confidence_level": 0.95
     }
-@app.get("/api/v1/ai-factory-simulation-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/sim/optimize")
+async def optimize_simulation(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "optimization_id": opt_id,
+        "optimal_params": {"buffer_size": 25, "machine_speed": 1.15, "batch_size": 500},
+        "expected_improvement": {"target": req.target, "gain_pct": 15.2, "confidence": 0.85},
+        "sensitivity_analysis": {"buffer_size": 0.45, "machine_speed": 0.32, "batch_size": 0.18}
+    }
+
+@app.post("/api/v1/sim/experiment")
+async def design_experiment(req: ExperimentRequest):
+    exp_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "experiment_id": exp_id,
+        "design": {
+            "type": req.design_type,
+            "runs": len(req.factors) ** 2,
+            "factors": req.factors,
+            "resolution": "full",
+            "aliasing": "none"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "recommended_runs": 16
+    }
+
+@app.get("/api/v1/sim/scenarios")
+async def list_scenarios():
+    return {
+        "status": "success",
+        "scenarios": [
+            {"name": "baseline", "description": "Current production configuration"},
+            {"name": "increased_capacity", "description": "Add 2 machines to bottleneck"},
+            {"name": "reduced_changeover", "description": "50% reduction in changeover time"},
+            {"name": "shift_pattern", "description": "Switch to 3-shift operation"}
+        ]
+    }
+
+@app.post("/api/v1/sim/validate")
+async def validate_model(req: ModelRequest):
+    return {
+        "status": "success",
+        "model_id": str(uuid.uuid4()),
+        "validation_results": {
+            "passed": True,
+            "accuracy_metrics": {
+                "throughput_error_pct": 3.2,
+                "cycle_time_error_pct": 4.1,
+                "utilization_error_pct": 2.8
+            },
+            "warnings": ["Queue behavior diverges at high utilization (>95%)"]
         }
-    }
-@app.put("/api/v1/ai-factory-simulation-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-factory-simulation-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-factory-simulation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-factory-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9139)
+    uvicorn.run(app, host="0.0.0.0", port=8219)

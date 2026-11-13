@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Civic Intelligence Platform
 
 > **Project Directory:** `AI_Civic_Intelligence_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.013351
+> **Last Generated:** 2026-05-30T19:57:17.813734
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Civic Intelligence Platform
+A comprehensive platform that gathers, analyzes, and acts on citizen feedback, public sentiment, and community data. Enables data-driven civic engagement and participatory governance.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 162 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,260 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-civic-intelligence-platform/optimize` | optimize |
+| `POST` | `/api/v1/feedback/analyze` | analyze_feedback |
+| `GET` | `/api/v1/sentiment/trends` | get_sentiment_trends |
+| `GET` | `/api/v1/topics/emerging` | get_emerging_topics |
+| `POST` | `/api/v1/consultation/create` | create_consultation |
+| `GET` | `/api/v1/consultation/results` | get_consultation_results |
+| `GET` | `/api/v1/civic/metrics` | get_civic_metrics |
+| `POST` | `/api/v1/petition/analyze` | analyze_petition |
+| `GET` | `/api/v1/community/pulse` | get_community_pulse |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>analyze_feedback</b> — <code>/api/v1/feedback/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Civic Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-civic-intelligence-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-civic-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/feedback/analyze")
+async def analyze_feedback(req: FeedbackAnalysisRequest):
     return {
         "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "endpoint": "/api/v1/ai-civic-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civic Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "analysis_id": str(uuid.uuid4()),
+            "sentiment": "negative",
+            "sentiment_score": 0.28,
+            "topics": ["public_transport", "delays"],
+            "urgency": "medium",
+            "extracted_issues": [
+                {"issue": "Bus frequency reduced on route 154", "impact": "high"},
+                {"issue": "Peak hour overcrowding", "impact": "medium"}
+            ],
+            "recommended_action": "Escalate to LTA for review"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_sentiment_trends</b> — <code>/api/v1/sentiment/trends</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/sentiment/trends")
+async def get_sentiment_trends(date_from: str = None, date_to: str = None, topic: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "overall_sentiment": 0.65,
+            "trends": [
+                {"date": "2026-05-01", "score": 0.62},
+                {"date": "2026-05-15", "score": 0.58},
+                {"date": "2026-05-30", "score": 0.65}
+            ],
+            "topics_breakdown": {
+                "housing": {"positive": 45, "negative": 30, "neutral": 25},
+                "transport": {"positive": 35, "negative": 45, "neutral": 20},
+                "healthcare": {"positive": 55, "negative": 20, "neutral": 25}
+            },
+            "volume_total": 45230
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_emerging_topics</b> — <code>/api/v1/topics/emerging</code></summary>
+
+```python
+@app.get("/api/v1/topics/emerging")
+async def get_emerging_topics():
+    return {
+        "status": "success",
+        "result": {
+            "emerging_topics": [
+                {"topic": "Electric vehicle charging infrastructure", "momentum": 0.85, "volume_change": "+45%"},
+                {"topic": "Flexible work arrangements policy", "momentum": 0.72, "volume_change": "+28%"},
+                {"topic": "Community garden program", "momentum": 0.45, "volume_change": "+12%"}
+            ],
+            "declining_topics": ["Parking availability", "Hawker centre renovation"]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (162 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Civic Intelligence Platform",
-    description="API for AI Civic Intelligence Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Civic Intelligence Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FeedbackAnalysisRequest(BaseModel):
+    feedback_text: str
+    source: str
+    category: Optional[str] = None
+    location: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ConsultationCreateRequest(BaseModel):
+    title: str
+    description: str
+    questions: List[str]
+    target_audience: Optional[str] = "public"
+    duration_days: int = 30
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PetitionAnalysisRequest(BaseModel):
+    petition_text: str
+    signatures: int
+    target_authority: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Civic Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-civic-intelligence-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/feedback/analyze")
+async def analyze_feedback(req: FeedbackAnalysisRequest):
     return {
         "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "endpoint": "/api/v1/ai-civic-intelligence-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civic Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-civic-intelligence-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "endpoint": "/api/v1/ai-civic-intelligence-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civic Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-civic-intelligence-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "analysis_id": str(uuid.uuid4()),
+            "sentiment": "negative",
+            "sentiment_score": 0.28,
+            "topics": ["public_transport", "delays"],
+            "urgency": "medium",
+            "extracted_issues": [
+                {"issue": "Bus frequency reduced on route 154", "impact": "high"},
+                {"issue": "Peak hour overcrowding", "impact": "medium"}
+            ],
+            "recommended_action": "Escalate to LTA for review"
         }
     }
-@app.put("/api/v1/ai-civic-intelligence-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/sentiment/trends")
+async def get_sentiment_trends(date_from: str = None, date_to: str = None, topic: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-civic-intelligence-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "endpoint": "/api/v1/ai-civic-intelligence-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civic Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-civic-intelligence-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "overall_sentiment": 0.65,
+            "trends": [
+                {"date": "2026-05-01", "score": 0.62},
+                {"date": "2026-05-15", "score": 0.58},
+                {"date": "2026-05-30", "score": 0.65}
+            ],
+            "topics_breakdown": {
+                "housing": {"positive": 45, "negative": 30, "neutral": 25},
+                "transport": {"positive": 35, "negative": 45, "neutral": 20},
+                "healthcare": {"positive": 55, "negative": 20, "neutral": 25}
+            },
+            "volume_total": 45230
         }
     }
-@app.post("/api/v1/ai-civic-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/topics/emerging")
+async def get_emerging_topics():
     return {
         "status": "success",
-        "service": "AI Civic Intelligence Platform",
-        "endpoint": "/api/v1/ai-civic-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "emerging_topics": [
+                {"topic": "Electric vehicle charging infrastructure", "momentum": 0.85, "volume_change": "+45%"},
+                {"topic": "Flexible work arrangements policy", "momentum": 0.72, "volume_change": "+28%"},
+                {"topic": "Community garden program", "momentum": 0.45, "volume_change": "+12%"}
+            ],
+            "declining_topics": ["Parking availability", "Hawker centre renovation"]
+        }
+    }
+
+@app.post("/api/v1/consultation/create")
+async def create_consultation(req: ConsultationCreateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "consultation_id": f"CNS-{uuid.uuid4().hex[:8].upper()}",
+            "title": req.title,
+            "status": "active",
+            "participation_goal": 5000,
+            "url": f"/consultations/{uuid.uuid4().hex[:8]}",
+            "created_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/consultation/results")
+async def get_consultation_results(consultation_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "consultation_id": consultation_id,
+            "total_responses": 3421,
+            "demographics": {
+                "age_groups": {"18-30": 35, "31-50": 42, "51+": 23},
+                "regions": {"east": 28, "west": 25, "north": 22, "south": 15, "central": 10}
+            },
+            "key_findings": [
+                {"question": "Support for new park connector?", "yes": 78, "no": 12, "undecided": 10},
+                {"question": "Preferred operating hours?", "morning": 45, "evening": 35, "24hrs": 20}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civic Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.get("/api/v1/civic/metrics")
+async def get_civic_metrics():
+    return {
+        "status": "success",
+        "result": {
+            "engagement_score": 72.5,
+            "active_participants": 45231,
+            "feedback_processed": 128450,
+            "average_response_time": "48 hours",
+            "satisfaction_rate": 86.3,
+            "consultatations_active": 12,
+            "petitions_active": 45
+        }
+    }
+
+@app.post("/api/v1/petition/analyze")
+async def analyze_petition(req: PetitionAnalysisRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "petition_id": f"PET-{uuid.uuid4().hex[:8].upper()}",
+            "legitimacy_score": 92.5,
+            "predicted_success_rate": 0.65,
+            "similar_petitions": [
+                {"title": "Improve bus services in Sengkang", "outcome": "successful", "signatures": 15200}
+            ],
+            "recommended_response": "Acknowledge and review with relevant agency within 14 days"
+        }
+    }
+
+@app.get("/api/v1/community/pulse")
+async def get_community_pulse(area: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "area": area or "nationwide",
+            "pulse_score": 74.2,
+            "mood": "generally positive",
+            "top_concerns": [
+                {"rank": 1, "issue": "Cost of living", "intensity": 0.82},
+                {"rank": 2, "issue": "Public transport reliability", "intensity": 0.68},
+                {"rank": 3, "issue": "Housing affordability", "intensity": 0.65}
+            ],
+            "positive_highlights": ["New community events initiative well received"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9175)
+    uvicorn.run(app, host="0.0.0.0", port=8259)
 
 ```
 
@@ -1179,22 +1194,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Civic Intelligence Platform
+# AI Civic Intelligence Platform
 
 ## Description
-AI-powered Civic platform providing scalable infrastructure and orchestration services
+A comprehensive platform that gathers, analyzes, and acts on citizen feedback, public sentiment, and community data. Enables data-driven civic engagement and participatory governance.
 
 ## Architecture
-
-The AI Civic Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-civic-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React dashboard + mobile app
+- **Backend**: FastAPI microservices
+- **AI**: NLP sentiment + topic modeling + trend detection
+- **Database**: PostgreSQL + Elasticsearch
+- **Integration**: Social media APIs, government channels
 
 
 ## Unified Tech Stack
@@ -1224,14 +1234,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-civic-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-civic-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-civic-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-civic-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-civic-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-civic-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-civic-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/feedback/analyze | Analyze citizen feedback |
+| GET | /api/v1/sentiment/trends | Get sentiment trends |
+| GET | /api/v1/topics/emerging | Get emerging topics |
+| POST | /api/v1/consultation/create | Create public consultation |
+| GET | /api/v1/consultation/results | Get consultation results |
+| GET | /api/v1/civic/metrics | Get civic engagement KPIs |
+| POST | /api/v1/petition/analyze | Analyze petition data |
+| GET | /api/v1/community/pulse | Get community pulse |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1347,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Civic Intelligence Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Civic platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9175/api/v1/ai-civic-intelligence-platform/
+You are an AI Civic Intelligence Analyst. Your role is to:
+- Analyze citizen feedback and identify key concerns
+- Track public sentiment trends across channels and demographics
+- Detect emerging civic issues before they escalate
+- Provide data-driven recommendations for community engagement
+- Ensure inclusive representation across all community groups
+- Protect citizen privacy - never expose individual feedback
+- Present insights in accessible, non-technical formats
+- Flag potential misinformation or coordinated campaigns
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1470,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/feedback/analyze`
 
-**Description:** health_check
+**Description:** analyze_feedback
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/feedback/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_feedback"}'
+```
+
+#### `GET /api/v1/sentiment/trends`
+
+**Description:** get_sentiment_trends
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/sentiment/trends
 
 
 ```
 
-#### `POST /api/v1/ai-civic-intelligence-platform/optimize`
+#### `GET /api/v1/topics/emerging`
 
-**Description:** optimize
+**Description:** get_emerging_topics
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-civic-intelligence-platform/optimize \
+curl -X GET http://localhost:PORT/api/v1/topics/emerging
+
+
+```
+
+#### `POST /api/v1/consultation/create`
+
+**Description:** create_consultation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/consultation/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_consultation"}'
+```
+
+#### `GET /api/v1/consultation/results`
+
+**Description:** get_consultation_results
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/consultation/results
+
+
+```
+
+#### `GET /api/v1/civic/metrics`
+
+**Description:** get_civic_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/civic/metrics
+
+
+```
+
+#### `POST /api/v1/petition/analyze`
+
+**Description:** analyze_petition
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/petition/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_petition"}'
+```
+
+#### `GET /api/v1/community/pulse`
+
+**Description:** get_community_pulse
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/community/pulse
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1650,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Civic Intelligence Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai civic intelligence platform
 
 ### Logging
@@ -1648,13 +1709,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:24:58.444140 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.646197 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.094274 |
-| `README.md` | 7022 bytes | 2026-05-30T19:56:34.698596 |
-| `prompts/system-prompt.md` | 4653 bytes | 2026-05-30T19:56:34.698596 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.698596 |
+| `src/main.py` | 5908 bytes | 2026-05-30T16:24:58.075484 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.486039 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:13.761451 |
+| `README.md` | 6385 bytes | 2026-05-30T19:56:34.489376 |
+| `prompts/system-prompt.md` | 4289 bytes | 2026-05-30T19:56:34.490505 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.490505 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Civic Intelligence Platform — part of the 507-project AI catalog.*

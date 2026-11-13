@@ -1,19 +1,14 @@
-﻿# AI Infrastructure Self Healing System
+# AI Infrastructure Self-Healing System
 
 ## Description
-AI-powered Self Healing platform for intelligent monitoring, control, and automated operations
+An autonomous system that detects, diagnoses, and repairs infrastructure issues across compute, network, and storage layers. Operates across multi-cloud and on-premise environments with zero-touch remediation.
 
 ## Architecture
-
-The AI Infrastructure Self Healing System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-infrastructure-self-healing-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Infrastructure Monitor**: Continuous health checking of all infrastructure components
+- **Diagnosis Engine**: AI-driven fault localization and root cause identification
+- **Remediation Executor**: Automated repair actions via infrastructure APIs
+- **Recovery Verifier**: Validates that remediation restored normal operation
+- **Learning Module**: Improves remediation strategies over time
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-infrastructure-self-healing-system/process | Process input data and return results |
-| POST | /api/v1/ai-infrastructure-self-healing-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-infrastructure-self-healing-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-infrastructure-self-healing-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-infrastructure-self-healing-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-infrastructure-self-healing-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-infrastructure-self-healing-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/infra/health` | Assess infrastructure health |
+| POST | `/api/v1/infra/diagnose` | Diagnose infrastructure issues |
+| POST | `/api/v1/infra/remediate` | Execute remediation action |
+| POST | `/api/v1/infra/verify` | Verify remediation success |
+| POST | `/api/v1/infra/self-heal` | End-to-end self-healing workflow |
+| POST | `/api/v1/infra/history` | Get self-healing action history |
+| POST | `/api/v1/infra/predict` | Predict infrastructure failures |
+| POST | `/api/v1/infra/config` | Configure self-healing policies |
 
 ## Real-Time AI Integration
 

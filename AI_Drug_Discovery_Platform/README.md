@@ -1,19 +1,14 @@
-﻿# AI Drug Discovery Platform
+# AI Drug Discovery Platform
 
 ## Description
-AI-powered Drug Discovery platform providing scalable infrastructure and orchestration services
+Accelerated drug discovery platform using deep learning for molecular design, virtual screening, ADMET prediction, and lead optimization to reduce drug development timelines from 10+ years to under 2 years.
 
 ## Architecture
-
-The AI Drug Discovery Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drug-discovery-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Molecular Generator**: Generative AI (GANs, VAEs, Diffusion) for novel molecules
+- **Virtual Screener**: Molecular docking and binding affinity prediction
+- **ADMET Predictor**: Absorption, distribution, metabolism, excretion, toxicity
+- **Lead Optimizer**: Multi-parameter optimization for drug candidates
+- **Synthesis Planner**: Retrosynthetic analysis and route design
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-drug-discovery-platform/process | Process input data and return results |
-| POST | /api/v1/ai-drug-discovery-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drug-discovery-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drug-discovery-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drug-discovery-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drug-discovery-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drug-discovery-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/drug/generate` | POST | Generate novel molecules |
+| `/api/v1/drug/screen` | POST | Virtual screening |
+| `/api/v1/drug/admet` | POST | Predict ADMET properties |
+| `/api/v1/drug/optimize` | POST | Lead optimization |
+| `/api/v1/drug/synthesize` | POST | Plan synthesis route |
+| `/api/v1/drug/target` | POST | Predict drug-target interaction |
+| `/api/v1/drug/docking` | POST | Molecular docking |
+| `/api/v1/drug/report` | GET | Generate discovery report |
 
 ## Real-Time AI Integration
 

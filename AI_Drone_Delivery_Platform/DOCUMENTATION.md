@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Drone Delivery Platform
 
 > **Project Directory:** `AI_Drone_Delivery_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.434468
+> **Last Generated:** 2026-05-30T19:57:19.175485
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Drone Delivery Platform
+AI-powered drone delivery platform for autonomous aerial package delivery, including flight planning, fleet management, and airspace integration.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 154 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,231 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-drone-delivery-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/drone/delivery` | schedule_delivery |
+| `POST` | `/api/v1/drone/launch` | launch_drone |
+| `GET` | `/api/v1/drone/track/{drone_id}` | track_drone |
+| `POST` | `/api/v1/drone/fleet` | manage_fleet |
+| `GET` | `/api/v1/drone/airspace` | get_airspace |
+| `POST` | `/api/v1/drone/plan-flight` | plan_flight |
+| `GET` | `/api/v1/drone/metrics` | get_metrics |
+| `POST` | `/api/v1/drone/battery` | optimize_battery |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Drone Delivery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-drone-delivery"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-drone-delivery-platform/optimize</code></summary>
+<summary><b>schedule_delivery</b> — <code>/api/v1/drone/delivery</code></summary>
 
 ```python
-@app.post("/api/v1/ai-drone-delivery-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/drone/delivery")
+async def schedule_delivery(req: DeliveryRequest):
+    delivery_id = str(uuid.uuid4())
+    deliveries[delivery_id] = {"status": "scheduled"}
     return {
         "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "endpoint": "/api/v1/ai-drone-delivery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "delivery_id": delivery_id,
+        "estimated_flight_time_min": 18,
+        "distance_km": 5.2,
+        "battery_required_pct": 35,
+        "drone_assigned": "drone_01",
+        "launch_pad": "pad_west"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>launch_drone</b> — <code>/api/v1/drone/launch</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/drone/launch")
+async def launch_drone(req: LaunchRequest):
+    return {
+        "status": "success",
+        "delivery_id": req.delivery_id,
+        "drone_id": req.drone_id,
+        "launch_time": "2026-05-30T14:30:00Z",
+        "estimated_arrival": "2026-05-30T14:48:00Z",
+        "flight_path": [{"lat": 34.05, "lng": -118.25, "alt": 120}, {"lat": 34.06, "lng": -118.23, "alt": 120}],
+        "pre_flight_checks": "all_passed"
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (154 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Drone Delivery Platform",
-    description="API for AI Drone Delivery Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Drone Delivery Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DeliveryRequest(BaseModel):
+    origin: dict
+    destination: dict
+    package_weight_kg: float
+    priority: Optional[str] = "standard"
+    scheduled_time: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class LaunchRequest(BaseModel):
+    delivery_id: str
+    drone_id: str
+    launch_pad: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FleetRequest(BaseModel):
+    operation: str
+    drone_ids: Optional[List[str]] = None
+    parameters: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class FlightPlanRequest(BaseModel):
+    origin: dict
+    destination: dict
+    altitude_m: Optional[float] = 120
+    avoid_zones: Optional[List[str]] = None
+
+drones = {}
+deliveries = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-drone-delivery"}
+
+@app.post("/api/v1/drone/delivery")
+async def schedule_delivery(req: DeliveryRequest):
+    delivery_id = str(uuid.uuid4())
+    deliveries[delivery_id] = {"status": "scheduled"}
     return {
-        "status": "healthy",
-        "service": "AI Drone Delivery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "delivery_id": delivery_id,
+        "estimated_flight_time_min": 18,
+        "distance_km": 5.2,
+        "battery_required_pct": 35,
+        "drone_assigned": "drone_01",
+        "launch_pad": "pad_west"
     }
 
+@app.post("/api/v1/drone/launch")
+async def launch_drone(req: LaunchRequest):
+    return {
+        "status": "success",
+        "delivery_id": req.delivery_id,
+        "drone_id": req.drone_id,
+        "launch_time": "2026-05-30T14:30:00Z",
+        "estimated_arrival": "2026-05-30T14:48:00Z",
+        "flight_path": [{"lat": 34.05, "lng": -118.25, "alt": 120}, {"lat": 34.06, "lng": -118.23, "alt": 120}],
+        "pre_flight_checks": "all_passed"
+    }
 
-@app.post("/api/v1/ai-drone-delivery-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/drone/track/{drone_id}")
+async def track_drone(drone_id: str):
     return {
         "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "endpoint": "/api/v1/ai-drone-delivery-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "drone_id": drone_id,
+        "location": {"lat": 34.0522, "lng": -118.2437, "altitude_m": 120},
+        "speed_kmh": 45,
+        "heading": 180,
+        "battery_pct": 75,
+        "status": "en_route",
+        "current_task": "delivery_001",
+        "eta_seconds": 480,
+        "signal_strength": "strong"
     }
-@app.post("/api/v1/ai-drone-delivery-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/drone/fleet")
+async def manage_fleet(req: FleetRequest):
     return {
         "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "endpoint": "/api/v1/ai-drone-delivery-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "operation": req.operation,
+        "drones": [
+            {"id": "drone_01", "model": "quad_heavy", "status": "flying", "battery_pct": 75, "location": "in_air", "tasks_today": 8},
+            {"id": "drone_02", "model": "quad_standard", "status": "charging", "battery_pct": 45, "location": "charging_station", "tasks_today": 12},
+            {"id": "drone_03", "model": "hexa_heavy_lift", "status": "idle", "battery_pct": 95, "location": "pad_east", "tasks_today": 0}
+        ],
+        "total_available": 5,
+        "total_in_flight": 3,
+        "total_charging": 2
     }
-@app.get("/api/v1/ai-drone-delivery-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/drone/airspace")
+async def get_airspace():
     return {
         "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "airspace_status": "clear",
+        "weather": {"wind_kmh": 15, "visibility_km": 10, "precipitation_pct": 10},
+        "no_fly_zones": [{"name": "airport_buffer", "active": True}],
+        "restrictions": [{"type": "altitude_limit", "max_m": 120}],
+        "operational": True
+    }
+
+@app.post("/api/v1/drone/plan-flight")
+async def plan_flight(req: FlightPlanRequest):
+    plan_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "plan_id": plan_id,
+        "route": [{"lat": 34.05, "lng": -118.25}, {"lat": 34.06, "lng": -118.23}],
+        "distance_km": 5.2,
+        "estimated_duration_min": 18,
+        "obstacle_clear": True,
+        "no_fly_zone_clear": True,
+        "weather_suitable": True,
+        "safety_score": 0.95
+    }
+
+@app.get("/api/v1/drone/metrics")
+async def get_metrics():
+    return {
+        "status": "success",
+        "deliveries_today": 45,
+        "successful_deliveries_pct": 97.8,
+        "average_delivery_time_min": 15.2,
+        "total_distance_km": 234,
+        "total_flight_hours": 7.2,
+        "battery_cycles_avg": 3.5,
+        "downtime_pct": 4.5
+    }
+
+@app.post("/api/v1/drone/battery")
+async def optimize_battery(req: FleetRequest):
+    return {
+        "status": "success",
+        "battery_optimization": {
+            "drones_charging": 2,
+            "drones_ready": 5,
+            "optimal_charging_schedule": [
+                {"drone": "drone_02", "charge_to_pct": 100, "ready_at": "14:45"},
+                {"drone": "drone_04", "charge_to_pct": 80, "ready_at": "14:30"}
+            ],
+            "battery_swap_needed": 0
         }
-    }
-@app.put("/api/v1/ai-drone-delivery-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-drone-delivery-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "endpoint": "/api/v1/ai-drone-delivery-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-drone-delivery-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-drone-delivery-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drone Delivery Platform",
-        "endpoint": "/api/v1/ai-drone-delivery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9158)
+    uvicorn.run(app, host="0.0.0.0", port=8238)
 
 ```
 
@@ -1167,8 +1155,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1166,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Drone Delivery Platform
+# AI Drone Delivery Platform
 
 ## Description
-AI-powered Drone Delivery platform providing scalable infrastructure and orchestration services
+AI-powered drone delivery platform for autonomous aerial package delivery, including flight planning, fleet management, and airspace integration.
 
 ## Architecture
-
-The AI Drone Delivery Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drone-delivery-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- AI: Path planning, obstacle avoidance
+- Integration: UTM, weather APIs
+- Storage: PostgreSQL + TimescaleDB
 
 
 ## Unified Tech Stack
@@ -1222,16 +1203,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-drone-delivery-platform/process | Process input data and return results |
-| POST | /api/v1/ai-drone-delivery-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drone-delivery-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drone-delivery-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drone-delivery-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drone-delivery-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drone-delivery-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/drone/delivery` - Schedule drone delivery
+- `POST /api/v1/drone/launch` - Launch delivery drone
+- `GET /api/v1/drone/track/{drone_id}` - Track drone
+- `POST /api/v1/drone/fleet` - Manage drone fleet
+- `GET /api/v1/drone/airspace` - Get airspace status
+- `POST /api/v1/drone/plan-flight` - Plan drone flight path
+- `GET /api/v1/drone/metrics` - Delivery metrics
+- `POST /api/v1/drone/battery` - Optimize battery management
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1316,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Drone Delivery Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Drone Delivery platform providing scalable infrastructure and orchestration services.
+You are an AI drone delivery specialist. Your role is to manage autonomous drone delivery operations.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Schedule and manage drone deliveries
+- Plan safe flight paths considering obstacles and no-fly zones
+- Track drones in real-time
+- Monitor airspace and weather conditions
+- Optimize battery charging and swapping schedules
+- Manage drone fleet health and maintenance
+- Monitor delivery performance metrics
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9158/api/v1/ai-drone-delivery-platform/
+## Constraints
+- Flights must comply with aviation regulations
+- No-fly zones must be strictly avoided
+- Weather conditions affect flight safety
+- Battery range limits delivery distance
+- Payload capacity varies by drone type
+- BVLOS (Beyond Visual Line of Sight) requires special permits
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1448,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1460,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-drone-delivery-platform/optimize`
+#### `POST /api/v1/drone/delivery`
 
-**Description:** optimize
+**Description:** schedule_delivery
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-drone-delivery-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/drone/delivery \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for schedule_delivery"}'
+```
+
+#### `POST /api/v1/drone/launch`
+
+**Description:** launch_drone
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/launch \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for launch_drone"}'
+```
+
+#### `GET /api/v1/drone/track/{drone_id}`
+
+**Description:** track_drone
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/drone/track/{drone_id}
+
+
+```
+
+#### `POST /api/v1/drone/fleet`
+
+**Description:** manage_fleet
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/fleet \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for manage_fleet"}'
+```
+
+#### `GET /api/v1/drone/airspace`
+
+**Description:** get_airspace
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/drone/airspace
+
+
+```
+
+#### `POST /api/v1/drone/plan-flight`
+
+**Description:** plan_flight
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/plan-flight \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_flight"}'
+```
+
+#### `GET /api/v1/drone/metrics`
+
+**Description:** get_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/drone/metrics
+
+
+```
+
+#### `POST /api/v1/drone/battery`
+
+**Description:** optimize_battery
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/battery \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_battery"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1638,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Drone Delivery Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai drone delivery platform
 
 ### Logging
@@ -1648,13 +1697,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.284866 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.032727 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.218690 |
-| `README.md` | 6991 bytes | 2026-05-30T19:56:35.036557 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:35.037646 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.037646 |
+| `src/main.py` | 5003 bytes | 2026-05-30T16:24:58.544636 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.870564 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:29.222192 |
+| `README.md` | 6117 bytes | 2026-05-30T19:56:34.871097 |
+| `prompts/system-prompt.md` | 4486 bytes | 2026-05-30T19:56:34.872606 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.872606 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Drone Delivery Platform — part of the 507-project AI catalog.*

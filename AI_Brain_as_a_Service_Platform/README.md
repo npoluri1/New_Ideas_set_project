@@ -1,19 +1,15 @@
-﻿# AI Brain as a Service Platform
+# AI Brain as a Service Platform (ABP)
 
-## Description
-AI-powered as a Service platform providing scalable infrastructure and orchestration services
+A "Brain as a Service" platform offering domain-specific AI cognition on demand. Subscribe to specialized AI brains — Financial Brain, Medical Brain, Legal Brain, Engineering Brain, Creative Brain — each pre-trained with deep domain knowledge.
 
 ## Architecture
 
-The AI Brain as a Service Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-brain-as-a-service-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Domain Brains** — Pre-trained specialized AI systems for each domain
+- **Brain Factory** — Create custom domain brains from knowledge sources
+- **Subscription Manager** — Tiered access and usage management
+- **Brain Mesh** — Connect multiple brains for cross-domain reasoning
+- **Knowledge Injector** — Inject proprietary knowledge into any brain
+- **Performance Monitor** — Track accuracy, latency, and improvement
 
 
 ## Unified Tech Stack
@@ -41,16 +37,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-brain-as-a-service-platform/process | Process input data and return results |
-| POST | /api/v1/ai-brain-as-a-service-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-brain-as-a-service-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-brain-as-a-service-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-brain-as-a-service-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-brain-as-a-service-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-brain-as-a-service-platform/optimize | Optimize system resources and parameters |
 
+- `GET /api/v1/abp/brains` — List available domain brains
+- `POST /api/v1/abp/brains/create` — Create custom brain
+- `POST /api/v1/abp/brains/{id}/query` — Query a domain brain
+- `POST /api/v1/abp/brains/{id}/subscribe` — Subscribe to a brain
+- `POST /api/v1/abp/brains/{id}/knowledge/inject` — Inject knowledge
+- `GET /api/v1/abp/brains/{id}/performance` — Brain performance metrics
+- `POST /api/v1/abp/brains/mesh` — Create brain mesh for multi-domain reasoning
 
 ## Real-Time AI Integration
 

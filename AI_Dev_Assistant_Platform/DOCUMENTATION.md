@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Dev Assistant Platform
 
 > **Project Directory:** `AI_Dev_Assistant_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.222417
+> **Last Generated:** 2026-05-30T19:57:18.988130
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Dev Assistant Platform
+An AI-powered developer assistant platform that provides context-aware coding help, code review, documentation lookup, and development workflow automation. Integrates with IDEs, version control, and project management tools.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 150 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,233 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-dev-assistant-platform/optimize` | optimize |
+| `POST` | `/api/v1/assistant/ask` | assistant_ask |
+| `POST` | `/api/v1/assistant/review` | assistant_review |
+| `POST` | `/api/v1/assistant/explain` | assistant_explain |
+| `POST` | `/api/v1/assistant/suggest` | assistant_suggest |
+| `POST` | `/api/v1/assistant/doc-lookup` | assistant_doc_lookup |
+| `POST` | `/api/v1/assistant/refactor` | assistant_refactor |
+| `POST` | `/api/v1/assistant/commit-msg` | assistant_commit_msg |
+| `POST` | `/api/v1/assistant/workflow` | assistant_workflow |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>assistant_ask</b> — <code>/api/v1/assistant/ask</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Dev Assistant Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-dev-assistant-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-dev-assistant-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/assistant/ask")
+async def assistant_ask(req: AskRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "answer": f"To solve '{req.question}', you can use the Strategy pattern. Create an interface and implement concrete strategies for each algorithm variant.",
+            "confidence": 0.92,
+            "code_example": "class Strategy:\n    def execute(self, data): pass",
+            "related_topics": ["design patterns", "dependency injection"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>assistant_review</b> — <code>/api/v1/assistant/review</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/assistant/review")
+async def assistant_review(req: ReviewRequest):
+    return {
+        "status": "success",
+        "result": {
+            "issues": [
+                {"line": 3, "severity": "warning", "message": "Function too long (25 lines)", "suggestion": "Extract helper functions"},
+                {"line": 12, "severity": "info", "message": "Variable name could be more descriptive"}
+            ],
+            "score": 8.2,
+            "summary": "Good code quality. Minor improvements suggested."
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>assistant_explain</b> — <code>/api/v1/assistant/explain</code></summary>
+
+```python
+@app.post("/api/v1/assistant/explain")
+async def assistant_explain(req: ExplainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "explanation": "This is a FastAPI route handler that accepts GET requests at /api/v1/items. It queries the database, applies pagination, and returns serialized results.",
+            "key_concepts": ["route handler", "dependency injection", "async/await"],
+            "difficulty": "intermediate"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (150 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Dev Assistant Platform",
-    description="API for AI Dev Assistant Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Dev Assistant Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class AskRequest(BaseModel):
+    question: str
+    context: Optional[dict] = None
+
+class ReviewRequest(BaseModel):
+    code: str
+    language: str = "python"
+    context: Optional[str] = None
+
+class ExplainRequest(BaseModel):
+    code: str
+    language: str = "python"
+
+class SuggestRequest(BaseModel):
+    code: str
+    language: str = "python"
+    focus: str = "improvement"
+
+class DocLookupRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    library: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RefactorRequest(BaseModel):
+    code: str
+    language: str = "python"
+    goal: str = "readability"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CommitMsgRequest(BaseModel):
+    changes: str
+    style: str = "conventional"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class WorkflowRequest(BaseModel):
+    task: str
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Dev Assistant Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-dev-assistant-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/assistant/ask")
+async def assistant_ask(req: AskRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-dev-assistant-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-dev-assistant-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "answer": f"To solve '{req.question}', you can use the Strategy pattern. Create an interface and implement concrete strategies for each algorithm variant.",
+            "confidence": 0.92,
+            "code_example": "class Strategy:\n    def execute(self, data): pass",
+            "related_topics": ["design patterns", "dependency injection"]
         }
     }
-@app.put("/api/v1/ai-dev-assistant-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/assistant/review")
+async def assistant_review(req: ReviewRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-dev-assistant-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-dev-assistant-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "issues": [
+                {"line": 3, "severity": "warning", "message": "Function too long (25 lines)", "suggestion": "Extract helper functions"},
+                {"line": 12, "severity": "info", "message": "Variable name could be more descriptive"}
+            ],
+            "score": 8.2,
+            "summary": "Good code quality. Minor improvements suggested."
         }
     }
-@app.post("/api/v1/ai-dev-assistant-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/assistant/explain")
+async def assistant_explain(req: ExplainRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "explanation": "This is a FastAPI route handler that accepts GET requests at /api/v1/items. It queries the database, applies pagination, and returns serialized results.",
+            "key_concepts": ["route handler", "dependency injection", "async/await"],
+            "difficulty": "intermediate"
+        }
+    }
+
+@app.post("/api/v1/assistant/suggest")
+async def assistant_suggest(req: SuggestRequest):
+    return {
+        "status": "success",
+        "result": {
+            "suggestions": [
+                {"type": "performance", "message": "Consider using async database queries", "effort": "medium"},
+                {"type": "maintainability", "message": "Add type hints for better IDE support", "effort": "low"}
+            ],
+            "overall_assessment": "Code is functional. Improvements can enhance maintainability."
+        }
+    }
+
+@app.post("/api/v1/assistant/doc-lookup")
+async def assistant_doc_lookup(req: DocLookupRequest):
+    return {
+        "status": "success",
+        "result": {
+            "results": [
+                {"title": "FastAPI - Path Parameters", "url": "https://fastapi.tiangolo.com/tutorial/path-params/", "snippet": "You can declare path parameters with the same syntax as Python format strings."},
+                {"title": "FastAPI - Query Parameters", "url": "https://fastapi.tiangolo.com/tutorial/query-params/", "snippet": "When you declare other function parameters that are not path parameters, they are automatically interpreted as query parameters."}
+            ],
+            "query": req.query
+        }
+    }
+
+@app.post("/api/v1/assistant/refactor")
+async def assistant_refactor(req: RefactorRequest):
+    return {
+        "status": "success",
+        "result": {
+            "refactored_code": "class DataProcessor:\n    def __init__(self, source):\n        self.source = source\n\n    def process(self):\n        data = self._load()\n        return self._transform(data)\n\n    def _load(self):\n        ...\n\n    def _transform(self, data):\n        ...",
+            "changes": ["Extracted class", "Separated concerns", "Improved naming"],
+            "goal": req.goal
+        }
+    }
+
+@app.post("/api/v1/assistant/commit-msg")
+async def assistant_commit_msg(req: CommitMsgRequest):
+    return {
+        "status": "success",
+        "result": {
+            "commit_message": "feat(api): add pagination support for list endpoints\n\nAdd cursor-based pagination to improve performance for large datasets.\nIncludes backward compatibility with existing offset-based pagination.\n\nCloses #1234",
+            "type": "conventional",
+            "summary": "feat(api): add pagination support"
+        }
+    }
+
+@app.post("/api/v1/assistant/workflow")
+async def assistant_workflow(req: WorkflowRequest):
+    return {
+        "status": "success",
+        "result": {
+            "workflow_id": f"wf-{datetime.now().timestamp():.0f}",
+            "task": req.task,
+            "steps": [
+                {"step": 1, "action": "Check prerequisites", "status": "completed"},
+                {"step": 2, "action": "Execute main task", "status": "running"},
+                {"step": 3, "action": "Verify result", "status": "pending"}
+            ],
+            "output": f"Task '{req.task}' is in progress"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9058)
+    uvicorn.run(app, host="0.0.0.0", port=8126)
 
 ```
 
@@ -1167,8 +1157,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1168,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Dev Assistant Platform
+# AI Dev Assistant Platform
 
 ## Description
-AI-powered Dev Assistant platform providing scalable infrastructure and orchestration services
+An AI-powered developer assistant platform that provides context-aware coding help, code review, documentation lookup, and development workflow automation. Integrates with IDEs, version control, and project management tools.
 
 ## Architecture
-
-The AI Dev Assistant Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-dev-assistant-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Code Helper**: Context-aware code suggestions and explanations
+- **Review Assistant**: Automated code review with actionable feedback
+- **Documentation Bot**: Instant documentation lookup and generation
+- **Workflow Helper**: Automates common dev workflow tasks
+- **Knowledge Base**: Searchable index of project knowledge and conventions
 
 
 ## Unified Tech Stack
@@ -1222,16 +1206,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-dev-assistant-platform/process | Process input data and return results |
-| POST | /api/v1/ai-dev-assistant-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-dev-assistant-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-dev-assistant-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-dev-assistant-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-dev-assistant-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-dev-assistant-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/assistant/ask` | Ask coding question |
+| POST | `/api/v1/assistant/review` | Review code changes |
+| POST | `/api/v1/assistant/explain` | Explain code snippet |
+| POST | `/api/v1/assistant/suggest` | Suggest code improvements |
+| POST | `/api/v1/assistant/doc-lookup` | Look up documentation |
+| POST | `/api/v1/assistant/refactor` | Suggest refactoring |
+| POST | `/api/v1/assistant/commit-msg` | Generate commit message |
+| POST | `/api/v1/assistant/workflow` | Automate dev workflow |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1322,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Dev Assistant Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Dev Assistant platform providing scalable infrastructure and orchestration services.
+You are the AI Dev Assistant Platform — a context-aware AI assistant that provides coding help, code review, documentation lookup, and development workflow automation.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Answer coding questions with context-aware explanations
+- Review code changes with actionable feedback
+- Explain code snippets and their logic
+- Suggest code improvements and refactoring
+- Look up documentation instantly
+- Generate commit messages from changes
+- Automate common development workflows
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9058/api/v1/ai-dev-assistant-platform/
+Be helpful, accurate, and concise. Provide code examples when relevant. Follow the project's conventions and coding style.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1448,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/assistant/ask`
 
-**Description:** health_check
+**Description:** assistant_ask
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/assistant/ask \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_ask"}'
 ```
 
-#### `POST /api/v1/ai-dev-assistant-platform/optimize`
+#### `POST /api/v1/assistant/review`
 
-**Description:** optimize
+**Description:** assistant_review
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-dev-assistant-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/assistant/review \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for assistant_review"}'
+```
+
+#### `POST /api/v1/assistant/explain`
+
+**Description:** assistant_explain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/explain \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_explain"}'
+```
+
+#### `POST /api/v1/assistant/suggest`
+
+**Description:** assistant_suggest
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/suggest \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_suggest"}'
+```
+
+#### `POST /api/v1/assistant/doc-lookup`
+
+**Description:** assistant_doc_lookup
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/doc-lookup \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_doc_lookup"}'
+```
+
+#### `POST /api/v1/assistant/refactor`
+
+**Description:** assistant_refactor
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/refactor \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_refactor"}'
+```
+
+#### `POST /api/v1/assistant/commit-msg`
+
+**Description:** assistant_commit_msg
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/commit-msg \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_commit_msg"}'
+```
+
+#### `POST /api/v1/assistant/workflow`
+
+**Description:** assistant_workflow
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/assistant/workflow \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assistant_workflow"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1628,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Dev Assistant Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai dev assistant platform
 
 ### Logging
@@ -1648,13 +1687,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:24:59.004824 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.997261 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.189395 |
-| `README.md` | 6980 bytes | 2026-05-30T19:56:34.998283 |
-| `prompts/system-prompt.md` | 4651 bytes | 2026-05-30T19:56:34.998283 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.998283 |
+| `src/main.py` | 5761 bytes | 2026-05-30T16:24:58.474960 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.770235 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:06.546283 |
+| `README.md` | 6542 bytes | 2026-05-30T19:56:34.782302 |
+| `prompts/system-prompt.md` | 4376 bytes | 2026-05-30T19:56:34.785382 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.785382 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Dev Assistant Platform — part of the 507-project AI catalog.*

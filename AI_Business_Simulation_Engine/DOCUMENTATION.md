@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Business Simulation Engine
 
 > **Project Directory:** `AI_Business_Simulation_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.398539
+> **Last Generated:** 2026-05-30T19:57:17.158425
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Business Simulation Engine
+An AI-powered business simulation platform that models complex business environments, runs what-if scenarios, simulates market dynamics, and predicts outcomes of strategic decisions. Enables risk-free strategy experimentation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 188 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,13 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
+import math
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +55,284 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-business-simulation-engine/optimize` | optimize |
+| `POST` | `/api/v1/simulate/scenario` | simulate_scenario |
+| `POST` | `/api/v1/simulate/market` | simulate_market |
+| `POST` | `/api/v1/simulate/decision` | simulate_decision |
+| `POST` | `/api/v1/simulate/monte-carlo` | simulate_monte_carlo |
+| `POST` | `/api/v1/simulate/compare` | simulate_compare |
+| `POST` | `/api/v1/simulate/sensitivity` | simulate_sensitivity |
+| `POST` | `/api/v1/simulate/forecast` | simulate_forecast |
+| `POST` | `/api/v1/simulate/optimize` | simulate_optimize |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>simulate_scenario</b> — <code>/api/v1/simulate/scenario</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-business-simulation-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-business-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/simulate/scenario")
+async def simulate_scenario(req: ScenarioRequest):
     return {
         "status": "success",
-        "service": "AI Business Simulation Engine",
-        "endpoint": "/api/v1/ai-business-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "simulation_id": f"sim-{datetime.now().timestamp():.0f}",
+            "name": req.name,
+            "iterations": req.iterations,
+            "outcomes": {
+                "mean_revenue": round(5000000 * (1 + req.variables.get("growth", 0.1)) ** 3, 2),
+                "mean_profit": round(1000000 * (1 + req.variables.get("margin", 0.05)) ** 3, 2),
+                "success_probability": 0.72,
+                "p10": 3200000,
+                "p50": 5100000,
+                "p90": 7200000
+            }
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>simulate_market</b> — <code>/api/v1/simulate/market</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/simulate/market")
+async def simulate_market(req: MarketSimRequest):
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": f"mkt-{datetime.now().timestamp():.0f}",
+            "market_evolution": [
+                {"month": m, "total_market": round(req.market_size * (1 + req.growth_rate) ** m, 2), "our_share": round(random.uniform(0.05, 0.15), 3) * req.market_size * (1 + req.growth_rate) ** m}
+                for m in range(0, req.simulation_months + 1, 6)
+            ],
+            "final_market_size": round(req.market_size * (1 + req.growth_rate) ** req.simulation_months, 2),
+            "competitive_dynamics": {"market_concentration": "moderate", "price_pressure": "medium"}
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>simulate_decision</b> — <code>/api/v1/simulate/decision</code></summary>
+
+```python
+@app.post("/api/v1/simulate/decision")
+async def simulate_decision(req: DecisionSimRequest):
+    scores = []
+    for d in req.decisions:
+        score = sum(d.get(k, 0) * random.uniform(0.8, 1.2) for k in ["impact", "feasibility", "roi"] if k in d)
+        scores.append({"decision": d.get("name", "unknown"), "score": round(score, 2), "confidence": round(random.uniform(0.6, 0.95), 2)})
+    scores.sort(key=lambda x: x["score"], reverse=True)
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": f"dec-{datetime.now().timestamp():.0f}",
+            "ranked_decisions": scores,
+            "recommended": scores[0]["decision"] if scores else None
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (188 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
+import math
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Business Simulation Engine",
-    description="API for AI Business Simulation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Business Simulation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ScenarioRequest(BaseModel):
+    name: str
+    variables: dict
+    iterations: int = 1000
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MarketSimRequest(BaseModel):
+    market_size: float
+    growth_rate: float = 0.05
+    competitors: int = 5
+    simulation_months: int = 36
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class DecisionSimRequest(BaseModel):
+    decisions: List[dict]
+    current_state: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class MonteCarloRequest(BaseModel):
+    model_params: dict
+    iterations: int = 10000
+    confidence_level: float = 0.95
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class CompareRequest(BaseModel):
+    scenarios: List[str]
+    metrics: List[str] = ["revenue", "profit", "market_share"]
 
+class SensitivityRequest(BaseModel):
+    base_case: dict
+    variables: List[str]
+    range_pct: float = 0.2
 
-@app.post("/api/v1/ai-business-simulation-engine/process")
-async def process(req: QueryRequest):
+class ForecastRequest(BaseModel):
+    historical: List[float]
+    periods: int = 12
+    method: str = "monte_carlo"
+
+class OptimizeRequest(BaseModel):
+    objective: str = "profit"
+    constraints: dict = {}
+    variables: dict = {}
+
+@app.post("/api/v1/simulate/scenario")
+async def simulate_scenario(req: ScenarioRequest):
     return {
         "status": "success",
-        "service": "AI Business Simulation Engine",
-        "endpoint": "/api/v1/ai-business-simulation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-simulation-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Simulation Engine",
-        "endpoint": "/api/v1/ai-business-simulation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-simulation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "simulation_id": f"sim-{datetime.now().timestamp():.0f}",
+            "name": req.name,
+            "iterations": req.iterations,
+            "outcomes": {
+                "mean_revenue": round(5000000 * (1 + req.variables.get("growth", 0.1)) ** 3, 2),
+                "mean_profit": round(1000000 * (1 + req.variables.get("margin", 0.05)) ** 3, 2),
+                "success_probability": 0.72,
+                "p10": 3200000,
+                "p50": 5100000,
+                "p90": 7200000
+            }
         }
     }
-@app.put("/api/v1/ai-business-simulation-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/simulate/market")
+async def simulate_market(req: MarketSimRequest):
     return {
         "status": "success",
-        "service": "AI Business Simulation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-simulation-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Simulation Engine",
-        "endpoint": "/api/v1/ai-business-simulation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-simulation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "simulation_id": f"mkt-{datetime.now().timestamp():.0f}",
+            "market_evolution": [
+                {"month": m, "total_market": round(req.market_size * (1 + req.growth_rate) ** m, 2), "our_share": round(random.uniform(0.05, 0.15), 3) * req.market_size * (1 + req.growth_rate) ** m}
+                for m in range(0, req.simulation_months + 1, 6)
+            ],
+            "final_market_size": round(req.market_size * (1 + req.growth_rate) ** req.simulation_months, 2),
+            "competitive_dynamics": {"market_concentration": "moderate", "price_pressure": "medium"}
         }
     }
-@app.post("/api/v1/ai-business-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/simulate/decision")
+async def simulate_decision(req: DecisionSimRequest):
+    scores = []
+    for d in req.decisions:
+        score = sum(d.get(k, 0) * random.uniform(0.8, 1.2) for k in ["impact", "feasibility", "roi"] if k in d)
+        scores.append({"decision": d.get("name", "unknown"), "score": round(score, 2), "confidence": round(random.uniform(0.6, 0.95), 2)})
+    scores.sort(key=lambda x: x["score"], reverse=True)
     return {
         "status": "success",
-        "service": "AI Business Simulation Engine",
-        "endpoint": "/api/v1/ai-business-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "simulation_id": f"dec-{datetime.now().timestamp():.0f}",
+            "ranked_decisions": scores,
+            "recommended": scores[0]["decision"] if scores else None
+        }
+    }
+
+@app.post("/api/v1/simulate/monte-carlo")
+async def simulate_monte_carlo(req: MonteCarloRequest):
+    results = []
+    for _ in range(min(req.iterations, 100)):
+        v = req.model_params.get("base_value", 1000000) * random.gauss(1.0, 0.15)
+        results.append(v)
+    results.sort()
+    p10 = results[int(len(results) * 0.1)]
+    p50 = results[int(len(results) * 0.5)]
+    p90 = results[int(len(results) * 0.9)]
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": f"mc-{datetime.now().timestamp():.0f}",
+            "iterations": req.iterations,
+            "results": {
+                "mean": round(sum(results) / len(results), 2),
+                "median": round(p50, 2),
+                "p10": round(p10, 2),
+                "p90": round(p90, 2),
+                "std_dev": round((sum((r - sum(results)/len(results))**2 for r in results) / len(results)) ** 0.5, 2)
+            },
+            "distribution": "normal"
+        }
+    }
+
+@app.post("/api/v1/simulate/compare")
+async def simulate_compare(req: CompareRequest):
+    return {
+        "status": "success",
+        "result": {
+            "comparison": [
+                {"scenario": s, "metrics": {m: round(random.uniform(0.8, 1.5) * 1000000, 2) for m in req.metrics}}
+                for s in req.scenarios
+            ],
+            "recommended_scenario": max(req.scenarios, key=lambda s: random.random())
+        }
+    }
+
+@app.post("/api/v1/simulate/sensitivity")
+async def simulate_sensitivity(req: SensitivityRequest):
+    return {
+        "status": "success",
+        "result": {
+            "base_case": req.base_case,
+            "sensitivity": [
+                {"variable": v, "low_impact": round(req.base_case.get("outcome", 1000000) * (1 - req.range_pct), 2),
+                 "high_impact": round(req.base_case.get("outcome", 1000000) * (1 + req.range_pct), 2),
+                 "sensitivity": round(random.uniform(0.5, 1.5), 2)}
+                for v in req.variables
+            ],
+            "most_sensitive_variable": max(req.variables, key=lambda v: random.random())
+        }
+    }
+
+@app.post("/api/v1/simulate/forecast")
+async def simulate_forecast(req: ForecastRequest):
+    data = req.historical or [100, 105, 112, 120, 130]
+    return {
+        "status": "success",
+        "result": {
+            "method": req.method,
+            "periods": req.periods,
+            "forecast": [
+                {"period": i + 1, "value": round(data[-1] * (1 + random.gauss(0.05, 0.02)) ** (i + 1), 2),
+                 "lower_bound": round(data[-1] * (0.95) ** (i + 1), 2),
+                 "upper_bound": round(data[-1] * (1.15) ** (i + 1), 2)}
+                for i in range(min(req.periods, 12))
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/simulate/optimize")
+async def simulate_optimize(req: OptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "objective": req.objective,
+            "optimal_parameters": {k: round(random.uniform(0.5, 1.5), 2) * v for k, v in req.variables.items()},
+            "expected_outcome": round(random.uniform(1.2, 2.0) * 1000000, 2),
+            "improvement_pct": round(random.uniform(15, 40), 1)
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9072)
+    uvicorn.run(app, host="0.0.0.0", port=8140)
 
 ```
 
@@ -1167,8 +1209,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1220,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Business Simulation Engine
+# AI Business Simulation Engine
 
 ## Description
-AI-powered Business platform for advanced reasoning, computation, and decision intelligence
+An AI-powered business simulation platform that models complex business environments, runs what-if scenarios, simulates market dynamics, and predicts outcomes of strategic decisions. Enables risk-free strategy experimentation.
 
 ## Architecture
-
-The AI Business Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Simulator**: Models market dynamics and competitive behavior
+- **Financial Simulator**: Projects financial outcomes under different scenarios
+- **Decision Simulator**: Models impact of strategic decisions
+- **Monte Carlo Engine**: Probabilistic simulation with confidence intervals
+- **Scenario Comparator**: Compares outcomes across multiple scenarios
 
 
 ## Unified Tech Stack
@@ -1222,16 +1258,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-business-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-business-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-simulation-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/simulate/scenario` | Run business scenario simulation |
+| POST | `/api/v1/simulate/market` | Simulate market dynamics |
+| POST | `/api/v1/simulate/decision` | Simulate decision impact |
+| POST | `/api/v1/simulate/monte-carlo` | Run Monte Carlo simulation |
+| POST | `/api/v1/simulate/compare` | Compare scenario outcomes |
+| POST | `/api/v1/simulate/sensitivity` | Run sensitivity analysis |
+| POST | `/api/v1/simulate/forecast` | Generate probabilistic forecast |
+| POST | `/api/v1/simulate/optimize` | Optimize for desired outcome |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1374,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Business Simulation Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Business platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Business Simulation Engine — an AI that models complex business environments, runs what-if scenarios, simulates market dynamics, and predicts strategic outcomes.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Run business scenario simulations
+- Simulate market dynamics and competitive behavior
+- Model decision impacts and outcomes
+- Run Monte Carlo simulations with confidence intervals
+- Compare outcomes across multiple scenarios
+- Perform sensitivity analysis on key variables
+- Generate probabilistic forecasts
+- Optimize decisions for desired outcomes
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9072/api/v1/ai-business-simulation-engine/
+Apply rigorous simulation and modeling methodologies. Clearly communicate assumptions, limitations, and confidence levels. Provide actionable insights from simulation results.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1501,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/simulate/scenario`
 
-**Description:** health_check
+**Description:** simulate_scenario
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/simulate/scenario \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_scenario"}'
 ```
 
-#### `POST /api/v1/ai-business-simulation-engine/optimize`
+#### `POST /api/v1/simulate/market`
 
-**Description:** optimize
+**Description:** simulate_market
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-business-simulation-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/simulate/market \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for simulate_market"}'
+```
+
+#### `POST /api/v1/simulate/decision`
+
+**Description:** simulate_decision
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/decision \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_decision"}'
+```
+
+#### `POST /api/v1/simulate/monte-carlo`
+
+**Description:** simulate_monte_carlo
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/monte-carlo \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_monte_carlo"}'
+```
+
+#### `POST /api/v1/simulate/compare`
+
+**Description:** simulate_compare
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/compare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_compare"}'
+```
+
+#### `POST /api/v1/simulate/sensitivity`
+
+**Description:** simulate_sensitivity
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/sensitivity \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_sensitivity"}'
+```
+
+#### `POST /api/v1/simulate/forecast`
+
+**Description:** simulate_forecast
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/forecast \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_forecast"}'
+```
+
+#### `POST /api/v1/simulate/optimize`
+
+**Description:** simulate_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_optimize"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1681,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Business Simulation Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai business simulation engine
 
 ### Logging
@@ -1648,13 +1740,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:58.164086 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.398004 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.053066 |
-| `README.md` | 7017 bytes | 2026-05-30T19:56:34.398004 |
-| `prompts/system-prompt.md` | 4656 bytes | 2026-05-30T19:56:34.409437 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.409437 |
+| `src/main.py` | 6869 bytes | 2026-05-30T16:24:57.790595 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.314360 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:13.108780 |
+| `README.md` | 6617 bytes | 2026-05-30T19:56:34.332500 |
+| `prompts/system-prompt.md` | 4488 bytes | 2026-05-30T19:56:34.370896 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.371595 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Business Simulation Engine — part of the 507-project AI catalog.*

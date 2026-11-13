@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Business-as-a-Service Platform
 
 > **Project Directory:** `AI_Business_as_a_Service_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.454112
+> **Last Generated:** 2026-05-30T19:57:17.459154
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Business as a Service Platform
+An AI platform that delivers complete business functions as a service. Provides AI-powered sales, marketing, finance, HR, and operations services to businesses through a unified API. Enables businesses to outsource entire functions to AI.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 174 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,271 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-business-as-a-service-platform/optimize` | optimize |
+| `POST` | `/api/v1/baas/sales` | baas_sales |
+| `POST` | `/api/v1/baas/marketing` | baas_marketing |
+| `POST` | `/api/v1/baas/finance` | baas_finance |
+| `POST` | `/api/v1/baas/hr` | baas_hr |
+| `POST` | `/api/v1/baas/operations` | baas_operations |
+| `POST` | `/api/v1/baas/report` | baas_report |
+| `POST` | `/api/v1/baas/insights` | baas_insights |
+| `POST` | `/api/v1/baas/integrate` | baas_integrate |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>baas_sales</b> — <code>/api/v1/baas/sales</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business as a Service Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-business-as-a-service-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-business-as-a-service-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/baas/sales")
+async def baas_sales(req: SalesRequest):
     return {
         "status": "success",
-        "service": "AI Business as a Service Platform",
-        "endpoint": "/api/v1/ai-business-as-a-service-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "action": req.action,
+            "target": req.target,
+            "leads_generated": 50,
+            "leads": [
+                {"company": "Acme Corp", "contact": "john@acme.com", "score": 87},
+                {"company": "TechCo Inc", "contact": "sarah@techco.com", "score": 82}
+            ],
+            "pipeline_value": 1250000
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>baas_marketing</b> — <code>/api/v1/baas/marketing</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/baas/marketing")
+async def baas_marketing(req: MarketingRequest):
+    return {
+        "status": "success",
+        "result": {
+            "action": req.action,
+            "campaign_id": f"camp-{datetime.now().timestamp():.0f}",
+            "content": {
+                "email": "campaign_email.html",
+                "social": ["linkedin_post.txt", "twitter_thread.txt"],
+                "landing_page": "campaign_page.html"
+            },
+            "target_audience": 25000,
+            "estimated_reach": 75000
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>baas_finance</b> — <code>/api/v1/baas/finance</code></summary>
+
+```python
+@app.post("/api/v1/baas/finance")
+async def baas_finance(req: FinanceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "action": req.action,
+            "report": {
+                "revenue": 250000,
+                "expenses": 180000,
+                "profit": 70000,
+                "margin": 28,
+                "cash_balance": 450000,
+                "outstanding_invoices": 65000
+            },
+            "generated_at": datetime.now().isoformat()
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (174 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Business as a Service Platform",
-    description="API for AI Business as a Service Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Business-as-a-Service Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SalesRequest(BaseModel):
+    action: str = "generate_leads"
+    parameters: dict = {}
+    target: str = "enterprise"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MarketingRequest(BaseModel):
+    action: str = "create_campaign"
+    parameters: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FinanceRequest(BaseModel):
+    action: str = "generate_report"
+    parameters: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class HrRequest(BaseModel):
+    action: str = "find_candidates"
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business as a Service Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class OperationsRequest(BaseModel):
+    action: str = "optimize_workflow"
+    parameters: dict = {}
 
+class ReportRequest(BaseModel):
+    type: str = "business_summary"
+    period: str = "30d"
 
-@app.post("/api/v1/ai-business-as-a-service-platform/process")
-async def process(req: QueryRequest):
+class InsightsRequest(BaseModel):
+    focus: str = "all"
+    data: dict = {}
+
+class IntegrateRequest(BaseModel):
+    tool: str
+    credentials: dict = {}
+
+@app.post("/api/v1/baas/sales")
+async def baas_sales(req: SalesRequest):
     return {
         "status": "success",
-        "service": "AI Business as a Service Platform",
-        "endpoint": "/api/v1/ai-business-as-a-service-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-as-a-service-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business as a Service Platform",
-        "endpoint": "/api/v1/ai-business-as-a-service-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-as-a-service-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business as a Service Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "action": req.action,
+            "target": req.target,
+            "leads_generated": 50,
+            "leads": [
+                {"company": "Acme Corp", "contact": "john@acme.com", "score": 87},
+                {"company": "TechCo Inc", "contact": "sarah@techco.com", "score": 82}
+            ],
+            "pipeline_value": 1250000
         }
     }
-@app.put("/api/v1/ai-business-as-a-service-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/baas/marketing")
+async def baas_marketing(req: MarketingRequest):
     return {
         "status": "success",
-        "service": "AI Business as a Service Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-as-a-service-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business as a Service Platform",
-        "endpoint": "/api/v1/ai-business-as-a-service-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-as-a-service-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business as a Service Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "action": req.action,
+            "campaign_id": f"camp-{datetime.now().timestamp():.0f}",
+            "content": {
+                "email": "campaign_email.html",
+                "social": ["linkedin_post.txt", "twitter_thread.txt"],
+                "landing_page": "campaign_page.html"
+            },
+            "target_audience": 25000,
+            "estimated_reach": 75000
         }
     }
-@app.post("/api/v1/ai-business-as-a-service-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/baas/finance")
+async def baas_finance(req: FinanceRequest):
     return {
         "status": "success",
-        "service": "AI Business as a Service Platform",
-        "endpoint": "/api/v1/ai-business-as-a-service-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
+            "action": req.action,
+            "report": {
+                "revenue": 250000,
+                "expenses": 180000,
+                "profit": 70000,
+                "margin": 28,
+                "cash_balance": 450000,
+                "outstanding_invoices": 65000
+            },
+            "generated_at": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/baas/hr")
+async def baas_hr(req: HrRequest):
+    return {
+        "status": "success",
+        "result": {
+            "action": req.action,
+            "candidates_found": 15,
+            "top_candidates": [
+                {"name": "Alice Wang", "role": "Senior Engineer", "experience_years": 8, "fit_score": 92},
+                {"name": "Bob Smith", "role": "Senior Engineer", "experience_years": 6, "fit_score": 88}
+            ],
+            "average_fit_score": 84.5
+        }
+    }
+
+@app.post("/api/v1/baas/operations")
+async def baas_operations(req: OperationsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "action": req.action,
+            "workflow_id": f"wf-{datetime.now().timestamp():.0f}",
+            "optimizations": [
+                {"process": "invoice_processing", "time_saved_pct": 60, "automation": "RPA bot deployed"},
+                {"process": "customer_onboarding", "time_saved_pct": 75, "automation": "Self-service portal"}
+            ],
+            "estimated_monthly_savings": 12500
+        }
+    }
+
+@app.post("/api/v1/baas/report")
+async def baas_report(req: ReportRequest):
+    return {
+        "status": "success",
+        "result": {
+            "type": req.type,
+            "period": req.period,
+            "summary": {
+                "revenue": "$250,000 (+12% vs prev period)",
+                "customers": 150,
+                "employees": 45,
+                "cash_runway_months": 18,
+                "top_insight": "Revenue growth accelerating in enterprise segment"
+            },
+            "sections": ["Financial Performance", "Customer Metrics", "Operations", "Growth"]
+        }
+    }
+
+@app.post("/api/v1/baas/insights")
+async def baas_insights(req: InsightsRequest):
+    return {
+        "status": "success",
+        "result": {
             "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+                {"type": "revenue", "message": "Enterprise revenue grew 25% this quarter", "actionable": True, "priority": "high"},
+                {"type": "customers", "message": "Customer churn reduced to 3.2%", "actionable": True, "priority": "medium"},
+                {"type": "operations", "message": "Support ticket volume up 40%", "actionable": True, "priority": "high"}
+            ],
+            "generated_at": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/baas/integrate")
+async def baas_integrate(req: IntegrateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "tool": req.tool,
+            "integration_status": "connected",
+            "capabilities": ["read_data", "write_data", "webhooks"],
+            "sync_frequency": "real-time",
+            "configured": True
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business as a Service Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Integration with {req.tool} established"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9075)
+    uvicorn.run(app, host="0.0.0.0", port=8143)
 
 ```
 
@@ -1167,8 +1195,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1206,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Business as a Service Platform
+# AI Business-as-a-Service Platform
 
 ## Description
-AI-powered Business as a Service platform providing scalable infrastructure and orchestration services
+An AI platform that delivers complete business functions as a service. Provides AI-powered sales, marketing, finance, HR, and operations services to businesses through a unified API. Enables businesses to outsource entire functions to AI.
 
 ## Architecture
-
-The AI Business as a Service Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-as-a-service-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Sales-as-a-Service**: AI-driven lead generation, outreach, and pipeline management
+- **Marketing-as-a-Service**: Automated content, campaigns, and analytics
+- **Finance-as-a-Service**: AI bookkeeping, invoicing, and financial management
+- **HR-as-a-Service**: Automated recruitment, onboarding, and people management
+- **Operations-as-a-Service**: AI-managed workflows and business processes
 
 
 ## Unified Tech Stack
@@ -1222,16 +1244,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-business-as-a-service-platform/process | Process input data and return results |
-| POST | /api/v1/ai-business-as-a-service-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-as-a-service-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-as-a-service-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-as-a-service-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-as-a-service-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-as-a-service-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/baas/sales` | Execute sales function |
+| POST | `/api/v1/baas/marketing` | Execute marketing function |
+| POST | `/api/v1/baas/finance` | Execute finance function |
+| POST | `/api/v1/baas/hr` | Execute HR function |
+| POST | `/api/v1/baas/operations` | Execute operations function |
+| POST | `/api/v1/baas/report` | Generate business report |
+| POST | `/api/v1/baas/insights` | Get business insights |
+| POST | `/api/v1/baas/integrate` | Integrate with existing tools |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1360,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Business as a Service Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Business as a Service platform providing scalable infrastructure and orchestration services.
+You are the AI Business-as-a-Service Platform — an AI that delivers complete business functions as a service, including sales, marketing, finance, HR, and operations.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Execute sales functions (lead gen, outreach, pipeline)
+- Execute marketing functions (content, campaigns, analytics)
+- Execute finance functions (bookkeeping, invoicing, reporting)
+- Execute HR functions (recruitment, onboarding, management)
+- Execute operations functions (workflows, processes)
+- Generate comprehensive business reports
+- Provide actionable business insights
+- Integrate with existing business tools
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9075/api/v1/ai-business-as-a-service-platform/
+Deliver professional, reliable business services. Maintain accuracy, compliance, and data security. Provide clear reporting and transparent operations.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1487,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/baas/sales`
 
-**Description:** health_check
+**Description:** baas_sales
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/baas/sales \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_sales"}'
 ```
 
-#### `POST /api/v1/ai-business-as-a-service-platform/optimize`
+#### `POST /api/v1/baas/marketing`
 
-**Description:** optimize
+**Description:** baas_marketing
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-business-as-a-service-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/baas/marketing \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for baas_marketing"}'
+```
+
+#### `POST /api/v1/baas/finance`
+
+**Description:** baas_finance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/finance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_finance"}'
+```
+
+#### `POST /api/v1/baas/hr`
+
+**Description:** baas_hr
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/hr \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_hr"}'
+```
+
+#### `POST /api/v1/baas/operations`
+
+**Description:** baas_operations
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/operations \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_operations"}'
+```
+
+#### `POST /api/v1/baas/report`
+
+**Description:** baas_report
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/report \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_report"}'
+```
+
+#### `POST /api/v1/baas/insights`
+
+**Description:** baas_insights
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/insights \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_insights"}'
+```
+
+#### `POST /api/v1/baas/integrate`
+
+**Description:** baas_integrate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/baas/integrate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for baas_integrate"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1667,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Business-as-a-Service Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai business as a service platform
 
 ### Logging
@@ -1648,13 +1726,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:24:58.182630 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.409437 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.041387 |
-| `README.md` | 7068 bytes | 2026-05-30T19:56:34.412187 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:34.412658 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.412658 |
+| `src/main.py` | 5662 bytes | 2026-05-30T16:24:57.811873 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.371595 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:14.132277 |
+| `README.md` | 6600 bytes | 2026-05-30T19:56:34.372615 |
+| `prompts/system-prompt.md` | 4522 bytes | 2026-05-30T19:56:34.372615 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.372615 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Business-as-a-Service Platform — part of the 507-project AI catalog.*

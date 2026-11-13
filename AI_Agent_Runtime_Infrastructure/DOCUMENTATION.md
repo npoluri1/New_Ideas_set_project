@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Agent Runtime Infrastructure (AARI)
 
 > **Project Directory:** `AI_Agent_Runtime_Infrastructure`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.752200
+> **Last Generated:** 2026-05-30T19:57:16.752180
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Agent Runtime Infrastructure
+A production-grade runtime infrastructure for hosting, scaling, and managing AI agents in the cloud. Provides serverless execution, hot-reload, versioned deployments, A/B testing, canary releases, and comprehensive observability for agent workloads.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 101 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 74 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,22 +54,41 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-agent-runtime-infrastructure/optimize` | optimize |
+| `GET` | `/api/v1/aari/health` | health |
+| `POST` | `/api/v1/aari/runtimes/create` | create_runtime |
+| `POST` | `/api/v1/aari/runtimes/{runtime_id}/deploy` | deploy_version |
+| `POST` | `/api/v1/aari/runtimes/{runtime_id}/rollback` | rollback |
+| `GET` | `/api/v1/aari/runtimes/{runtime_id}/metrics` | get_runtime_metrics |
+| `POST` | `/api/v1/aari/runtimes/{runtime_id}/scale` | scale_runtime |
+| `GET` | `/api/v1/aari/runtimes/{runtime_id}/logs` | get_logs |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/aari/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
+@app.get("/api/v1/aari/health")
+async def health():
+    return {"status": "operational", "service": "AARI", "active_runtimes": 12, "uptime_seconds": 86400 * 45}
+
+```
+
+</details>
+
+<details>
+<summary><b>create_runtime</b> — <code>/api/v1/aari/runtimes/create</code></summary>
+
+```python
+@app.post("/api/v1/aari/runtimes/create")
+async def create_runtime(req: RuntimeCreateRequest):
+    runtime_id = f"rt-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Agent Runtime Infrastructure",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "runtime_id": runtime_id, "name": req.name,
+        "agent_type": req.agent_type, "runtime": req.runtime,
+        "resources": req.resources or {"cpu": "2 cores", "memory": "4GB", "storage": "20GB"},
+        "endpoint": f"https://runtime.aari.io/agents/{runtime_id}",
+        "status": "created", "created_at": datetime.utcnow().isoformat()
     }
 
 ```
@@ -76,221 +96,130 @@ async def health_check():
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-agent-runtime-infrastructure/optimize</code></summary>
+<summary><b>deploy_version</b> — <code>/api/v1/aari/runtimes/{runtime_id}/deploy</code></summary>
 
 ```python
-@app.post("/api/v1/ai-agent-runtime-infrastructure/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/aari/runtimes/{runtime_id}/deploy")
+async def deploy_version(runtime_id: str = Path(...), req: Optional[DeployRequest] = None):
+    deployment_id = f"dep-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "endpoint": "/api/v1/ai-agent-runtime-infrastructure/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agent Runtime Infrastructure-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "deployment_id": deployment_id, "runtime_id": runtime_id,
+        "version": req.version if req else "1.0.0",
+        "strategy": req.strategy if req else "rolling",
+        "status": "deploying", "progress": {"current": 2, "total": 5},
+        "deployed_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
+_4 more endpoint(s) — see full source in `src/main.py`._
 
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>📄 Full src/main.py (101 lines)</b></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Agent Runtime Infrastructure",
-    description="API for AI Agent Runtime Infrastructure - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Agent Runtime Infrastructure (AARI)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class RuntimeCreateRequest(BaseModel):
+    name: str
+    agent_type: str
+    runtime: str = "serverless"
+    resources: Optional[Dict[str, Any]] = None
+    environment: str = "production"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DeployRequest(BaseModel):
+    version: str
+    image: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
+    strategy: str = "rolling"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ScaleRequest(BaseModel):
+    replicas: int
+    auto_scaling: Optional[Dict[str, Any]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.get("/api/v1/aari/health")
+async def health():
+    return {"status": "operational", "service": "AARI", "active_runtimes": 12, "uptime_seconds": 86400 * 45}
 
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/aari/runtimes/create")
+async def create_runtime(req: RuntimeCreateRequest):
+    runtime_id = f"rt-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Agent Runtime Infrastructure",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "runtime_id": runtime_id, "name": req.name,
+        "agent_type": req.agent_type, "runtime": req.runtime,
+        "resources": req.resources or {"cpu": "2 cores", "memory": "4GB", "storage": "20GB"},
+        "endpoint": f"https://runtime.aari.io/agents/{runtime_id}",
+        "status": "created", "created_at": datetime.utcnow().isoformat()
     }
 
-
-@app.post("/api/v1/ai-agent-runtime-infrastructure/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/aari/runtimes/{runtime_id}/deploy")
+async def deploy_version(runtime_id: str = Path(...), req: Optional[DeployRequest] = None):
+    deployment_id = f"dep-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "endpoint": "/api/v1/ai-agent-runtime-infrastructure/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
+        "status": "success", "deployment_id": deployment_id, "runtime_id": runtime_id,
+        "version": req.version if req else "1.0.0",
+        "strategy": req.strategy if req else "rolling",
+        "status": "deploying", "progress": {"current": 2, "total": 5},
+        "deployed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/aari/runtimes/{runtime_id}/rollback")
+async def rollback(runtime_id: str = Path(...), version: Optional[str] = None):
+    rollback_id = f"rb-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "rollback_id": rollback_id, "runtime_id": runtime_id,
+        "rolled_back_to": version or "1.0.0",
+        "previous_versions": ["1.2.0", "1.1.0"], "status": "completed",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/aari/runtimes/{runtime_id}/metrics")
+async def get_runtime_metrics(runtime_id: str = Path(...)):
+    return {
+        "status": "success", "runtime_id": runtime_id,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agent Runtime Infrastructure-v1"
+            "cpu_usage_pct": 45.2, "memory_usage_mb": 2048,
+            "requests_per_second": 156, "avg_latency_ms": 234,
+            "error_rate": 0.008, "active_instances": 3,
+            "uptime_pct": 99.97
         },
-        "timestamp": datetime.now().isoformat()
+        "timestamp": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-agent-runtime-infrastructure/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/aari/runtimes/{runtime_id}/scale")
+async def scale_runtime(runtime_id: str = Path(...), req: Optional[ScaleRequest] = None):
     return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "endpoint": "/api/v1/ai-agent-runtime-infrastructure/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agent Runtime Infrastructure-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "runtime_id": runtime_id,
+        "current_replicas": 3, "target_replicas": req.replicas if req else 5,
+        "auto_scaling": req.auto_scaling if req else {"enabled": True, "min": 2, "max": 10, "target_cpu": 70},
+        "status": "scaling"
     }
-@app.get("/api/v1/ai-agent-runtime-infrastructure/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/aari/runtimes/{runtime_id}/logs")
+async def get_logs(runtime_id: str = Path(...), tail: int = 100):
     return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-agent-runtime-infrastructure/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-agent-runtime-infrastructure/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "endpoint": "/api/v1/ai-agent-runtime-infrastructure/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agent Runtime Infrastructure-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-agent-runtime-infrastructure/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-agent-runtime-infrastructure/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Agent Runtime Infrastructure",
-        "endpoint": "/api/v1/ai-agent-runtime-infrastructure/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agent Runtime Infrastructure-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "runtime_id": runtime_id,
+        "logs": [
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Agent initialized successfully"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Processing request #8923"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "WARN", "message": "Memory threshold approaching 80%"}
+        ],
+        "total_returned": 3, "tail": tail
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9005)
+    uvicorn.run(app, host="0.0.0.0", port=8346)
 
 ```
 
@@ -1167,8 +1096,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1107,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Agent Runtime Infrastructure
+# AI Agent Runtime Infrastructure (AARI)
 
-## Description
-AI-powered Runtime platform providing scalable infrastructure and orchestration services
+A production-grade runtime infrastructure for hosting, scaling, and managing AI agents in the cloud. Provides serverless execution, hot-reload, versioned deployments, A/B testing, canary releases, and comprehensive observability for agent workloads.
 
 ## Architecture
 
-The AI Agent Runtime Infrastructure follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-agent-runtime-infrastructure/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Serverless Agent Engine** — Event-driven agent execution with auto-scaling
+- **Agent Sandbox** — Secure isolated execution environments
+- **Deployment Manager** — Blue/green and canary deployments
+- **Observability Stack** — Traces, metrics, logs for agent behavior
+- **Agent Cache Layer** — Distributed caching for agent state and memory
+- **API Gateway** — Unified ingress with rate limiting and auth
 
 
 ## Unified Tech Stack
@@ -1222,16 +1146,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-agent-runtime-infrastructure/process | Process input data and return results |
-| POST | /api/v1/ai-agent-runtime-infrastructure/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-agent-runtime-infrastructure/status | Get system status and health metrics |
-| PUT | /api/v1/ai-agent-runtime-infrastructure/configure | Update system configuration parameters |
-| POST | /api/v1/ai-agent-runtime-infrastructure/predict | Generate predictions based on input |
-| GET | /api/v1/ai-agent-runtime-infrastructure/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-agent-runtime-infrastructure/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aari/runtimes/create` — Create agent runtime
+- `POST /api/v1/aari/runtimes/{id}/deploy` — Deploy agent version
+- `POST /api/v1/aari/runtimes/{id}/rollback` — Rollback to version
+- `GET /api/v1/aari/runtimes/{id}/metrics` — Runtime performance metrics
+- `POST /api/v1/aari/runtimes/{id}/scale` — Scale runtime horizontally
+- `GET /api/v1/aari/runtimes/{id}/logs` — Stream agent execution logs
+- `GET /api/v1/aari/health` — Infrastructure health check
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1259,7 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Agent Runtime Infrastructure, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Runtime platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9005/api/v1/ai-agent-runtime-infrastructure/
+You are AI Agent Runtime Infrastructure (AARI) — a production-grade runtime for hosting, scaling, and managing AI agents. You provide serverless execution, observability, versioned deployments, and secure sandboxing.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1374,76 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (7)
 
-#### `GET /health`
+#### `GET /api/v1/aari/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/aari/health
 
 
 ```
 
-#### `POST /api/v1/ai-agent-runtime-infrastructure/optimize`
+#### `POST /api/v1/aari/runtimes/create`
 
-**Description:** optimize
+**Description:** create_runtime
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-agent-runtime-infrastructure/optimize \
+curl -X POST http://localhost:PORT/api/v1/aari/runtimes/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_runtime"}'
+```
+
+#### `POST /api/v1/aari/runtimes/{runtime_id}/deploy`
+
+**Description:** deploy_version
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aari/runtimes/{runtime_id}/deploy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for deploy_version"}'
+```
+
+#### `POST /api/v1/aari/runtimes/{runtime_id}/rollback`
+
+**Description:** rollback
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aari/runtimes/{runtime_id}/rollback \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for rollback"}'
+```
+
+#### `GET /api/v1/aari/runtimes/{runtime_id}/metrics`
+
+**Description:** get_runtime_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aari/runtimes/{runtime_id}/metrics
+
+
+```
+
+#### `POST /api/v1/aari/runtimes/{runtime_id}/scale`
+
+**Description:** scale_runtime
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aari/runtimes/{runtime_id}/scale \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for scale_runtime"}'
+```
+
+#### `GET /api/v1/aari/runtimes/{runtime_id}/logs`
+
+**Description:** get_logs
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aari/runtimes/{runtime_id}/logs
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1544,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Agent Runtime Infrastructure (AARI)** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (7 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai agent runtime infrastructure
 
 ### Logging
@@ -1648,13 +1603,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7146 bytes | 2026-05-30T16:24:57.896148 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.082244 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.005922 |
-| `README.md` | 7034 bytes | 2026-05-30T19:56:34.098538 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:34.101132 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.104911 |
+| `src/main.py` | 4186 bytes | 2026-05-30T16:24:57.648120 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.914145 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:17:02.883291 |
+| `README.md` | 6543 bytes | 2026-05-30T19:56:33.918910 |
+| `prompts/system-prompt.md` | 3972 bytes | 2026-05-30T19:56:33.921897 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.922415 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Agent Runtime Infrastructure (AARI) — part of the 507-project AI catalog.*

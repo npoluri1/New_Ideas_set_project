@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Database Self Repair System**
+**AI Database Self-Repair System**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: db_health, query_analyze, replication_check, replication_repair, storage_optimize, config_heal, index_recommend, vacuum_analyze
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

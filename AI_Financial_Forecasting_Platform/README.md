@@ -1,19 +1,14 @@
-﻿# AI Financial Forecasting Platform
+# AI Financial Forecasting Platform
 
 ## Description
-AI-powered Financial Forecasting platform providing scalable infrastructure and orchestration services
+Comprehensive financial forecasting platform using time series analysis, econometric models, and deep learning to predict revenue, expenses, cash flow, and key financial metrics.
 
 ## Architecture
-
-The AI Financial Forecasting Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-financial-forecasting-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Time Series Engine**: ARIMA, Prophet, LSTM, Transformer models
+- **Econometric Module**: Causal inference, regression analysis, scenario modeling
+- **Ensemble Forecaster**: Model averaging and stacking for improved accuracy
+- **Scenario Manager**: What-if analysis and sensitivity testing
+- **Report Generator**: Automated forecast reports with visualizations
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-financial-forecasting-platform/process | Process input data and return results |
-| POST | /api/v1/ai-financial-forecasting-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-financial-forecasting-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-financial-forecasting-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-financial-forecasting-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-financial-forecasting-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-financial-forecasting-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/forecast/revenue` | POST | Forecast revenue |
+| `/api/v1/forecast/expenses` | POST | Forecast expenses |
+| `/api/v1/forecast/cashflow` | POST | Forecast cash flow |
+| `/api/v1/forecast/scenario` | POST | Run scenario analysis |
+| `/api/v1/forecast/sensitivity` | POST | Sensitivity analysis |
+| `/api/v1/forecast/ensemble` | POST | Ensemble forecasting |
+| `/api/v1/forecast/accuracy` | GET | Get forecast accuracy metrics |
+| `/api/v1/forecast/models` | GET | List available forecast models |
 
 ## Real-Time AI Integration
 

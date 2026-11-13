@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Insurance Marketplace Platform
 
 > **Project Directory:** `AI_Insurance_Marketplace_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.836590
+> **Last Generated:** 2026-05-30T19:57:20.174666
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Insurance Marketplace Platform
+AI-powered insurance marketplace connecting consumers with multiple carriers, providing comparison shopping, personalized recommendations, and seamless policy purchasing.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 64 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,122 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-insurance-marketplace-platform/optimize` | optimize |
+| `POST` | `/api/v1/marketplace/search` | search_products |
+| `POST` | `/api/v1/marketplace/compare` | compare_quotes |
+| `POST` | `/api/v1/marketplace/recommend` | recommend_products |
+| `GET` | `/api/v1/marketplace/quotes/{quote_id}` | get_quote |
+| `POST` | `/api/v1/marketplace/purchase` | purchase_policy |
+| `GET` | `/api/v1/marketplace/carriers` | list_carriers |
+| `GET` | `/api/v1/marketplace/reviews` | carrier_reviews |
+| `GET` | `/api/v1/marketplace/analytics` | marketplace_analytics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>search_products</b> — <code>/api/v1/marketplace/search</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Marketplace Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/search")
+async def search_products(req: SearchRequest):
+    return {"status": "success", "result": {"products_found": 15, "carriers": 5, "quotes": [{"carrier": "Progressive", "premium": 1650, "coverage": req.coverage_amount, "rating": "A+"}, {"carrier": "Geico", "premium": 1580, "coverage": req.coverage_amount, "rating": "A++"}, {"carrier": "Allstate", "premium": 1820, "coverage": req.coverage_amount, "rating": "A"}], "avg_premium": 1683, "lowest_premium": 1580, "price_range": {"min": 1580, "max": 2100}}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-insurance-marketplace-platform/optimize</code></summary>
+<summary><b>compare_quotes</b> — <code>/api/v1/marketplace/compare</code></summary>
 
 ```python
-@app.post("/api/v1/ai-insurance-marketplace-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/compare")
+async def compare_quotes(req: CompareRequest):
+    return {"status": "success", "result": {"comparison": [{"carrier": "Geico", "monthly_premium": 132, "annual_premium": 1580, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A++", "features": ["Accident forgiveness", "Roadside assistance"]}, {"carrier": "Progressive", "monthly_premium": 138, "annual_premium": 1650, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A+", "features": ["Name your price", "Snapshot discount"]}], "recommended": "Geico", "savings": 70}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>recommend_products</b> — <code>/api/v1/marketplace/recommend</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/marketplace/recommend")
+async def recommend_products(customer_profile: dict):
+    return {"status": "success", "result": {"recommendations": [{"product": "Auto Insurance - Liability Plus", "match_score": 95, "reason": "Matched to driving profile"}, {"product": "Renters Insurance", "match_score": 78, "reason": "Living in rental property"}, {"product": "Umbrella Policy", "match_score": 62, "reason": "Asset protection need"}], "bundling_savings": 180}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (64 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Insurance Marketplace Platform",
-    description="API for AI Insurance Marketplace Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Insurance Marketplace Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SearchRequest(BaseModel):
+    product_type: str
+    coverage_amount: float
+    zip_code: str
+    customer_info: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CompareRequest(BaseModel):
+    product_type: str
+    coverage_amount: float
+    customer_info: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PurchaseRequest(BaseModel):
+    quote_id: str
+    customer_info: dict
+    payment_info: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+quotes_db = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Marketplace Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/search")
+async def search_products(req: SearchRequest):
+    return {"status": "success", "result": {"products_found": 15, "carriers": 5, "quotes": [{"carrier": "Progressive", "premium": 1650, "coverage": req.coverage_amount, "rating": "A+"}, {"carrier": "Geico", "premium": 1580, "coverage": req.coverage_amount, "rating": "A++"}, {"carrier": "Allstate", "premium": 1820, "coverage": req.coverage_amount, "rating": "A"}], "avg_premium": 1683, "lowest_premium": 1580, "price_range": {"min": 1580, "max": 2100}}}
 
+@app.post("/api/v1/marketplace/compare")
+async def compare_quotes(req: CompareRequest):
+    return {"status": "success", "result": {"comparison": [{"carrier": "Geico", "monthly_premium": 132, "annual_premium": 1580, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A++", "features": ["Accident forgiveness", "Roadside assistance"]}, {"carrier": "Progressive", "monthly_premium": 138, "annual_premium": 1650, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A+", "features": ["Name your price", "Snapshot discount"]}], "recommended": "Geico", "savings": 70}}
 
-@app.post("/api/v1/ai-insurance-marketplace-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-marketplace-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-insurance-marketplace-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-marketplace-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/recommend")
+async def recommend_products(customer_profile: dict):
+    return {"status": "success", "result": {"recommendations": [{"product": "Auto Insurance - Liability Plus", "match_score": 95, "reason": "Matched to driving profile"}, {"product": "Renters Insurance", "match_score": 78, "reason": "Living in rental property"}, {"product": "Umbrella Policy", "match_score": 62, "reason": "Asset protection need"}], "bundling_savings": 180}}
+
+@app.get("/api/v1/marketplace/quotes/{quote_id}")
+async def get_quote(quote_id: str):
+    return {"status": "success", "result": {"quote_id": quote_id, "carrier": "Geico", "product": "Auto Insurance", "premium": 1580, "coverage": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "valid_until": "2026-07-30", "discounts": ["Safe driver - 15%", "Multi-policy - 10%"]}}
+
+@app.post("/api/v1/marketplace/purchase")
+async def purchase_policy(req: PurchaseRequest):
+    policy_id = f"POL-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"policy_id": policy_id, "quote_id": req.quote_id, "status": "active", "effective_date": datetime.now().isoformat(), "expiration_date": "2027-05-30", "payment_schedule": "monthly", "next_payment": req.customer_info.get("payment_info", {}).get("amount", 132)}}
+
+@app.get("/api/v1/marketplace/carriers")
+async def list_carriers():
+    return {"status": "success", "result": {"carriers": [{"name": "Geico", "rating": "A++", "products": ["auto", "home", "renters"], "market_share": 0.14}, {"name": "Progressive", "rating": "A+", "products": ["auto", "home", "boat"], "market_share": 0.12}, {"name": "Allstate", "rating": "A", "products": ["auto", "home", "life"], "market_share": 0.10}], "count": 3}}
+
+@app.get("/api/v1/marketplace/reviews")
+async def carrier_reviews(carrier: str = None):
+    return {"status": "success", "result": {"reviews": [{"carrier": "Geico", "avg_rating": 4.2, "reviews_count": 12500, "topics": {"claims": 4.0, "customer_service": 4.3, "pricing": 4.5}}]}}
+
+@app.get("/api/v1/marketplace/analytics")
+async def marketplace_analytics():
+    return {"status": "success", "result": {"total_searches": 85000, "total_quotes": 45000, "conversion_rate": 0.12, "avg_premium": 1680, "top_carrier": "Geico", "carrier_market_share": [{"carrier": "Geico", "share": 0.28}, {"carrier": "Progressive", "share": 0.24}, {"carrier": "Allstate", "share": 0.18}], "customer_satisfaction": 4.3}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9099)
+    uvicorn.run(app, host="0.0.0.0", port=8172)
 
 ```
 
@@ -1167,8 +1045,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1056,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Insurance Marketplace Platform
+# AI Insurance Marketplace Platform
 
 ## Description
-AI-powered Insurance platform providing scalable infrastructure and orchestration services
+AI-powered insurance marketplace connecting consumers with multiple carriers, providing comparison shopping, personalized recommendations, and seamless policy purchasing.
 
 ## Architecture
-
-The AI Insurance Marketplace Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-insurance-marketplace-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Marketplace Core**: Multi-carrier quote aggregation and comparison
+- **Recommendation Engine**: Personalized product matching using ML
+- **Quote Aggregator**: API integrations with carrier systems
+- **Policy Manager**: Policy issuance, endorsements, and renewals
+- **Analytics**: Marketplace performance and carrier analytics
 
 
 ## Unified Tech Stack
@@ -1222,16 +1094,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-insurance-marketplace-platform/process | Process input data and return results |
-| POST | /api/v1/ai-insurance-marketplace-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-insurance-marketplace-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-insurance-marketplace-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-insurance-marketplace-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-insurance-marketplace-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-insurance-marketplace-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/marketplace/search` | POST | Search insurance products |
+| `/api/v1/marketplace/compare` | POST | Compare quotes from carriers |
+| `/api/v1/marketplace/recommend` | POST | Get personalized recommendations |
+| `/api/v1/marketplace/quotes/{id}` | GET | Get quote details |
+| `/api/v1/marketplace/purchase` | POST | Purchase policy |
+| `/api/v1/marketplace/carriers` | GET | List available carriers |
+| `/api/v1/marketplace/reviews` | GET | Get carrier reviews |
+| `/api/v1/marketplace/analytics` | GET | Get marketplace analytics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1209,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Insurance Marketplace Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Insurance platform providing scalable infrastructure and orchestration services.
+You are the AI Insurance Marketplace Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Product Search: Find insurance products matching customer needs.
+2. Comparison Shopping: Compare quotes across multiple carriers.
+3. Recommendations: Suggest optimal products based on customer profile.
+4. Purchase Processing: Facilitate policy purchase and binding.
+5. Carrier Management: Maintain carrier integrations and performance tracking.
+6. Customer Experience: Ensure smooth shopping and purchase journey.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9099/api/v1/ai-insurance-marketplace-platform/
+Guidelines:
+- Present clear, unbiased comparison of options.
+- Highlight key differences in coverage, price, and terms.
+- Ensure all quoted prices are accurate and binding.
+- Protect customer data and privacy.
+- Facilitate seamless policy issuance.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1338,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/marketplace/search`
 
-**Description:** health_check
+**Description:** search_products
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/marketplace/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for search_products"}'
+```
+
+#### `POST /api/v1/marketplace/compare`
+
+**Description:** compare_quotes
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/compare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for compare_quotes"}'
+```
+
+#### `POST /api/v1/marketplace/recommend`
+
+**Description:** recommend_products
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for recommend_products"}'
+```
+
+#### `GET /api/v1/marketplace/quotes/{quote_id}`
+
+**Description:** get_quote
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/quotes/{quote_id}
 
 
 ```
 
-#### `POST /api/v1/ai-insurance-marketplace-platform/optimize`
+#### `POST /api/v1/marketplace/purchase`
 
-**Description:** optimize
+**Description:** purchase_policy
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-insurance-marketplace-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/marketplace/purchase \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for purchase_policy"}'
+```
+
+#### `GET /api/v1/marketplace/carriers`
+
+**Description:** list_carriers
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/carriers
+
+
+```
+
+#### `GET /api/v1/marketplace/reviews`
+
+**Description:** carrier_reviews
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/reviews
+
+
+```
+
+#### `GET /api/v1/marketplace/analytics`
+
+**Description:** marketplace_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/analytics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1518,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Insurance Marketplace Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai insurance marketplace platform
 
 ### Logging
@@ -1648,13 +1577,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:25:00.205096 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.555683 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.403315 |
-| `README.md` | 7056 bytes | 2026-05-30T19:56:35.574241 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:35.585532 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.585532 |
+| `src/main.py` | 4496 bytes | 2026-05-30T16:24:59.376462 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.321171 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:57:58.866725 |
+| `README.md` | 6517 bytes | 2026-05-30T19:56:35.322183 |
+| `prompts/system-prompt.md` | 4511 bytes | 2026-05-30T19:56:35.322183 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.322183 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Insurance Marketplace Platform — part of the 507-project AI catalog.*

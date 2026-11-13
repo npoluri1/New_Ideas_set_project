@@ -1,19 +1,14 @@
-﻿# AI Cyber Risk Simulation Platform
+# AI Cyber Risk Simulation Platform
 
-## Description
-AI-powered Cyber Risk platform providing scalable infrastructure and orchestration services
+Simulates cyber attacks against your infrastructure to identify vulnerabilities, predict impact, and prioritize remediation. Uses ML-driven attack path analysis.
 
 ## Architecture
 
-The AI Cyber Risk Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cyber-risk-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Simulation Config] -> [Attack Engine] -> [Impact Analysis] -> [Risk Scoring] -> [Mitigation Planning]
+                           |
+                    [Attack Library / TTPs]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-cyber-risk-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cyber-risk-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cyber-risk-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cyber-risk-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/simulation/create` | Create simulation config |
+| POST | `/api/v1/simulation/run` | Run simulation |
+| GET | `/api/v1/simulation/{id}/results` | Get simulation results |
+| POST | `/api/v1/risk/assess` | Assess asset risk |
+| POST | `/api/v1/mitigation/plan` | Create mitigation plan |
+| GET | `/api/v1/reports/compliance` | Get compliance report |
 
 ## Real-Time AI Integration
 

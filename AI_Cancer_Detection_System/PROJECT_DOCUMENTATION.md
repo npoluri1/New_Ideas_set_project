@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: cancer_screening, detect_cancer_image, analyze_biopsy, genomic_profile, cancer_risk, predict_staging, treatment_recommendation, treatment_monitoring
 
 **domain_routes.py**: predict_diagnosis, analyze_imaging, recommend_treatment, monitor_patient, predict_outcomes, list_features
 

@@ -1,19 +1,16 @@
-﻿# AI Operating System for Humanity
+# AI Operating System for Humanity (AOSH)
 
-## Description
-AI-powered Operating for Humanity platform for enterprise digital transformation and intelligent automation
+A global operating system for human civilization — managing resources, coordinating efforts, and optimizing outcomes across healthcare, education, energy, economy, governance, and environment. AI agents work alongside human institutions to solve global challenges.
 
 ## Architecture
 
-The AI Operating System for Humanity follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-operating-system-for-humanity/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Global Resource Manager** — Track and optimize planetary resources
+- **Human Coordination Engine** — Align human efforts across institutions
+- **Crisis Prediction & Response** — AI-driven global crisis management
+- **Healthcare & Education Agents** — Universal access agents
+- **Economic Optimizer** — Global economic simulation and optimization
+- **Governance Framework** — Ethical governance and decision-making layer
+- **Environmental Steward** — Climate and ecosystem management
 
 
 ## Unified Tech Stack
@@ -41,16 +38,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-operating-system-for-humanity/process | Process input data and return results |
-| POST | /api/v1/ai-operating-system-for-humanity/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-operating-system-for-humanity/status | Get system status and health metrics |
-| PUT | /api/v1/ai-operating-system-for-humanity/configure | Update system configuration parameters |
-| POST | /api/v1/ai-operating-system-for-humanity/predict | Generate predictions based on input |
-| GET | /api/v1/ai-operating-system-for-humanity/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-operating-system-for-humanity/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aosh/resources/optimize` — Optimize global resource allocation
+- `POST /api/v1/aosh/crisis/predict` — Predict and assess global crises
+- `POST /api/v1/aosh/coordinate` — Coordinate multi-institution response
+- `GET /api/v1/aosh/civilization/health` — Civilization health dashboard
+- `POST /api/v1/aosh/policy/simulate` — Simulate policy outcomes
+- `POST /api/v1/aosh/education/deploy` — Deploy universal education agent
+- `GET /api/v1/aosh/sustainability` — Environmental sustainability metrics
+- `POST /api/v1/aosh/governance/decide` — Ethical governance decision
 
 ## Real-Time AI Integration
 

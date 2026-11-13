@@ -1,19 +1,15 @@
-﻿# AI Business Factory
+# AI Business Factory (AIBF)
 
-## Description
-AI-powered Business platform for automated creation, assembly, and rapid generation
+A platform that autonomously ideates, validates, builds, and operates digital businesses. Say "I want a logistics startup" and get company structure, website, app, agents, marketing system, and finance system generated automatically.
 
 ## Architecture
 
-The AI Business Factory follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-factory/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Ideation Agent** — Market research, gap analysis, business model generation
+- **Validation Agent** — TAM/SAM/SOM analysis, competitor research, financial modeling
+- **Build Agent** — Code generation, infrastructure setup, UI/UX generation
+- **Marketing Agent** — SEO, content, ads, social media strategy
+- **Sales Agent** — Lead generation, outreach automation, pipeline management
+- **Operations Agent** — Accounting, legal, HR, compliance automation
 
 
 ## Unified Tech Stack
@@ -41,16 +37,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-business-factory/process | Process input data and return results |
-| POST | /api/v1/ai-business-factory/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-factory/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-factory/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-factory/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-factory/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-factory/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/factory/startup/ideate` — Generate business ideas
+- `POST /api/v1/factory/startup/validate` — Validate idea
+- `POST /api/v1/factory/startup/build` — Build the company
+- `GET /api/v1/factory/startup/{id}/status` — Build progress
+- `GET /api/v1/factory/portfolio` — Portfolio of built companies
+- `POST /api/v1/factory/startup/{id}/scale` — Scale operations
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Product Builder System
+# AI Product Builder System
 
 ## Description
-AI-powered Product Builder platform for intelligent monitoring, control, and automated operations
+An end-to-end AI system that builds software products from concept to deployment. Takes product requirements, generates architecture, writes all code, creates tests, sets up CI/CD, and deploys the application.
 
 ## Architecture
-
-The AI Product Builder System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-product-builder-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Product Planner**: Converts product vision into technical specifications
+- **Architecture Generator**: Designs complete system architecture
+- **Code Builder**: Generates all application code across full stack
+- **Testing Engine**: Creates and executes comprehensive test suites
+- **Deployment Orchestrator**: Sets up CI/CD and deploys the product
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-product-builder-system/process | Process input data and return results |
-| POST | /api/v1/ai-product-builder-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-product-builder-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-product-builder-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-product-builder-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-product-builder-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-product-builder-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/product/plan` | Plan product from requirements |
+| POST | `/api/v1/product/build` | Build complete product |
+| POST | `/api/v1/product/feature` | Add feature to product |
+| POST | `/api/v1/product/test` | Generate and run tests |
+| POST | `/api/v1/product/deploy` | Deploy product |
+| POST | `/api/v1/product/status` | Get product build status |
+| POST | `/api/v1/product/iterate` | Iterate on product based on feedback |
+| POST | `/api/v1/product/document` | Generate product documentation |
 
 ## Real-Time AI Integration
 

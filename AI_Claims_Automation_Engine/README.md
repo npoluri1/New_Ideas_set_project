@@ -1,19 +1,15 @@
-﻿# AI Claims Automation Engine
+# AI Claims Automation Engine
 
 ## Description
-AI-powered Claims Automation platform for advanced reasoning, computation, and decision intelligence
+End-to-end claims automation engine using AI for FNOL (First Notice of Loss), damage assessment, fraud detection, estimate generation, and payment processing.
 
 ## Architecture
-
-The AI Claims Automation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-claims-automation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **FNOL Processor**: Multi-channel intake (web, mobile, phone, chat)
+- **Damage Assessment**: Computer vision for auto/property damage estimation
+- **Fraud Detector**: ML-based claims fraud scoring
+- **Estimate Generator**: Automated repair cost calculation
+- **Payment Processor**: Automated settlement and disbursement
+- **Claims Dashboard**: Real-time claims status and analytics
 
 
 ## Unified Tech Stack
@@ -41,16 +37,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-claims-automation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-claims-automation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-claims-automation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-claims-automation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-claims-automation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-claims-automation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-claims-automation-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/claims/fnol` | POST | File first notice of loss |
+| `/api/v1/claims/{id}/status` | GET | Get claim status |
+| `/api/v1/claims/{id}/assess` | POST | Assess damage |
+| `/api/v1/claims/{id}/estimate` | GET | Get repair estimate |
+| `/api/v1/claims/{id}/fraud-check` | POST | Run fraud check |
+| `/api/v1/claims/{id}/approve` | POST | Approve claim |
+| `/api/v1/claims/{id}/payment` | POST | Process payment |
+| `/api/v1/claims/analytics` | GET | Claims analytics |
 
 ## Real-Time AI Integration
 

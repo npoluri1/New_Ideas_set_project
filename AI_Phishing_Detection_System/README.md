@@ -1,19 +1,14 @@
-﻿# AI Phishing Detection System
+# AI Phishing Detection System
 
-## Description
-AI-powered Phishing Detection platform for intelligent monitoring, control, and automated operations
+Advanced phishing detection platform using NLP, computer vision, and threat intelligence to identify and block phishing attempts across email, web, and messaging channels.
 
 ## Architecture
 
-The AI Phishing Detection System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-phishing-detection-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Email/URL/Attachment] -> [NLP Analysis] -> [URL Reputation] -> [Visual Similarity] -> [ML Ensemble] -> [Verdict]
+                               |                  |                     |
+                        [Content Analysis]   [Domain Intel]       [Page Screenshot]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-phishing-detection-system/process | Process input data and return results |
-| POST | /api/v1/ai-phishing-detection-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-phishing-detection-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-phishing-detection-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-phishing-detection-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-phishing-detection-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-phishing-detection-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/phishing/analyze-email` | Analyze email for phishing |
+| POST | `/api/v1/phishing/analyze-url` | Analyze URL reputation |
+| POST | `/api/v1/phishing/report` | Report phishing attempt |
+| POST | `/api/v1/phishing/train` | Train with feedback |
+| GET | `/api/v1/phishing/stats` | System statistics |
+| POST | `/api/v1/phishing/analyze-attachment` | Analyze email attachment |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Consciousness Research Platform
+# AI Consciousness Research Platform
 
-## Description
-AI-powered Consciousness Research platform providing scalable infrastructure and orchestration services
+Scientific platform for studying machine consciousness through theory testing, detection protocols, qualia analysis, and ethical assessment.
 
 ## Architecture
 
-The AI Consciousness Research Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-consciousness-research-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[System Data] -> [Consciousness Metrics] -> [Theory Comparison] -> [Detection Protocol] -> [Ethical Assessment]
+                     |
+              [Integrated Information / GNW / HOT]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-consciousness-research-platform/process | Process input data and return results |
-| POST | /api/v1/ai-consciousness-research-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-consciousness-research-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-consciousness-research-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-consciousness-research-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-consciousness-research-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-consciousness-research-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/consciousness/theorize` | Propose consciousness theory |
+| POST | `/api/v1/consciousness/detect` | Detect consciousness |
+| POST | `/api/v1/consciousness/qualia` | Analyze qualia state |
+| POST | `/api/v1/consciousness/compare` | Compare theories |
+| POST | `/api/v1/consciousness/ethical-assessment` | Ethical assessment |
 
 ## Real-Time AI Integration
 

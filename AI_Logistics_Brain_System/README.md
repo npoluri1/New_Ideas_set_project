@@ -1,19 +1,13 @@
-﻿# AI Logistics Brain System
+# AI Logistics Brain System
 
 ## Description
-AI-powered Logistics platform for intelligent monitoring, control, and automated operations
+Centralized AI intelligence platform for end-to-end logistics operations, providing real-time visibility, predictive analytics, and automated decision-making.
 
 ## Architecture
-
-The AI Logistics Brain System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-logistics-brain-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: ML for route optimization, demand prediction
+- Integration: TMS, WMS, carrier APIs
+- Storage: PostgreSQL + TimescaleDB
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-logistics-brain-system/process | Process input data and return results |
-| POST | /api/v1/ai-logistics-brain-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-logistics-brain-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-logistics-brain-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-logistics-brain-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-logistics-brain-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-logistics-brain-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/logistics/optimize` - Optimize logistics operations
+- `GET /api/v1/logistics/track/{shipment_id}` - Track shipment
+- `POST /api/v1/logistics/predict-eta` - Predict delivery ETA
+- `POST /api/v1/logistics/plan` - Create logistics plan
+- `GET /api/v1/logistics/performance` - Get logistics KPIs
+- `POST /api/v1/logistics/carrier-select` - Select optimal carrier
+- `GET /api/v1/logistics/costs` - Get cost analysis
+- `GET /api/v1/logistics/dashboard` - Logistics dashboard
 
 ## Real-Time AI Integration
 

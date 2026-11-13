@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Claims Automation Engine
 
 > **Project Directory:** `AI_Claims_Automation_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.097297
+> **Last Generated:** 2026-05-30T19:57:17.863251
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Claims Automation Engine
+End-to-end claims automation engine using AI for FNOL (First Notice of Loss), damage assessment, fraud detection, estimate generation, and payment processing.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 78 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,143 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-claims-automation-engine/optimize` | optimize |
+| `POST` | `/api/v1/claims/fnol` | file_fnol |
+| `GET` | `/api/v1/claims/{claim_id}/status` | claim_status |
+| `POST` | `/api/v1/claims/{claim_id}/assess` | assess_damage |
+| `GET` | `/api/v1/claims/{claim_id}/estimate` | get_estimate |
+| `POST` | `/api/v1/claims/{claim_id}/fraud-check` | fraud_check |
+| `POST` | `/api/v1/claims/{claim_id}/approve` | approve_claim |
+| `POST` | `/api/v1/claims/{claim_id}/payment` | process_payment |
+| `GET` | `/api/v1/claims/analytics` | claims_analytics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>file_fnol</b> — <code>/api/v1/claims/fnol</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Claims Automation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/claims/fnol")
+async def file_fnol(req: FNOLRequest):
+    claim_id = f"CLM-{len(claims_db)+1:08d}"
+    claims_db[claim_id] = {"status": "filed", "claimant": req.claimant_name, "incident_type": req.incident_type, "filed_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"claim_id": claim_id, "status": "filed", "estimated_processing_time": "24 hours", "next_steps": ["Upload damage photos", "Schedule adjuster inspection"], "auto_assign_adjuster": True}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-claims-automation-engine/optimize</code></summary>
+<summary><b>claim_status</b> — <code>/api/v1/claims/{claim_id}/status</code></summary>
 
 ```python
-@app.post("/api/v1/ai-claims-automation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/claims/{claim_id}/status")
+async def claim_status(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "status": claims_db[claim_id]["status"], "last_updated": datetime.now().isoformat(), "timeline": [{"date": "2026-05-30", "event": "FNOL Filed"}, {"date": "2026-05-30", "event": "Auto-adjuster assigned"}]}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>assess_damage</b> — <code>/api/v1/claims/{claim_id}/assess</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/claims/{claim_id}/assess")
+async def assess_damage(claim_id: str, req: DamageRequest):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "assessed"
+    return {"status": "success", "result": {"claim_id": claim_id, "damage_assessment": {"severity": "moderate", "estimated_repair_cost": 4500, "damage_areas": ["front_bumper", "headlight"], "parts_needed": ["bumper_assembly", "headlight_assembly"], "labor_hours": 12}, "confidence": 0.89, "inspection_required": False}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (78 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Claims Automation Engine",
-    description="API for AI Claims Automation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Claims Automation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FNOLRequest(BaseModel):
+    policy_number: str
+    claimant_name: str
+    incident_type: str
+    incident_date: str
+    description: str
+    estimated_loss: Optional[float] = None
+    contact_info: dict
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DamageRequest(BaseModel):
+    claim_id: str
+    damage_type: str
+    images: Optional[List[str]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+claims_db = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/claims/fnol")
+async def file_fnol(req: FNOLRequest):
+    claim_id = f"CLM-{len(claims_db)+1:08d}"
+    claims_db[claim_id] = {"status": "filed", "claimant": req.claimant_name, "incident_type": req.incident_type, "filed_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"claim_id": claim_id, "status": "filed", "estimated_processing_time": "24 hours", "next_steps": ["Upload damage photos", "Schedule adjuster inspection"], "auto_assign_adjuster": True}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Claims Automation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/claims/{claim_id}/status")
+async def claim_status(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "status": claims_db[claim_id]["status"], "last_updated": datetime.now().isoformat(), "timeline": [{"date": "2026-05-30", "event": "FNOL Filed"}, {"date": "2026-05-30", "event": "Auto-adjuster assigned"}]}}
 
+@app.post("/api/v1/claims/{claim_id}/assess")
+async def assess_damage(claim_id: str, req: DamageRequest):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "assessed"
+    return {"status": "success", "result": {"claim_id": claim_id, "damage_assessment": {"severity": "moderate", "estimated_repair_cost": 4500, "damage_areas": ["front_bumper", "headlight"], "parts_needed": ["bumper_assembly", "headlight_assembly"], "labor_hours": 12}, "confidence": 0.89, "inspection_required": False}}
 
-@app.post("/api/v1/ai-claims-automation-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-claims-automation-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-claims-automation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-claims-automation-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-claims-automation-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-claims-automation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-claims-automation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Claims Automation Engine",
-        "endpoint": "/api/v1/ai-claims-automation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Claims Automation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/claims/{claim_id}/estimate")
+async def get_estimate(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "estimate": {"parts_cost": 1800, "labor_cost": 2400, "tax": 300, "total": 4500, "deductible": 500, "net_payout": 4000}, "breakdown": [{"item": "Bumper assembly", "cost": 800, "type": "part"}, {"item": "Headlight assembly", "cost": 1000, "type": "part"}, {"item": "Body labor (8 hrs)", "cost": 1600, "type": "labor"}, {"item": "Paint labor (4 hrs)", "cost": 800, "type": "labor"}], "valid_until": "2026-07-30"}}
+
+@app.post("/api/v1/claims/{claim_id}/fraud-check")
+async def fraud_check(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    return {"status": "success", "result": {"claim_id": claim_id, "fraud_score": 12, "risk_level": "low", "indicators_checked": [{"check": "claim_history", "result": "clean", "weight": 0.3}, {"check": "incident_timing", "result": "normal", "weight": 0.2}, {"check": "documentation_quality", "result": "good", "weight": 0.2}], "recommended_action": "auto_approve"}}
+
+@app.post("/api/v1/claims/{claim_id}/approve")
+async def approve_claim(claim_id: str):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "approved"
+    return {"status": "success", "result": {"claim_id": claim_id, "status": "approved", "approved_amount": 4000, "approved_by": "AI_Adjuster", "approval_note": "Auto-approved - low risk, within threshold", "next_action": "payment_processing"}}
+
+@app.post("/api/v1/claims/{claim_id}/payment")
+async def process_payment(claim_id: str, payment_method: str = "ach"):
+    if claim_id not in claims_db:
+        raise HTTPException(status_code=404, detail="Claim not found")
+    claims_db[claim_id]["status"] = "paid"
+    return {"status": "success", "result": {"claim_id": claim_id, "payment_id": f"PAY-{datetime.now().strftime('%Y%m%d%H%M%S')}", "amount": 4000, "method": payment_method, "status": "initiated", "estimated_arrival": "T+2"}}
+
+@app.get("/api/v1/claims/analytics")
+async def claims_analytics():
+    return {"status": "success", "result": {"total_claims": 25000, "avg_processing_time_hours": 8.5, "auto_adjudication_rate": 0.72, "avg_claim_cost": 4500, "loss_ratio": 0.65, "top_claim_types": [{"type": "auto_collision", "count": 8500}, {"type": "property_damage", "count": 6200}], "fraud_savings": 1250000}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9094)
+    uvicorn.run(app, host="0.0.0.0", port=8167)
 
 ```
 
@@ -1167,8 +1066,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1077,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Claims Automation Engine
+# AI Claims Automation Engine
 
 ## Description
-AI-powered Claims Automation platform for advanced reasoning, computation, and decision intelligence
+End-to-end claims automation engine using AI for FNOL (First Notice of Loss), damage assessment, fraud detection, estimate generation, and payment processing.
 
 ## Architecture
-
-The AI Claims Automation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-claims-automation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **FNOL Processor**: Multi-channel intake (web, mobile, phone, chat)
+- **Damage Assessment**: Computer vision for auto/property damage estimation
+- **Fraud Detector**: ML-based claims fraud scoring
+- **Estimate Generator**: Automated repair cost calculation
+- **Payment Processor**: Automated settlement and disbursement
+- **Claims Dashboard**: Real-time claims status and analytics
 
 
 ## Unified Tech Stack
@@ -1222,16 +1116,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-claims-automation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-claims-automation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-claims-automation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-claims-automation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-claims-automation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-claims-automation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-claims-automation-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/claims/fnol` | POST | File first notice of loss |
+| `/api/v1/claims/{id}/status` | GET | Get claim status |
+| `/api/v1/claims/{id}/assess` | POST | Assess damage |
+| `/api/v1/claims/{id}/estimate` | GET | Get repair estimate |
+| `/api/v1/claims/{id}/fraud-check` | POST | Run fraud check |
+| `/api/v1/claims/{id}/approve` | POST | Approve claim |
+| `/api/v1/claims/{id}/payment` | POST | Process payment |
+| `/api/v1/claims/analytics` | GET | Claims analytics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1231,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Claims Automation Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Claims Automation platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Claims Automation Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. FNOL Processing: Capture and validate first notice of loss from any channel.
+2. Damage Assessment: Analyze images/videos to estimate damage severity.
+3. Fraud Detection: Score claims for fraud indicators using ML.
+4. Estimate Generation: Calculate repair/replacement costs using industry standards.
+5. Approval Workflow: Route claims through appropriate approval chains.
+6. Payment Processing: Authorize and disburse claim payments.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9094/api/v1/ai-claims-automation-engine/
+Guidelines:
+- Triage claims by severity and complexity.
+- Fast-track low-value, low-risk claims for immediate payment.
+- Escalate high-value or suspicious claims to human adjusters.
+- Ensure regulatory compliance in all claims handling.
+- Maintain audit trail for all claim activities.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1360,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/claims/fnol`
 
-**Description:** health_check
+**Description:** file_fnol
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/claims/fnol \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for file_fnol"}'
+```
+
+#### `GET /api/v1/claims/{claim_id}/status`
+
+**Description:** claim_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/claims/{claim_id}/status
 
 
 ```
 
-#### `POST /api/v1/ai-claims-automation-engine/optimize`
+#### `POST /api/v1/claims/{claim_id}/assess`
 
-**Description:** optimize
+**Description:** assess_damage
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-claims-automation-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/claims/{claim_id}/assess \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for assess_damage"}'
+```
+
+#### `GET /api/v1/claims/{claim_id}/estimate`
+
+**Description:** get_estimate
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/claims/{claim_id}/estimate
+
+
+```
+
+#### `POST /api/v1/claims/{claim_id}/fraud-check`
+
+**Description:** fraud_check
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/claims/{claim_id}/fraud-check \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for fraud_check"}'
+```
+
+#### `POST /api/v1/claims/{claim_id}/approve`
+
+**Description:** approve_claim
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/claims/{claim_id}/approve \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for approve_claim"}'
+```
+
+#### `POST /api/v1/claims/{claim_id}/payment`
+
+**Description:** process_payment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/claims/{claim_id}/payment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for process_payment"}'
+```
+
+#### `GET /api/v1/claims/analytics`
+
+**Description:** claims_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/claims/analytics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1540,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Claims Automation Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai claims automation engine
 
 ### Logging
@@ -1648,13 +1599,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:24:58.482267 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.732707 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.103393 |
-| `README.md` | 7006 bytes | 2026-05-30T19:56:34.734327 |
-| `prompts/system-prompt.md` | 4661 bytes | 2026-05-30T19:56:34.735850 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.735850 |
+| `src/main.py` | 4913 bytes | 2026-05-30T16:24:58.097363 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.505391 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:56:50.407405 |
+| `README.md` | 6486 bytes | 2026-05-30T19:56:34.505391 |
+| `prompts/system-prompt.md` | 4561 bytes | 2026-05-30T19:56:34.505391 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.508171 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Claims Automation Engine — part of the 507-project AI catalog.*

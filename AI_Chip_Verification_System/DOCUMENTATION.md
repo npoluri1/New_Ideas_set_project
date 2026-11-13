@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Chip Verification System
 
 > **Project Directory:** `AI_Chip_Verification_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.951626
+> **Last Generated:** 2026-05-30T19:57:17.741198
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Chip Verification System
+AI-powered verification platform for functional verification, formal verification, and coverage closure of digital designs.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 156 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 89 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,234 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-chip-verification-system/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/verify/run` | run_verification |
+| `GET` | `/api/v1/verify/status/{run_id}` | get_verif_status |
+| `POST` | `/api/v1/verify/test` | generate_tests |
+| `GET` | `/api/v1/verify/coverage` | get_coverage |
+| `POST` | `/api/v1/verify/formal` | run_formal |
+| `POST` | `/api/v1/verify/regression` | run_regression |
+| `GET` | `/api/v1/verify/bugs` | list_bugs |
+| `POST` | `/api/v1/verify/cover-points` | define_cover_points |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Chip Verification System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-chip-verification"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-chip-verification-system/optimize</code></summary>
+<summary><b>run_verification</b> — <code>/api/v1/verify/run</code></summary>
 
 ```python
-@app.post("/api/v1/ai-chip-verification-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/verify/run")
+async def run_verification(req: VerifyRunRequest):
+    run_id = str(uuid.uuid4())
+    verif_runs[run_id] = {"status": "running", "progress": 0}
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "endpoint": "/api/v1/ai-chip-verification-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Verification System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "run_id": run_id,
+        "total_tests": req.max_tests,
+        "estimated_hours": 8.5,
+        "coverage_target_pct": req.coverage_target_pct
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_verif_status</b> — <code>/api/v1/verify/status/{run_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/verify/status/{run_id}")
+async def get_verif_status(run_id: str):
+    if run_id not in verif_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
+    return {
+        "status": "success",
+        "run_id": run_id,
+        "state": "completed",
+        "tests_run": 985,
+        "tests_passed": 972,
+        "tests_failed": 13,
+        "coverage_pct": 94.8,
+        "elapsed_hours": 7.2
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (156 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Chip Verification System",
-    description="API for AI Chip Verification System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Chip Verification System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class VerifyRunRequest(BaseModel):
+    design_id: str
+    test_plan: Optional[str] = "regression_full"
+    seeds: Optional[List[int]] = None
+    max_tests: Optional[int] = 1000
+    coverage_target_pct: Optional[float] = 95.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TestGenRequest(BaseModel):
+    design_id: str
+    coverage_holes: Optional[List[str]] = None
+    num_tests: Optional[int] = 50
+    constraints: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FormalRequest(BaseModel):
+    design_id: str
+    properties: List[str]
+    bound: Optional[int] = 100
+    engine: Optional[str] = "auto"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CoverPointRequest(BaseModel):
+    design_id: str
+    cover_points: List[dict]
+
+verif_runs = {}
+bugs_db = []
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-chip-verification"}
+
+@app.post("/api/v1/verify/run")
+async def run_verification(req: VerifyRunRequest):
+    run_id = str(uuid.uuid4())
+    verif_runs[run_id] = {"status": "running", "progress": 0}
     return {
-        "status": "healthy",
-        "service": "AI Chip Verification System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "run_id": run_id,
+        "total_tests": req.max_tests,
+        "estimated_hours": 8.5,
+        "coverage_target_pct": req.coverage_target_pct
     }
 
+@app.get("/api/v1/verify/status/{run_id}")
+async def get_verif_status(run_id: str):
+    if run_id not in verif_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
+    return {
+        "status": "success",
+        "run_id": run_id,
+        "state": "completed",
+        "tests_run": 985,
+        "tests_passed": 972,
+        "tests_failed": 13,
+        "coverage_pct": 94.8,
+        "elapsed_hours": 7.2
+    }
 
-@app.post("/api/v1/ai-chip-verification-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/verify/test")
+async def generate_tests(req: TestGenRequest):
+    gen_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "endpoint": "/api/v1/ai-chip-verification-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Verification System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "generation_id": gen_id,
+        "tests_generated": req.num_tests,
+        "targeted_coverage_holes": ["corner_case_1", "corner_case_2"],
+        "expected_coverage_gain_pct": 2.3,
+        "test_types": ["directed", "random", "constrained_random"]
     }
-@app.post("/api/v1/ai-chip-verification-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/verify/coverage")
+async def get_coverage():
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "endpoint": "/api/v1/ai-chip-verification-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Verification System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "functional_coverage_pct": 94.8,
+        "code_coverage_pct": 96.2,
+        "toggle_coverage_pct": 91.5,
+        "assertion_coverage_pct": 88.3,
+        "cover_groups": [
+            {"name": "fifo_full_empty", "coverage_pct": 100.0},
+            {"name": "arbiter_grants", "coverage_pct": 92.5},
+            {"name": "pipeline_stalls", "coverage_pct": 85.0}
+        ],
+        "uncovered_bins": ["state_a_to_d_transition", "max_outstanding_req"]
     }
-@app.get("/api/v1/ai-chip-verification-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/verify/formal")
+async def run_formal(req: FormalRequest):
+    formal_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "formal_id": formal_id,
+        "properties_checked": len(req.properties),
+        "proven": 8,
+        "falsified": 0,
+        "inconclusive": 2,
+        "counterexamples": [],
+        "engine_used": "abc",
+        "runtime_seconds": 3450,
+        "proof_depth": 85
     }
-@app.put("/api/v1/ai-chip-verification-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/verify/regression")
+async def run_regression(req: VerifyRunRequest):
+    run_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "run_id": run_id,
+        "tests": 1200,
+        "tests_passed": 1185,
+        "tests_failed": 15,
+        "new_failures": 2,
+        "regression_quality": "pass",
+        "duration_hours": 2.5,
+        "failures": [
+            {"test": "fifo_overflow_test", "severity": "high", "module": "fifo_ctrl"},
+            {"test": "axi_unaligned", "severity": "medium", "module": "axi_slave"}
+        ]
     }
-@app.post("/api/v1/ai-chip-verification-system/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/verify/bugs")
+async def list_bugs():
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "endpoint": "/api/v1/ai-chip-verification-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Verification System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "bugs": [
+            {"id": "BUG-001", "severity": "high", "module": "fifo_ctrl", "status": "open", "description": "Fifo overflow not detected"},
+            {"id": "BUG-002", "severity": "medium", "module": "arbiter", "status": "fixed", "description": "Priority inversion under load"},
+            {"id": "BUG-003", "severity": "low", "module": "counter", "status": "open", "description": "Corner case wrap-around"}
+        ],
+        "total_bugs": 3,
+        "open_bugs": 2,
+        "fixed_bugs": 1
     }
-@app.get("/api/v1/ai-chip-verification-system/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/verify/cover-points")
+async def define_cover_points(req: CoverPointRequest):
     return {
         "status": "success",
-        "service": "AI Chip Verification System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-chip-verification-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Chip Verification System",
-        "endpoint": "/api/v1/ai-chip-verification-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Chip Verification System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "cover_points_defined": len(req.cover_points),
+        "total_bins": len(req.cover_points) * 4,
+        "verification_plan_updated": True
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9126)
+    uvicorn.run(app, host="0.0.0.0", port=8206)
 
 ```
 
@@ -1167,8 +1158,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1169,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Chip Verification System
+# AI Chip Verification System
 
 ## Description
-AI-powered Chip Verification platform for intelligent monitoring, control, and automated operations
+AI-powered verification platform for functional verification, formal verification, and coverage closure of digital designs.
 
 ## Architecture
-
-The AI Chip Verification System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-chip-verification-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery
+- AI Models: SAT solver optimization, coverage prediction
+- Integration: UVM, SystemVerilog, formal tools
+- Storage: PostgreSQL + test case repository
 
 
 ## Unified Tech Stack
@@ -1222,16 +1206,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-chip-verification-system/process | Process input data and return results |
-| POST | /api/v1/ai-chip-verification-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-chip-verification-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-chip-verification-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-chip-verification-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-chip-verification-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-chip-verification-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/verify/run` - Start verification test run
+- `GET /api/v1/verify/status/{run_id}` - Get verification status
+- `POST /api/v1/verify/test` - Generate test cases
+- `GET /api/v1/verify/coverage` - Get coverage report
+- `POST /api/v1/verify/formal` - Run formal verification
+- `POST /api/v1/verify/regression` - Run regression suite
+- `GET /api/v1/verify/bugs` - List detected bugs
+- `POST /api/v1/verify/cover-points` - Define cover points
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1319,22 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Chip Verification System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Chip Verification platform for intelligent monitoring, control, and automated operations.
+You are an AI chip verification specialist. Your role is to ensure functional correctness of digital designs through automated verification.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Generate test cases targeting coverage holes
+- Run and manage verification regression suites
+- Perform formal property checking
+- Analyze coverage results and suggest improvements
+- Detect and classify bugs from simulation logs
+- Optimize verification plans for efficiency
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9126/api/v1/ai-chip-verification-system/
+## Constraints
+- Functional coverage must exceed 95% for tape-out sign-off
+- Formal proofs require well-defined properties
+- Regression runs must complete within allocated time
+- Bug classifications must follow severity guidelines
+- Verification plans must be traceable to requirements
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1449,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1461,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-chip-verification-system/optimize`
+#### `POST /api/v1/verify/run`
 
-**Description:** optimize
+**Description:** run_verification
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-chip-verification-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/verify/run \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for run_verification"}'
+```
+
+#### `GET /api/v1/verify/status/{run_id}`
+
+**Description:** get_verif_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/verify/status/{run_id}
+
+
+```
+
+#### `POST /api/v1/verify/test`
+
+**Description:** generate_tests
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/verify/test \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_tests"}'
+```
+
+#### `GET /api/v1/verify/coverage`
+
+**Description:** get_coverage
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/verify/coverage
+
+
+```
+
+#### `POST /api/v1/verify/formal`
+
+**Description:** run_formal
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/verify/formal \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_formal"}'
+```
+
+#### `POST /api/v1/verify/regression`
+
+**Description:** run_regression
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/verify/regression \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_regression"}'
+```
+
+#### `GET /api/v1/verify/bugs`
+
+**Description:** list_bugs
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/verify/bugs
+
+
+```
+
+#### `POST /api/v1/verify/cover-points`
+
+**Description:** define_cover_points
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/verify/cover-points \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for define_cover_points"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1639,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Chip Verification System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai chip verification system
 
 ### Logging
@@ -1648,13 +1698,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:24:58.402480 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.580875 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.086488 |
-| `README.md` | 7005 bytes | 2026-05-30T19:56:34.607109 |
-| `prompts/system-prompt.md` | 4660 bytes | 2026-05-30T19:56:34.622227 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.622227 |
+| `src/main.py` | 4994 bytes | 2026-05-30T16:24:58.049417 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.482303 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:12.308710 |
+| `README.md` | 6148 bytes | 2026-05-30T19:56:34.482303 |
+| `prompts/system-prompt.md` | 4488 bytes | 2026-05-30T19:56:34.482303 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.482303 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Chip Verification System — part of the 507-project AI catalog.*

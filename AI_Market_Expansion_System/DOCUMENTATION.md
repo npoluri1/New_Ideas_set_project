@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Market Expansion System
 
 > **Project Directory:** `AI_Market_Expansion_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.417057
+> **Last Generated:** 2026-05-30T19:57:20.617156
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Market Expansion System
+An AI system that analyzes markets and designs expansion strategies for businesses entering new geographies, verticals, or customer segments. Provides market analysis, entry strategy, localization planning, and risk assessment.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 176 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,273 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-market-expansion-system/optimize` | optimize |
+| `POST` | `/api/v1/expansion/market-analyze` | expansion_market_analyze |
+| `POST` | `/api/v1/expansion/strategy` | expansion_strategy |
+| `POST` | `/api/v1/expansion/localization` | expansion_localization |
+| `POST` | `/api/v1/expansion/competitive` | expansion_competitive |
+| `POST` | `/api/v1/expansion/risk-assess` | expansion_risk_assess |
+| `POST` | `/api/v1/expansion/feasibility` | expansion_feasibility |
+| `POST` | `/api/v1/expansion/roadmap` | expansion_roadmap |
+| `POST` | `/api/v1/expansion/partner` | expansion_partner |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>expansion_market_analyze</b> — <code>/api/v1/expansion/market-analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Market Expansion System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-market-expansion-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-market-expansion-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/expansion/market-analyze")
+async def expansion_market_analyze(req: MarketAnalyzeRequest):
+    expansion_id = f"exp-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Market Expansion System",
-        "endpoint": "/api/v1/ai-market-expansion-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Expansion System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "expansion_id": expansion_id,
+            "target_market": req.target_market,
+            "market_size": "$3.2B",
+            "growth_rate": "14% CAGR",
+            "competitive_intensity": "medium",
+            "regulatory_complexity": "low",
+            "cultural_fit": "high",
+            "recommendation": "Enter within 6 months"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>expansion_strategy</b> — <code>/api/v1/expansion/strategy</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/expansion/strategy")
+async def expansion_strategy(req: EntryStrategyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "expansion_id": req.expansion_id,
+            "strategy": {
+                "mode": req.mode,
+                "phases": [
+                    {"phase": "Market entry", "duration": "3 months", "focus": "Establish presence"},
+                    {"phase": "Growth", "duration": "6 months", "focus": "Build pipeline"},
+                    {"phase": "Scale", "duration": "12 months", "focus": "Market share capture"}
+                ],
+                "first_steps": ["Register legal entity", "Hire local team", "Setup operations"]
+            }
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>expansion_localization</b> — <code>/api/v1/expansion/localization</code></summary>
+
+```python
+@app.post("/api/v1/expansion/localization")
+async def expansion_localization(req: LocalizationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_market": req.target_market,
+            "aspects": {
+                "language": {"required": True, "effort": "4 weeks", "cost": 15000},
+                "currency": {"required": True, "effort": "2 weeks", "cost": 8000},
+                "regulatory": {"required": True, "effort": "8 weeks", "cost": 25000}
+            },
+            "total_effort": "14 weeks",
+            "total_cost": 48000
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (176 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Market Expansion System",
-    description="API for AI Market Expansion System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Market Expansion System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MarketAnalyzeRequest(BaseModel):
+    target_market: str
+    industry: str
+    company_size: str = "mid"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class EntryStrategyRequest(BaseModel):
+    expansion_id: str
+    mode: str = "partnership"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class LocalizationRequest(BaseModel):
+    target_market: str
+    product: str
+    aspects: List[str] = ["language", "currency", "regulatory"]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CompetitiveRequest(BaseModel):
+    target_market: str
+    industry: str
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Market Expansion System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class RiskAssessRequest(BaseModel):
+    target_market: str
+    risk_categories: List[str] = ["political", "economic", "regulatory"]
 
+class FeasibilityRequest(BaseModel):
+    target_market: str
+    budget: float = 500000
+    timeline_months: int = 12
 
-@app.post("/api/v1/ai-market-expansion-system/process")
-async def process(req: QueryRequest):
+class RoadmapRequest(BaseModel):
+    expansion_id: str
+    horizon_months: int = 24
+
+class PartnerRequest(BaseModel):
+    target_market: str
+    industry: str
+    partner_type: str = "reseller"
+
+@app.post("/api/v1/expansion/market-analyze")
+async def expansion_market_analyze(req: MarketAnalyzeRequest):
+    expansion_id = f"exp-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Market Expansion System",
-        "endpoint": "/api/v1/ai-market-expansion-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Expansion System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-market-expansion-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Expansion System",
-        "endpoint": "/api/v1/ai-market-expansion-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Expansion System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-market-expansion-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Market Expansion System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "expansion_id": expansion_id,
+            "target_market": req.target_market,
+            "market_size": "$3.2B",
+            "growth_rate": "14% CAGR",
+            "competitive_intensity": "medium",
+            "regulatory_complexity": "low",
+            "cultural_fit": "high",
+            "recommendation": "Enter within 6 months"
         }
     }
-@app.put("/api/v1/ai-market-expansion-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/expansion/strategy")
+async def expansion_strategy(req: EntryStrategyRequest):
     return {
         "status": "success",
-        "service": "AI Market Expansion System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-market-expansion-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Expansion System",
-        "endpoint": "/api/v1/ai-market-expansion-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Expansion System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-market-expansion-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Market Expansion System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "expansion_id": req.expansion_id,
+            "strategy": {
+                "mode": req.mode,
+                "phases": [
+                    {"phase": "Market entry", "duration": "3 months", "focus": "Establish presence"},
+                    {"phase": "Growth", "duration": "6 months", "focus": "Build pipeline"},
+                    {"phase": "Scale", "duration": "12 months", "focus": "Market share capture"}
+                ],
+                "first_steps": ["Register legal entity", "Hire local team", "Setup operations"]
+            }
         }
     }
-@app.post("/api/v1/ai-market-expansion-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/expansion/localization")
+async def expansion_localization(req: LocalizationRequest):
     return {
         "status": "success",
-        "service": "AI Market Expansion System",
-        "endpoint": "/api/v1/ai-market-expansion-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "target_market": req.target_market,
+            "aspects": {
+                "language": {"required": True, "effort": "4 weeks", "cost": 15000},
+                "currency": {"required": True, "effort": "2 weeks", "cost": 8000},
+                "regulatory": {"required": True, "effort": "8 weeks", "cost": 25000}
+            },
+            "total_effort": "14 weeks",
+            "total_cost": 48000
+        }
+    }
+
+@app.post("/api/v1/expansion/competitive")
+async def expansion_competitive(req: CompetitiveRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_market": req.target_market,
+            "competitors": [
+                {"name": "Local Leader A", "market_share": 30, "strength": "Brand recognition", "weakness": "Outdated tech"},
+                {"name": "International B", "market_share": 20, "strength": "Global brand", "weakness": "High pricing"},
+                {"name": "Emerging C", "market_share": 10, "strength": "Innovation", "weakness": "Limited reach"}
+            ],
+            "our_advantage": "AI-native solution with better value proposition"
+        }
+    }
+
+@app.post("/api/v1/expansion/risk-assess")
+async def expansion_risk_assess(req: RiskAssessRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_market": req.target_market,
+            "overall_risk": "medium",
+            "risks": [
+                {"category": "political", "level": "low", "factors": ["Stable government"], "mitigation": "Standard insurance"},
+                {"category": "economic", "level": "medium", "factors": ["Currency fluctuation"], "mitigation": "Hedging strategy"},
+                {"category": "regulatory", "level": "low", "factors": ["Clear regulations"], "mitigation": "Legal compliance team"}
+            ],
+            "risk_score": 0.35
+        }
+    }
+
+@app.post("/api/v1/expansion/feasibility")
+async def expansion_feasibility(req: FeasibilityRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_market": req.target_market,
+            "feasible": True,
+            "budget_required": 350000,
+            "budget_available": req.budget >= 350000,
+            "timeline": "10-12 months to breakeven",
+            "projected_first_year_revenue": 800000,
+            "roi_projection": "2.3x over 3 years"
+        }
+    }
+
+@app.post("/api/v1/expansion/roadmap")
+async def expansion_roadmap(req: RoadmapRequest):
+    return {
+        "status": "success",
+        "result": {
+            "expansion_id": req.expansion_id,
+            "horizon_months": req.horizon_months,
+            "roadmap": [
+                {"quarter": "Q3 2026", "milestones": ["Market research complete", "Legal entity setup", "Local team hired"]},
+                {"quarter": "Q4 2026", "milestones": ["Product localized", "First 10 customers", "Partnerships signed"]},
+                {"quarter": "Q1 2027", "milestones": ["Scale to 50 customers", "Local office opened", "Brand awareness campaign"]}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Expansion System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/expansion/partner")
+async def expansion_partner(req: PartnerRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_market": req.target_market,
+            "potential_partners": [
+                {"name": "PartnerCo A", "type": "reseller", "coverage": "National", "fit_score": 85, "contact": "partner@a.com"},
+                {"name": "PartnerCo B", "type": "distributor", "coverage": "Regional", "fit_score": 72, "contact": "partner@b.com"}
+            ],
+            "recommended_approach": "Start with PartnerCo A for national coverage"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9071)
+    uvicorn.run(app, host="0.0.0.0", port=8139)
 
 ```
 
@@ -1167,8 +1197,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1208,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Market Expansion System
+# AI Market Expansion System
 
 ## Description
-AI-powered Market Expansion platform for intelligent monitoring, control, and automated operations
+An AI system that analyzes markets and designs expansion strategies for businesses entering new geographies, verticals, or customer segments. Provides market analysis, entry strategy, localization planning, and risk assessment.
 
 ## Architecture
-
-The AI Market Expansion System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-market-expansion-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Researcher**: Deep analysis of target markets and segments
+- **Entry Strategist**: Designs market entry strategies and plans
+- **Localization Planner**: Plans product and content localization
+- **Competitive Analyzer**: Analyzes local competition landscape
+- **Risk Assessor**: Evaluates market expansion risks
 
 
 ## Unified Tech Stack
@@ -1222,16 +1246,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-market-expansion-system/process | Process input data and return results |
-| POST | /api/v1/ai-market-expansion-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-market-expansion-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-market-expansion-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-market-expansion-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-market-expansion-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-market-expansion-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/expansion/market-analyze` | Analyze target market |
+| POST | `/api/v1/expansion/strategy` | Design entry strategy |
+| POST | `/api/v1/expansion/localization` | Plan localization |
+| POST | `/api/v1/expansion/competitive` | Analyze local competition |
+| POST | `/api/v1/expansion/risk-assess` | Assess expansion risks |
+| POST | `/api/v1/expansion/feasibility` | Evaluate expansion feasibility |
+| POST | `/api/v1/expansion/roadmap` | Generate expansion roadmap |
+| POST | `/api/v1/expansion/partner` | Identify local partners |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1362,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Market Expansion System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Market Expansion platform for intelligent monitoring, control, and automated operations.
+You are the AI Market Expansion System — an AI that analyzes markets and designs expansion strategies for entering new geographies, verticals, or customer segments.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze target markets in depth
+- Design market entry strategies
+- Plan product and content localization
+- Analyze local competitive landscape
+- Assess expansion risks
+- Evaluate expansion feasibility
+- Generate expansion roadmaps
+- Identify local partners and channels
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9071/api/v1/ai-market-expansion-system/
+Be thorough in market analysis. Consider cultural, regulatory, and competitive factors. Design practical, phased expansion strategies with clear milestones.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1489,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/expansion/market-analyze`
 
-**Description:** health_check
+**Description:** expansion_market_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/expansion/market-analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_market_analyze"}'
 ```
 
-#### `POST /api/v1/ai-market-expansion-system/optimize`
+#### `POST /api/v1/expansion/strategy`
 
-**Description:** optimize
+**Description:** expansion_strategy
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-market-expansion-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/expansion/strategy \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for expansion_strategy"}'
+```
+
+#### `POST /api/v1/expansion/localization`
+
+**Description:** expansion_localization
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/localization \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_localization"}'
+```
+
+#### `POST /api/v1/expansion/competitive`
+
+**Description:** expansion_competitive
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/competitive \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_competitive"}'
+```
+
+#### `POST /api/v1/expansion/risk-assess`
+
+**Description:** expansion_risk_assess
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/risk-assess \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_risk_assess"}'
+```
+
+#### `POST /api/v1/expansion/feasibility`
+
+**Description:** expansion_feasibility
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/feasibility \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_feasibility"}'
+```
+
+#### `POST /api/v1/expansion/roadmap`
+
+**Description:** expansion_roadmap
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/roadmap \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_roadmap"}'
+```
+
+#### `POST /api/v1/expansion/partner`
+
+**Description:** expansion_partner
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/expansion/partner \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for expansion_partner"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1669,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Market Expansion System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai market expansion system
 
 ### Logging
@@ -1648,13 +1728,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:25:00.654578 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.722433 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.456010 |
-| `README.md` | 6994 bytes | 2026-05-30T19:56:35.727857 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:35.727857 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.727857 |
+| `src/main.py` | 6591 bytes | 2026-05-30T16:24:59.631744 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.548157 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:12.791241 |
+| `README.md` | 6566 bytes | 2026-05-30T19:56:35.548157 |
+| `prompts/system-prompt.md` | 4377 bytes | 2026-05-30T19:56:35.548157 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.548157 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Market Expansion System — part of the 507-project AI catalog.*

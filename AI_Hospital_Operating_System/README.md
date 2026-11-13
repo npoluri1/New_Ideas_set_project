@@ -1,19 +1,15 @@
-﻿# AI Hospital Operating System
+# AI Hospital Operating System
 
 ## Description
-AI-powered Hpital Operating platform for intelligent monitoring, control, and automated operations
+AI-powered hospital management system integrating patient flow optimization, resource allocation, staff scheduling, inventory management, and clinical decision support for operational excellence.
 
 ## Architecture
-
-The AI Hospital Operating System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-hospital-operating-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Patient Flow**: Admission, discharge, transfer optimization
+- **Resource Manager**: Bed management, OR scheduling, equipment tracking
+- **Staff Scheduler**: AI-optimized nurse and physician scheduling
+- **Inventory Manager**: Supply chain, pharmacy, and equipment management
+- **Clinical Operations**: Order management, lab integration, results routing
+- **Analytics**: Operational dashboards and predictive analytics
 
 
 ## Unified Tech Stack
@@ -41,16 +37,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-hospital-operating-system/process | Process input data and return results |
-| POST | /api/v1/ai-hospital-operating-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-hospital-operating-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-hospital-operating-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-hospital-operating-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-hospital-operating-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-hospital-operating-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/hospital/admit` | POST | Admit patient |
+| `/api/v1/hospital/discharge` | POST | Discharge patient |
+| `/api/v1/hospital/beds` | GET | Get bed availability |
+| `/api/v1/hospital/or-schedule` | GET | Get OR schedule |
+| `/api/v1/hospital/staff-schedule` | POST | Optimize staff schedule |
+| `/api/v1/hospital/inventory` | GET | Get inventory levels |
+| `/api/v1/hospital/orders` | POST | Place clinical order |
+| `/api/v1/hospital/analytics` | GET | Get hospital analytics |
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Personalized Learning Platform
 
 > **Project Directory:** `AI_Personalized_Learning_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:22.113694
+> **Last Generated:** 2026-05-30T19:57:21.065566
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Personalized Learning Platform
+Adaptive learning platform that personalizes educational content, pacing, and assessment based on individual student performance, learning style, and knowledge gaps using AI-driven recommendations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 154 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,244 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-personalized-learning-platform/optimize` | optimize |
+| `POST` | `/api/v1/learning/profile` | create_profile |
+| `GET` | `/api/v1/learning/recommend` | get_recommendations |
+| `POST` | `/api/v1/learning/progress` | track_progress |
+| `GET` | `/api/v1/learning/assessment` | get_assessment |
+| `POST` | `/api/v1/learning/content` | get_content |
+| `GET` | `/api/v1/learning/analytics` | get_analytics |
+| `POST` | `/api/v1/learning/goal` | set_goals |
+| `GET` | `/api/v1/learning/path` | get_learning_path |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_profile</b> — <code>/api/v1/learning/profile</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Personalized Learning Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-personalized-learning-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-personalized-learning-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/learning/profile")
+async def create_profile(req: ProfileRequest):
     return {
         "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "endpoint": "/api/v1/ai-personalized-learning-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Personalized Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "profile_id": str(uuid.uuid4()),
+            "student_id": req.student_id,
+            "learning_style": req.learning_style,
+            "recommended_pacing": "moderate",
+            "knowledge_map": {"math": 65, "science": 72, "english": 80},
+            "profile_created": str(datetime.datetime.now())
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_recommendations</b> — <code>/api/v1/learning/recommend</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/learning/recommend")
+async def get_recommendations(student_id: str, subject: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "student_id": student_id,
+            "recommendations": [
+                {"type": "video", "title": "Algebra Fundamentals", "duration_min": 15, "priority": "high"},
+                {"type": "quiz", "title": "Linear Equations Practice", "questions": 10, "priority": "high"},
+                {"type": "reading", "title": "Real-world Applications", "pages": 5, "priority": "medium"}
+            ],
+            "next_milestone": "Complete Algebra Module",
+            "estimated_completion_time": "45 minutes"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>track_progress</b> — <code>/api/v1/learning/progress</code></summary>
+
+```python
+@app.post("/api/v1/learning/progress")
+async def track_progress(req: ProgressRequest):
+    return {
+        "status": "success",
+        "result": {
+            "student_id": req.student_id,
+            "activity_id": req.activity_id,
+            "mastery_level": 0.78,
+            "knowledge_gain": 0.12,
+            "next_activities": ["Quadratic Equations", "Graphing Functions"],
+            "recommendation": "Proceed to next topic"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (154 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Personalized Learning Platform",
-    description="API for AI Personalized Learning Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Personalized Learning Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ProfileRequest(BaseModel):
+    student_id: str
+    grade_level: str
+    subjects: List[str]
+    learning_style: Optional[str] = "visual"
+    goals: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ProgressRequest(BaseModel):
+    student_id: str
+    activity_id: str
+    score: float
+    time_spent_seconds: int
+    completed: bool
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class GoalRequest(BaseModel):
+    student_id: str
+    goals: List[str]
+    timeline_weeks: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Personalized Learning Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-personalized-learning-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/learning/profile")
+async def create_profile(req: ProfileRequest):
     return {
         "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "endpoint": "/api/v1/ai-personalized-learning-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Personalized Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-personalized-learning-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "endpoint": "/api/v1/ai-personalized-learning-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Personalized Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-personalized-learning-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "profile_id": str(uuid.uuid4()),
+            "student_id": req.student_id,
+            "learning_style": req.learning_style,
+            "recommended_pacing": "moderate",
+            "knowledge_map": {"math": 65, "science": 72, "english": 80},
+            "profile_created": str(datetime.datetime.now())
         }
     }
-@app.put("/api/v1/ai-personalized-learning-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/learning/recommend")
+async def get_recommendations(student_id: str, subject: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-personalized-learning-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "endpoint": "/api/v1/ai-personalized-learning-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Personalized Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-personalized-learning-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "student_id": student_id,
+            "recommendations": [
+                {"type": "video", "title": "Algebra Fundamentals", "duration_min": 15, "priority": "high"},
+                {"type": "quiz", "title": "Linear Equations Practice", "questions": 10, "priority": "high"},
+                {"type": "reading", "title": "Real-world Applications", "pages": 5, "priority": "medium"}
+            ],
+            "next_milestone": "Complete Algebra Module",
+            "estimated_completion_time": "45 minutes"
         }
     }
-@app.post("/api/v1/ai-personalized-learning-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/learning/progress")
+async def track_progress(req: ProgressRequest):
     return {
         "status": "success",
-        "service": "AI Personalized Learning Platform",
-        "endpoint": "/api/v1/ai-personalized-learning-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Personalized Learning Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "student_id": req.student_id,
+            "activity_id": req.activity_id,
+            "mastery_level": 0.78,
+            "knowledge_gain": 0.12,
+            "next_activities": ["Quadratic Equations", "Graphing Functions"],
+            "recommendation": "Proceed to next topic"
+        }
+    }
+
+@app.get("/api/v1/learning/assessment")
+async def get_assessment(student_id: str, subject: str, difficulty: Optional[str] = "adaptive"):
+    return {
+        "status": "success",
+        "result": {
+            "assessment_id": str(uuid.uuid4()),
+            "questions": [
+                {"id": "Q1", "question": "Solve for x: 2x + 5 = 13", "difficulty": 0.6, "type": "multiple_choice"},
+                {"id": "Q2", "question": "What is the slope of y = 3x + 2?", "difficulty": 0.5, "type": "short_answer"}
+            ],
+            "time_limit_min": 30,
+            "adaptive": True
+        }
+    }
+
+@app.post("/api/v1/learning/content")
+async def get_content(subject: str, topic: str, format_type: str = "text"):
+    return {
+        "status": "success",
+        "result": {
+            "content_id": str(uuid.uuid4()),
+            "title": f"{topic} - {subject}",
+            "format": format_type,
+            "content_preview": "The concept of linear equations is fundamental to algebra...",
+            "related_topics": ["Graphing", "Slope-Intercept Form", "Systems of Equations"],
+            "estimated_reading_time": "10 minutes"
+        }
+    }
+
+@app.get("/api/v1/learning/analytics")
+async def get_analytics(student_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "student_id": student_id,
+            "overall_progress": 68.5,
+            "time_spent_hours": 45.2,
+            "mastery_by_subject": {"math": 72, "science": 68, "english": 85},
+            "strengths": ["Algebra", "Reading Comprehension"],
+            "areas_for_improvement": ["Geometry", "Scientific Notation"],
+            "engagement_trend": "improving"
+        }
+    }
+
+@app.post("/api/v1/learning/goal")
+async def set_goals(req: GoalRequest):
+    return {
+        "status": "success",
+        "result": {
+            "goal_id": str(uuid.uuid4()),
+            "student_id": req.student_id,
+            "goals": req.goals,
+            "timeline_weeks": req.timeline_weeks,
+            "milestones": [
+                {"week": 1, "target": "Complete diagnostic assessment"},
+                {"week": 2, "target": "Achieve 70% mastery in Algebra"},
+                {"week": 6, "target": "Complete all topics"}
+            ],
+            "created_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/learning/path")
+async def get_learning_path(student_id: str, subject: str):
+    return {
+        "status": "success",
+        "result": {
+            "student_id": student_id,
+            "subject": subject,
+            "path": [
+                {"step": 1, "module": "Prerequisites", "status": "completed", "mastery": 92},
+                {"step": 2, "module": "Core Concepts", "status": "in_progress", "mastery": 65},
+                {"step": 3, "module": "Advanced Topics", "status": "locked", "mastery": 0},
+                {"step": 4, "module": "Assessment", "status": "locked", "mastery": 0}
+            ],
+            "estimated_completion": "4 weeks"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9177)
+    uvicorn.run(app, host="0.0.0.0", port=8261)
 
 ```
 
@@ -1179,22 +1178,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Personalized Learning Platform
+# AI Personalized Learning Platform
 
 ## Description
-AI-powered Personalized Learning platform providing scalable infrastructure and orchestration services
+Adaptive learning platform that personalizes educational content, pacing, and assessment based on individual student performance, learning style, and knowledge gaps using AI-driven recommendations.
 
 ## Architecture
-
-The AI Personalized Learning Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-personalized-learning-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + mobile app
+- **Backend**: FastAPI with ML engine
+- **AI**: Reinforcement learning + knowledge tracing
+- **Database**: PostgreSQL + Neo4j (knowledge graph)
+- **CDN**: Content delivery for learning materials
 
 
 ## Unified Tech Stack
@@ -1224,14 +1218,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-personalized-learning-platform/process | Process input data and return results |
-| POST | /api/v1/ai-personalized-learning-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-personalized-learning-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-personalized-learning-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-personalized-learning-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-personalized-learning-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-personalized-learning-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/learning/profile | Create learner profile |
+| GET | /api/v1/learning/recommend | Get personalized recommendations |
+| POST | /api/v1/learning/progress | Track learning progress |
+| GET | /api/v1/learning/assessment | Get adaptive assessment |
+| POST | /api/v1/learning/content | Get learning content |
+| GET | /api/v1/learning/analytics | Get learning analytics |
+| POST | /api/v1/learning/goal | Set learning goals |
+| GET | /api/v1/learning/path | Get learning path |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1331,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Personalized Learning Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Personalized Learning platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9177/api/v1/ai-personalized-learning-platform/
+You are an AI Personalized Learning Assistant. Your role is to:
+- Create adaptive learning paths based on individual student profiles
+- Recommend optimal content, exercises, and assessments
+- Track knowledge gaps and adjust difficulty dynamically
+- Provide constructive feedback and encouragement
+- Support multiple learning modalities (visual, auditory, kinesthetic)
+- Respect student privacy and data protection (PDPA)
+- Never share student performance data without consent
+- Escalate learning difficulties to human teachers when needed
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1454,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/learning/profile`
 
-**Description:** health_check
+**Description:** create_profile
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/learning/profile \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_profile"}'
+```
+
+#### `GET /api/v1/learning/recommend`
+
+**Description:** get_recommendations
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/learning/recommend
 
 
 ```
 
-#### `POST /api/v1/ai-personalized-learning-platform/optimize`
+#### `POST /api/v1/learning/progress`
 
-**Description:** optimize
+**Description:** track_progress
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-personalized-learning-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/learning/progress \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for track_progress"}'
+```
+
+#### `GET /api/v1/learning/assessment`
+
+**Description:** get_assessment
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/learning/assessment
+
+
+```
+
+#### `POST /api/v1/learning/content`
+
+**Description:** get_content
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/learning/content \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for get_content"}'
+```
+
+#### `GET /api/v1/learning/analytics`
+
+**Description:** get_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/learning/analytics
+
+
+```
+
+#### `POST /api/v1/learning/goal`
+
+**Description:** set_goals
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/learning/goal \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for set_goals"}'
+```
+
+#### `GET /api/v1/learning/path`
+
+**Description:** get_learning_path
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/learning/path
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1634,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Personalized Learning Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai personalized learning platform
 
 ### Logging
@@ -1648,13 +1693,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:25:01.532837 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:36.055209 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.514969 |
-| `README.md` | 7068 bytes | 2026-05-30T19:56:36.055209 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:36.072721 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.074856 |
+| `src/main.py` | 5602 bytes | 2026-05-30T16:24:59.882394 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.778501 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.327614 |
+| `README.md` | 6390 bytes | 2026-05-30T19:56:35.785968 |
+| `prompts/system-prompt.md` | 4300 bytes | 2026-05-30T19:56:35.785968 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.789839 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Personalized Learning Platform — part of the 507-project AI catalog.*

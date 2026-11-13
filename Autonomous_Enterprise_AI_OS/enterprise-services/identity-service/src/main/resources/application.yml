@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: identity-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/aios_identity}
+    username: ${SPRING_DATASOURCE_USERNAME:aios}
+    password: ${SPRING_DATASOURCE_PASSWORD:aiospass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+aios:
+  jwt:
+    secret: ${JWT_SECRET:base64-encoded-secret-key-at-least-256-bits}
+    expiration: 86400000
+  rbac:
+    roles:
+      - name: admin
+        permissions: ["*"]
+      - name: operator
+        permissions: ["agent:create","agent:manage","task:submit","task:view"]
+      - name: analyst
+        permissions: ["task:view","analytics:read"]
+      - name: agent
+        permissions: ["task:execute","memory:read","memory:write"]
+      - name: auditor
+        permissions: ["audit:read"]
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4317}

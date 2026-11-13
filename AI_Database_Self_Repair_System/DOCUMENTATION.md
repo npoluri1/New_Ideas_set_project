@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Database Self-Repair System
 
 > **Project Directory:** `AI_Database_Self_Repair_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.022307
+> **Last Generated:** 2026-05-30T19:57:18.840048
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Database Self Repair System
+An autonomous database management system that monitors, diagnoses, and repairs database issues in real-time. Handles query performance degradation, replication lag, storage issues, and configuration drift across SQL and NoSQL databases.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 186 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,287 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-database-self-repair-system/optimize` | optimize |
+| `POST` | `/api/v1/db/health` | db_health |
+| `POST` | `/api/v1/db/query-analyze` | query_analyze |
+| `POST` | `/api/v1/db/replication-check` | replication_check |
+| `POST` | `/api/v1/db/replication-repair` | replication_repair |
+| `POST` | `/api/v1/db/storage-optimize` | storage_optimize |
+| `POST` | `/api/v1/db/config-heal` | config_heal |
+| `POST` | `/api/v1/db/index-recommend` | index_recommend |
+| `POST` | `/api/v1/db/vacuum-analyze` | vacuum_analyze |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>db_health</b> — <code>/api/v1/db/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Database Self Repair System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-database-self-repair-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-database-self-repair-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/db/health")
+async def db_health(req: DbHealthRequest):
     return {
         "status": "success",
-        "service": "AI Database Self Repair System",
-        "endpoint": "/api/v1/ai-database-self-repair-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Database Self Repair System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "database": req.database,
+            "overall_health": "degraded" if random.random() > 0.8 else "healthy",
+            "uptime_seconds": 864000,
+            "connections_active": 42,
+            "connections_idle": 18,
+            "max_connections": 100,
+            "cpu_usage_pct": 65.3,
+            "memory_usage_pct": 72.1,
+            "disk_usage_pct": 82.5,
+            "replication_lag_seconds": 0.5
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>query_analyze</b> — <code>/api/v1/db/query-analyze</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/db/query-analyze")
+async def query_analyze(req: QueryAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "query_analysis": {
+                "execution_time_ms": 2450,
+                "rows_scanned": 1500000,
+                "rows_returned": 50,
+                "scan_ratio": 30000,
+                "performance_rating": "poor"
+            },
+            "recommendations": [
+                {"type": "index", "suggestion": "CREATE INDEX idx_orders_date ON orders(created_at)", "estimated_improvement": "95%"},
+                {"type": "rewrite", "suggestion": "Add WHERE clause to filter by date range", "estimated_improvement": "80%"}
+            ]
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>replication_check</b> — <code>/api/v1/db/replication-check</code></summary>
+
+```python
+@app.post("/api/v1/db/replication-check")
+async def replication_check(req: ReplicationCheckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "role": req.role,
+            "status": "healthy",
+            "lag_seconds": 0.3,
+            "replicas": [
+                {"name": "replica-1", "lag_seconds": 0.3, "status": "streaming"},
+                {"name": "replica-2", "lag_seconds": 0.5, "status": "streaming"}
+            ],
+            "wal_position": "0/AB12CD34"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (186 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Database Self Repair System",
-    description="API for AI Database Self Repair System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Database Self-Repair System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class DbHealthRequest(BaseModel):
+    database: str
+    connection_string: Optional[str] = None
+
+class QueryAnalyzeRequest(BaseModel):
+    database: str
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    explain_plan: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ReplicationCheckRequest(BaseModel):
+    database: str
+    role: str = "primary"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ReplicationRepairRequest(BaseModel):
+    database: str
+    issue: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class StorageOptimizeRequest(BaseModel):
+    database: str
+    tables: List[str] = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Database Self Repair System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class ConfigHealRequest(BaseModel):
+    database: str
+    expected_config: dict
+    current_config: dict
 
+class IndexRecommendRequest(BaseModel):
+    database: str
+    table: str
+    query_patterns: List[str] = []
 
-@app.post("/api/v1/ai-database-self-repair-system/process")
-async def process(req: QueryRequest):
+class VacuumAnalyzeRequest(BaseModel):
+    database: str
+    tables: List[str] = []
+
+@app.post("/api/v1/db/health")
+async def db_health(req: DbHealthRequest):
     return {
         "status": "success",
-        "service": "AI Database Self Repair System",
-        "endpoint": "/api/v1/ai-database-self-repair-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Database Self Repair System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-database-self-repair-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Database Self Repair System",
-        "endpoint": "/api/v1/ai-database-self-repair-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Database Self Repair System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-database-self-repair-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Database Self Repair System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "database": req.database,
+            "overall_health": "degraded" if random.random() > 0.8 else "healthy",
+            "uptime_seconds": 864000,
+            "connections_active": 42,
+            "connections_idle": 18,
+            "max_connections": 100,
+            "cpu_usage_pct": 65.3,
+            "memory_usage_pct": 72.1,
+            "disk_usage_pct": 82.5,
+            "replication_lag_seconds": 0.5
         }
     }
-@app.put("/api/v1/ai-database-self-repair-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/db/query-analyze")
+async def query_analyze(req: QueryAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Database Self Repair System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-database-self-repair-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Database Self Repair System",
-        "endpoint": "/api/v1/ai-database-self-repair-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "database": req.database,
+            "query_analysis": {
+                "execution_time_ms": 2450,
+                "rows_scanned": 1500000,
+                "rows_returned": 50,
+                "scan_ratio": 30000,
+                "performance_rating": "poor"
+            },
+            "recommendations": [
+                {"type": "index", "suggestion": "CREATE INDEX idx_orders_date ON orders(created_at)", "estimated_improvement": "95%"},
+                {"type": "rewrite", "suggestion": "Add WHERE clause to filter by date range", "estimated_improvement": "80%"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Database Self Repair System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-database-self-repair-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Database Self Repair System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
         }
     }
-@app.post("/api/v1/ai-database-self-repair-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/db/replication-check")
+async def replication_check(req: ReplicationCheckRequest):
     return {
         "status": "success",
-        "service": "AI Database Self Repair System",
-        "endpoint": "/api/v1/ai-database-self-repair-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "database": req.database,
+            "role": req.role,
+            "status": "healthy",
+            "lag_seconds": 0.3,
+            "replicas": [
+                {"name": "replica-1", "lag_seconds": 0.3, "status": "streaming"},
+                {"name": "replica-2", "lag_seconds": 0.5, "status": "streaming"}
+            ],
+            "wal_position": "0/AB12CD34"
+        }
+    }
+
+@app.post("/api/v1/db/replication-repair")
+async def replication_repair(req: ReplicationRepairRequest):
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "issue": req.issue,
+            "repair_action": "restart_replication_slot",
+            "status": "repaired",
+            "verification_lag_seconds": 0.2,
+            "message": f"Replication issue '{req.issue}' resolved"
+        }
+    }
+
+@app.post("/api/v1/db/storage-optimize")
+async def storage_optimize(req: StorageOptimizeRequest):
+    tables = req.tables or ["orders", "transactions", "logs"]
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "current_usage_gb": 245.5,
+            "potential_savings_gb": 78.3,
+            "recommendations": [
+                {"table": "logs", "action": "archive_partitions_older_than_90d", "savings_gb": 45.2},
+                {"table": "orders", "action": "cluster_on_created_at", "savings_gb": 12.8},
+                {"table": "transactions", "action": "vacuum_full", "savings_gb": 20.3}
+            ],
+            "estimated_cost_savings": "$156/month"
+        }
+    }
+
+@app.post("/api/v1/db/config-heal")
+async def config_heal(req: ConfigHealRequest):
+    drifts = []
+    for k, expected in req.expected_config.items():
+        actual = req.current_config.get(k)
+        if actual != expected:
+            drifts.append({"param": k, "expected": expected, "actual": actual, "severity": "medium"})
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "drift_count": len(drifts),
+            "drifts": drifts,
+            "auto_heal_applied": len(drifts) > 0,
+            "message": f"Corrected {len(drifts)} configuration drifts" if drifts else "Configuration in sync"
+        }
+    }
+
+@app.post("/api/v1/db/index-recommend")
+async def index_recommend(req: IndexRecommendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "table": req.table,
+            "recommendations": [
+                {"index": "idx_orders_customer_id", "columns": ["customer_id"], "type": "btree", "estimated_speedup": "10x"},
+                {"index": "idx_orders_status_created", "columns": ["status", "created_at"], "type": "composite", "estimated_speedup": "8x"}
+            ],
+            "unused_indexes": ["idx_orders_old_field"],
+            "duplicate_indexes": ["idx_orders_customer"]
+        }
+    }
+
+@app.post("/api/v1/db/vacuum-analyze")
+async def vacuum_analyze(req: VacuumAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "database": req.database,
+            "tables_analyzed": len(req.tables) or 3,
+            "bloat_pct": 18.5,
+            "recovered_space_gb": 12.4,
+            "recommendations": [
+                {"table": "orders", "bloat_pct": 22.3, "action": "VACUUM FULL", "recoverable_gb": 8.2},
+                {"table": "sessions", "bloat_pct": 15.1, "action": "VACUUM", "recoverable_gb": 4.1}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Database Self Repair System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9045)
+    uvicorn.run(app, host="0.0.0.0", port=8113)
 
 ```
 
@@ -1167,8 +1211,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1222,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Database Self Repair System
+# AI Database Self-Repair System
 
 ## Description
-AI-powered Database Self Repair platform for intelligent monitoring, control, and automated operations
+An autonomous database management system that monitors, diagnoses, and repairs database issues in real-time. Handles query performance degradation, replication lag, storage issues, and configuration drift across SQL and NoSQL databases.
 
 ## Architecture
-
-The AI Database Self Repair System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-database-self-repair-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Database Monitor**: Continuous health and performance monitoring
+- **Query Analyzer**: SQL query performance analysis and optimization
+- **Replication Manager**: Monitors and repairs replication issues
+- **Storage Optimizer**: Storage capacity planning and optimization
+- **Config Healer**: Detects and corrects configuration drift
 
 
 ## Unified Tech Stack
@@ -1222,16 +1260,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-database-self-repair-system/process | Process input data and return results |
-| POST | /api/v1/ai-database-self-repair-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-database-self-repair-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-database-self-repair-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-database-self-repair-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-database-self-repair-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-database-self-repair-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/db/health` | Assess database health |
+| POST | `/api/v1/db/query-analyze` | Analyze query performance |
+| POST | `/api/v1/db/replication-check` | Check replication status |
+| POST | `/api/v1/db/replication-repair` | Repair replication issues |
+| POST | `/api/v1/db/storage-optimize` | Optimize storage usage |
+| POST | `/api/v1/db/config-heal` | Heal configuration drift |
+| POST | `/api/v1/db/index-recommend` | Recommend index optimizations |
+| POST | `/api/v1/db/vacuum-analyze` | Trigger vacuum and analyze |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1376,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Database Self Repair System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Database Self Repair platform for intelligent monitoring, control, and automated operations.
+You are the AI Database Self-Repair System — an autonomous database management AI that monitors, diagnoses, and repairs database issues across SQL and NoSQL databases.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Assess database health and performance metrics
+- Analyze query performance and recommend optimizations
+- Monitor and repair replication issues
+- Optimize storage usage and capacity
+- Detect and correct configuration drift
+- Recommend index optimizations
+- Trigger maintenance operations (vacuum, analyze)
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9045/api/v1/ai-database-self-repair-system/
+Prioritize data integrity above all else. Apply database best practices for performance, reliability, and consistency.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1502,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/db/health`
 
-**Description:** health_check
+**Description:** db_health
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/db/health \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for db_health"}'
 ```
 
-#### `POST /api/v1/ai-database-self-repair-system/optimize`
+#### `POST /api/v1/db/query-analyze`
 
-**Description:** optimize
+**Description:** query_analyze
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-database-self-repair-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/db/query-analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for query_analyze"}'
+```
+
+#### `POST /api/v1/db/replication-check`
+
+**Description:** replication_check
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/replication-check \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for replication_check"}'
+```
+
+#### `POST /api/v1/db/replication-repair`
+
+**Description:** replication_repair
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/replication-repair \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for replication_repair"}'
+```
+
+#### `POST /api/v1/db/storage-optimize`
+
+**Description:** storage_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/storage-optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for storage_optimize"}'
+```
+
+#### `POST /api/v1/db/config-heal`
+
+**Description:** config_heal
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/config-heal \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for config_heal"}'
+```
+
+#### `POST /api/v1/db/index-recommend`
+
+**Description:** index_recommend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/index-recommend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for index_recommend"}'
+```
+
+#### `POST /api/v1/db/vacuum-analyze`
+
+**Description:** vacuum_analyze
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/db/vacuum-analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for vacuum_analyze"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1682,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Database Self-Repair System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai database self repair system
 
 ### Logging
@@ -1648,13 +1741,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:24:58.792818 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.887489 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.168641 |
-| `README.md` | 7038 bytes | 2026-05-30T19:56:34.905408 |
-| `prompts/system-prompt.md` | 4669 bytes | 2026-05-30T19:56:34.907429 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.907429 |
+| `src/main.py` | 6354 bytes | 2026-05-30T16:24:58.384803 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.646197 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:59.107257 |
+| `README.md` | 6578 bytes | 2026-05-30T19:56:34.698596 |
+| `prompts/system-prompt.md` | 4376 bytes | 2026-05-30T19:56:34.698596 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.698596 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Database Self-Repair System — part of the 507-project AI catalog.*

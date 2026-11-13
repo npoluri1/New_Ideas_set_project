@@ -1,19 +1,14 @@
-﻿# AI Energy Optimization Platform
+# AI Energy Optimization Platform
 
 ## Description
-AI-powered Energy Optimization platform providing scalable infrastructure and orchestration services
+Energy consumption optimization platform for commercial and industrial buildings. Uses AI to analyze usage patterns, optimize HVAC, lighting, and equipment schedules, reducing energy costs while maintaining comfort.
 
 ## Architecture
-
-The AI Energy Optimization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-energy-optimization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **IoT**: Building sensors, smart meters
+- **Backend**: FastAPI + ML optimization
+- **AI**: Reinforcement learning for HVAC control
+- **Database**: Time-series + PostgreSQL
+- **Integration**: BMS (Building Management Systems)
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-energy-optimization-platform/process | Process input data and return results |
-| POST | /api/v1/ai-energy-optimization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-energy-optimization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-energy-optimization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-energy-optimization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-energy-optimization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-energy-optimization-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/energy/audit | Run energy audit |
+| GET | /api/v1/energy/profile | Get consumption profile |
+| POST | /api/v1/energy/optimize | Optimize energy usage |
+| POST | /api/v1/energy/hvac | Control HVAC schedule |
+| GET | /api/v1/energy/savings | Get savings report |
+| POST | /api/v1/energy/anomaly | Detect energy anomalies |
+| GET | /api/v1/energy/benchmark | Compare to benchmarks |
+| POST | /api/v1/energy/lighting | Optimize lighting schedule |
 
 ## Real-Time AI Integration
 

@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: execute_home_command, create_profile, set_routine, get_home_status, handle_event, speak
 
 **domain_routes.py**: control_motion, perceive_environment, plan_task, coordinate_swarm, simulate_kinematics, list_features
 

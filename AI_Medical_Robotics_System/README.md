@@ -1,19 +1,14 @@
-﻿# AI Medical Robotics System
+# AI Medical Robotics System
 
-## Description
-AI-powered Medical Robotics platform for intelligent monitoring, control, and automated operations
+Autonomous medical robotics platform for surgical assistance, patient monitoring, rehabilitation, and telemedicine.
 
 ## Architecture
 
-The AI Medical Robotics System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-medical-robotics-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Patient Data] -> [AI Surgery Planner] -> [Robot Control] -> [Surgical Execution] -> [Recovery/Rehab]
+                      |
+               [Vital Signs Monitor]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-medical-robotics-system/process | Process input data and return results |
-| POST | /api/v1/ai-medical-robotics-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-medical-robotics-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-medical-robotics-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-medical-robotics-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-medical-robotics-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-medical-robotics-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/surgery/plan` | Plan surgical procedure |
+| POST | `/api/v1/surgery/arm-command` | Control surgical arm |
+| POST | `/api/v1/patient/vitals` | Record vitals |
+| POST | `/api/v1/rehabilitation/plan` | Create rehab plan |
+| GET | `/api/v1/surgery/status` | Surgery system status |
+| POST | `/api/v1/telemedicine/consult` | Telemedicine consult |
 
 ## Real-Time AI Integration
 

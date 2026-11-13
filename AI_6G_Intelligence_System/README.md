@@ -1,19 +1,14 @@
-﻿# AI 6G Intelligence System
+# AI 6G Intelligence System
 
 ## Description
-AI-powered 6G platform for intelligent monitoring, control, and automated operations
+Pioneering AI platform for 6G network research, design, and optimization. Incorporates terahertz communications, holographic radio, AI-native air interface, and integrated sensing and communication (ISAC).
 
 ## Architecture
-
-The AI 6G Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-6g-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + simulation
+- **AI**: Deep learning for physical layer
+- **Database**: Time-series + PostgreSQL
+- **Simulation**: Ray-tracing, channel modeling
+- **Research**: Jupyter, MATLAB integration
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-6g-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-6g-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-6g-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-6g-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-6g-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-6g-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-6g-intelligence-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/6g/channel | Model THz channel |
+| POST | /api/v1/6g/air-interface | Design AI air interface |
+| GET | /api/v1/6g/simulation | Get simulation results |
+| POST | /api/v1/6g/isac | Configure ISAC parameters |
+| GET | /api/v1/6g/beamforming | Get holographic beamforming |
+| POST | /api/v1/6g/reconfigurable | Configure RIS elements |
+| GET | /api/v1/6g/research | Get research benchmarks |
+| POST | /api/v1/6g/capacity | Evaluate capacity bounds |
 
 ## Real-Time AI Integration
 

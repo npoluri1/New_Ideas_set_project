@@ -1,180 +1,128 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cognitive Cloud Platform",
-    description="API for AI Cognitive Cloud Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cognitive Cloud Platform (AICCP)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AllocateComputeRequest(BaseModel):
+    workload_type: str = "inference"
+    gpu_count: int = 1
+    memory_gb: int = 16
+    duration_minutes: int = 60
+    priority: str = "normal"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DeployInferenceRequest(BaseModel):
+    name: str
+    model_id: str
+    replicas: int = 2
+    autoscaling: bool = True
+    config: Optional[Dict[str, Any]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class TrainingJobRequest(BaseModel):
+    name: str
+    model_type: str
+    dataset_id: str
+    hyperparameters: Optional[Dict[str, Any]] = None
+    gpu_count: int = 4
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class MemoryStoreRequest(BaseModel):
+    key: str
+    value: Any
+    namespace: str = "cognitive"
+    embedding: Optional[List[float]] = None
 
-@app.get("/health")
-async def health_check():
+class CostOptimizeRequest(BaseModel):
+    budget: float
+    constraints: Optional[Dict[str, Any]] = None
+    optimization_target: str = "cost"
+
+@app.get("/api/v1/aiccp/health")
+async def health():
+    return {"status": "operational", "service": "AICCP", "gpu_available": 128}
+
+@app.post("/api/v1/aiccp/compute/allocate")
+async def allocate_compute(req: AllocateComputeRequest):
+    allocation_id = f"alloc-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Cognitive Cloud Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "allocation_id": allocation_id,
+        "resources": {"gpus": req.gpu_count, "memory_gb": req.memory_gb, "type": req.workload_type},
+        "cost_estimate": {"per_hour": 12.50, "total": 12.50 * (req.duration_minutes / 60)},
+        "endpoint": f"cognitive-cloud.ai/compute/{allocation_id}",
+        "allocated_at": datetime.utcnow().isoformat()
     }
 
-
-@app.post("/api/v1/ai-cognitive-cloud-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/aiccp/inference/deploy")
+async def deploy_inference(req: DeployInferenceRequest):
+    endpoint_id = f"inf-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "endpoint": "/api/v1/ai-cognitive-cloud-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
+        "status": "success", "endpoint_id": endpoint_id, "name": req.name,
+        "model_id": req.model_id, "replicas": req.replicas,
+        "autoscaling": req.autoscaling,
+        "url": f"https://inference.cognitive-cloud.ai/v1/models/{endpoint_id}",
+        "status": "deploying", "deployed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/aiccp/training/jobs/create")
+async def create_training_job(req: TrainingJobRequest):
+    job_id = f"train-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "job_id": job_id, "name": req.name,
+        "model_type": req.model_type, "dataset_id": req.dataset_id,
+        "gpu_allocation": req.gpu_count, "estimated_duration_hours": 12,
+        "estimated_cost": 150.0, "status": "queued"
+    }
+
+@app.get("/api/v1/aiccp/inference/{endpoint_id}/metrics")
+async def get_inference_metrics(endpoint_id: str = Path(...)):
+    return {
+        "status": "success", "endpoint_id": endpoint_id,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cognitive Cloud Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cognitive-cloud-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "endpoint": "/api/v1/ai-cognitive-cloud-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cognitive Cloud Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cognitive-cloud-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "requests_per_second": 245, "avg_latency_ms": 89,
+            "p99_latency_ms": 234, "error_rate": 0.002,
+            "active_replicas": 3, "cpu_utilization": 0.45,
+            "gpu_utilization": 0.72, "memory_utilization": 0.55
         }
     }
-@app.put("/api/v1/ai-cognitive-cloud-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/aiccp/resources/usage")
+async def get_resource_usage():
     return {
         "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cognitive-cloud-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "endpoint": "/api/v1/ai-cognitive-cloud-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cognitive Cloud Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cognitive-cloud-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "usage": {
+            "total_gpu": 128, "allocated_gpu": 96, "available_gpu": 32,
+            "total_memory_tb": 512, "allocated_memory_tb": 384,
+            "active_inference_endpoints": 24, "running_training_jobs": 8,
+            "monthly_cost": "$124,500", "cost_by_service": {"compute": "$85K", "storage": "$22K", "network": "$17.5K"}
         }
     }
-@app.post("/api/v1/ai-cognitive-cloud-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/aiccp/memory/store")
+async def store_memory(req: MemoryStoreRequest):
+    mem_id = f"mem-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Cognitive Cloud Platform",
-        "endpoint": "/api/v1/ai-cognitive-cloud-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cognitive Cloud Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "memory_id": mem_id, "key": req.key,
+        "namespace": req.namespace, "has_embedding": req.embedding is not None,
+        "stored_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/aiccp/optimize/cost")
+async def optimize_cost(req: CostOptimizeRequest):
+    opt_id = f"cost-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "optimization_id": opt_id,
+        "recommendations": [
+            {"action": "Reserve instances for baseline workload", "savings": "$12,000/month", "impact": "low"},
+            {"action": "Use spot instances for training jobs", "savings": "$8,500/month", "impact": "medium"},
+            {"action": "Implement auto-scaling for inference", "savings": "$5,200/month", "impact": "low"}
+        ],
+        "total_potential_savings": "$25,700/month",
+        "budget_compliant": req.budget >= 124500
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9027)
+    uvicorn.run(app, host="0.0.0.0", port=8350)

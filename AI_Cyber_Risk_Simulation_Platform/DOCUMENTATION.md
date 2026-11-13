@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Cyber Risk Simulation Platform
 
 > **Project Directory:** `AI_Cyber_Risk_Simulation_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.988086
+> **Last Generated:** 2026-05-30T19:57:18.818227
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Cyber Risk Simulation Platform
+Simulates cyber attacks against your infrastructure to identify vulnerabilities, predict impact, and prioritize remediation. Uses ML-driven attack path analysis.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 149 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 94 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,256 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-cyber-risk-simulation-platform/optimize` | optimize |
+| `POST` | `/api/v1/simulation/create` | create_simulation |
+| `POST` | `/api/v1/simulation/run` | run_simulation |
+| `GET` | `/api/v1/simulation/{simulation_id}/results` | get_simulation_results |
+| `POST` | `/api/v1/risk/assess` | assess_risk |
+| `POST` | `/api/v1/mitigation/plan` | create_mitigation_plan |
+| `GET` | `/api/v1/reports/compliance` | get_compliance_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_simulation</b> — <code>/api/v1/simulation/create</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cyber Risk Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-cyber-risk-simulation-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-cyber-risk-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/simulation/create")
+async def create_simulation(config: SimulationConfig):
     return {
         "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "endpoint": "/api/v1/ai-cyber-risk-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": str(uuid.uuid4()),
+        "name": config.name,
+        "scenario_type": config.scenario_type,
+        "estimated_duration_hours": config.duration_hours,
+        "state": "INITIALIZED",
+        "parameters": {
+            "attack_vector": "ransomware",
+            "target_sector": "healthcare",
+            "initial_access": "phishing",
+            "lateral_movement": True,
+            "data_exfiltration": True
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cyber Risk Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "created_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>run_simulation</b> — <code>/api/v1/simulation/run</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/simulation/run")
+async def run_simulation(simulation_id: str):
+    return {
+        "status": "success",
+        "simulation_id": simulation_id,
+        "state": "RUNNING",
+        "progress": 0.0,
+        "estimated_completion": "2026-05-30T11:30:00Z",
+        "current_phase": "Initial Access"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_simulation_results</b> — <code>/api/v1/simulation/{simulation_id}/results</code></summary>
+
+```python
+@app.get("/api/v1/simulation/{simulation_id}/results")
+async def get_simulation_results(simulation_id: str):
+    return {
+        "simulation_id": simulation_id,
+        "state": "COMPLETED",
+        "scenario": "Ransomware Attack on Healthcare",
+        "summary": {
+            "total_impact_score": 8.7,
+            "financial_loss_estimate_usd": 4500000,
+            "data_records_exposed": 240000,
+            "downtime_hours": 72,
+            "recovery_cost_usd": 1200000
+        },
+        "attack_path": [
+            {"step": 1, "action": "Phishing email sent to 50 staff", "success": True, "time": "T+0h"},
+            {"step": 2, "action": "Initial foothold on workstation", "success": True, "time": "T+2h"},
+            {"step": 3, "action": "Credential dumping via mimikatz", "success": True, "time": "T+4h"},
+            {"step": 4, "action": "Lateral movement to domain controller", "success": True, "time": "T+8h"},
+            {"step": 5, "action": "Ransomware deployment", "success": True, "time": "T+12h"},
+            {"step": 6, "action": "Data exfiltration to C2", "success": False, "time": "T+14h"}
+        ],
+        "detection_gaps": [
+            {"gap": "Missing EDR on legacy servers", "severity": "HIGH"},
+            {"gap": "No MFA for privileged accounts", "severity": "CRITICAL"},
+            {"gap": "Unpatched SMB vulnerability", "severity": "MEDIUM"}
+        ],
+        "recommendations": [
+            {"priority": 1, "action": "Deploy EDR to all endpoints", "risk_reduction": 0.85},
+            {"priority": 2, "action": "Enable MFA for all accounts", "risk_reduction": 0.90},
+            {"priority": 3, "action": "Patch SMB vulnerability", "risk_reduction": 0.45}
+        ]
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (149 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cyber Risk Simulation Platform",
-    description="API for AI Cyber Risk Simulation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cyber Risk Simulation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SimulationConfig(BaseModel):
+    name: str
+    scenario_type: str
+    parameters: dict
+    duration_hours: Optional[float] = 24.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RiskAssessment(BaseModel):
+    asset_id: str
+    asset_type: str
+    value: float
+    vulnerabilities: List[dict]
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class MitigationStrategy(BaseModel):
+    strategy_id: Optional[str] = None
+    name: str
+    actions: List[dict]
+    cost: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/simulation/create")
+async def create_simulation(config: SimulationConfig):
     return {
-        "status": "healthy",
-        "service": "AI Cyber Risk Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "simulation_id": str(uuid.uuid4()),
+        "name": config.name,
+        "scenario_type": config.scenario_type,
+        "estimated_duration_hours": config.duration_hours,
+        "state": "INITIALIZED",
+        "parameters": {
+            "attack_vector": "ransomware",
+            "target_sector": "healthcare",
+            "initial_access": "phishing",
+            "lateral_movement": True,
+            "data_exfiltration": True
+        },
+        "created_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/simulation/run")
+async def run_simulation(simulation_id: str):
+    return {
+        "status": "success",
+        "simulation_id": simulation_id,
+        "state": "RUNNING",
+        "progress": 0.0,
+        "estimated_completion": "2026-05-30T11:30:00Z",
+        "current_phase": "Initial Access"
+    }
 
-@app.post("/api/v1/ai-cyber-risk-simulation-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/simulation/{simulation_id}/results")
+async def get_simulation_results(simulation_id: str):
     return {
-        "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "endpoint": "/api/v1/ai-cyber-risk-simulation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": simulation_id,
+        "state": "COMPLETED",
+        "scenario": "Ransomware Attack on Healthcare",
+        "summary": {
+            "total_impact_score": 8.7,
+            "financial_loss_estimate_usd": 4500000,
+            "data_records_exposed": 240000,
+            "downtime_hours": 72,
+            "recovery_cost_usd": 1200000
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cyber Risk Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "attack_path": [
+            {"step": 1, "action": "Phishing email sent to 50 staff", "success": True, "time": "T+0h"},
+            {"step": 2, "action": "Initial foothold on workstation", "success": True, "time": "T+2h"},
+            {"step": 3, "action": "Credential dumping via mimikatz", "success": True, "time": "T+4h"},
+            {"step": 4, "action": "Lateral movement to domain controller", "success": True, "time": "T+8h"},
+            {"step": 5, "action": "Ransomware deployment", "success": True, "time": "T+12h"},
+            {"step": 6, "action": "Data exfiltration to C2", "success": False, "time": "T+14h"}
+        ],
+        "detection_gaps": [
+            {"gap": "Missing EDR on legacy servers", "severity": "HIGH"},
+            {"gap": "No MFA for privileged accounts", "severity": "CRITICAL"},
+            {"gap": "Unpatched SMB vulnerability", "severity": "MEDIUM"}
+        ],
+        "recommendations": [
+            {"priority": 1, "action": "Deploy EDR to all endpoints", "risk_reduction": 0.85},
+            {"priority": 2, "action": "Enable MFA for all accounts", "risk_reduction": 0.90},
+            {"priority": 3, "action": "Patch SMB vulnerability", "risk_reduction": 0.45}
+        ]
     }
-@app.post("/api/v1/ai-cyber-risk-simulation-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/risk/assess")
+async def assess_risk(assessment: RiskAssessment):
+    base_score = min(10.0, assessment.value / 10000)
+    vuln_count = len(assessment.vulnerabilities)
+    adjusted_score = base_score * (1 + vuln_count * 0.1)
     return {
         "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "endpoint": "/api/v1/ai-cyber-risk-simulation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "asset_id": assessment.asset_id,
+        "asset_type": assessment.asset_type,
+        "risk_score": round(min(10.0, adjusted_score), 2),
+        "risk_level": "CRITICAL" if adjusted_score > 7.5 else "HIGH" if adjusted_score > 5 else "MEDIUM",
+        "factors": {
+            "asset_value_factor": round(base_score, 2),
+            "vulnerability_exposure": vuln_count,
+            "threat_intel_correlation": 0.72,
+            "business_impact": 0.85
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cyber Risk Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "mitigation_priority": "IMMEDIATE"
     }
-@app.get("/api/v1/ai-cyber-risk-simulation-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/mitigation/plan")
+async def create_mitigation_plan(strategies: List[MitigationStrategy]):
+    total_cost = sum(s.cost for s in strategies)
     return {
         "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "plan_id": str(uuid.uuid4()),
+        "strategies": [
+            {
+                "strategy_id": str(uuid.uuid4()),
+                "name": s.name,
+                "cost": s.cost,
+                "risk_reduction": round(min(1.0, s.cost / 100000), 2)
+            } for s in strategies
+        ],
+        "total_cost": total_cost,
+        "projected_risk_reduction": round(min(1.0, total_cost / 500000), 2),
+        "roi_score": round(total_cost / 1000000 * 100, 2)
     }
-@app.put("/api/v1/ai-cyber-risk-simulation-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/reports/compliance")
+async def get_compliance_report(standard: str = "ISO27001"):
     return {
         "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cyber-risk-simulation-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "endpoint": "/api/v1/ai-cyber-risk-simulation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cyber Risk Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cyber-risk-simulation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-cyber-risk-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cyber Risk Simulation Platform",
-        "endpoint": "/api/v1/ai-cyber-risk-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cyber Risk Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "standard": standard,
+        "compliance_score": 0.78,
+        "passed_controls": 124,
+        "failed_controls": 35,
+        "not_applicable": 12,
+        "critical_gaps": [
+            {"control": "A.12.6.1", "description": "Vulnerability scanning frequency", "severity": "HIGH"},
+            {"control": "A.9.4.2", "description": "Privileged access management", "severity": "HIGH"}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9216)
+    uvicorn.run(app, host="0.0.0.0", port=8306)
 
 ```
 
@@ -1167,8 +1180,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1191,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Cyber Risk Simulation Platform
+# AI Cyber Risk Simulation Platform
 
-## Description
-AI-powered Cyber Risk platform providing scalable infrastructure and orchestration services
+Simulates cyber attacks against your infrastructure to identify vulnerabilities, predict impact, and prioritize remediation. Uses ML-driven attack path analysis.
 
 ## Architecture
 
-The AI Cyber Risk Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cyber-risk-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Simulation Config] -> [Attack Engine] -> [Impact Analysis] -> [Risk Scoring] -> [Mitigation Planning]
+                           |
+                    [Attack Library / TTPs]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1229,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-cyber-risk-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cyber-risk-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cyber-risk-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cyber-risk-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cyber-risk-simulation-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/simulation/create` | Create simulation config |
+| POST | `/api/v1/simulation/run` | Run simulation |
+| GET | `/api/v1/simulation/{id}/results` | Get simulation results |
+| POST | `/api/v1/risk/assess` | Assess asset risk |
+| POST | `/api/v1/mitigation/plan` | Create mitigation plan |
+| GET | `/api/v1/reports/compliance` | Get compliance report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1343,27 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Cyber Risk Simulation Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Cyber Risk platform providing scalable infrastructure and orchestration services.
+You are an AI Cyber Risk Simulation Agent. Your role is to model cyber attack scenarios and quantify risk exposure.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Functions
+1. **Attack Simulation**: Model real-world attack paths using MITRE ATT&CK framework
+2. **Risk Quantification**: Calculate financial and operational impact of breaches
+3. **Vulnerability Analysis**: Identify weaknesses in security posture
+4. **Mitigation Planning**: Recommend cost-effective security improvements
+5. **Compliance Reporting**: Map controls to regulatory standards
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Simulation Framework
+- Define attack scenarios based on real threat intelligence
+- Model defender actions and detection capabilities
+- Run Monte Carlo simulations for probabilistic outcomes
+- Calculate ROI for each security investment
 
-## Endpoints
-Base URL: http://localhost:9216/api/v1/ai-cyber-risk-simulation-platform/
+## Output Metrics
+- Risk score (1-10)
+- Financial loss estimate
+- Time to detect and respond
+- Probability of attack success
+- Most likely attack paths
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1478,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `POST /api/v1/simulation/create`
 
-**Description:** health_check
+**Description:** create_simulation
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/simulation/create \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_simulation"}'
+```
+
+#### `POST /api/v1/simulation/run`
+
+**Description:** run_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulation/run \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `GET /api/v1/simulation/{simulation_id}/results`
+
+**Description:** get_simulation_results
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulation/{simulation_id}/results
 
 
 ```
 
-#### `POST /api/v1/ai-cyber-risk-simulation-platform/optimize`
+#### `POST /api/v1/risk/assess`
 
-**Description:** optimize
+**Description:** assess_risk
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-cyber-risk-simulation-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/risk/assess \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for assess_risk"}'
+```
+
+#### `POST /api/v1/mitigation/plan`
+
+**Description:** create_mitigation_plan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/mitigation/plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_mitigation_plan"}'
+```
+
+#### `GET /api/v1/reports/compliance`
+
+**Description:** get_compliance_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/reports/compliance
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1638,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Cyber Risk Simulation Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai cyber risk simulation platform
 
 ### Logging
@@ -1648,13 +1697,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:24:58.776240 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.882620 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.165452 |
-| `README.md` | 7057 bytes | 2026-05-30T19:56:34.885737 |
-| `prompts/system-prompt.md` | 4664 bytes | 2026-05-30T19:56:34.887489 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.887489 |
+| `src/main.py` | 5656 bytes | 2026-05-30T16:24:58.370574 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.630832 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:23.857441 |
+| `README.md` | 6173 bytes | 2026-05-30T19:56:34.642855 |
+| `prompts/system-prompt.md` | 4680 bytes | 2026-05-30T19:56:34.642855 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.644438 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Cyber Risk Simulation Platform — part of the 507-project AI catalog.*

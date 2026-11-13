@@ -1,19 +1,13 @@
-﻿# AI Personalized Commerce Engine
+# AI Personalized Commerce Engine
 
 ## Description
-AI-powered Personalized Commerce platform for advanced reasoning, computation, and decision intelligence
+AI-powered personalization engine for e-commerce that delivers tailored product recommendations, content, and shopping experiences.
 
 ## Architecture
-
-The AI Personalized Commerce Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-personalized-commerce-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: Real-time personalization models
+- Data: Customer 360, behavior streams
+- Storage: PostgreSQL + Redis + MongoDB
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-personalized-commerce-engine/process | Process input data and return results |
-| POST | /api/v1/ai-personalized-commerce-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-personalized-commerce-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-personalized-commerce-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-personalized-commerce-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-personalized-commerce-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-personalized-commerce-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/personalize/products` - Get personalized products
+- `POST /api/v1/personalize/content` - Get personalized content
+- `POST /api/v1/personalize/search` - Personalized search results
+- `GET /api/v1/personalize/profile/{id}` - Get customer profile
+- `POST /api/v1/personalize/event` - Track personalization event
+- `POST /api/v1/personalize/campaign` - Create personalization campaign
+- `GET /api/v1/personalize/performance` - Get personalization metrics
+- `POST /api/v1/personalize/segment` - Create dynamic segment
 
 ## Real-Time AI Integration
 

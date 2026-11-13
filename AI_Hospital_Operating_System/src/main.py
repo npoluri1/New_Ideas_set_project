@@ -1,180 +1,69 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Hospital Operating System",
-    description="API for AI Hospital Operating System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Hospital Operating System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AdmitRequest(BaseModel):
+    patient_name: str
+    department: str
+    admission_type: str
+    diagnosis: str
+    insurance_info: dict
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DischargeRequest(BaseModel):
+    patient_id: str
+    discharge_summary: str
+    follow_up_instructions: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OrderRequest(BaseModel):
+    patient_id: str
+    order_type: str
+    order_details: dict
+    ordering_physician: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+patients_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Hospital Operating System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/hospital/admit")
+async def admit_patient(req: AdmitRequest):
+    patient_id = f"PT-{len(patients_db)+1:07d}"
+    patients_db[patient_id] = {"status": "admitted", "department": req.department, "admitted_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"patient_id": patient_id, "room": "301B", "bed": "B", "estimated_length_of_stay": "3 days", "admitting_physician": "Dr. AI On-Call", "status": "admitted"}}
 
+@app.post("/api/v1/hospital/discharge")
+async def discharge_patient(req: DischargeRequest):
+    if req.patient_id not in patients_db:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    patients_db[req.patient_id]["status"] = "discharged"
+    return {"status": "success", "result": {"patient_id": req.patient_id, "discharge_time": datetime.now().isoformat(), "discharge_type": "home", "follow_up": "Primary care follow-up in 1 week", "medications": ["Amoxicillin 500mg TID x7d"], "summary": req.discharge_summary}}
 
-@app.post("/api/v1/ai-hospital-operating-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-hospital-operating-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hospital-operating-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-hospital-operating-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-hospital-operating-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hospital-operating-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-hospital-operating-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Hospital Operating System",
-        "endpoint": "/api/v1/ai-hospital-operating-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hospital Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/hospital/beds")
+async def bed_availability():
+    return {"status": "success", "result": {"total_beds": 500, "occupied": 412, "available": 88, "by_department": {"emergency": {"total": 50, "available": 8}, "icu": {"total": 30, "available": 4}, "surgery": {"total": 80, "available": 12}, "general": {"total": 340, "available": 64}}, "predicted_occupancy_24h": 0.88}}
+
+@app.get("/api/v1/hospital/or-schedule")
+async def or_schedule(date: str = "today"):
+    return {"status": "success", "result": {"date": date, "total_or_rooms": 12, "scheduled_cases": 28, "utilization": 0.72, "cases": [{"room": "OR-1", "time": "07:00-09:00", "procedure": "Cholecystectomy", "surgeon": "Dr. Smith"}, {"room": "OR-2", "time": "08:00-10:30", "procedure": "Hip Replacement", "surgeon": "Dr. Jones"}], "delays": [], "available_slots": 4}}
+
+@app.post("/api/v1/hospital/staff-schedule")
+async def optimize_schedule(department: str, date_range: str):
+    return {"status": "success", "result": {"department": department, "schedule": [{"role": "RN", "staff_needed": 12, "scheduled": 12, "overtime": 2}, {"role": "MD", "staff_needed": 4, "scheduled": 4, "overtime": 0}, {"role": "CNA", "staff_needed": 8, "scheduled": 7, "gap": 1}], "optimization_savings": 15000, "patient_to_nurse_ratio": 4.5, "certification_compliance": 1.0}}
+
+@app.get("/api/v1/hospital/inventory")
+async def inventory_levels(category: str = "all"):
+    return {"status": "success", "result": {"items": [{"item": "PPE - N95 Masks", "stock": 5000, "reorder_point": 2000, "status": "adequate"}, {"item": "IV Fluids", "stock": 3000, "reorder_point": 1000, "status": "adequate"}, {"item": "Medication - Amoxicillin", "stock": 2500, "reorder_point": 500, "status": "adequate"}], "stockouts": [], "expiring_soon": [], "predicted_usage_next_30d": 0.85}}
+
+@app.post("/api/v1/hospital/orders")
+async def place_order(req: OrderRequest):
+    return {"status": "success", "result": {"order_id": f"ORD-{datetime.now().strftime('%Y%m%d%H%M%S')}", "patient_id": req.patient_id, "order_type": req.order_type, "status": "active", "ordered_at": datetime.now().isoformat(), "estimated_completion": "1 hour", "department_routed_to": req.order_details.get("department", "pharmacy")}}
+
+@app.get("/api/v1/hospital/analytics")
+async def hospital_analytics():
+    return {"status": "success", "result": {"occupancy_rate": 0.82, "avg_length_of_stay": 4.2, "readmission_rate_30d": 0.08, "er_wait_time_min": 25, "or_utilization": 0.72, "patient_satisfaction": 4.2, "mortality_rate": 0.018, "hospital_acquired_infections": 0.002, "discharges_today": 125, "admissions_today": 118}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9106)
+    uvicorn.run(app, host="0.0.0.0", port=8179)

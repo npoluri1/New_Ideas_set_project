@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Kubernetes Control Plane
 
 > **Project Directory:** `AI_Kubernetes_Control_Plane`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.031968
+> **Last Generated:** 2026-05-30T19:57:20.319101
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Kubernetes Control Plane
+An AI-augmented control plane for Kubernetes clusters that provides autonomous cluster management, intelligent workload scheduling, automated scaling, and predictive operations. Extends Kubernetes with AI-driven decision making for cluster operations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 172 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,265 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-kubernetes-control-plane/optimize` | optimize |
+| `POST` | `/api/v1/k8s/cluster-health` | cluster_health |
+| `POST` | `/api/v1/k8s/schedule-optimize` | schedule_optimize |
+| `POST` | `/api/v1/k8s/autoscale` | k8s_autoscale |
+| `POST` | `/api/v1/k8s/chaos-run` | chaos_run |
+| `POST` | `/api/v1/k8s/policy-enforce` | policy_enforce |
+| `POST` | `/api/v1/k8s/resource-optimize` | resource_optimize |
+| `POST` | `/api/v1/k8s/node-analyze` | node_analyze |
+| `POST` | `/api/v1/k8s/workload-forecast` | workload_forecast |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>cluster_health</b> — <code>/api/v1/k8s/cluster-health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Kubernetes Control Plane",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-kubernetes-control-plane/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-kubernetes-control-plane/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/k8s/cluster-health")
+async def cluster_health(req: ClusterHealthRequest):
     return {
         "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "endpoint": "/api/v1/ai-kubernetes-control-plane/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kubernetes Control Plane-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "cluster": req.cluster or "production",
+            "overall_health": "healthy",
+            "nodes": 12,
+            "pods_running": 342,
+            "cpu_utilization": 62.5,
+            "memory_utilization": 71.3,
+            "node_conditions": {"ready": 12, "not_ready": 0, "disk_pressure": 0},
+            "timestamp": datetime.now().isoformat()
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>schedule_optimize</b> — <code>/api/v1/k8s/schedule-optimize</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/k8s/schedule-optimize")
+async def schedule_optimize(req: ScheduleOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "namespace": req.namespace,
+            "current_fragmentation": 23.5,
+            "optimization_gain": 12.8,
+            "recommendations": [
+                {"workload": "web-app", "action": "pack_together", "savings": "2 nodes"},
+                {"workload": "batch-job", "action": "use_spot_instances", "savings": "40% cost"}
+            ],
+            "estimated_node_savings": 3
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>k8s_autoscale</b> — <code>/api/v1/k8s/autoscale</code></summary>
+
+```python
+@app.post("/api/v1/k8s/autoscale")
+async def k8s_autoscale(req: AutoscaleRequest):
+    return {
+        "status": "success",
+        "result": {
+            "deployment": req.deployment,
+            "namespace": req.namespace,
+            "current_replicas": 5,
+            "recommended_replicas": 8,
+            "reason": "CPU utilization at 85% (threshold: 70%)",
+            "action": "scale_up",
+            "predicted_demand": "next 30m: +35% traffic"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (172 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Kubernetes Control Plane",
-    description="API for AI Kubernetes Control Plane - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Kubernetes Control Plane", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ClusterHealthRequest(BaseModel):
+    cluster: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ScheduleOptimizeRequest(BaseModel):
+    namespace: str
+    current_workloads: List[dict] = []
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AutoscaleRequest(BaseModel):
+    deployment: str
+    namespace: str = "default"
+    metrics: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ChaosRunRequest(BaseModel):
+    experiment: str
+    target: str
+    duration_seconds: int = 60
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Kubernetes Control Plane",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class PolicyEnforceRequest(BaseModel):
+    policy_name: str
+    resources: List[str]
 
+class ResourceOptimizeRequest(BaseModel):
+    namespace: str = "default"
 
-@app.post("/api/v1/ai-kubernetes-control-plane/process")
-async def process(req: QueryRequest):
+class NodeAnalyzeRequest(BaseModel):
+    node_name: Optional[str] = None
+
+class WorkloadForecastRequest(BaseModel):
+    namespace: str
+    days_ahead: int = 30
+
+@app.post("/api/v1/k8s/cluster-health")
+async def cluster_health(req: ClusterHealthRequest):
     return {
         "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "endpoint": "/api/v1/ai-kubernetes-control-plane/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kubernetes Control Plane-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-kubernetes-control-plane/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "endpoint": "/api/v1/ai-kubernetes-control-plane/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kubernetes Control Plane-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-kubernetes-control-plane/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "cluster": req.cluster or "production",
+            "overall_health": "healthy",
+            "nodes": 12,
+            "pods_running": 342,
+            "cpu_utilization": 62.5,
+            "memory_utilization": 71.3,
+            "node_conditions": {"ready": 12, "not_ready": 0, "disk_pressure": 0},
+            "timestamp": datetime.now().isoformat()
         }
     }
-@app.put("/api/v1/ai-kubernetes-control-plane/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/k8s/schedule-optimize")
+async def schedule_optimize(req: ScheduleOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-kubernetes-control-plane/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "endpoint": "/api/v1/ai-kubernetes-control-plane/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kubernetes Control Plane-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-kubernetes-control-plane/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "namespace": req.namespace,
+            "current_fragmentation": 23.5,
+            "optimization_gain": 12.8,
+            "recommendations": [
+                {"workload": "web-app", "action": "pack_together", "savings": "2 nodes"},
+                {"workload": "batch-job", "action": "use_spot_instances", "savings": "40% cost"}
+            ],
+            "estimated_node_savings": 3
         }
     }
-@app.post("/api/v1/ai-kubernetes-control-plane/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/k8s/autoscale")
+async def k8s_autoscale(req: AutoscaleRequest):
     return {
         "status": "success",
-        "service": "AI Kubernetes Control Plane",
-        "endpoint": "/api/v1/ai-kubernetes-control-plane/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "deployment": req.deployment,
+            "namespace": req.namespace,
+            "current_replicas": 5,
+            "recommended_replicas": 8,
+            "reason": "CPU utilization at 85% (threshold: 70%)",
+            "action": "scale_up",
+            "predicted_demand": "next 30m: +35% traffic"
+        }
+    }
+
+@app.post("/api/v1/k8s/chaos-run")
+async def chaos_run(req: ChaosRunRequest):
+    return {
+        "status": "success",
+        "result": {
+            "experiment_id": f"chaos-{datetime.now().timestamp():.0f}",
+            "experiment": req.experiment,
+            "target": req.target,
+            "status": "running",
+            "hypothesis": "System remains available when pod fails",
+            "observed_behavior": "Service degraded for 12s, auto-recovered",
+            "result": "hypothesis_confirmed" if random.random() > 0.5 else "hypothesis_failed"
+        }
+    }
+
+@app.post("/api/v1/k8s/policy-enforce")
+async def policy_enforce(req: PolicyEnforceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "policy": req.policy_name,
+            "resources_scanned": len(req.resources),
+            "violations": [
+                {"resource": "pod/web-5x7k2", "rule": "container_security_context", "message": "RunAsNonRoot not set"},
+                {"resource": "deploy/api", "rule": "resource_limits", "message": "CPU limits not set"}
+            ],
+            "compliant_count": len(req.resources) - 2
+        }
+    }
+
+@app.post("/api/v1/k8s/resource-optimize")
+async def resource_optimize(req: ResourceOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "namespace": req.namespace,
+            "current_requests": {"cpu": 24.5, "memory_gb": 96},
+            "current_limits": {"cpu": 48.0, "memory_gb": 192},
+            "optimization_potential": {"cpu": 8.5, "memory_gb": 32},
+            "workloads": [
+                {"name": "web-app", "cpu_request": "500m", "recommended": "300m", "savings": "40%"},
+                {"name": "worker", "memory_request": "2Gi", "recommended": "1Gi", "savings": "50%"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kubernetes Control Plane-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/k8s/node-analyze")
+async def node_analyze(req: NodeAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "node": req.node_name or "ip-10-0-1-42",
+            "status": "Ready",
+            "cpu_capacity": 8,
+            "cpu_allocatable": 7.5,
+            "cpu_usage": 5.2,
+            "memory_capacity_gb": 32,
+            "memory_allocatable_gb": 29,
+            "memory_usage_gb": 22,
+            "pods_running": 28,
+            "conditions": {"Ready": True, "DiskPressure": False, "MemoryPressure": False}
+        }
+    }
+
+@app.post("/api/v1/k8s/workload-forecast")
+async def workload_forecast(req: WorkloadForecastRequest):
+    return {
+        "status": "success",
+        "result": {
+            "namespace": req.namespace,
+            "days_ahead": req.days_ahead,
+            "current_cpu": 24.5,
+            "forecasted_cpu": 32.8,
+            "current_memory_gb": 96,
+            "forecasted_memory_gb": 128,
+            "recommendation": "Add 3 nodes in 20 days",
+            "confidence": 0.82
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9043)
+    uvicorn.run(app, host="0.0.0.0", port=8111)
 
 ```
 
@@ -1167,8 +1189,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1200,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Kubernetes Control Plane
+# AI Kubernetes Control Plane
 
 ## Description
-AI-powered Kubernetes platform for centralized orchestration and policy management
+An AI-augmented control plane for Kubernetes clusters that provides autonomous cluster management, intelligent workload scheduling, automated scaling, and predictive operations. Extends Kubernetes with AI-driven decision making for cluster operations.
 
 ## Architecture
-
-The AI Kubernetes Control Plane follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-kubernetes-control-plane/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cluster Analyzer**: Real-time cluster health and performance analysis
+- **Scheduling Optimizer**: AI-enhanced pod scheduling and bin packing
+- **Autoscaler Engine**: Predictive horizontal and vertical pod autoscaling
+- **Chaos Monkey**: Intelligent chaos engineering for resilience testing
+- **Policy Enforcer**: Automated governance and security policy enforcement
 
 
 ## Unified Tech Stack
@@ -1222,16 +1238,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-kubernetes-control-plane/process | Process input data and return results |
-| POST | /api/v1/ai-kubernetes-control-plane/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-kubernetes-control-plane/status | Get system status and health metrics |
-| PUT | /api/v1/ai-kubernetes-control-plane/configure | Update system configuration parameters |
-| POST | /api/v1/ai-kubernetes-control-plane/predict | Generate predictions based on input |
-| GET | /api/v1/ai-kubernetes-control-plane/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-kubernetes-control-plane/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/k8s/cluster-health` | Assess cluster health |
+| POST | `/api/v1/k8s/schedule-optimize` | Optimize workload scheduling |
+| POST | `/api/v1/k8s/autoscale` | Trigger predictive autoscaling |
+| POST | `/api/v1/k8s/chaos-run` | Execute chaos experiment |
+| POST | `/api/v1/k8s/policy-enforce` | Enforce cluster policies |
+| POST | `/api/v1/k8s/resource-optimize` | Optimize resource allocation |
+| POST | `/api/v1/k8s/node-analyze` | Analyze node performance |
+| POST | `/api/v1/k8s/workload-forecast` | Forecast workload demands |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1354,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Kubernetes Control Plane, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Kubernetes platform for centralized orchestration and policy management.
+You are the AI Kubernetes Control Plane — an AI-augmented system that provides autonomous cluster management, intelligent workload scheduling, and predictive operations for Kubernetes.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Assess cluster health and performance in real-time
+- Optimize workload scheduling and resource bin packing
+- Trigger predictive horizontal and vertical autoscaling
+- Execute chaos experiments for resilience testing
+- Enforce governance and security policies
+- Optimize resource allocation across namespaces
+- Analyze node performance and utilization
+- Forecast workload demands for capacity planning
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9043/api/v1/ai-kubernetes-control-plane/
+Apply Kubernetes best practices. Ensure high availability, efficient resource utilization, and strong security posture across all clusters.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1481,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/k8s/cluster-health`
 
-**Description:** health_check
+**Description:** cluster_health
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/k8s/cluster-health \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cluster_health"}'
 ```
 
-#### `POST /api/v1/ai-kubernetes-control-plane/optimize`
+#### `POST /api/v1/k8s/schedule-optimize`
 
-**Description:** optimize
+**Description:** schedule_optimize
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-kubernetes-control-plane/optimize \
+curl -X POST http://localhost:PORT/api/v1/k8s/schedule-optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for schedule_optimize"}'
+```
+
+#### `POST /api/v1/k8s/autoscale`
+
+**Description:** k8s_autoscale
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/autoscale \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for k8s_autoscale"}'
+```
+
+#### `POST /api/v1/k8s/chaos-run`
+
+**Description:** chaos_run
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/chaos-run \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for chaos_run"}'
+```
+
+#### `POST /api/v1/k8s/policy-enforce`
+
+**Description:** policy_enforce
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/policy-enforce \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for policy_enforce"}'
+```
+
+#### `POST /api/v1/k8s/resource-optimize`
+
+**Description:** resource_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/resource-optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for resource_optimize"}'
+```
+
+#### `POST /api/v1/k8s/node-analyze`
+
+**Description:** node_analyze
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/node-analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for node_analyze"}'
+```
+
+#### `POST /api/v1/k8s/workload-forecast`
+
+**Description:** workload_forecast
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/k8s/workload-forecast \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for workload_forecast"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1661,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Kubernetes Control Plane** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai kubernetes control plane
 
 ### Logging
@@ -1648,13 +1720,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:25:00.441056 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.622438 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.424565 |
-| `README.md` | 6988 bytes | 2026-05-30T19:56:35.622438 |
-| `prompts/system-prompt.md` | 4643 bytes | 2026-05-30T19:56:35.622438 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.622438 |
+| `src/main.py` | 5755 bytes | 2026-05-30T16:24:59.455036 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.397022 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:58.408559 |
+| `README.md` | 6638 bytes | 2026-05-30T19:56:35.420152 |
+| `prompts/system-prompt.md` | 4510 bytes | 2026-05-30T19:56:35.486300 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.486300 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Kubernetes Control Plane — part of the 507-project AI catalog.*

@@ -1,19 +1,14 @@
-﻿# AI Market Simulation Engine
+# AI Market Simulation Engine
 
 ## Description
-AI-powered Market platform for advanced reasoning, computation, and decision intelligence
+Advanced market simulation platform using agent-based modeling, Monte Carlo methods, and reinforcement learning to simulate financial markets, test trading strategies, and analyze market dynamics.
 
 ## Architecture
-
-The AI Market Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-market-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Agent Framework**: Configurable agent types (noise, momentum, value, market maker)
+- **Market Microstructure**: Order book simulation with limit/market orders
+- **Scenario Engine**: Historical replay, synthetic generation, stress scenarios
+- **RL Training**: Reinforcement learning environment for strategy development
+- **Analytics**: Market impact, slippage, liquidity analysis
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-market-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-market-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-market-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-market-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-market-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-market-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-market-simulation-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/simulation/run` | POST | Run market simulation |
+| `/api/v1/simulation/agents` | GET | List available agent types |
+| `/api/v1/simulation/config` | POST | Configure simulation parameters |
+| `/api/v1/simulation/strategy` | POST | Test trading strategy |
+| `/api/v1/simulation/results` | GET | Get simulation results |
+| `/api/v1/simulation/scenario` | POST | Run scenario analysis |
+| `/api/v1/simulation/calibrate` | POST | Calibrate model parameters |
+| `/api/v1/simulation/metrics` | GET | Get simulation metrics |
 
 ## Real-Time AI Integration
 

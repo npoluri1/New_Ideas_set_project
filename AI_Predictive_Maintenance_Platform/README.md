@@ -1,19 +1,13 @@
-﻿# AI Predictive Maintenance Platform
+# AI Predictive Maintenance Platform
 
 ## Description
-AI-powered Predictive Maintenance platform providing scalable infrastructure and orchestration services
+AI-driven predictive maintenance platform that forecasts equipment failures, schedules maintenance, and optimizes spare parts inventory.
 
 ## Architecture
-
-The AI Predictive Maintenance Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-predictive-maintenance-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI Models: LSTM, Random Forest, XGBoost
+- Data Pipeline: Real-time sensor ingestion
+- Storage: TimescaleDB + InfluxDB
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-predictive-maintenance-platform/process | Process input data and return results |
-| POST | /api/v1/ai-predictive-maintenance-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-predictive-maintenance-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-predictive-maintenance-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-predictive-maintenance-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-predictive-maintenance-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-predictive-maintenance-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/maintain/predict` - Predict equipment failure
+- `GET /api/v1/maintain/health/{equipment_id}` - Get equipment health
+- `POST /api/v1/maintain/schedule` - Schedule maintenance
+- `GET /api/v1/maintain/recommendations` - Get maintenance recs
+- `POST /api/v1/maintain/register` - Register equipment
+- `GET /api/v1/maintain/rul/{equipment_id}` - Get remaining useful life
+- `POST /api/v1/maintain/spare-parts` - Optimize spare parts
+- `GET /api/v1/maintain/dashboard` - Maintenance dashboard
 
 ## Real-Time AI Integration
 

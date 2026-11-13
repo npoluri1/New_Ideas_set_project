@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Hardware Simulation Engine
 
 > **Project Directory:** `AI_Hardware_Simulation_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.295535
+> **Last Generated:** 2026-05-30T19:57:19.766805
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Hardware Simulation Engine
+High-performance AI-driven hardware simulation platform for pre-silicon validation, performance modeling, and architectural analysis.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 160 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 89 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,236 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-hardware-simulation-engine/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/simulate/run` | run_simulation |
+| `GET` | `/api/v1/simulate/status/{job_id}` | get_sim_status |
+| `GET` | `/api/v1/simulate/results/{job_id}` | get_sim_results |
+| `POST` | `/api/v1/simulate/workload` | define_workload |
+| `POST` | `/api/v1/simulate/compare` | compare_configs |
+| `GET` | `/api/v1/simulate/performance` | get_performance |
+| `POST` | `/api/v1/simulate/trace` | upload_trace |
+| `GET` | `/api/v1/simulate/models` | list_models |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Hardware Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-hardware-simulation"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-hardware-simulation-engine/optimize</code></summary>
+<summary><b>run_simulation</b> — <code>/api/v1/simulate/run</code></summary>
 
 ```python
-@app.post("/api/v1/ai-hardware-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/simulate/run")
+async def run_simulation(req: SimRunRequest):
+    job_id = str(uuid.uuid4())
+    sim_jobs[job_id] = {"status": "running", "progress": 0, "created": time.time()}
+    # Simulate completion
+    sim_jobs[job_id] = {"status": "completed", "progress": 100}
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "job_id": job_id,
+        "message": "Simulation started",
+        "estimated_duration_seconds": 120
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_sim_status</b> — <code>/api/v1/simulate/status/{job_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/simulate/status/{job_id}")
+async def get_sim_status(job_id: str):
+    if job_id not in sim_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return {
+        "status": "success",
+        "job_id": job_id,
+        "state": sim_jobs[job_id]["status"],
+        "progress_pct": sim_jobs[job_id]["progress"],
+        "elapsed_seconds": 85
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (160 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Hardware Simulation Engine",
-    description="API for AI Hardware Simulation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Hardware Simulation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SimRunRequest(BaseModel):
+    architecture_config: dict
+    workload: str
+    simulation_type: Optional[str] = "cycle_accurate"
+    max_cycles: Optional[int] = 1000000
+    power_analysis: Optional[bool] = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class WorkloadRequest(BaseModel):
+    name: str
+    description: str
+    trace_format: Optional[str] = "instruction"
+    inputs: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CompareRequest(BaseModel):
+    configs: List[dict]
+    workload: str
+    metrics: Optional[List[str]] = ["ipc", "power", "area"]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+sim_jobs = {}
+workloads = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-hardware-simulation"}
+
+@app.post("/api/v1/simulate/run")
+async def run_simulation(req: SimRunRequest):
+    job_id = str(uuid.uuid4())
+    sim_jobs[job_id] = {"status": "running", "progress": 0, "created": time.time()}
+    # Simulate completion
+    sim_jobs[job_id] = {"status": "completed", "progress": 100}
     return {
-        "status": "healthy",
-        "service": "AI Hardware Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "job_id": job_id,
+        "message": "Simulation started",
+        "estimated_duration_seconds": 120
     }
 
+@app.get("/api/v1/simulate/status/{job_id}")
+async def get_sim_status(job_id: str):
+    if job_id not in sim_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return {
+        "status": "success",
+        "job_id": job_id,
+        "state": sim_jobs[job_id]["status"],
+        "progress_pct": sim_jobs[job_id]["progress"],
+        "elapsed_seconds": 85
+    }
 
-@app.post("/api/v1/ai-hardware-simulation-engine/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/simulate/results/{job_id}")
+async def get_sim_results(job_id: str):
+    if job_id not in sim_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "job_id": job_id,
+        "results": {
+            "cycles_executed": 985000,
+            "instructions_committed": 2450000,
+            "ipc": 2.49,
+            "branch_mispredict_rate": 0.032,
+            "cache_hit_rate_l1": 0.95,
+            "cache_hit_rate_l2": 0.88,
+            "dram_accesses": 125000,
+            "avg_memory_latency_cycles": 42.5,
+            "power_dynamic_mw": 425.0,
+            "power_static_mw": 85.0,
+            "total_energy_mj": 510.0
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "bottlenecks": [
+            {"component": "L2_cache", "utilization": 0.92, "stall_cycles": 45000},
+            {"component": "load_store_unit", "utilization": 0.78, "stall_cycles": 12000}
+        ]
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/simulate/workload")
+async def define_workload(req: WorkloadRequest):
+    wid = str(uuid.uuid4())
+    workloads[wid] = req.dict()
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hardware-simulation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "workload_id": wid,
+        "characteristics": {
+            "instruction_mix": {"alu": 0.35, "load": 0.25, "store": 0.15, "branch": 0.15, "fp": 0.10},
+            "ilp": 3.2,
+            "memory_footprint_mb": 128.0,
+            "compute_intensity": 2.5
         }
     }
-@app.put("/api/v1/ai-hardware-simulation-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/simulate/compare")
+async def compare_configs(req: CompareRequest):
+    comparison_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "comparison_id": comparison_id,
+        "results": [
+            {
+                "config": req.configs[0] if len(req.configs) > 0 else {},
+                "metrics": {"ipc": 2.49, "power_mw": 510.0, "area_mm2": 4.2}
+            },
+            {
+                "config": req.configs[1] if len(req.configs) > 1 else {},
+                "metrics": {"ipc": 2.85, "power_mw": 580.0, "area_mm2": 5.1}
+            }
+        ],
+        "recommendation": "config_2 offers 14% better IPC with 14% more power"
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/simulate/performance")
+async def get_performance():
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-hardware-simulation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "predictions": {
+            "dhrystone_mips": 42500,
+            "coremark": 18.5,
+            "specint_rate": 32.4,
+            "specfp_rate": 28.1,
+            "ml_performance_tops": 12.8
         }
     }
-@app.post("/api/v1/ai-hardware-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/simulate/trace")
+async def upload_trace():
+    trace_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Hardware Simulation Engine",
-        "endpoint": "/api/v1/ai-hardware-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Hardware Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "trace_id": trace_id,
+        "instructions": 5000000,
+        "unique_pcs": 24500,
+        "loops_detected": 450,
+        "trace_quality": "good"
+    }
+
+@app.get("/api/v1/simulate/models")
+async def list_models():
+    return {
+        "status": "success",
+        "models": [
+            {"name": "cycle_accurate_v3", "type": "cycle_accurate", "accuracy": 0.98, "supported_isas": ["riscv", "arm"]},
+            {"name": "performance_model_v2", "type": "analytical", "accuracy": 0.92, "supported_isas": ["riscv", "arm", "x86"]},
+            {"name": "power_model_v1", "type": "ml_based", "accuracy": 0.90, "supported_nodes": ["7nm", "5nm", "3nm"]}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9125)
+    uvicorn.run(app, host="0.0.0.0", port=8205)
 
 ```
 
@@ -1167,8 +1160,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1171,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Hardware Simulation Engine
+# AI Hardware Simulation Engine
 
 ## Description
-AI-powered Hardware platform for advanced reasoning, computation, and decision intelligence
+High-performance AI-driven hardware simulation platform for pre-silicon validation, performance modeling, and architectural analysis.
 
 ## Architecture
-
-The AI Hardware Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-hardware-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery workers
+- Simulation Engine: Custom cycle-accurate simulator
+- AI Models: Performance prediction, workload characterization
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1208,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-hardware-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-hardware-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-hardware-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-hardware-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-hardware-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-hardware-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-hardware-simulation-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/simulate/run` - Start simulation job
+- `GET /api/v1/simulate/status/{job_id}` - Get simulation status
+- `GET /api/v1/simulate/results/{job_id}` - Get simulation results
+- `POST /api/v1/simulate/workload` - Define workload profile
+- `POST /api/v1/simulate/compare` - Compare architecture configs
+- `GET /api/v1/simulate/performance` - Get performance predictions
+- `POST /api/v1/simulate/trace` - Upload instruction trace
+- `GET /api/v1/simulate/models` - List available simulation models
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1321,22 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Hardware Simulation Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Hardware platform for advanced reasoning, computation, and decision intelligence.
+You are an AI hardware simulation specialist. Your role is to run pre-silicon simulations and analyze architectural performance.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Run cycle-accurate and event-driven simulations
+- Predict performance metrics for architecture configurations
+- Compare multiple architecture designs
+- Analyze workload characteristics
+- Generate performance reports and bottleneck analysis
+- Support instruction-set and RTL-level simulation
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9125/api/v1/ai-hardware-simulation-engine/
+## Constraints
+- Simulation accuracy depends on model fidelity
+- Complex simulations may require significant compute time
+- Results are estimates until silicon validation
+- Workload traces must be representative of target use cases
+- Power estimates are pre-layout and will change
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1451,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1463,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-hardware-simulation-engine/optimize`
+#### `POST /api/v1/simulate/run`
 
-**Description:** optimize
+**Description:** run_simulation
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-hardware-simulation-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/simulate/run \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `GET /api/v1/simulate/status/{job_id}`
+
+**Description:** get_sim_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulate/status/{job_id}
+
+
+```
+
+#### `GET /api/v1/simulate/results/{job_id}`
+
+**Description:** get_sim_results
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulate/results/{job_id}
+
+
+```
+
+#### `POST /api/v1/simulate/workload`
+
+**Description:** define_workload
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/workload \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for define_workload"}'
+```
+
+#### `POST /api/v1/simulate/compare`
+
+**Description:** compare_configs
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/compare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for compare_configs"}'
+```
+
+#### `GET /api/v1/simulate/performance`
+
+**Description:** get_performance
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulate/performance
+
+
+```
+
+#### `POST /api/v1/simulate/trace`
+
+**Description:** upload_trace
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulate/trace \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for upload_trace"}'
+```
+
+#### `GET /api/v1/simulate/models`
+
+**Description:** list_models
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulate/models
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1641,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Hardware Simulation Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai hardware simulation engine
 
 ### Logging
@@ -1648,13 +1700,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:59.780119 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.340666 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.349041 |
-| `README.md` | 7017 bytes | 2026-05-30T19:56:35.370361 |
-| `prompts/system-prompt.md` | 4656 bytes | 2026-05-30T19:56:35.384664 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.384664 |
+| `src/main.py` | 5228 bytes | 2026-05-30T16:24:59.004824 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.072495 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:12.022035 |
+| `README.md` | 6216 bytes | 2026-05-30T19:56:35.072495 |
+| `prompts/system-prompt.md` | 4489 bytes | 2026-05-30T19:56:35.072495 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.072495 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Hardware Simulation Engine — part of the 507-project AI catalog.*

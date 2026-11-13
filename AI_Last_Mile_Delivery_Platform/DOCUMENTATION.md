@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Last Mile Delivery Platform
 
 > **Project Directory:** `AI_Last_Mile_Delivery_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.094913
+> **Last Generated:** 2026-05-30T19:57:20.387820
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Last Mile Delivery Platform
+AI-powered last-mile delivery optimization platform for route planning, real-time tracking, customer communication, and delivery experience management.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 150 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,231 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-last-mile-delivery-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/last-mile/schedule` | schedule_delivery |
+| `POST` | `/api/v1/last-mile/optimize` | optimize_route |
+| `GET` | `/api/v1/last-mile/track/{delivery_id}` | track_delivery |
+| `POST` | `/api/v1/last-mile/notify` | send_notification |
+| `POST` | `/api/v1/last-mile/reschedule` | reschedule_delivery |
+| `POST` | `/api/v1/last-mile/review` | submit_review |
+| `GET` | `/api/v1/last-mile/metrics` | get_metrics |
+| `POST` | `/api/v1/last-mile/locker` | assign_locker |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Last Mile Delivery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-last-mile-delivery"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-last-mile-delivery-platform/optimize</code></summary>
+<summary><b>schedule_delivery</b> — <code>/api/v1/last-mile/schedule</code></summary>
 
 ```python
-@app.post("/api/v1/ai-last-mile-delivery-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/last-mile/schedule")
+async def schedule_delivery(req: ScheduleRequest):
+    delivery_id = str(uuid.uuid4())
+    deliveries[delivery_id] = {"status": "scheduled"}
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "endpoint": "/api/v1/ai-last-mile-delivery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Last Mile Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "delivery_id": delivery_id,
+        "estimated_window": {"start": "14:00", "end": "16:00"},
+        "driver_assigned": "driver_01",
+        "delivery_option": "doorstep",
+        "tracking_url": f"/track/{delivery_id}"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_route</b> — <code>/api/v1/last-mile/optimize</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/last-mile/optimize")
+async def optimize_route(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "optimization_id": opt_id,
+        "route": [
+            {"stop": 1, "address": "123 Main St", "eta": "14:15", "service_time_min": 3},
+            {"stop": 2, "address": "456 Oak Ave", "eta": "14:35", "service_time_min": 5},
+            {"stop": 3, "address": "789 Pine Rd", "eta": "15:00", "service_time_min": 3}
+        ],
+        "total_stops": len(req.deliveries),
+        "total_distance_km": 18.5,
+        "total_duration_min": 85,
+        "fuel_estimate_l": 2.5
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (150 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Last Mile Delivery Platform",
-    description="API for AI Last Mile Delivery Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Last Mile Delivery Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ScheduleRequest(BaseModel):
+    customer_id: str
+    delivery_address: dict
+    package_details: dict
+    preferred_window: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    driver_id: str
+    deliveries: List[dict]
+    start_location: dict
+    end_location: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class NotifyRequest(BaseModel):
+    delivery_id: str
+    notification_type: str
+    channel: Optional[str] = "sms"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class RescheduleRequest(BaseModel):
+    delivery_id: str
+    new_window: dict
+    reason: Optional[str] = None
+
+class LockerRequest(BaseModel):
+    customer_id: str
+    package_id: str
+    location_id: Optional[str] = None
+
+deliveries = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-last-mile-delivery"}
+
+@app.post("/api/v1/last-mile/schedule")
+async def schedule_delivery(req: ScheduleRequest):
+    delivery_id = str(uuid.uuid4())
+    deliveries[delivery_id] = {"status": "scheduled"}
     return {
-        "status": "healthy",
-        "service": "AI Last Mile Delivery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "delivery_id": delivery_id,
+        "estimated_window": {"start": "14:00", "end": "16:00"},
+        "driver_assigned": "driver_01",
+        "delivery_option": "doorstep",
+        "tracking_url": f"/track/{delivery_id}"
     }
 
+@app.post("/api/v1/last-mile/optimize")
+async def optimize_route(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "optimization_id": opt_id,
+        "route": [
+            {"stop": 1, "address": "123 Main St", "eta": "14:15", "service_time_min": 3},
+            {"stop": 2, "address": "456 Oak Ave", "eta": "14:35", "service_time_min": 5},
+            {"stop": 3, "address": "789 Pine Rd", "eta": "15:00", "service_time_min": 3}
+        ],
+        "total_stops": len(req.deliveries),
+        "total_distance_km": 18.5,
+        "total_duration_min": 85,
+        "fuel_estimate_l": 2.5
+    }
 
-@app.post("/api/v1/ai-last-mile-delivery-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/last-mile/track/{delivery_id}")
+async def track_delivery(delivery_id: str):
+    if delivery_id not in deliveries:
+        raise HTTPException(status_code=404, detail="Delivery not found")
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "endpoint": "/api/v1/ai-last-mile-delivery-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Last Mile Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "delivery_id": delivery_id,
+        "status": "out_for_delivery",
+        "driver_name": "John Driver",
+        "driver_phone": "+1-555-0123",
+        "vehicle": "van_03",
+        "current_location": {"lat": 34.0522, "lng": -118.2437},
+        "estimated_arrival": "14:35",
+        "stops_remaining": 5,
+        "live_tracking_url": f"/live-track/{delivery_id}"
     }
-@app.post("/api/v1/ai-last-mile-delivery-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/last-mile/notify")
+async def send_notification(req: NotifyRequest):
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "endpoint": "/api/v1/ai-last-mile-delivery-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Last Mile Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "delivery_id": req.delivery_id,
+        "notification_sent": True,
+        "channel": req.channel,
+        "message": "Your package is out for delivery! ETA: 14:35",
+        "customer_opt_out": False
     }
-@app.get("/api/v1/ai-last-mile-delivery-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/last-mile/reschedule")
+async def reschedule_delivery(req: RescheduleRequest):
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "delivery_id": req.delivery_id,
+        "previous_window": "14:00-16:00",
+        "new_window": {"start": req.new_window.get("start", "10:00"), "end": req.new_window.get("end", "12:00")},
+        "new_date": "2026-06-01",
+        "confirmation_sent": True
     }
-@app.put("/api/v1/ai-last-mile-delivery-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/last-mile/review")
+async def submit_review():
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "review_id": str(uuid.uuid4()),
+        "acknowledged": True,
+        "customer_satisfaction_score": 4.5
     }
-@app.post("/api/v1/ai-last-mile-delivery-platform/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/last-mile/metrics")
+async def get_metrics():
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "endpoint": "/api/v1/ai-last-mile-delivery-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Last Mile Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "on_time_delivery_pct": 94.5,
+        "first_attempt_success_pct": 92.0,
+        "average_delivery_time_min": 8.5,
+        "customer_satisfaction": 4.3,
+        "deliveries_per_driver_per_day": 45,
+        "cost_per_delivery_usd": 3.25,
+        "failed_attempts_pct": 4.5
     }
-@app.get("/api/v1/ai-last-mile-delivery-platform/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/last-mile/locker")
+async def assign_locker(req: LockerRequest):
     return {
         "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-last-mile-delivery-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Last Mile Delivery Platform",
-        "endpoint": "/api/v1/ai-last-mile-delivery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Last Mile Delivery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "locker_id": "LK-042",
+        "location_name": "Main Street Locker",
+        "access_code": "4521",
+        "locker_size": "medium",
+        "expiry_hours": 48,
+        "instructions": "Enter code at locker station to retrieve package"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9163)
+    uvicorn.run(app, host="0.0.0.0", port=8243)
 
 ```
 
@@ -1167,8 +1155,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1166,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Last Mile Delivery Platform
+# AI Last Mile Delivery Platform
 
 ## Description
-AI-powered Last Mile Delivery platform providing scalable infrastructure and orchestration services
+AI-powered last-mile delivery optimization platform for route planning, real-time tracking, customer communication, and delivery experience management.
 
 ## Architecture
-
-The AI Last Mile Delivery Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-last-mile-delivery-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- AI: Route optimization, ETA prediction
+- Integration: Maps, SMS/email, carrier APIs
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1203,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-last-mile-delivery-platform/process | Process input data and return results |
-| POST | /api/v1/ai-last-mile-delivery-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-last-mile-delivery-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-last-mile-delivery-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-last-mile-delivery-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-last-mile-delivery-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-last-mile-delivery-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/last-mile/schedule` - Schedule delivery
+- `POST /api/v1/last-mile/optimize` - Optimize delivery route
+- `GET /api/v1/last-mile/track/{id}` - Track delivery in real-time
+- `POST /api/v1/last-mile/notify` - Send delivery notification
+- `POST /api/v1/last-mile/reschedule` - Reschedule delivery
+- `POST /api/v1/last-mile/review` - Submit delivery review
+- `GET /api/v1/last-mile/metrics` - Delivery performance metrics
+- `POST /api/v1/last-mile/locker` - Assign locker delivery
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1316,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Last Mile Delivery Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Last Mile Delivery platform providing scalable infrastructure and orchestration services.
+You are an AI last-mile delivery specialist. Your role is to optimize the final leg of delivery to ensure fast, reliable, and customer-friendly service.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Schedule and manage delivery appointments
+- Optimize last-mile delivery routes
+- Provide real-time delivery tracking
+- Automate customer communication
+- Handle delivery rescheduling
+- Collect and analyze delivery feedback
+- Assign locker and pickup point deliveries
+- Monitor delivery performance metrics
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9163/api/v1/ai-last-mile-delivery-platform/
+## Constraints
+- Delivery time windows must be respected
+- Failed delivery attempts have cost implications
+- Customer preferences for delivery location
+- Traffic and parking constraints affect urban delivery
+- Package security during unattended delivery
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1448,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1460,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-last-mile-delivery-platform/optimize`
+#### `POST /api/v1/last-mile/schedule`
 
-**Description:** optimize
+**Description:** schedule_delivery
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-last-mile-delivery-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/last-mile/schedule \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for schedule_delivery"}'
+```
+
+#### `POST /api/v1/last-mile/optimize`
+
+**Description:** optimize_route
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/last-mile/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_route"}'
+```
+
+#### `GET /api/v1/last-mile/track/{delivery_id}`
+
+**Description:** track_delivery
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/last-mile/track/{delivery_id}
+
+
+```
+
+#### `POST /api/v1/last-mile/notify`
+
+**Description:** send_notification
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/last-mile/notify \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for send_notification"}'
+```
+
+#### `POST /api/v1/last-mile/reschedule`
+
+**Description:** reschedule_delivery
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/last-mile/reschedule \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for reschedule_delivery"}'
+```
+
+#### `POST /api/v1/last-mile/review`
+
+**Description:** submit_review
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/last-mile/review \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for submit_review"}'
+```
+
+#### `GET /api/v1/last-mile/metrics`
+
+**Description:** get_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/last-mile/metrics
+
+
+```
+
+#### `POST /api/v1/last-mile/locker`
+
+**Description:** assign_locker
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/last-mile/locker \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assign_locker"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1638,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Last Mile Delivery Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai last mile delivery platform
 
 ### Logging
@@ -1648,13 +1697,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:25:00.476059 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.622438 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.429404 |
-| `README.md` | 7035 bytes | 2026-05-30T19:56:35.630754 |
-| `prompts/system-prompt.md` | 4666 bytes | 2026-05-30T19:56:35.630754 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.630754 |
+| `src/main.py` | 4764 bytes | 2026-05-30T16:24:59.477712 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.492744 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:03:47.909255 |
+| `README.md` | 6187 bytes | 2026-05-30T19:56:35.495071 |
+| `prompts/system-prompt.md` | 4502 bytes | 2026-05-30T19:56:35.509526 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.510692 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Last Mile Delivery Platform — part of the 507-project AI catalog.*

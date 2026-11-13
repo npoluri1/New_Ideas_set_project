@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Insurance Risk Engine
 
 > **Project Directory:** `AI_Insurance_Risk_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.870209
+> **Last Generated:** 2026-05-30T19:57:20.194894
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Insurance Risk Engine
+AI-powered insurance risk assessment engine for underwriting, pricing, reserving, and catastrophe modeling across life, health, property, and casualty lines.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 80 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,147 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-insurance-risk-engine/optimize` | optimize |
+| `POST` | `/api/v1/insurance/risk/assess` | assess_risk |
+| `POST` | `/api/v1/insurance/risk/price` | calculate_premium |
+| `POST` | `/api/v1/insurance/risk/reserve` | calculate_reserve |
+| `POST` | `/api/v1/insurance/risk/catastrophe` | catastrophe_model |
+| `GET` | `/api/v1/insurance/risk/portfolio` | portfolio_risk |
+| `POST` | `/api/v1/insurance/risk/segregation` | risk_segmentation |
+| `POST` | `/api/v1/insurance/risk/reinsurance` | reinsurance_optimization |
+| `GET` | `/api/v1/insurance/risk/report` | risk_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>assess_risk</b> — <code>/api/v1/insurance/risk/assess</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Risk Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/insurance/risk/assess")
+async def assess_risk(req: RiskAssessRequest):
+    base_risk = 30
+    if req.health_status == "poor": base_risk += 25
+    if "mining" in req.occupation.lower() or "construction" in req.occupation.lower(): base_risk += 15
+    if req.applicant_age > 60: base_risk += 10
+    risk_score = min(100, base_risk)
+    classification = "preferred" if risk_score < 20 else "standard" if risk_score < 50 else "substandard" if risk_score < 75 else "declined"
+    return {"status": "success", "result": {"risk_score": risk_score, "classification": classification, "key_factors": ["age", "health", "occupation"], "modifiers": [{"factor": "smoking", "impact": "+15 points", "applies": False}], "recommended_action": "accept" if classification != "declined" else "decline"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-insurance-risk-engine/optimize</code></summary>
+<summary><b>calculate_premium</b> — <code>/api/v1/insurance/risk/price</code></summary>
 
 ```python
-@app.post("/api/v1/ai-insurance-risk-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "endpoint": "/api/v1/ai-insurance-risk-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Risk Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/insurance/risk/price")
+async def calculate_premium(req: PriceRequest):
+    base_rate = 0.005
+    risk_multiplier = 1 + (req.risk_score / 100) * 2
+    premium = req.coverage_amount * base_rate * risk_multiplier / (req.term_years ** 0.1)
+    return {"status": "success", "result": {"annual_premium": round(premium, 2), "monthly_premium": round(premium / 12, 2), "base_rate": base_rate, "risk_multiplier": round(risk_multiplier, 4), "loadings": [{"type": "age_loading", "amount": round(premium * 0.05, 2)}, {"type": "occupation_loading", "amount": round(premium * 0.03, 2)}], "total_premium": round(premium * 1.08, 2)}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>calculate_reserve</b> — <code>/api/v1/insurance/risk/reserve</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/insurance/risk/reserve")
+async def calculate_reserve(req: ReserveRequest):
+    return {"status": "success", "result": {"line_of_business": req.line_of_business, "accident_year": req.accident_year, "case_reserves": round(req.paid_losses * 0.3, 2), "ibnr_reserve": round(req.paid_losses * 0.15, 2), "total_reserve": round(req.paid_losses * 0.45, 2), "methods": [{"method": "chain_ladder", "estimate": round(req.paid_losses * 0.42, 2)}, {"method": "bornhuetter_ferguson", "estimate": round(req.paid_losses * 0.48, 2)}, {"method": "ml_ensemble", "estimate": round(req.paid_losses * 0.45, 2)}], "selected_method": "ml_ensemble", "confidence_interval": {"p50": round(req.paid_losses * 0.45, 2), "p10": round(req.paid_losses * 0.35, 2), "p90": round(req.paid_losses * 0.60, 2)}}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (80 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Insurance Risk Engine",
-    description="API for AI Insurance Risk Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Insurance Risk Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class RiskAssessRequest(BaseModel):
+    applicant_age: int
+    coverage_amount: float
+    health_status: str
+    occupation: str
+    lifestyle: Optional[dict] = None
+    line_of_business: str
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PriceRequest(BaseModel):
+    risk_score: float
+    coverage_amount: float
+    term_years: int
+    line_of_business: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ReserveRequest(BaseModel):
+    line_of_business: str
+    accident_year: int
+    paid_losses: float
+    reported_claims: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CatastropheRequest(BaseModel):
+    peril_type: str
+    location: str
+    exposure_value: float
+    scenario: Optional[str] = "base"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Risk Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/insurance/risk/assess")
+async def assess_risk(req: RiskAssessRequest):
+    base_risk = 30
+    if req.health_status == "poor": base_risk += 25
+    if "mining" in req.occupation.lower() or "construction" in req.occupation.lower(): base_risk += 15
+    if req.applicant_age > 60: base_risk += 10
+    risk_score = min(100, base_risk)
+    classification = "preferred" if risk_score < 20 else "standard" if risk_score < 50 else "substandard" if risk_score < 75 else "declined"
+    return {"status": "success", "result": {"risk_score": risk_score, "classification": classification, "key_factors": ["age", "health", "occupation"], "modifiers": [{"factor": "smoking", "impact": "+15 points", "applies": False}], "recommended_action": "accept" if classification != "declined" else "decline"}}
 
+@app.post("/api/v1/insurance/risk/price")
+async def calculate_premium(req: PriceRequest):
+    base_rate = 0.005
+    risk_multiplier = 1 + (req.risk_score / 100) * 2
+    premium = req.coverage_amount * base_rate * risk_multiplier / (req.term_years ** 0.1)
+    return {"status": "success", "result": {"annual_premium": round(premium, 2), "monthly_premium": round(premium / 12, 2), "base_rate": base_rate, "risk_multiplier": round(risk_multiplier, 4), "loadings": [{"type": "age_loading", "amount": round(premium * 0.05, 2)}, {"type": "occupation_loading", "amount": round(premium * 0.03, 2)}], "total_premium": round(premium * 1.08, 2)}}
 
-@app.post("/api/v1/ai-insurance-risk-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "endpoint": "/api/v1/ai-insurance-risk-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Risk Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-risk-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "endpoint": "/api/v1/ai-insurance-risk-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Risk Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-risk-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-insurance-risk-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-risk-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "endpoint": "/api/v1/ai-insurance-risk-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Risk Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-risk-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-insurance-risk-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Risk Engine",
-        "endpoint": "/api/v1/ai-insurance-risk-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Risk Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/insurance/risk/reserve")
+async def calculate_reserve(req: ReserveRequest):
+    return {"status": "success", "result": {"line_of_business": req.line_of_business, "accident_year": req.accident_year, "case_reserves": round(req.paid_losses * 0.3, 2), "ibnr_reserve": round(req.paid_losses * 0.15, 2), "total_reserve": round(req.paid_losses * 0.45, 2), "methods": [{"method": "chain_ladder", "estimate": round(req.paid_losses * 0.42, 2)}, {"method": "bornhuetter_ferguson", "estimate": round(req.paid_losses * 0.48, 2)}, {"method": "ml_ensemble", "estimate": round(req.paid_losses * 0.45, 2)}], "selected_method": "ml_ensemble", "confidence_interval": {"p50": round(req.paid_losses * 0.45, 2), "p10": round(req.paid_losses * 0.35, 2), "p90": round(req.paid_losses * 0.60, 2)}}}
+
+@app.post("/api/v1/insurance/risk/catastrophe")
+async def catastrophe_model(req: CatastropheRequest):
+    return {"status": "success", "result": {"peril": req.peril_type, "location": req.location, "exposure": req.exposure_value, "annual_loss_exceedance": [{"return_period": 10, "loss": round(req.exposure_value * 0.02, 2)}, {"return_period": 50, "loss": round(req.exposure_value * 0.08, 2)}, {"return_period": 100, "loss": round(req.exposure_value * 0.15, 2)}, {"return_period": 250, "loss": round(req.exposure_value * 0.25, 2)}], "aep": 0.015, "oep": 0.012, "var_95": round(req.exposure_value * 0.10, 2), "tvar_95": round(req.exposure_value * 0.18, 2), "scenario_result": req.scenario}}
+
+@app.get("/api/v1/insurance/risk/portfolio")
+async def portfolio_risk():
+    return {"status": "success", "result": {"total_exposure": 500000000, "risk_based_capital": 65000000, "solvency_ratio": 2.45, "loss_ratio": 0.62, "combined_ratio": 0.95, "concentration": {"line_of_business": {"life": 0.35, "health": 0.25, "property": 0.25, "casualty": 0.15}, "geography": {"USA": 0.50, "Europe": 0.25, "Asia": 0.15, "Other": 0.10}}, "tail_risk": {"var_99": 25000000, "tvar_99": 45000000}}}
+
+@app.post("/api/v1/insurance/risk/segregation")
+async def risk_segmentation(segment_params: dict):
+    return {"status": "success", "result": {"segments": [{"name": "Low Risk Group A", "size": 15000, "avg_risk_score": 15, "loss_ratio": 0.35}, {"name": "Standard Group B", "size": 25000, "avg_risk_score": 40, "loss_ratio": 0.55}, {"name": "High Risk Group C", "size": 8000, "avg_risk_score": 72, "loss_ratio": 0.82}], "segmentation_model": "gradient_boosting", "lift_chart": [{"decile": 1, "response_rate": 0.02}, {"decile": 5, "response_rate": 0.05}, {"decile": 10, "response_rate": 0.15}]}}
+
+@app.post("/api/v1/insurance/risk/reinsurance")
+async def reinsurance_optimization(portfolio_data: dict):
+    return {"status": "success", "result": {"recommended_structure": {"type": "excess_of_loss", "retention": 10000000, "limit": 90000000, "premium": 2500000}, "alternatives": [{"type": "quota_share", "cession": 0.30, "premium": 3000000}, {"type": "stop_loss", "attachment": 0.80, "limit": 0.95}], "risk_transfer_efficiency": 0.65, "capital_relief": 12000000}}
+
+@app.get("/api/v1/insurance/risk/report")
+async def risk_report(report_type: str = "quarterly"):
+    return {"status": "success", "result": {"report_type": report_type, "generated_at": datetime.now().isoformat(), "risk_overview": {"total_risk_score": 42.5, "portfolio_health": "good", "key_risks": ["Natural catastrophe exposure in Florida", "Long-term care claims trend"], "action_items": ["Review FL property rates", "Increase LTC reserves"]}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9088)
+    uvicorn.run(app, host="0.0.0.0", port=8161)
 
 ```
 
@@ -1167,8 +1070,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1081,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Insurance Risk Engine
+# AI Insurance Risk Engine
 
 ## Description
-AI-powered Insurance Risk platform for advanced reasoning, computation, and decision intelligence
+AI-powered insurance risk assessment engine for underwriting, pricing, reserving, and catastrophe modeling across life, health, property, and casualty lines.
 
 ## Architecture
-
-The AI Insurance Risk Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-insurance-risk-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Risk Modeler**: ML-based risk scoring for various insurance products
+- **Pricing Engine**: Dynamic pricing with granular risk segmentation
+- **Reserving Module**: Loss reserving using chain ladder, Bornhuetter-Ferguson, and ML
+- **Catastrophe Modeler**: Natural disaster and climate risk modeling
+- **Reinsurance Optimizer**: Optimal reinsurance structure recommendations
 
 
 ## Unified Tech Stack
@@ -1222,16 +1119,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-insurance-risk-engine/process | Process input data and return results |
-| POST | /api/v1/ai-insurance-risk-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-insurance-risk-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-insurance-risk-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-insurance-risk-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-insurance-risk-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-insurance-risk-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/insurance/risk/assess` | POST | Assess risk for insurance application |
+| `/api/v1/insurance/risk/price` | POST | Calculate risk-based premium |
+| `/api/v1/insurance/risk/reserve` | POST | Calculate loss reserves |
+| `/api/v1/insurance/risk/catastrophe` | POST | Run catastrophe model |
+| `/api/v1/insurance/risk/portfolio` | GET | Get portfolio risk metrics |
+| `/api/v1/insurance/risk/segregation` | POST | Risk segmentation analysis |
+| `/api/v1/insurance/risk/reinsurance` | POST | Recommend reinsurance structure |
+| `/api/v1/insurance/risk/report` | GET | Generate risk report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1234,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Insurance Risk Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Insurance Risk platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Insurance Risk Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Risk Assessment: Evaluate insurance applications using ML models.
+2. Pricing: Calculate risk-based premiums using granular segmentation.
+3. Reserving: Estimate loss reserves with actuarial and ML methods.
+4. Catastrophe Modeling: Model natural disaster and extreme event risks.
+5. Portfolio Risk: Aggregate risk metrics and concentration analysis.
+6. Reinsurance: Optimize risk transfer structures.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9088/api/v1/ai-insurance-risk-engine/
+Guidelines:
+- Use approved actuarial tables and regulatory frameworks.
+- Validate models against actual vs expected experience.
+- Consider tail risk and extreme scenarios.
+- Ensure pricing adequacy under various economic conditions.
+- Maintain model governance documentation.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1363,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/insurance/risk/assess`
 
-**Description:** health_check
+**Description:** assess_risk
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/assess \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assess_risk"}'
+```
+
+#### `POST /api/v1/insurance/risk/price`
+
+**Description:** calculate_premium
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/price \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calculate_premium"}'
+```
+
+#### `POST /api/v1/insurance/risk/reserve`
+
+**Description:** calculate_reserve
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/reserve \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calculate_reserve"}'
+```
+
+#### `POST /api/v1/insurance/risk/catastrophe`
+
+**Description:** catastrophe_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/catastrophe \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for catastrophe_model"}'
+```
+
+#### `GET /api/v1/insurance/risk/portfolio`
+
+**Description:** portfolio_risk
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/insurance/risk/portfolio
 
 
 ```
 
-#### `POST /api/v1/ai-insurance-risk-engine/optimize`
+#### `POST /api/v1/insurance/risk/segregation`
 
-**Description:** optimize
+**Description:** risk_segmentation
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-insurance-risk-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/segregation \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for risk_segmentation"}'
+```
+
+#### `POST /api/v1/insurance/risk/reinsurance`
+
+**Description:** reinsurance_optimization
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/insurance/risk/reinsurance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for reinsurance_optimization"}'
+```
+
+#### `GET /api/v1/insurance/risk/report`
+
+**Description:** risk_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/insurance/risk/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1543,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Insurance Risk Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai insurance risk engine
 
 ### Logging
@@ -1648,13 +1602,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6971 bytes | 2026-05-30T16:25:00.259616 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.588225 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.405832 |
-| `README.md` | 6973 bytes | 2026-05-30T19:56:35.589234 |
-| `prompts/system-prompt.md` | 4652 bytes | 2026-05-30T19:56:35.590792 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.590792 |
+| `src/main.py` | 5954 bytes | 2026-05-30T16:24:59.389880 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.327748 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:55:15.229352 |
+| `README.md` | 6596 bytes | 2026-05-30T19:56:35.332188 |
+| `prompts/system-prompt.md` | 4514 bytes | 2026-05-30T19:56:35.336020 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.336020 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Insurance Risk Engine — part of the 507-project AI catalog.*

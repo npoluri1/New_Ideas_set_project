@@ -1,19 +1,14 @@
-﻿# AGI Foundry
+# AGI Foundry Platform
 
-## Description
-AGI-driven intelligent platform for research, development, and rapid prototyping
+A platform for creating domain-specific AGI systems — Banking AGI, Medical AGI, Engineering AGI, Legal AGI. Each AGI learns continuously, evolves, and collaborates with other AGIs.
 
 ## Architecture
 
-The AGI Foundry follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-foundry/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **AGI Kernel** — Core learning architecture that improves over time
+- **Domain Forge** — Inject domain knowledge, data, and constraints
+- **Continuous Learning** — Learn from every interaction and outcome
+- **AGI Collaboration** — Multi-AGI communication and coordination
+- **Safety Layer** — Alignment, constraints, oversight mechanisms
 
 
 ## Unified Tech Stack
@@ -41,16 +36,12 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/agi-foundry/process | Process input data and return results |
-| POST | /api/v1/agi-foundry/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-foundry/status | Get system status and health metrics |
-| PUT | /api/v1/agi-foundry/configure | Update system configuration parameters |
-| POST | /api/v1/agi-foundry/predict | Generate predictions based on input |
-| GET | /api/v1/agi-foundry/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-foundry/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/agi/forge/create` — Create domain AGI
+- `POST /api/v1/agi/{id}/train` — Train with domain data
+- `POST /api/v1/agi/{id}/query` — Query AGI for insight
+- `POST /api/v1/agi/collaborate` — Multi-AGI collaboration
+- `GET /api/v1/agi/{id}/evolution` — AGI improvement tracking
 
 ## Real-Time AI Integration
 

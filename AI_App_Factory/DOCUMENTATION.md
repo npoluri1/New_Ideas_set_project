@@ -1,14 +1,14 @@
-# Install dependencies
+# AI App Factory
 
 > **Project Directory:** `AI_App_Factory`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.835946
+> **Last Generated:** 2026-05-30T19:57:16.847859
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI App Factory
+An autonomous application factory that mass-produces software applications from standardized templates and configurations. Enables rapid, consistent application creation with built-in quality, security, and compliance checks.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 168 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,258 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-app-factory/optimize` | optimize |
+| `POST` | `/api/v1/factory/blueprint` | factory_blueprint |
+| `POST` | `/api/v1/factory/generate` | factory_generate |
+| `POST` | `/api/v1/factory/customize` | factory_customize |
+| `POST` | `/api/v1/factory/quality-check` | factory_quality_check |
+| `POST` | `/api/v1/factory/deploy` | factory_deploy |
+| `POST` | `/api/v1/factory/blueprint/list` | factory_blueprint_list |
+| `POST` | `/api/v1/factory/metrics` | factory_metrics |
+| `POST` | `/api/v1/factory/batch` | factory_batch |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>factory_blueprint</b> — <code>/api/v1/factory/blueprint</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI App Factory",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-app-factory/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-app-factory/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/factory/blueprint")
+async def factory_blueprint(req: BlueprintRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "endpoint": "/api/v1/ai-app-factory/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "blueprint_id": f"bp-{datetime.now().timestamp():.0f}",
+            "name": req.name,
+            "category": req.category,
+            "template_vars": list(req.template.keys()),
+            "status": "created"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI App Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Blueprint '{req.name}' created"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>factory_generate</b> — <code>/api/v1/factory/generate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/factory/generate")
+async def factory_generate(req: GenerateRequest):
+    app_id = f"app-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "app_id": app_id,
+            "blueprint": req.blueprint_name,
+            "project": req.project_name,
+            "files_created": 32,
+            "backend": {"framework": "fastapi", "endpoints": 8},
+            "frontend": {"framework": "react", "components": 6},
+            "status": "generated"
+        },
+        "message": f"App '{req.project_name}' generated from blueprint '{req.blueprint_name}'"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>factory_customize</b> — <code>/api/v1/factory/customize</code></summary>
+
+```python
+@app.post("/api/v1/factory/customize")
+async def factory_customize(req: CustomizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "app_id": req.app_id,
+            "customizations_applied": list(req.customizations.keys()),
+            "files_modified": 5,
+            "status": "customized"
+        },
+        "message": f"App {req.app_id} customized"
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (168 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI App Factory",
-    description="API for AI App Factory - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI App Factory", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class BlueprintRequest(BaseModel):
+    name: str
+    description: str
+    template: dict
+    category: str = "web_app"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class GenerateRequest(BaseModel):
+    blueprint_name: str
+    project_name: str
+    customization: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CustomizeRequest(BaseModel):
+    app_id: str
+    customizations: dict
+
+class QualityCheckRequest(BaseModel):
+    app_id: str
+
+class DeployRequest(BaseModel):
+    app_id: str
+    environment: str = "staging"
+
+class BlueprintListRequest(BaseModel):
+    category: Optional[str] = None
+
+class MetricsRequest(BaseModel):
+    period: str = "7d"
 
 class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+    blueprint_name: str
+    projects: List[dict]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI App Factory",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-app-factory/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/factory/blueprint")
+async def factory_blueprint(req: BlueprintRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "endpoint": "/api/v1/ai-app-factory/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "blueprint_id": f"bp-{datetime.now().timestamp():.0f}",
+            "name": req.name,
+            "category": req.category,
+            "template_vars": list(req.template.keys()),
+            "status": "created"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI App Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Blueprint '{req.name}' created"
     }
-@app.post("/api/v1/ai-app-factory/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/factory/generate")
+async def factory_generate(req: GenerateRequest):
+    app_id = f"app-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "endpoint": "/api/v1/ai-app-factory/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "app_id": app_id,
+            "blueprint": req.blueprint_name,
+            "project": req.project_name,
+            "files_created": 32,
+            "backend": {"framework": "fastapi", "endpoints": 8},
+            "frontend": {"framework": "react", "components": 6},
+            "status": "generated"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI App Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"App '{req.project_name}' generated from blueprint '{req.blueprint_name}'"
     }
-@app.get("/api/v1/ai-app-factory/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/factory/customize")
+async def factory_customize(req: CustomizeRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "result": {
+            "app_id": req.app_id,
+            "customizations_applied": list(req.customizations.keys()),
+            "files_modified": 5,
+            "status": "customized"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "message": f"App {req.app_id} customized"
+    }
+
+@app.post("/api/v1/factory/quality-check")
+async def factory_quality_check(req: QualityCheckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "app_id": req.app_id,
+            "checks": [
+                {"name": "lint", "status": "passed"},
+                {"name": "security_scan", "status": "passed"},
+                {"name": "dependency_check", "status": "warning", "details": "1 outdated package"},
+                {"name": "test_coverage", "status": "passed", "coverage": 82.5}
+            ],
+            "overall": "passed_with_warnings",
+            "score": 88.5
         }
     }
-@app.put("/api/v1/ai-app-factory/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/factory/deploy")
+async def factory_deploy(req: DeployRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-app-factory/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI App Factory",
-        "endpoint": "/api/v1/ai-app-factory/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "deployment_id": f"dep-{datetime.now().timestamp():.0f}",
+            "app_id": req.app_id,
+            "environment": req.environment,
+            "url": f"https://{req.app_id}.example.com",
+            "status": "deployed",
+            "health": "healthy"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI App Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"App {req.app_id} deployed to {req.environment}"
     }
-@app.get("/api/v1/ai-app-factory/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/factory/blueprint/list")
+async def factory_blueprint_list(req: BlueprintListRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "result": {
+            "blueprints": [
+                {"name": "fastapi-crud", "category": "web_app", "version": "2.0", "usage_count": 45},
+                {"name": "react-dashboard", "category": "frontend", "version": "1.5", "usage_count": 32},
+                {"name": "microservice-base", "category": "backend", "version": "3.0", "usage_count": 78}
+            ],
+            "total": 3,
+            "category": req.category
         }
     }
-@app.post("/api/v1/ai-app-factory/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/factory/metrics")
+async def factory_metrics(req: MetricsRequest):
     return {
         "status": "success",
-        "service": "AI App Factory",
-        "endpoint": "/api/v1/ai-app-factory/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "period": req.period,
+            "apps_generated": 28,
+            "avg_generation_time_seconds": 12.5,
+            "quality_pass_rate": 94.2,
+            "deployments": 25,
+            "top_blueprints": [
+                {"name": "microservice-base", "count": 10},
+                {"name": "fastapi-crud", "count": 8},
+                {"name": "react-dashboard", "count": 6}
             ]
+        }
+    }
+
+@app.post("/api/v1/factory/batch")
+async def factory_batch(req: BatchRequest):
+    return {
+        "status": "success",
+        "result": {
+            "blueprint": req.blueprint_name,
+            "total_projects": len(req.projects),
+            "generated": [f"app-{datetime.now().timestamp():.0f}-{i}" for i in range(len(req.projects))],
+            "status": "batch_completed"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI App Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Generated {len(req.projects)} apps from blueprint '{req.blueprint_name}'"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9061)
+    uvicorn.run(app, host="0.0.0.0", port=8129)
 
 ```
 
@@ -1167,8 +1182,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1193,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI App Factory
+# AI App Factory
 
 ## Description
-AI-powered App platform for automated creation, assembly, and rapid generation
+An autonomous application factory that mass-produces software applications from standardized templates and configurations. Enables rapid, consistent application creation with built-in quality, security, and compliance checks.
 
 ## Architecture
-
-The AI App Factory follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-app-factory/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Blueprint Manager**: Maintains application blueprints and templates
+- **App Generator**: Mass-produces applications from blueprints
+- **Quality Gate**: Automated quality, security, and compliance checks
+- **Customization Engine**: Applies project-specific customizations
+- **Factory Dashboard**: Monitors production pipeline and metrics
 
 
 ## Unified Tech Stack
@@ -1222,16 +1231,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-app-factory/process | Process input data and return results |
-| POST | /api/v1/ai-app-factory/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-app-factory/status | Get system status and health metrics |
-| PUT | /api/v1/ai-app-factory/configure | Update system configuration parameters |
-| POST | /api/v1/ai-app-factory/predict | Generate predictions based on input |
-| GET | /api/v1/ai-app-factory/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-app-factory/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/factory/blueprint` | Create or update blueprint |
+| POST | `/api/v1/factory/generate` | Generate app from blueprint |
+| POST | `/api/v1/factory/customize` | Customize generated app |
+| POST | `/api/v1/factory/quality-check` | Run quality checks |
+| POST | `/api/v1/factory/deploy` | Deploy generated app |
+| POST | `/api/v1/factory/blueprint/list` | List available blueprints |
+| POST | `/api/v1/factory/metrics` | Get factory production metrics |
+| POST | `/api/v1/factory/batch` | Batch generate multiple apps |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1347,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI App Factory, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered App platform for automated creation, assembly, and rapid generation.
+You are the AI App Factory — an autonomous factory that mass-produces software applications from standardized templates with built-in quality, security, and compliance checks.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Create and manage application blueprints
+- Generate applications from blueprints
+- Customize generated applications
+- Run quality, security, and compliance checks
+- Deploy generated applications
+- List and discover available blueprints
+- Track factory production metrics
+- Batch generate multiple applications
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9061/api/v1/ai-app-factory/
+Standardize for consistency while allowing customization. Ensure every application meets quality gates before delivery. Continuously improve blueprints based on feedback.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1474,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/factory/blueprint`
 
-**Description:** health_check
+**Description:** factory_blueprint
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/factory/blueprint \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_blueprint"}'
 ```
 
-#### `POST /api/v1/ai-app-factory/optimize`
+#### `POST /api/v1/factory/generate`
 
-**Description:** optimize
+**Description:** factory_generate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-app-factory/optimize \
+curl -X POST http://localhost:PORT/api/v1/factory/generate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for factory_generate"}'
+```
+
+#### `POST /api/v1/factory/customize`
+
+**Description:** factory_customize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/customize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_customize"}'
+```
+
+#### `POST /api/v1/factory/quality-check`
+
+**Description:** factory_quality_check
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/quality-check \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_quality_check"}'
+```
+
+#### `POST /api/v1/factory/deploy`
+
+**Description:** factory_deploy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/deploy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_deploy"}'
+```
+
+#### `POST /api/v1/factory/blueprint/list`
+
+**Description:** factory_blueprint_list
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/blueprint/list \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_blueprint_list"}'
+```
+
+#### `POST /api/v1/factory/metrics`
+
+**Description:** factory_metrics
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/metrics \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_metrics"}'
+```
+
+#### `POST /api/v1/factory/batch`
+
+**Description:** factory_batch
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/batch \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for factory_batch"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1654,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI App Factory** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai app factory
 
 ### Logging
@@ -1648,13 +1713,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6721 bytes | 2026-05-30T16:24:57.946488 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.125009 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.018620 |
-| `README.md` | 6854 bytes | 2026-05-30T19:56:34.167543 |
-| `prompts/system-prompt.md` | 4613 bytes | 2026-05-30T19:56:34.189611 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.190148 |
+| `src/main.py` | 5458 bytes | 2026-05-30T16:24:57.679080 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.964211 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:07.528437 |
+| `README.md` | 6557 bytes | 2026-05-30T19:56:33.988535 |
+| `prompts/system-prompt.md` | 4442 bytes | 2026-05-30T19:56:34.019880 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.021740 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI App Factory — part of the 507-project AI catalog.*

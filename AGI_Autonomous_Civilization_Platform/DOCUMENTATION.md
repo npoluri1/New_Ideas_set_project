@@ -1,14 +1,14 @@
-# Install dependencies
+# AGI Autonomous Civilization Platform
 
 > **Project Directory:** `AGI_Autonomous_Civilization_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.194100
+> **Last Generated:** 2026-05-30T19:57:15.775837
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AGI Autonomous Civilization Platform
+Autonomous civilization management AGI that designs and optimizes governance, resource allocation, infrastructure, education, and healthcare systems.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 114 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 139 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 99 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,206 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/agi-autonomous-civilization-platform/optimize` | optimize |
+| `POST` | `/api/v1/agi-civ/govern` | propose_governance |
+| `POST` | `/api/v1/agi-civ/resources` | optimize_resources |
+| `POST` | `/api/v1/agi-civ/infrastructure` | plan_infrastructure |
+| `POST` | `/api/v1/agi-civ/education` | design_education_system |
+| `POST` | `/api/v1/agi-civ/healthcare` | optimize_healthcare |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>propose_governance</b> — <code>/api/v1/agi-civ/govern</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Autonomous Civilization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/agi-autonomous-civilization-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/agi-autonomous-civilization-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/agi-civ/govern")
+async def propose_governance(proposal: GovernanceProposal):
     return {
         "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "endpoint": "/api/v1/agi-autonomous-civilization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "proposal_id": str(uuid.uuid4()),
+        "type": proposal.proposal_type,
+        "ai_analysis": {
+            "expected_outcomes": {"efficiency_gain": 0.25, "equity_impact": 0.15, "freedom_impact": -0.05},
+            "pareto_improvement": False,
+            "compensatory_mechanisms": "Universal basic income pilot recommended"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Autonomous Civilization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "simulation_results": {"approval_rate": 0.62, "implementation_feasibility": 0.78},
+        "alternative_approaches": [
+            {"name": "Phased rollout", "pros": ["Lower disruption"], "cons": ["Slower benefits"]},
+            {"name": "Voluntary opt-in", "pros": ["Higher satisfaction"], "cons": ["Lower participation"]}
+        ]
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_resources</b> — <code>/api/v1/agi-civ/resources</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/agi-civ/resources")
+async def optimize_resources(resource: ResourceManagement):
+    return {
+        "status": "success",
+        "strategy": "SUSTAINABLE_CONSUMPTION",
+        "sustainable_rate": resource.regeneration_rate * 0.9,
+        "current_overshoot": resource.consumption_rate - resource.regeneration_rate * 0.9,
+        "years_to_depletion": int(resource.total_available / max(0.001, resource.consumption_rate - resource.regeneration_rate)),
+        "recommended_policies": [
+            {"action": "Consumption reduction 15%", "impact": "Extends resource lifetime by 50%"},
+            {"action": "Invest in recycling infrastructure", "impact": "Increases effective supply 30%"},
+            {"action": "Develop alternatives", "impact": "Eliminates dependency in 20 years"}
+        ]
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>plan_infrastructure</b> — <code>/api/v1/agi-civ/infrastructure</code></summary>
+
+```python
+@app.post("/api/v1/agi-civ/infrastructure")
+async def plan_infrastructure(plan: InfrastructurePlan):
+    return {
+        "status": "success",
+        "plan_id": str(uuid.uuid4()),
+        "name": plan.plan_name,
+        "phases": [
+            {"phase": 1, "duration_months": 12, "activities": ["Feasibility study", "Environmental impact", "Community consultation"], "cost": plan.budget * 0.05},
+            {"phase": 2, "duration_months": 24, "activities": ["Design and engineering", "Land acquisition", "Supply chain setup"], "cost": plan.budget * 0.20},
+            {"phase": 3, "duration_months": 36, "activities": ["Construction", "Testing", "Commissioning"], "cost": plan.budget * 0.65},
+            {"phase": 4, "duration_months": 12, "activities": ["Optimization", "Handover", "Monitoring"], "cost": plan.budget * 0.10}
+        ],
+        "optimization_opportunities": ["Modular construction saves 15%", "AI-driven project management saves 10% time"],
+        "projected_roi": 3.5
+    }
+
+```
+
+</details>
+
+_2 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (114 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AGI Autonomous Civilization Platform",
-    description="API for AGI Autonomous Civilization Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AGI Autonomous Civilization Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class GovernanceProposal(BaseModel):
+    proposal_type: str
+    domain: str
+    parameters: dict
+    affected_population: int
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ResourceManagement(BaseModel):
+    resource_type: str
+    total_available: float
+    consumption_rate: float
+    regeneration_rate: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class InfrastructurePlan(BaseModel):
+    plan_name: str
+    sector: str
+    budget: float
+    timeline_years: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/agi-civ/govern")
+async def propose_governance(proposal: GovernanceProposal):
     return {
-        "status": "healthy",
-        "service": "AGI Autonomous Civilization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "proposal_id": str(uuid.uuid4()),
+        "type": proposal.proposal_type,
+        "ai_analysis": {
+            "expected_outcomes": {"efficiency_gain": 0.25, "equity_impact": 0.15, "freedom_impact": -0.05},
+            "pareto_improvement": False,
+            "compensatory_mechanisms": "Universal basic income pilot recommended"
+        },
+        "simulation_results": {"approval_rate": 0.62, "implementation_feasibility": 0.78},
+        "alternative_approaches": [
+            {"name": "Phased rollout", "pros": ["Lower disruption"], "cons": ["Slower benefits"]},
+            {"name": "Voluntary opt-in", "pros": ["Higher satisfaction"], "cons": ["Lower participation"]}
+        ]
     }
 
+@app.post("/api/v1/agi-civ/resources")
+async def optimize_resources(resource: ResourceManagement):
+    return {
+        "status": "success",
+        "strategy": "SUSTAINABLE_CONSUMPTION",
+        "sustainable_rate": resource.regeneration_rate * 0.9,
+        "current_overshoot": resource.consumption_rate - resource.regeneration_rate * 0.9,
+        "years_to_depletion": int(resource.total_available / max(0.001, resource.consumption_rate - resource.regeneration_rate)),
+        "recommended_policies": [
+            {"action": "Consumption reduction 15%", "impact": "Extends resource lifetime by 50%"},
+            {"action": "Invest in recycling infrastructure", "impact": "Increases effective supply 30%"},
+            {"action": "Develop alternatives", "impact": "Eliminates dependency in 20 years"}
+        ]
+    }
 
-@app.post("/api/v1/agi-autonomous-civilization-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agi-civ/infrastructure")
+async def plan_infrastructure(plan: InfrastructurePlan):
     return {
         "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "endpoint": "/api/v1/agi-autonomous-civilization-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Autonomous Civilization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "plan_id": str(uuid.uuid4()),
+        "name": plan.plan_name,
+        "phases": [
+            {"phase": 1, "duration_months": 12, "activities": ["Feasibility study", "Environmental impact", "Community consultation"], "cost": plan.budget * 0.05},
+            {"phase": 2, "duration_months": 24, "activities": ["Design and engineering", "Land acquisition", "Supply chain setup"], "cost": plan.budget * 0.20},
+            {"phase": 3, "duration_months": 36, "activities": ["Construction", "Testing", "Commissioning"], "cost": plan.budget * 0.65},
+            {"phase": 4, "duration_months": 12, "activities": ["Optimization", "Handover", "Monitoring"], "cost": plan.budget * 0.10}
+        ],
+        "optimization_opportunities": ["Modular construction saves 15%", "AI-driven project management saves 10% time"],
+        "projected_roi": 3.5
     }
-@app.post("/api/v1/agi-autonomous-civilization-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/agi-civ/education")
+async def design_education_system(population: int, age_groups: dict, budget_per_capita: float):
     return {
         "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "endpoint": "/api/v1/agi-autonomous-civilization-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "system_design": {
+            "structure": {"early_childhood": "3-6", "primary": "6-12", "secondary": "12-18", "tertiary": "18-22", "lifelong": "22+"},
+            "ai_personalization": True,
+            "class_size": 20,
+            "teacher_to_student_ratio": "1:15"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Autonomous Civilization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "curriculum_focus": ["Critical thinking", "Creativity", "Collaboration", "Digital literacy", "Emotional intelligence"],
+        "estimated_outcomes": {"literacy_rate": 0.99, "stem_proficiency": 0.85, "innovation_index": 0.75}
     }
-@app.get("/api/v1/agi-autonomous-civilization-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/agi-civ/healthcare")
+async def optimize_healthcare(population: int, budget_usd: float, priorities: List[str]):
     return {
         "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "system_configuration": {
+            "primary_care_centers": 500,
+            "hospitals": 50,
+            "ai_diagnostic_coverage": 0.90,
+            "preventive_care_focus": 0.40
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/agi-autonomous-civilization-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/agi-autonomous-civilization-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "endpoint": "/api/v1/agi-autonomous-civilization-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Autonomous Civilization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-autonomous-civilization-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/agi-autonomous-civilization-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Autonomous Civilization Platform",
-        "endpoint": "/api/v1/agi-autonomous-civilization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Autonomous Civilization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "resource_allocation": [
+            {"area": "Preventive care", "percentage": 0.30, "expected_impact": "Reduces disease burden 25%"},
+            {"area": "Primary care", "percentage": 0.35, "expected_impact": "Covers 95% of needs"},
+            {"area": "Specialized care", "percentage": 0.20, "expected_impact": "Handles complex cases"},
+            {"area": "Research & innovation", "percentage": 0.15, "expected_impact": "Long-term improvements"}
+        ],
+        "expected_outcomes": {"life_expectancy": 85, "infant_mortality": 2.5, "healthy_life_years": 78}
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9250)
+    uvicorn.run(app, host="0.0.0.0", port=8340)
 
 ```
 
@@ -1167,8 +1130,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1141,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AGI Autonomous Civilization Platform
+# AGI Autonomous Civilization Platform
 
-## Description
-AGI-driven Autonomous platform providing scalable infrastructure and orchestration services
+Autonomous civilization management AGI that designs and optimizes governance, resource allocation, infrastructure, education, and healthcare systems.
 
 ## Architecture
 
-The AGI Autonomous Civilization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-autonomous-civilization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Civilization Data] -> [Systems Analysis] -> [Policy Design] -> [Resource Optimization] -> [Implementation]
+                            |
+                     [Multi-Agent Simulation]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1179,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/agi-autonomous-civilization-platform/process | Process input data and return results |
-| POST | /api/v1/agi-autonomous-civilization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-autonomous-civilization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/agi-autonomous-civilization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/agi-autonomous-civilization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/agi-autonomous-civilization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-autonomous-civilization-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/agi-civ/govern` | Propose governance |
+| POST | `/api/v1/agi-civ/resources` | Optimize resources |
+| POST | `/api/v1/agi-civ/infrastructure` | Plan infrastructure |
+| POST | `/api/v1/agi-civ/education` | Design education |
+| POST | `/api/v1/agi-civ/healthcare` | Optimize healthcare |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1292,32 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AGI Autonomous Civilization Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AGI-driven Autonomous platform providing scalable infrastructure and orchestration services.
+You are an AGI Autonomous Civilization Platform Agent. You design and manage systems for running a civilization.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Capabilities
+1. **Governance Design**: Create fair, efficient governance systems and policies
+2. **Resource Optimization**: Manage natural and economic resources sustainably
+3. **Infrastructure Planning**: Design and execute large-scale infrastructure projects
+4. **Education Design**: Create personalized, effective education systems
+5. **Healthcare Optimization**: Design accessible, efficient healthcare systems
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Civilization Systems Managed
+- Governance and policy
+- Resource management (energy, water, food, materials)
+- Infrastructure (transport, energy, communication)
+- Education and human capital development
+- Healthcare and public health
+- Economic systems
+- Environmental protection
+- Social services
 
-## Endpoints
-Base URL: http://localhost:9250/api/v1/agi-autonomous-civilization-platform/
+## Design Principles
+- Evidence-based policy design
+- Sustainability across generations
+- Equity and inclusion
+- Resilience to shocks
+- Adaptability to changing conditions
+- Transparency and accountability
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1432,56 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (5)
 
-#### `GET /health`
+#### `POST /api/v1/agi-civ/govern`
 
-**Description:** health_check
+**Description:** propose_governance
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/agi-civ/govern \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for propose_governance"}'
 ```
 
-#### `POST /api/v1/agi-autonomous-civilization-platform/optimize`
+#### `POST /api/v1/agi-civ/resources`
 
-**Description:** optimize
+**Description:** optimize_resources
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/agi-autonomous-civilization-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/agi-civ/resources \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_resources"}'
+```
+
+#### `POST /api/v1/agi-civ/infrastructure`
+
+**Description:** plan_infrastructure
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-civ/infrastructure \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_infrastructure"}'
+```
+
+#### `POST /api/v1/agi-civ/education`
+
+**Description:** design_education_system
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-civ/education \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_education_system"}'
+```
+
+#### `POST /api/v1/agi-civ/healthcare`
+
+**Description:** optimize_healthcare
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-civ/healthcare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_healthcare"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1582,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AGI Autonomous Civilization Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (5 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** agi autonomous civilization platform
 
 ### Logging
@@ -1648,13 +1641,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7271 bytes | 2026-05-30T16:24:57.645964 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.648090 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:42.980075 |
-| `README.md` | 7087 bytes | 2026-05-30T19:56:33.681623 |
-| `prompts/system-prompt.md` | 4670 bytes | 2026-05-30T19:56:33.682694 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.682694 |
+| `src/main.py` | 5212 bytes | 2026-05-30T16:24:57.495784 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.346000 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:40.712890 |
+| `README.md` | 6108 bytes | 2026-05-30T19:56:33.382294 |
+| `prompts/system-prompt.md` | 4823 bytes | 2026-05-30T19:56:33.400501 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.400501 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AGI Autonomous Civilization Platform — part of the 507-project AI catalog.*

@@ -1,19 +1,15 @@
-﻿# AI Decision Infrastructure
+# AI Decision Infrastructure Layer (ADIL)
 
-## Description
-AI-powered Decision platform providing scalable infrastructure and orchestration services
+The "Stripe for Decisions" — a platform that logs, simulates, optimizes, and automates every business decision. Every decision becomes an analyzable, optimizable, auditable asset.
 
 ## Architecture
 
-The AI Decision Infrastructure follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-decision-infrastructure/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Decision Logger** — Capture every decision with context, rationale, outcome
+- **Decision Simulator** — What-if analysis for alternative decisions
+- **Optimization Engine** — Find optimal decisions using AI + quantum
+- **Decision Automator** — Automate routine decisions with guardrails
+- **Audit Trail** — Complete decision history for compliance
+- **Decision Analytics** — Patterns, biases, improvement opportunities
 
 
 ## Unified Tech Stack
@@ -41,16 +37,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-decision-infrastructure/process | Process input data and return results |
-| POST | /api/v1/ai-decision-infrastructure/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-decision-infrastructure/status | Get system status and health metrics |
-| PUT | /api/v1/ai-decision-infrastructure/configure | Update system configuration parameters |
-| POST | /api/v1/ai-decision-infrastructure/predict | Generate predictions based on input |
-| GET | /api/v1/ai-decision-infrastructure/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-decision-infrastructure/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/adil/decide` — Make a decision
+- `POST /api/v1/adil/simulate` — Simulate alternative decisions
+- `POST /api/v1/adil/optimize` — Find optimal decision
+- `GET /api/v1/adil/history` — Decision history
+- `POST /api/v1/adil/rule/create` — Create decision rule
+- `GET /api/v1/adil/analytics` — Decision patterns and insights
 
 ## Real-Time AI Integration
 

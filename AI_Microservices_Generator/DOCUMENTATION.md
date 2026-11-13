@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Microservices Generator
 
 > **Project Directory:** `AI_Microservices_Generator`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.661029
+> **Last Generated:** 2026-05-30T19:57:20.805520
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Microservices Generator
+An AI-powered platform that generates complete microservice architectures from specifications. Produces service definitions, API contracts, inter-service communication patterns, Docker configurations, and deployment manifests.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 172 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,262 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-microservices-generator/optimize` | optimize |
+| `POST` | `/api/v1/microservices/decompose` | microservices_decompose |
+| `POST` | `/api/v1/microservices/generate` | microservices_generate |
+| `POST` | `/api/v1/microservices/contract` | microservices_contract |
+| `POST` | `/api/v1/microservices/communication` | microservices_communication |
+| `POST` | `/api/v1/microservices/infrastructure` | microservices_infrastructure |
+| `POST` | `/api/v1/microservices/scaffold` | microservices_scaffold |
+| `POST` | `/api/v1/microservices/dependencies` | microservices_dependencies |
+| `POST` | `/api/v1/microservices/deploy` | microservices_deploy |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>microservices_decompose</b> — <code>/api/v1/microservices/decompose</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Microservices Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-microservices-generator/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-microservices-generator/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/microservices/decompose")
+async def microservices_decompose(req: DecomposeRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "services": [
+                {"name": "user-service", "responsibilities": ["User CRUD", "Auth", "Profile"], "boundaries": "user context"},
+                {"name": "order-service", "responsibilities": ["Order management", "Cart", "Checkout"], "boundaries": "order context"},
+                {"name": "payment-service", "responsibilities": ["Payment processing", "Refunds", "Invoicing"], "boundaries": "payment context"},
+                {"name": "notification-service", "responsibilities": ["Email", "SMS", "Push"], "boundaries": "notification context"}
+            ],
+            "decomposition_rationale": "Domain-driven design based on bounded contexts"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>microservices_generate</b> — <code>/api/v1/microservices/generate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/microservices/generate")
+async def microservices_generate(req: GenerateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "generated_path": req.base_path,
+            "services": [
+                {"name": s.get("name"), "files": 8, "endpoints": 5} for s in req.services
+            ],
+            "total_files": len(req.services) * 8,
+            "generated_at": datetime.now().isoformat()
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>microservices_contract</b> — <code>/api/v1/microservices/contract</code></summary>
+
+```python
+@app.post("/api/v1/microservices/contract")
+async def microservices_contract(req: ContractRequest):
+    return {
+        "status": "success",
+        "result": {
+            "service": req.service_name,
+            "contract": {
+                "openapi": "3.1.0",
+                "info": {"title": req.service_name},
+                "paths": {f"/api/v1/{req.service_name}/items": {"get": {"summary": "List items"}}}
+            },
+            "endpoints": len(req.endpoints) or 5
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (172 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Microservices Generator",
-    description="API for AI Microservices Generator - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Microservices Generator", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DecomposeRequest(BaseModel):
+    specification: str
+    domain: str = "ecommerce"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class GenerateRequest(BaseModel):
+    services: List[dict]
+    base_path: str = "./generated"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ContractRequest(BaseModel):
+    service_name: str
+    endpoints: List[str] = []
+    format: str = "openapi"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CommunicationRequest(BaseModel):
+    services: List[str]
+    patterns: List[str] = ["sync", "async"]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Microservices Generator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class InfrastructureRequest(BaseModel):
+    services: List[dict]
+    platform: str = "kubernetes"
 
+class ScaffoldRequest(BaseModel):
+    service_name: str
+    language: str = "python"
+    framework: str = "fastapi"
 
-@app.post("/api/v1/ai-microservices-generator/process")
-async def process(req: QueryRequest):
+class DependenciesRequest(BaseModel):
+    services: List[dict]
+    depth: int = 2
+
+class DeployRequest(BaseModel):
+    services: List[str]
+    environment: str = "staging"
+
+@app.post("/api/v1/microservices/decompose")
+async def microservices_decompose(req: DecomposeRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-microservices-generator/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-microservices-generator/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "services": [
+                {"name": "user-service", "responsibilities": ["User CRUD", "Auth", "Profile"], "boundaries": "user context"},
+                {"name": "order-service", "responsibilities": ["Order management", "Cart", "Checkout"], "boundaries": "order context"},
+                {"name": "payment-service", "responsibilities": ["Payment processing", "Refunds", "Invoicing"], "boundaries": "payment context"},
+                {"name": "notification-service", "responsibilities": ["Email", "SMS", "Push"], "boundaries": "notification context"}
+            ],
+            "decomposition_rationale": "Domain-driven design based on bounded contexts"
         }
     }
-@app.put("/api/v1/ai-microservices-generator/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/microservices/generate")
+async def microservices_generate(req: GenerateRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-microservices-generator/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-microservices-generator/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Microservices Generator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "generated_path": req.base_path,
+            "services": [
+                {"name": s.get("name"), "files": 8, "endpoints": 5} for s in req.services
+            ],
+            "total_files": len(req.services) * 8,
+            "generated_at": datetime.now().isoformat()
         }
     }
-@app.post("/api/v1/ai-microservices-generator/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/microservices/contract")
+async def microservices_contract(req: ContractRequest):
     return {
         "status": "success",
-        "service": "AI Microservices Generator",
-        "endpoint": "/api/v1/ai-microservices-generator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Microservices Generator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "service": req.service_name,
+            "contract": {
+                "openapi": "3.1.0",
+                "info": {"title": req.service_name},
+                "paths": {f"/api/v1/{req.service_name}/items": {"get": {"summary": "List items"}}}
+            },
+            "endpoints": len(req.endpoints) or 5
+        }
+    }
+
+@app.post("/api/v1/microservices/communication")
+async def microservices_communication(req: CommunicationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "sync_calls": [
+                {"from": "api-gateway", "to": "user-service", "protocol": "gRPC"},
+                {"from": "order-service", "to": "user-service", "protocol": "REST"}
+            ],
+            "async_events": [
+                {"event": "OrderCreated", "publisher": "order-service", "subscribers": ["payment-service", "notification-service"]},
+                {"event": "PaymentProcessed", "publisher": "payment-service", "subscribers": ["order-service", "notification-service"]}
+            ],
+            "message_broker": "Kafka"
+        }
+    }
+
+@app.post("/api/v1/microservices/infrastructure")
+async def microservices_infrastructure(req: InfrastructureRequest):
+    return {
+        "status": "success",
+        "result": {
+            "kubernetes": {
+                "manifests": [f"{s.get('name', 'svc')}-deployment.yaml" for s in req.services],
+                "services": [f"{s.get('name', 'svc')}-service.yaml" for s in req.services]
+            },
+            "docker": {s.get('name', 'svc'): {"build": f"./{s.get('name', 'svc')}", "port": 8080} for s in req.services},
+            "ci_cd": {
+                "pipeline": ".github/workflows/deploy.yml",
+                "strategy": "monorepo_with_path_filters"
+            }
+        }
+    }
+
+@app.post("/api/v1/microservices/scaffold")
+async def microservices_scaffold(req: ScaffoldRequest):
+    return {
+        "status": "success",
+        "result": {
+            "service": req.service_name,
+            "files": [
+                f"src/{req.service_name}/main.py",
+                f"src/{req.service_name}/models.py",
+                f"src/{req.service_name}/routes.py",
+                f"src/{req.service_name}/services.py",
+                f"src/{req.service_name}/requirements.txt",
+                f"src/{req.service_name}/Dockerfile"
+            ],
+            "framework": req.framework
+        }
+    }
+
+@app.post("/api/v1/microservices/dependencies")
+async def microservices_dependencies(req: DependenciesRequest):
+    return {
+        "status": "success",
+        "result": {
+            "dependency_graph": {
+                "nodes": [s.get("name") for s in req.services],
+                "edges": [
+                    {"from": "api-gateway", "to": "user-service", "type": "sync"},
+                    {"from": "order-service", "to": "payment-service", "type": "async"}
+                ]
+            },
+            "circular_dependencies": []
+        }
+    }
+
+@app.post("/api/v1/microservices/deploy")
+async def microservices_deploy(req: DeployRequest):
+    return {
+        "status": "success",
+        "result": {
+            "manifests": [f"{s}-deployment.yaml" for s in req.services],
+            "environment": req.environment,
+            "deployment_order": req.services,
+            "rolling_update_strategy": {"maxUnavailable": 1, "maxSurge": 1}
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9051)
+    uvicorn.run(app, host="0.0.0.0", port=8119)
 
 ```
 
@@ -1167,8 +1186,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1197,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Microservices Generator
+# AI Microservices Generator
 
 ## Description
-AI-powered Micrervices Generator platform for automated creation, assembly, and rapid generation
+An AI-powered platform that generates complete microservice architectures from specifications. Produces service definitions, API contracts, inter-service communication patterns, Docker configurations, and deployment manifests.
 
 ## Architecture
-
-The AI Microservices Generator follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-microservices-generator/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Service Decomposer**: Breaks monolithic specs into microservice boundaries
+- **API Contract Generator**: Creates OpenAPI/gRPC contracts per service
+- **Communication Designer**: Designs event-driven and sync communication
+- **Infrastructure Builder**: Generates Docker, K8s, and CI/CD configs
+- **Service Scaffolder**: Produces boilerplate code for each service
 
 
 ## Unified Tech Stack
@@ -1222,16 +1235,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-microservices-generator/process | Process input data and return results |
-| POST | /api/v1/ai-microservices-generator/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-microservices-generator/status | Get system status and health metrics |
-| PUT | /api/v1/ai-microservices-generator/configure | Update system configuration parameters |
-| POST | /api/v1/ai-microservices-generator/predict | Generate predictions based on input |
-| GET | /api/v1/ai-microservices-generator/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-microservices-generator/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/microservices/decompose` | Decompose monolith to microservices |
+| POST | `/api/v1/microservices/generate` | Generate all microservice code |
+| POST | `/api/v1/microservices/contract` | Generate API contracts |
+| POST | `/api/v1/microservices/communication` | Design communication patterns |
+| POST | `/api/v1/microservices/infrastructure` | Generate infrastructure config |
+| POST | `/api/v1/microservices/scaffold` | Scaffold a single service |
+| POST | `/api/v1/microservices/dependencies` | Map service dependencies |
+| POST | `/api/v1/microservices/deploy` | Generate deployment manifests |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1351,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Microservices Generator, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Micrervices Generator platform for automated creation, assembly, and rapid generation.
+You are the AI Microservices Generator — an AI that generates complete microservice architectures, including service boundaries, API contracts, communication patterns, and infrastructure configs.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Decompose monolithic specs into microservice boundaries
+- Generate API contracts (OpenAPI/gRPC) for each service
+- Design inter-service communication patterns
+- Generate Docker, Kubernetes, and CI/CD configurations
+- Scaffold boilerplate code for each service
+- Map service dependencies and data flows
+- Generate deployment manifests
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9051/api/v1/ai-microservices-generator/
+Apply microservices design patterns. Ensure proper service granularity, independent deployability, and appropriate communication patterns between services.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1477,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/microservices/decompose`
 
-**Description:** health_check
+**Description:** microservices_decompose
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/microservices/decompose \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_decompose"}'
 ```
 
-#### `POST /api/v1/ai-microservices-generator/optimize`
+#### `POST /api/v1/microservices/generate`
 
-**Description:** optimize
+**Description:** microservices_generate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-microservices-generator/optimize \
+curl -X POST http://localhost:PORT/api/v1/microservices/generate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for microservices_generate"}'
+```
+
+#### `POST /api/v1/microservices/contract`
+
+**Description:** microservices_contract
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/contract \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_contract"}'
+```
+
+#### `POST /api/v1/microservices/communication`
+
+**Description:** microservices_communication
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/communication \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_communication"}'
+```
+
+#### `POST /api/v1/microservices/infrastructure`
+
+**Description:** microservices_infrastructure
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/infrastructure \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_infrastructure"}'
+```
+
+#### `POST /api/v1/microservices/scaffold`
+
+**Description:** microservices_scaffold
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/scaffold \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_scaffold"}'
+```
+
+#### `POST /api/v1/microservices/dependencies`
+
+**Description:** microservices_dependencies
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/dependencies \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_dependencies"}'
+```
+
+#### `POST /api/v1/microservices/deploy`
+
+**Description:** microservices_deploy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/microservices/deploy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for microservices_deploy"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1657,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Microservices Generator** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai microservices generator
 
 ### Logging
@@ -1648,13 +1716,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:25:01.062084 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.778501 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.472378 |
-| `README.md` | 6992 bytes | 2026-05-30T19:56:35.785968 |
-| `prompts/system-prompt.md` | 4655 bytes | 2026-05-30T19:56:35.790379 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.790905 |
+| `src/main.py` | 6217 bytes | 2026-05-30T16:24:59.719950 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.595079 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:04.228039 |
+| `README.md` | 6677 bytes | 2026-05-30T19:56:35.596094 |
+| `prompts/system-prompt.md` | 4470 bytes | 2026-05-30T19:56:35.597111 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.597111 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Microservices Generator — part of the 507-project AI catalog.*

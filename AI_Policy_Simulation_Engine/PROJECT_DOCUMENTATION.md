@@ -31,16 +31,18 @@
 
 | Technology | Functionality |
 |-----------|---------------|
-| LangGraph | Stateful multi-step agent workflows |
-| React | UI component library |
 | ChromaDB | Lightweight vector database |
-| Qdrant | Vector similarity search |
-| MQTT | IoT device telemetry |
-| Python | Core application logic and API development |
-| LangChain | LLM orchestration and chain composition |
 | MCP | Model Context Protocol for tool execution |
-| Neo4j | Graph database for relationships |
 | FastAPI | High-performance Python API framework |
+| Redis | In-memory caching and pub/sub |
+| MQTT | IoT device telemetry |
+| React | UI component library |
+| LangChain | LLM orchestration and chain composition |
+| LangGraph | Stateful multi-step agent workflows |
+| Qdrant | Vector similarity search |
+| Python | Core application logic and API development |
+| PostgreSQL | Relational data persistence |
+| Neo4j | Graph database for relationships |
 | PyTorch | Deep learning framework |
 
 
@@ -76,14 +78,14 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8137)
+    run_app(app, host="0.0.0.0", port=8136)
 ```
 
 ---
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: create_simulation, get_status, get_results, compare_scenarios, get_history, calibrate_model, get_insights, optimize_policy
 
 **domain_routes.py**: analyze_policy, automate_permit, optimize_citizen, model_budget, assess_regulation, list_features
 

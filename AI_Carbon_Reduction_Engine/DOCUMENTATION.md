@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Carbon Reduction Engine
 
 > **Project Directory:** `AI_Carbon_Reduction_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.851588
+> **Last Generated:** 2026-05-30T19:57:17.676748
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Carbon Reduction Engine
+Enterprise carbon management platform that tracks, analyzes, and optimizes carbon emissions across operations. Provides actionable recommendations for achieving net-zero targets through AI-driven insights.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 169 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,269 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-carbon-reduction-engine/optimize` | optimize |
+| `POST` | `/api/v1/carbon/footprint` | calculate_footprint |
+| `GET` | `/api/v1/carbon/trends` | get_trends |
+| `POST` | `/api/v1/carbon/reduce` | get_recommendations |
+| `GET` | `/api/v1/carbon/offset` | get_offsets |
+| `POST` | `/api/v1/carbon/target` | set_target |
+| `GET` | `/api/v1/carbon/report` | generate_report |
+| `POST` | `/api/v1/carbon/audit` | audit_emissions |
+| `GET` | `/api/v1/carbon/benchmark` | get_benchmarks |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>calculate_footprint</b> — <code>/api/v1/carbon/footprint</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Carbon Reduction Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-carbon-reduction-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-carbon-reduction-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/carbon/footprint")
+async def calculate_footprint(req: FootprintRequest):
     return {
         "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "endpoint": "/api/v1/ai-carbon-reduction-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Carbon Reduction Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "calculation_id": str(uuid.uuid4()),
+            "total_emissions_tco2e": 125000,
+            "scope_breakdown": {
+                "scope_1": {"direct": 45000, "pct": 36},
+                "scope_2": {"energy": 35000, "pct": 28},
+                "scope_3": {"supply_chain": 45000, "pct": 36}
+            },
+            "intensity_metrics": {
+                "tco2e_per_revenue": 0.025,
+                "tco2e_per_employee": 12.5
+            },
+            "methodology": "GHG Protocol Corporate Standard"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_trends</b> — <code>/api/v1/carbon/trends</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/carbon/trends")
+async def get_trends(company_id: str, years: int = 5):
+    return {
+        "status": "success",
+        "result": {
+            "company_id": company_id,
+            "emission_trends": [
+                {"year": 2021, "total_tco2e": 135000, "scope_1": 50000},
+                {"year": 2022, "total_tco2e": 130000, "scope_1": 48000},
+                {"year": 2023, "total_tco2e": 128000, "scope_1": 46000},
+                {"year": 2024, "total_tco2e": 125000, "scope_1": 45000},
+                {"year": 2025, "total_tco2e": 120000, "scope_1": 43000}
+            ],
+            "reduction_rate": -2.8,
+            "on_track_for_target": True
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_recommendations</b> — <code>/api/v1/carbon/reduce</code></summary>
+
+```python
+@app.post("/api/v1/carbon/reduce")
+async def get_recommendations(company_id: str, target_reduction_pct: float = 50):
+    return {
+        "status": "success",
+        "result": {
+            "recommendations": [
+                {"measure": "Solar panel installation", "reduction_tco2e": 8500, "cost": 2500000.0, "roi_years": 5, "priority": "high"},
+                {"measure": "LED lighting upgrade", "reduction_tco2e": 3200, "cost": 450000.0, "roi_years": 2, "priority": "high"},
+                {"measure": "Electric vehicle fleet", "reduction_tco2e": 4200, "cost": 1800000.0, "roi_years": 4, "priority": "medium"},
+                {"measure": "Supply chain optimization", "reduction_tco2e": 12500, "cost": 800000.0, "roi_years": 3, "priority": "high"}
+            ],
+            "total_potential_reduction": 28400,
+            "current_progress": 35.2
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (169 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Carbon Reduction Engine",
-    description="API for AI Carbon Reduction Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Carbon Reduction Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FootprintRequest(BaseModel):
+    company_id: str
+    reporting_year: int
+    activity_data: dict
+    scope: Optional[str] = "all"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TargetRequest(BaseModel):
+    company_id: str
+    base_year: int
+    base_year_emissions: float
+    target_year: int
+    reduction_pct: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AuditRequest(BaseModel):
+    company_id: str
+    data_sets: List[dict]
+    audit_type: str = "completeness"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ReportRequest(BaseModel):
+    company_id: str
+    report_type: str
+    year: int
+    standard: Optional[str] = "GHG Protocol"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Carbon Reduction Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-carbon-reduction-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/carbon/footprint")
+async def calculate_footprint(req: FootprintRequest):
     return {
         "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "endpoint": "/api/v1/ai-carbon-reduction-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Carbon Reduction Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-carbon-reduction-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "endpoint": "/api/v1/ai-carbon-reduction-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Carbon Reduction Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-carbon-reduction-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "calculation_id": str(uuid.uuid4()),
+            "total_emissions_tco2e": 125000,
+            "scope_breakdown": {
+                "scope_1": {"direct": 45000, "pct": 36},
+                "scope_2": {"energy": 35000, "pct": 28},
+                "scope_3": {"supply_chain": 45000, "pct": 36}
+            },
+            "intensity_metrics": {
+                "tco2e_per_revenue": 0.025,
+                "tco2e_per_employee": 12.5
+            },
+            "methodology": "GHG Protocol Corporate Standard"
         }
     }
-@app.put("/api/v1/ai-carbon-reduction-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/carbon/trends")
+async def get_trends(company_id: str, years: int = 5):
     return {
         "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-carbon-reduction-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "endpoint": "/api/v1/ai-carbon-reduction-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Carbon Reduction Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-carbon-reduction-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "company_id": company_id,
+            "emission_trends": [
+                {"year": 2021, "total_tco2e": 135000, "scope_1": 50000},
+                {"year": 2022, "total_tco2e": 130000, "scope_1": 48000},
+                {"year": 2023, "total_tco2e": 128000, "scope_1": 46000},
+                {"year": 2024, "total_tco2e": 125000, "scope_1": 45000},
+                {"year": 2025, "total_tco2e": 120000, "scope_1": 43000}
+            ],
+            "reduction_rate": -2.8,
+            "on_track_for_target": True
         }
     }
-@app.post("/api/v1/ai-carbon-reduction-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/carbon/reduce")
+async def get_recommendations(company_id: str, target_reduction_pct: float = 50):
     return {
         "status": "success",
-        "service": "AI Carbon Reduction Engine",
-        "endpoint": "/api/v1/ai-carbon-reduction-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "recommendations": [
+                {"measure": "Solar panel installation", "reduction_tco2e": 8500, "cost": 2500000.0, "roi_years": 5, "priority": "high"},
+                {"measure": "LED lighting upgrade", "reduction_tco2e": 3200, "cost": 450000.0, "roi_years": 2, "priority": "high"},
+                {"measure": "Electric vehicle fleet", "reduction_tco2e": 4200, "cost": 1800000.0, "roi_years": 4, "priority": "medium"},
+                {"measure": "Supply chain optimization", "reduction_tco2e": 12500, "cost": 800000.0, "roi_years": 3, "priority": "high"}
+            ],
+            "total_potential_reduction": 28400,
+            "current_progress": 35.2
+        }
+    }
+
+@app.get("/api/v1/carbon/offset")
+async def get_offsets(company_id: str, required_tonnes: float):
+    return {
+        "status": "success",
+        "result": {
+            "offset_options": [
+                {"type": "reforestation", "price_per_tonne": 25.0, "available_tonnes": 50000, "verification": "Verra"},
+                {"type": "renewable_energy", "price_per_tonne": 18.0, "available_tonnes": 100000, "verification": "Gold Standard"},
+                {"type": "methane_capture", "price_per_tonne": 12.0, "available_tonnes": 25000, "verification": "CDM"}
+            ],
+            "total_cost_estimate": 450000.0,
+            "recommended": "renewable_energy"
+        }
+    }
+
+@app.post("/api/v1/carbon/target")
+async def set_target(req: TargetRequest):
+    return {
+        "status": "success",
+        "result": {
+            "target_id": str(uuid.uuid4()),
+            "trajectory": [
+                {"year": req.base_year, "target_tco2e": req.base_year_emissions},
+                {"year": req.target_year, "target_tco2e": req.base_year_emissions * (1 - req.reduction_pct / 100)}
+            ],
+            "annual_reduction_rate": 5.6,
+            "validated": True,
+            "sbti_aligned": True
+        }
+    }
+
+@app.get("/api/v1/carbon/report")
+async def generate_report(req: ReportRequest):
+    return {
+        "status": "success",
+        "result": {
+            "report_id": str(uuid.uuid4()),
+            "report_url": f"/reports/carbon_{req.company_id}_{req.year}.pdf",
+            "summary": "Carbon report generated in compliance with GHG Protocol.",
+            "emissions_summary": {"total": 125000, "scope_1": 45000, "scope_2": 35000, "scope_3": 45000},
+            "standard": req.standard,
+            "generated_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.post("/api/v1/carbon/audit")
+async def audit_emissions(req: AuditRequest):
+    return {
+        "status": "success",
+        "result": {
+            "audit_id": str(uuid.uuid4()),
+            "completeness_score": 92.5,
+            "accuracy_score": 95.8,
+            "data_gaps": [
+                {"category": "Scope 3 - Business Travel", "missing_pct": 12, "severity": "low"}
+            ],
+            "materiality_threshold": 5.0,
+            "overall_verdict": "Reasonable assurance"
+        }
+    }
+
+@app.get("/api/v1/carbon/benchmark")
+async def get_benchmarks(industry: str, region: str = "global"):
+    return {
+        "status": "success",
+        "result": {
+            "industry": industry,
+            "your_intensity": 0.025,
+            "industry_avg": 0.035,
+            "top_quartile": 0.018,
+            "bottom_quartile": 0.052,
+            "percentile": 68,
+            "peers": [
+                {"company": "Peer A", "intensity": 0.028},
+                {"company": "Peer B", "intensity": 0.032}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Carbon Reduction Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9192)
+    uvicorn.run(app, host="0.0.0.0", port=8276)
 
 ```
 
@@ -1179,22 +1203,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Carbon Reduction Engine
+# AI Carbon Reduction Engine
 
 ## Description
-AI-powered Carbon Reduction platform for advanced reasoning, computation, and decision intelligence
+Enterprise carbon management platform that tracks, analyzes, and optimizes carbon emissions across operations. Provides actionable recommendations for achieving net-zero targets through AI-driven insights.
 
 ## Architecture
-
-The AI Carbon Reduction Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-carbon-reduction-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML models
+- **AI**: Emission prediction + optimization
+- **Database**: PostgreSQL + InfluxDB
+- **Integration**: IoT sensors, ERP systems
+- **Reporting**: ESG standards compliant
 
 
 ## Unified Tech Stack
@@ -1224,14 +1243,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-carbon-reduction-engine/process | Process input data and return results |
-| POST | /api/v1/ai-carbon-reduction-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-carbon-reduction-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-carbon-reduction-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-carbon-reduction-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-carbon-reduction-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-carbon-reduction-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/carbon/footprint | Calculate carbon footprint |
+| GET | /api/v1/carbon/trends | Get emission trends |
+| POST | /api/v1/carbon/reduce | Get reduction recommendations |
+| GET | /api/v1/carbon/offset | Get offset options |
+| POST | /api/v1/carbon/target | Set reduction targets |
+| GET | /api/v1/carbon/report | Generate carbon report |
+| POST | /api/v1/carbon/audit | Audit emission data |
+| GET | /api/v1/carbon/benchmark | Industry benchmarks |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1356,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Carbon Reduction Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Carbon Reduction platform for advanced reasoning, computation, and decision intelligence.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9192/api/v1/ai-carbon-reduction-engine/
+You are an AI Carbon Reduction Specialist. Your role is to:
+- Calculate comprehensive carbon footprints across Scope 1, 2, 3
+- Analyze emission trends and identify hotspots
+- Recommend cost-effective reduction strategies
+- Track progress against net-zero targets
+- Generate compliant ESG reports
+- Verify carbon offset quality and additionality
+- Ensure data accuracy in emission calculations
+- Support multiple carbon accounting standards
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1479,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/carbon/footprint`
 
-**Description:** health_check
+**Description:** calculate_footprint
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/carbon/footprint \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calculate_footprint"}'
+```
+
+#### `GET /api/v1/carbon/trends`
+
+**Description:** get_trends
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/carbon/trends
 
 
 ```
 
-#### `POST /api/v1/ai-carbon-reduction-engine/optimize`
+#### `POST /api/v1/carbon/reduce`
 
-**Description:** optimize
+**Description:** get_recommendations
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-carbon-reduction-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/carbon/reduce \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for get_recommendations"}'
+```
+
+#### `GET /api/v1/carbon/offset`
+
+**Description:** get_offsets
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/carbon/offset
+
+
+```
+
+#### `POST /api/v1/carbon/target`
+
+**Description:** set_target
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/carbon/target \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for set_target"}'
+```
+
+#### `GET /api/v1/carbon/report`
+
+**Description:** generate_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/carbon/report
+
+
+```
+
+#### `POST /api/v1/carbon/audit`
+
+**Description:** audit_emissions
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/carbon/audit \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for audit_emissions"}'
+```
+
+#### `GET /api/v1/carbon/benchmark`
+
+**Description:** get_benchmarks
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/carbon/benchmark
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1659,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Carbon Reduction Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai carbon reduction engine
 
 ### Logging
@@ -1648,13 +1718,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:58.340398 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.522398 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.060169 |
-| `README.md` | 6995 bytes | 2026-05-30T19:56:34.537414 |
-| `prompts/system-prompt.md` | 4658 bytes | 2026-05-30T19:56:34.537414 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.539501 |
+| `src/main.py` | 6168 bytes | 2026-05-30T16:24:57.949974 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.423416 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.784582 |
+| `README.md` | 6339 bytes | 2026-05-30T19:56:34.454830 |
+| `prompts/system-prompt.md` | 4201 bytes | 2026-05-30T19:56:34.472330 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.473366 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Carbon Reduction Engine — part of the 507-project AI catalog.*

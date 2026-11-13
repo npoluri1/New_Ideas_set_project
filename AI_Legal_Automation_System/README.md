@@ -1,19 +1,14 @@
-﻿# AI Legal Automation System
+# AI Legal Automation System
 
 ## Description
-AI-powered Legal Automation platform for intelligent monitoring, control, and automated operations
+AI-powered legal document analysis, contract review, and case law research platform. Automates document drafting, clause extraction, and compliance checking for legal professionals.
 
 ## Architecture
-
-The AI Legal Automation System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-legal-automation-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + ProseMirror editor
+- **Backend**: FastAPI with NLP pipeline
+- **AI**: LLM + custom legal NER models
+- **Database**: PostgreSQL + Elasticsearch
+- **Storage**: Secure document store
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-legal-automation-system/process | Process input data and return results |
-| POST | /api/v1/ai-legal-automation-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-legal-automation-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-legal-automation-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-legal-automation-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-legal-automation-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-legal-automation-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/legal/analyze | Analyze legal document |
+| POST | /api/v1/legal/draft | Draft legal clause |
+| GET | /api/v1/legal/case-search | Search case law |
+| POST | /api/v1/legal/compliance | Check legal compliance |
+| GET | /api/v1/legal/contract-review | Review contract terms |
+| POST | /api/v1/legal/summarize | Summarize legal document |
+| POST | /api/v1/legal/entity-extract | Extract legal entities |
+| GET | /api/v1/legal/templates | Get document templates |
 
 ## Real-Time AI Integration
 

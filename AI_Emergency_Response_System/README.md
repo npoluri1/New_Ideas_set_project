@@ -1,19 +1,15 @@
-﻿# AI Emergency Response System
+# AI Emergency Response System
 
 ## Description
-AI-powered Emergency Response platform for intelligent monitoring, control, and automated operations
+Intelligent emergency response coordination platform that optimizes dispatch, resource allocation, and situational awareness during emergencies. Integrates with SCDF, police, and hospital systems.
 
 ## Architecture
-
-The AI Emergency Response System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-emergency-response-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Real-time**: WebSocket + MQTT for live updates
+- **Backend**: FastAPI event-driven
+- **AI**: Predictive dispatch + resource optimization
+- **Database**: PostgreSQL + Redis (real-time cache)
+- **Integration**: SCDF, Police, Hospital APIs
+- **Messaging**: Solace PubSub+ for alerts
 
 
 ## Unified Tech Stack
@@ -43,14 +39,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-emergency-response-system/process | Process input data and return results |
-| POST | /api/v1/ai-emergency-response-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-emergency-response-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-emergency-response-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-emergency-response-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-emergency-response-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-emergency-response-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/emergency/alert | Receive emergency alert |
+| GET | /api/v1/emergency/status | Get emergency status |
+| POST | /api/v1/emergency/dispatch | Dispatch resources |
+| GET | /api/v1/emergency/resources | Get available resources |
+| GET | /api/v1/emergency/nearby | Get nearby response units |
+| POST | /api/v1/emergency/escalate | Escalate emergency level |
+| GET | /api/v1/emergency/timeline | Get incident timeline |
+| POST | /api/v1/emergency/update | Update incident status |
 
 ## Real-Time AI Integration
 

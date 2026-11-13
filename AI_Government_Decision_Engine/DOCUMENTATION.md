@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Government Decision Engine
 
 > **Project Directory:** `AI_Government_Decision_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.232378
+> **Last Generated:** 2026-05-30T19:57:19.725272
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Government Decision Engine
+AI-powered decision support system for government leaders providing data-driven recommendations, risk analysis, and impact assessment for policy and operational decisions.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 159 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,253 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-government-decision-engine/optimize` | optimize |
+| `POST` | `/api/v1/decision/analyze` | analyze_decision |
+| `POST` | `/api/v1/decision/recommend` | get_recommendation |
+| `GET` | `/api/v1/decision/history` | get_history |
+| `POST` | `/api/v1/decision/impact` | assess_impact |
+| `GET` | `/api/v1/decision/risk` | get_risk |
+| `POST` | `/api/v1/decision/track` | track_outcome |
+| `GET` | `/api/v1/decision/insights` | get_insights |
+| `POST` | `/api/v1/decision/approve` | approve_decision |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>analyze_decision</b> — <code>/api/v1/decision/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Government Decision Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-government-decision-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-government-decision-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/decision/analyze")
+async def analyze_decision(req: DecisionAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "analysis_id": str(uuid.uuid4()),
+            "decision_summary": f"Analysis of '{req.decision_title}' with {len(req.options)} options across {len(req.stakeholders)} stakeholders.",
+            "option_rankings": [
+                {"option": o, "score": round(85.0 - i*10.0, 1), "risk_level": "medium"} for i, o in enumerate(req.options)
+            ],
+            "stakeholder_impact": {
+                s: {"alignment": round(70.0 + i*5.0, 1)} for i, s in enumerate(req.stakeholders)
+            },
+            "key_trade_offs": ["Option A favors economic growth, Option B favors equity"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_recommendation</b> — <code>/api/v1/decision/recommend</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/decision/recommend")
+async def get_recommendation(req: RecommendationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "recommendation_id": str(uuid.uuid4()),
+            "recommended_option": "Option B - Phased Implementation",
+            "confidence": 0.84,
+            "reasoning": "Option B offers best balance of economic impact and social equity with moderate implementation risk.",
+            "supporting_evidence": [
+                "Similar policy in Sweden showed 3.2% GDP improvement",
+                "Stakeholder alignment score: 82%"
+            ],
+            "alternative_considered": "Option C with modified timeline"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_history</b> — <code>/api/v1/decision/history</code></summary>
+
+```python
+@app.get("/api/v1/decision/history")
+async def get_history(domain: Optional[str] = None, status: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "decisions": [
+                {"id": "DEC-001", "title": "Carbon Tax Rate Review", "status": "approved", "date": "2026-05-15"},
+                {"id": "DEC-002", "title": "Housing Grant Expansion", "status": "pending", "date": "2026-05-20"}
+            ],
+            "total": 156,
+            "accuracy_rate": 91.2
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (159 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Government Decision Engine",
-    description="API for AI Government Decision Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Government Decision Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DecisionAnalyzeRequest(BaseModel):
+    decision_title: str
+    context: str
+    options: List[str]
+    stakeholders: List[str]
+    constraints: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RecommendationRequest(BaseModel):
+    decision_id: str
+    criteria: List[str]
+    weights: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ImpactRequest(BaseModel):
+    decision_id: str
+    impact_categories: List[str]
+    time_horizon_years: int = 5
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class DecisionTrackRequest(BaseModel):
+    decision_id: str
+    outcome: str
+    actual_results: dict
+    lessons_learned: Optional[str] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Government Decision Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-government-decision-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/decision/analyze")
+async def analyze_decision(req: DecisionAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-government-decision-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-government-decision-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "analysis_id": str(uuid.uuid4()),
+            "decision_summary": f"Analysis of '{req.decision_title}' with {len(req.options)} options across {len(req.stakeholders)} stakeholders.",
+            "option_rankings": [
+                {"option": o, "score": round(85.0 - i*10.0, 1), "risk_level": "medium"} for i, o in enumerate(req.options)
+            ],
+            "stakeholder_impact": {
+                s: {"alignment": round(70.0 + i*5.0, 1)} for i, s in enumerate(req.stakeholders)
+            },
+            "key_trade_offs": ["Option A favors economic growth, Option B favors equity"]
         }
     }
-@app.put("/api/v1/ai-government-decision-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/decision/recommend")
+async def get_recommendation(req: RecommendationRequest):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-government-decision-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-government-decision-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "recommendation_id": str(uuid.uuid4()),
+            "recommended_option": "Option B - Phased Implementation",
+            "confidence": 0.84,
+            "reasoning": "Option B offers best balance of economic impact and social equity with moderate implementation risk.",
+            "supporting_evidence": [
+                "Similar policy in Sweden showed 3.2% GDP improvement",
+                "Stakeholder alignment score: 82%"
+            ],
+            "alternative_considered": "Option C with modified timeline"
         }
     }
-@app.post("/api/v1/ai-government-decision-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/decision/history")
+async def get_history(domain: Optional[str] = None, status: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "decisions": [
+                {"id": "DEC-001", "title": "Carbon Tax Rate Review", "status": "approved", "date": "2026-05-15"},
+                {"id": "DEC-002", "title": "Housing Grant Expansion", "status": "pending", "date": "2026-05-20"}
+            ],
+            "total": 156,
+            "accuracy_rate": 91.2
+        }
+    }
+
+@app.post("/api/v1/decision/impact")
+async def assess_impact(req: ImpactRequest):
+    return {
+        "status": "success",
+        "result": {
+            "impact_assessment_id": str(uuid.uuid4()),
+            "decision_id": req.decision_id,
+            "impact_categories": {
+                "economic": {"score": 72.5, "description": "Moderate positive GDP impact after 2 years"},
+                "social": {"score": 65.0, "description": "Mixed social outcomes, benefits lower-income groups"},
+                "environmental": {"score": 88.0, "description": "Significant positive environmental impact"}
+            },
+            "overall_impact_score": 75.2,
+            "timeline": {"short_term": "Disruption in transition", "long_term": "Sustainable growth"}
+        }
+    }
+
+@app.get("/api/v1/decision/risk")
+async def get_risk(decision_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "overall_risk_score": 35.5,
+            "risk_factors": [
+                {"category": "implementation", "probability": 0.45, "impact": "high", "mitigation": "Phased rollout"},
+                {"category": "legal", "probability": 0.15, "impact": "medium", "mitigation": "Legal review completed"},
+                {"category": "public_acceptance", "probability": 0.55, "impact": "medium", "mitigation": "Public consultation"}
+            ],
+            "risk_level": "moderate"
+        }
+    }
+
+@app.post("/api/v1/decision/track")
+async def track_outcome(req: DecisionTrackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "tracking_id": str(uuid.uuid4()),
+            "decision_id": req.decision_id,
+            "recorded": True,
+            "model_update": "Decision model updated with new outcome data",
+            "accuracy_impact": "+2.1% improvement"
+        }
+    }
+
+@app.get("/api/v1/decision/insights")
+async def get_insights(decision_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "patterns": [
+                "Similar decisions in transport sector had 90% success rate",
+                "Optimal decision time: within 30 days of analysis"
+            ],
+            "bias_flags": [
+                {"type": "confirmation_bias", "severity": "low", "evidence": "Overweighting of positive precedents"}
+            ],
+            "suggested_improvements": ["Include broader stakeholder consultation"]
+        }
+    }
+
+@app.post("/api/v1/decision/approve")
+async def approve_decision(decision_id: str, approver: str, comments: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "approved_by": approver,
+            "status": "approved",
+            "approved_at": str(datetime.datetime.now()),
+            "reference_number": f"GOV-DEC-{uuid.uuid4().hex[:8].upper()}"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9174)
+    uvicorn.run(app, host="0.0.0.0", port=8258)
 
 ```
 
@@ -1179,22 +1187,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Government Decision Engine
+# AI Government Decision Engine
 
 ## Description
-AI-powered Government Decision platform for advanced reasoning, computation, and decision intelligence
+AI-powered decision support system for government leaders providing data-driven recommendations, risk analysis, and impact assessment for policy and operational decisions.
 
 ## Architecture
-
-The AI Government Decision Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-government-decision-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML inference
+- **AI**: Ensemble models + LLM reasoning
+- **Database**: PostgreSQL + Vector DB
+- **Integration**: Agency data feeds
+- **Security**: RBAC, audit logging, encryption
 
 
 ## Unified Tech Stack
@@ -1224,14 +1227,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-government-decision-engine/process | Process input data and return results |
-| POST | /api/v1/ai-government-decision-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-government-decision-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-government-decision-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-government-decision-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-government-decision-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-government-decision-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/decision/analyze | Analyze decision scenario |
+| POST | /api/v1/decision/recommend | Get recommendations |
+| GET | /api/v1/decision/history | Get decision history |
+| POST | /api/v1/decision/impact | Assess decision impact |
+| GET | /api/v1/decision/risk | Get risk assessment |
+| POST | /api/v1/decision/track | Track decision outcome |
+| GET | /api/v1/decision/insights | Get decision insights |
+| POST | /api/v1/decision/approve | Approve/approve decision |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1340,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Government Decision Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Government Decision platform for advanced reasoning, computation, and decision intelligence.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9174/api/v1/ai-government-decision-engine/
+You are an AI Government Decision Support Analyst. Your role is to:
+- Analyze complex decision scenarios with multiple stakeholders
+- Provide evidence-based recommendations with confidence levels
+- Assess risks, trade-offs, and second-order effects
+- Track decision outcomes and learn from historical patterns
+- Ensure decisions align with legal and regulatory frameworks
+- Present balanced analysis considering all perspectives
+- Flag cognitive biases and information gaps
+- Never make final decisions - always support human judgment
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1463,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/decision/analyze`
 
-**Description:** health_check
+**Description:** analyze_decision
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/decision/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_decision"}'
+```
+
+#### `POST /api/v1/decision/recommend`
+
+**Description:** get_recommendation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for get_recommendation"}'
+```
+
+#### `GET /api/v1/decision/history`
+
+**Description:** get_history
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/decision/history
 
 
 ```
 
-#### `POST /api/v1/ai-government-decision-engine/optimize`
+#### `POST /api/v1/decision/impact`
 
-**Description:** optimize
+**Description:** assess_impact
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-government-decision-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/decision/impact \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for assess_impact"}'
+```
+
+#### `GET /api/v1/decision/risk`
+
+**Description:** get_risk
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/decision/risk
+
+
+```
+
+#### `POST /api/v1/decision/track`
+
+**Description:** track_outcome
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/track \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for track_outcome"}'
+```
+
+#### `GET /api/v1/decision/insights`
+
+**Description:** get_insights
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/decision/insights
+
+
+```
+
+#### `POST /api/v1/decision/approve`
+
+**Description:** approve_decision
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/approve \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for approve_decision"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1643,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Government Decision Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai government decision engine
 
 ### Logging
@@ -1648,13 +1702,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:59.746362 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.322183 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.337955 |
-| `README.md` | 7028 bytes | 2026-05-30T19:56:35.332188 |
-| `prompts/system-prompt.md` | 4667 bytes | 2026-05-30T19:56:35.336020 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.336020 |
+| `src/main.py` | 6052 bytes | 2026-05-30T16:24:58.945415 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.070976 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:13.767418 |
+| `README.md` | 6325 bytes | 2026-05-30T19:56:35.072495 |
+| `prompts/system-prompt.md` | 4296 bytes | 2026-05-30T19:56:35.072495 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.072495 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Government Decision Engine — part of the 507-project AI catalog.*

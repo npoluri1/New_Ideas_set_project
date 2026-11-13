@@ -1,180 +1,124 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Identity Protection System",
-    description="API for AI Identity Protection System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Identity Protection System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class LoginAttempt(BaseModel):
+    username: str
+    ip_address: str
+    device_fingerprint: str
+    geo_location: Optional[str] = None
+    timestamp: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class IdentityEvent(BaseModel):
+    user_id: str
+    event_type: str
+    details: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class RiskProfile(BaseModel):
+    user_id: str
+    risk_score: float
+    factors: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/identity/verify-login")
+async def verify_login(login: LoginAttempt):
     return {
-        "status": "healthy",
-        "service": "AI Identity Protection System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "decision": "ALLOW",
+        "confidence": 0.93,
+        "risk_score": 0.12,
+        "factors": {
+            "location_risk": 0.05,
+            "device_trust": 0.95,
+            "behavioral_match": 0.88,
+            "velocity_check": "NORMAL"
+        },
+        "session_id": str(uuid.uuid4()),
+        "requires_mfa": login.geo_location not in ["US", "SG"],
+        "anomalies_detected": []
     }
 
+@app.post("/api/v1/identity/analyze-behavior")
+async def analyze_behavior(user_id: str, actions: List[dict]):
+    return {
+        "status": "success",
+        "user_id": user_id,
+        "behavioral_score": 0.91,
+        "is_anomalous": False,
+        "deviations": [
+            {"feature": "login_time", "current": "03:00 UTC", "baseline": "08:00-18:00 UTC", "severity": "LOW"}
+        ],
+        "pattern": "TYPICAL"
+    }
 
-@app.post("/api/v1/ai-identity-protection-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/identity/risk-profile")
+async def create_risk_profile(profile: RiskProfile):
     return {
         "status": "success",
-        "service": "AI Identity Protection System",
-        "endpoint": "/api/v1/ai-identity-protection-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "user_id": profile.user_id,
+        "overall_risk": profile.risk_score,
+        "risk_tier": "STANDARD",
+        "factors": profile.factors or {
+            "password_age_days": 120,
+            "recent_failures": 2,
+            "device_count": 3,
+            "mfa_enabled": True,
+            "privilege_level": "STANDARD"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Identity Protection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "last_assessment": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-identity-protection-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/identity/events")
+async def report_event(event: IdentityEvent):
     return {
         "status": "success",
-        "service": "AI Identity Protection System",
-        "endpoint": "/api/v1/ai-identity-protection-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Identity Protection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "event_id": str(uuid.uuid4()),
+        "user_id": event.user_id,
+        "event_type": event.event_type,
+        "processed": True,
+        "action_taken": "LOG_AND_MONITOR",
+        "stored_at": datetime.utcnow().isoformat()
     }
-@app.get("/api/v1/ai-identity-protection-system/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/identity/protection-status")
+async def get_protection_status():
     return {
         "status": "success",
-        "service": "AI Identity Protection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "active_users": 15420,
+        "anomalous_sessions": 23,
+        "blocked_attempts_today": 89,
+        "mfa_compliance_rate": 0.94,
+        "identity_threats_blocked": 1456,
+        "average_risk_score": 0.08
     }
-@app.put("/api/v1/ai-identity-protection-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/identity/revoke-sessions")
+async def revoke_sessions(user_id: str, reason: str):
     return {
         "status": "success",
-        "service": "AI Identity Protection System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "user_id": user_id,
+        "sessions_revoked": 5,
+        "reason": reason,
+        "revoked_at": datetime.utcnow().isoformat(),
+        "notified": True
     }
-@app.post("/api/v1/ai-identity-protection-system/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/identity/credential-check")
+async def check_credential(username: str, password_hash: str):
     return {
         "status": "success",
-        "service": "AI Identity Protection System",
-        "endpoint": "/api/v1/ai-identity-protection-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Identity Protection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-identity-protection-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Identity Protection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-identity-protection-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Identity Protection System",
-        "endpoint": "/api/v1/ai-identity-protection-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Identity Protection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "compromised": False,
+        "breach_count": 0,
+        "password_age_days": 45,
+        "strength_score": 0.85,
+        "recommendations": ["Enable MFA", "Rotate password every 90 days"]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9214)
+    uvicorn.run(app, host="0.0.0.0", port=8304)

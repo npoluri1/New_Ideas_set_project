@@ -76,14 +76,14 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8130)
+    run_app(app, host="0.0.0.0", port=8129)
 ```
 
 ---
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: process_payment, optimal_route, analyze_fees, fx_optimization, reconcile_payments, payment_analytics, list_methods, process_refund
 
 **domain_routes.py**: predict_risk, analyze_market, optimize_portfolio, detect_fraud, forecast_revenue, list_features
 

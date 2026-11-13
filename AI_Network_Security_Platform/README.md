@@ -1,19 +1,14 @@
-﻿# AI Network Security Platform
+# AI Network Security Platform
 
 ## Description
-AI-powered Security platform providing scalable infrastructure and orchestration services
+AI-powered network security platform for threat detection, intrusion prevention, DDoS mitigation, and security analytics. Protects telecom infrastructure with real-time AI-driven security operations.
 
 ## Architecture
-
-The AI Network Security Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-network-security-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Deep packet inspection + anomaly detection
+- **Database**: Elasticsearch + PostgreSQL
+- **Integration**: SIEM, SOAR, firewall APIs
+- **Streaming**: Kafka for security events
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-network-security-platform/process | Process input data and return results |
-| POST | /api/v1/ai-network-security-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-network-security-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-network-security-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-network-security-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-network-security-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-network-security-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/security/threats | Get threat intelligence |
+| POST | /api/v1/security/detect | Detect security threat |
+| POST | /api/v1/security/mitigate | Mitigate security incident |
+| GET | /api/v1/security/events | Get security events |
+| POST | /api/v1/security/analyze | Analyze network traffic |
+| GET | /api/v1/security/vulnerabilities | Get vulnerability scan |
+| POST | /api/v1/security/blocklist | Manage blocklist |
+| GET | /api/v1/security/dashboard | Get security dashboard |
 
 ## Real-Time AI Integration
 

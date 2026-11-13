@@ -1,19 +1,14 @@
-﻿# AI Nano Medicine Platform
+# AI Nano Medicine Platform
 
 ## Description
-AI-powered Nano Medicine platform providing scalable infrastructure and orchestration services
+AI-powered nanomedicine platform for designing nanoparticles for drug delivery, predicting nano-bio interactions, optimizing nanoparticle properties, and simulating targeted delivery systems.
 
 ## Architecture
-
-The AI Nano Medicine Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-nano-medicine-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Nanoparticle Designer**: AI-driven NP design for specific applications
+- **Drug Loading**: Drug encapsulation and release modeling
+- **Targeting Design**: Ligand design for active targeting
+- **Nano-Bio Interface**: Protein corona prediction and immunogenicity
+- **Delivery Simulation**: In silico nanoparticle transport and distribution
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-nano-medicine-platform/process | Process input data and return results |
-| POST | /api/v1/ai-nano-medicine-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-nano-medicine-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-nano-medicine-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-nano-medicine-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-nano-medicine-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-nano-medicine-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/nano/design` | POST | Design nanoparticle |
+| `/api/v1/nano/drug-loading` | POST | Optimize drug loading |
+| `/api/v1/nano/targeting` | POST | Design targeting ligands |
+| `/api/v1/nano/protein-corona` | POST | Predict protein corona |
+| `/api/v1/nano/delivery` | POST | Simulate drug delivery |
+| `/api/v1/nano/toxicity` | POST | Predict nanotoxicity |
+| `/api/v1/nano/characterize` | POST | Characterize nanoparticles |
+| `/api/v1/nano/report` | GET | Generate nano report |
 
 ## Real-Time AI Integration
 

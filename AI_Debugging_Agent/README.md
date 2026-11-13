@@ -1,19 +1,14 @@
-﻿# AI Debugging Agent
+# AI Debugging Agent
 
 ## Description
-AI-powered Debugging platform for autonomous agent execution and orchestration
+An intelligent debugging agent that automatically identifies, diagnoses, and fixes software bugs. Combines static analysis, dynamic tracing, and AI-powered reasoning to understand code behavior and locate defects.
 
 ## Architecture
-
-The AI Debugging Agent follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-debugging-agent/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Bug Reporter**: Accepts and categorizes bug reports
+- **Code Analyzer**: Static and dynamic analysis of code paths
+- **Root Cause Locator**: AI-powered isolation of bug root causes
+- **Fix Generator**: Suggests or applies code fixes
+- **Regression Checker**: Verifies fix doesn't introduce new issues
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-debugging-agent/process | Process input data and return results |
-| POST | /api/v1/ai-debugging-agent/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-debugging-agent/status | Get system status and health metrics |
-| PUT | /api/v1/ai-debugging-agent/configure | Update system configuration parameters |
-| POST | /api/v1/ai-debugging-agent/predict | Generate predictions based on input |
-| GET | /api/v1/ai-debugging-agent/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-debugging-agent/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/debug/diagnose` | Diagnose a bug from description |
+| POST | `/api/v1/debug/locate` | Locate root cause in code |
+| POST | `/api/v1/debug/fix` | Generate fix for identified bug |
+| POST | `/api/v1/debug/analyze-stack` | Analyze stack trace |
+| POST | `/api/v1/debug/similar` | Find similar bugs and fixes |
+| POST | `/api/v1/debug/regression-check` | Check for regressions |
+| POST | `/api/v1/debug/explain` | Explain bug in detail |
+| POST | `/api/v1/debug/step-through` | Step through code logic |
 
 ## Real-Time AI Integration
 

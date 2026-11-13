@@ -1,19 +1,14 @@
-﻿# AI Database Self Repair System
+# AI Database Self-Repair System
 
 ## Description
-AI-powered Database Self Repair platform for intelligent monitoring, control, and automated operations
+An autonomous database management system that monitors, diagnoses, and repairs database issues in real-time. Handles query performance degradation, replication lag, storage issues, and configuration drift across SQL and NoSQL databases.
 
 ## Architecture
-
-The AI Database Self Repair System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-database-self-repair-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Database Monitor**: Continuous health and performance monitoring
+- **Query Analyzer**: SQL query performance analysis and optimization
+- **Replication Manager**: Monitors and repairs replication issues
+- **Storage Optimizer**: Storage capacity planning and optimization
+- **Config Healer**: Detects and corrects configuration drift
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-database-self-repair-system/process | Process input data and return results |
-| POST | /api/v1/ai-database-self-repair-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-database-self-repair-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-database-self-repair-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-database-self-repair-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-database-self-repair-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-database-self-repair-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/db/health` | Assess database health |
+| POST | `/api/v1/db/query-analyze` | Analyze query performance |
+| POST | `/api/v1/db/replication-check` | Check replication status |
+| POST | `/api/v1/db/replication-repair` | Repair replication issues |
+| POST | `/api/v1/db/storage-optimize` | Optimize storage usage |
+| POST | `/api/v1/db/config-heal` | Heal configuration drift |
+| POST | `/api/v1/db/index-recommend` | Recommend index optimizations |
+| POST | `/api/v1/db/vacuum-analyze` | Trigger vacuum and analyze |
 
 ## Real-Time AI Integration
 

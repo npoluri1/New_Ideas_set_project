@@ -1,180 +1,157 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Debugging Agent",
-    description="API for AI Debugging Agent - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Debugging Agent", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DiagnoseRequest(BaseModel):
+    description: str
+    code: Optional[str] = None
+    error_message: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class LocateRequest(BaseModel):
+    bug_description: str
+    code: str
+    language: str = "python"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FixRequest(BaseModel):
+    bug_id: str
+    code: str
+    language: str = "python"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class AnalyzeStackRequest(BaseModel):
+    stack_trace: str
+    code_context: Optional[str] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Debugging Agent",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class SimilarRequest(BaseModel):
+    description: str
+    max_results: int = 5
 
+class RegressionCheckRequest(BaseModel):
+    code: str
+    fix: str
+    test_suite: Optional[List[str]] = None
 
-@app.post("/api/v1/ai-debugging-agent/process")
-async def process(req: QueryRequest):
+class ExplainRequest(BaseModel):
+    code: str
+    language: str = "python"
+
+class StepThroughRequest(BaseModel):
+    code: str
+    line: int = 0
+
+@app.post("/api/v1/debug/diagnose")
+async def debug_diagnose(req: DiagnoseRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-debugging-agent/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-debugging-agent/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "root_cause": "Null pointer exception when user.email is not set during registration",
+            "confidence": 0.93,
+            "affected_file": "app/services/user_service.py:45",
+            "symptoms": ["KeyError: 'email'", "Registration fails for OAuth users"]
         }
     }
-@app.put("/api/v1/ai-debugging-agent/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/debug/locate")
+async def debug_locate(req: LocateRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-debugging-agent/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-debugging-agent/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "location": "app/services/user_service.py:45",
+            "issue_type": "KeyError",
+            "code_context": "def create_user(data):\n    return User(email=data['email'], ...)  # Line 45 - email missing for OAuth",
+            "confidence": 0.95
         }
     }
-@app.post("/api/v1/ai-debugging-agent/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/debug/fix")
+async def debug_fix(req: FixRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "bug_id": req.bug_id,
+            "fix": "def create_user(data):\n    email = data.get('email') or generate_default_email(data)\n    return User(email=email, ...)",
+            "change_type": "defensive_programming",
+            "explanation": "Added fallback for missing email using data.get() with default",
+            "testing_note": "Test with OAuth user data without email field"
+        }
+    }
+
+@app.post("/api/v1/debug/analyze-stack")
+async def debug_analyze_stack(req: AnalyzeStackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "error_type": "ValueError",
+            "message": "invalid literal for int() with base 10: 'abc'",
+            "stack_frames": [
+                {"file": "app/views.py", "line": 23, "function": "process_input"},
+                {"file": "app/services.py", "line": 89, "function": "parse_id"}
+            ],
+            "root_cause": "Non-numeric string passed to int() conversion",
+            "suggested_fix": "Validate input before conversion or use try/except"
+        }
+    }
+
+@app.post("/api/v1/debug/similar")
+async def debug_similar(req: SimilarRequest):
+    return {
+        "status": "success",
+        "result": {
+            "similar_bugs": [
+                {"id": "bug-042", "description": "KeyError on missing email field", "fix": "Use .get() with default", "similarity": 0.91},
+                {"id": "bug-107", "description": "AttributeError on None user object", "fix": "Add null check", "similarity": 0.72}
+            ],
+            "query": req.description
+        }
+    }
+
+@app.post("/api/v1/debug/regression-check")
+async def debug_regression_check(req: RegressionCheckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "risk_score": 0.12,
+            "regression_risk": "low",
+            "affected_tests": ["test_user_creation", "test_oauth_registration"],
+            "recommendation": "Safe to merge. Run full test suite to confirm."
+        }
+    }
+
+@app.post("/api/v1/debug/explain")
+async def debug_explain(req: ExplainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "explanation": "This function queries the database for user records with pagination. It uses SQLAlchemy ORM to filter, order, and limit results. The function handles edge cases like empty results and invalid page numbers.",
+            "complexity": "medium",
+            "key_lines": [
+                {"line": 5, "purpose": "Build base query"},
+                {"line": 10, "purpose": "Apply pagination offset"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/debug/step-through")
+async def debug_step_through(req: StepThroughRequest):
+    return {
+        "status": "success",
+        "result": {
+            "state": {"variables": {"data": {"key": "value"}, "result": None}, "line": req.line},
+            "next_steps": [
+                {"line": req.line + 1, "action": "validate_input(data)"},
+                {"line": req.line + 2, "action": "transform(validated)"}
+            ],
+            "current_line_content": "def process_request(data):"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9056)
+    uvicorn.run(app, host="0.0.0.0", port=8124)

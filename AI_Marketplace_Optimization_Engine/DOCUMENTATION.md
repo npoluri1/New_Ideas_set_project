@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Marketplace Optimization Engine
 
 > **Project Directory:** `AI_Marketplace_Optimization_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.490872
+> **Last Generated:** 2026-05-30T19:57:20.663345
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Marketplace Optimization Engine
+AI-powered marketplace optimization platform for sellers to optimize listings, pricing, advertising, and inventory across multiple e-commerce marketplaces.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 162 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,242 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-marketplace-optimization-engine/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/marketplace/list` | optimize_listing |
+| `POST` | `/api/v1/marketplace/price` | optimize_price |
+| `POST` | `/api/v1/marketplace/ad` | optimize_advertising |
+| `GET` | `/api/v1/marketplace/performance` | get_performance |
+| `POST` | `/api/v1/marketplace/inventory` | sync_inventory |
+| `POST` | `/api/v1/marketplace/reviews` | analyze_reviews |
+| `GET` | `/api/v1/marketplace/competitor` | get_competitor_analysis |
+| `POST` | `/api/v1/marketplace/keywords` | optimize_keywords |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Marketplace Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-marketplace-optimization"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-marketplace-optimization-engine/optimize</code></summary>
+<summary><b>optimize_listing</b> — <code>/api/v1/marketplace/list</code></summary>
 
 ```python
-@app.post("/api/v1/ai-marketplace-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/marketplace/list")
+async def optimize_listing(req: ListingRequest):
+    listing_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "listing_id": listing_id,
+        "optimized_title": "Premium Wireless Bluetooth Headphones - Noise Cancelling, 30hr Battery",
+        "optimized_description": "Experience premium sound quality with our wireless headphones featuring active noise cancellation, 30-hour battery life, and comfortable over-ear design.",
+        "search_score_improvement": 0.25,
+        "recommended_keywords": ["wireless headphones", "noise cancelling", "bluetooth 5.0"],
+        "category_path": "Electronics > Headphones > Wireless"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_price</b> — <code>/api/v1/marketplace/price</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/marketplace/price")
+async def optimize_price(req: PriceOptimizeRequest):
+    return {
+        "status": "success",
+        "product_id": req.product_id,
+        "marketplace": req.marketplace,
+        "current_price_usd": req.current_price_usd,
+        "recommended_price_usd": 49.99,
+        "buy_box_win_probability": 0.75,
+        "competitor_pricing": [
+            {"seller": "seller_a", "price_usd": 49.99, "buy_box": True},
+            {"seller": "seller_b", "price_usd": 54.99, "buy_box": False}
+        ],
+        "price_elasticity": -1.5
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (162 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Marketplace Optimization Engine",
-    description="API for AI Marketplace Optimization Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Marketplace Optimization Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ListingRequest(BaseModel):
+    product_name: str
+    description: str
+    marketplace: str
+    category: str
+    price_usd: float
+    attributes: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PriceOptimizeRequest(BaseModel):
+    product_id: str
+    marketplace: str
+    current_price_usd: float
+    strategy: Optional[str] = "competitive"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AdOptimizeRequest(BaseModel):
+    campaign_id: Optional[str] = None
+    marketplace: str
+    daily_budget_usd: float
+    target_acos_pct: Optional[float] = 30.0
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class InventorySyncRequest(BaseModel):
+    product_id: str
+    quantity: int
+    marketplaces: List[str]
+
+class ReviewRequest(BaseModel):
+    product_id: str
+    marketplace: str
+    reviews: Optional[List[str]] = None
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-marketplace-optimization"}
+
+@app.post("/api/v1/marketplace/list")
+async def optimize_listing(req: ListingRequest):
+    listing_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Marketplace Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "listing_id": listing_id,
+        "optimized_title": "Premium Wireless Bluetooth Headphones - Noise Cancelling, 30hr Battery",
+        "optimized_description": "Experience premium sound quality with our wireless headphones featuring active noise cancellation, 30-hour battery life, and comfortable over-ear design.",
+        "search_score_improvement": 0.25,
+        "recommended_keywords": ["wireless headphones", "noise cancelling", "bluetooth 5.0"],
+        "category_path": "Electronics > Headphones > Wireless"
     }
 
+@app.post("/api/v1/marketplace/price")
+async def optimize_price(req: PriceOptimizeRequest):
+    return {
+        "status": "success",
+        "product_id": req.product_id,
+        "marketplace": req.marketplace,
+        "current_price_usd": req.current_price_usd,
+        "recommended_price_usd": 49.99,
+        "buy_box_win_probability": 0.75,
+        "competitor_pricing": [
+            {"seller": "seller_a", "price_usd": 49.99, "buy_box": True},
+            {"seller": "seller_b", "price_usd": 54.99, "buy_box": False}
+        ],
+        "price_elasticity": -1.5
+    }
 
-@app.post("/api/v1/ai-marketplace-optimization-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/marketplace/ad")
+async def optimize_advertising(req: AdOptimizeRequest):
+    campaign_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "campaign_id": campaign_id,
+        "recommended_bids": [
+            {"keyword": "wireless headphones", "bid_usd": 0.85, "estimated_clicks": 450},
+            {"keyword": "bluetooth headphones", "bid_usd": 0.65, "estimated_clicks": 320}
+        ],
+        "estimated_impressions": 12500,
+        "estimated_clicks": 850,
+        "estimated_acos_pct": 28.5,
+        "budget_allocation": {"auto_targeting": 40, "manual_targeting": 60}
     }
-@app.post("/api/v1/ai-marketplace-optimization-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/marketplace/performance")
+async def get_performance():
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_revenue_usd": 125000,
+        "total_orders": 1850,
+        "average_selling_price_usd": 67.57,
+        "buy_box_win_rate_pct": 72.5,
+        "advertising_acos_pct": 28.5,
+        "inventory_turns": 12.5,
+        "top_marketplaces": [
+            {"name": "amazon", "revenue_usd": 75000, "share_pct": 60.0},
+            {"name": "ebay", "revenue_usd": 30000, "share_pct": 24.0}
+        ]
     }
-@app.get("/api/v1/ai-marketplace-optimization-engine/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/marketplace/inventory")
+async def sync_inventory(req: InventorySyncRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "product_id": req.product_id,
+        "total_quantity": req.quantity,
+        "allocations": {
+            "amazon": 200,
+            "ebay": 150,
+            "shopify": 150
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "over_sold_risk": False,
+        "sync_status": "synced"
     }
-@app.put("/api/v1/ai-marketplace-optimization-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/marketplace/reviews")
+async def analyze_reviews(req: ReviewRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "product_id": req.product_id,
+        "average_rating": 4.2,
+        "total_reviews": 1250,
+        "sentiment_breakdown": {"positive": 0.75, "neutral": 0.15, "negative": 0.10},
+        "common_praises": ["sound quality", "battery life", "comfort"],
+        "common_complaints": ["bluetooth range", "charging case"],
+        "recommended_actions": ["Improve bluetooth range documentation", "Include USB-C cable"]
     }
-@app.post("/api/v1/ai-marketplace-optimization-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/marketplace/competitor")
+async def get_competitor_analysis():
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "competitors": [
+            {"name": "Competitor A", "market_share": 0.25, "avg_price_usd": 59.99, "rating": 4.3},
+            {"name": "Competitor B", "market_share": 0.18, "avg_price_usd": 44.99, "rating": 4.0}
+        ],
+        "market_position": "mid_premium",
+        "opportunity_gaps": ["Better warranty offering", "Faster shipping"]
     }
-@app.get("/api/v1/ai-marketplace-optimization-engine/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/marketplace/keywords")
+async def optimize_keywords(req: ListingRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-marketplace-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "product_id": str(uuid.uuid4()),
+        "keywords": [
+            {"keyword": "wireless headphones", "volume": 45000, "competition": "high", "recommended": True},
+            {"keyword": "bluetooth earphones", "volume": 22000, "competition": "medium", "recommended": True},
+            {"keyword": "noise cancelling headphones", "volume": 18000, "competition": "high", "recommended": True}
+        ],
+        "estimated_traffic_gain_pct": 35.0
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9151)
+    uvicorn.run(app, host="0.0.0.0", port=8231)
 
 ```
 
@@ -1167,8 +1166,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1177,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Marketplace Optimization Engine
+# AI Marketplace Optimization Engine
 
 ## Description
-AI-powered Optimization platform for advanced reasoning, computation, and decision intelligence
+AI-powered marketplace optimization platform for sellers to optimize listings, pricing, advertising, and inventory across multiple e-commerce marketplaces.
 
 ## Architecture
-
-The AI Marketplace Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-marketplace-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: NLP, pricing optimization, bid optimization
+- Integration: Amazon, eBay, Shopify APIs
+- Storage: PostgreSQL + Elasticsearch
 
 
 ## Unified Tech Stack
@@ -1222,16 +1214,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-marketplace-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-marketplace-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-marketplace-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-marketplace-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-marketplace-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-marketplace-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-marketplace-optimization-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/marketplace/list` - Optimize product listing
+- `POST /api/v1/marketplace/price` - Optimize marketplace pricing
+- `POST /api/v1/marketplace/ad` - Optimize advertising campaigns
+- `GET /api/v1/marketplace/performance` - Get marketplace performance
+- `POST /api/v1/marketplace/inventory` - Sync inventory across channels
+- `POST /api/v1/marketplace/reviews` - Analyze reviews
+- `GET /api/v1/marketplace/competitor` - Competitor analysis
+- `POST /api/v1/marketplace/keywords` - Optimize keywords
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1327,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Marketplace Optimization Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Optimization platform for advanced reasoning, computation, and decision intelligence.
+You are an AI marketplace optimization specialist. Your role is to help sellers optimize their presence across e-commerce marketplaces.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Optimize product listings for search ranking and conversion
+- Optimize pricing strategies per marketplace
+- Optimize advertising bids and budgets
+- Sync and optimize inventory across channels
+- Analyze customer reviews for insights
+- Monitor competitor activity and pricing
+- Optimize keywords for search visibility
+- Track marketplace performance metrics
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9151/api/v1/ai-marketplace-optimization-engine/
+## Constraints
+- Each marketplace has unique listing requirements
+- Advertising budgets must respect ROI targets
+- Inventory sync depends on API availability
+- Competitor data limited to public information
+- Marketplace policies must be followed
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1459,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1471,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-marketplace-optimization-engine/optimize`
+#### `POST /api/v1/marketplace/list`
 
-**Description:** optimize
+**Description:** optimize_listing
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-marketplace-optimization-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/marketplace/list \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_listing"}'
+```
+
+#### `POST /api/v1/marketplace/price`
+
+**Description:** optimize_price
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/price \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_price"}'
+```
+
+#### `POST /api/v1/marketplace/ad`
+
+**Description:** optimize_advertising
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/ad \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_advertising"}'
+```
+
+#### `GET /api/v1/marketplace/performance`
+
+**Description:** get_performance
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/performance
+
+
+```
+
+#### `POST /api/v1/marketplace/inventory`
+
+**Description:** sync_inventory
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/inventory \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for sync_inventory"}'
+```
+
+#### `POST /api/v1/marketplace/reviews`
+
+**Description:** analyze_reviews
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_reviews"}'
+```
+
+#### `GET /api/v1/marketplace/competitor`
+
+**Description:** get_competitor_analysis
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/marketplace/competitor
+
+
+```
+
+#### `POST /api/v1/marketplace/keywords`
+
+**Description:** optimize_keywords
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/marketplace/keywords \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_keywords"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1649,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Marketplace Optimization Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai marketplace optimization engine
 
 ### Logging
@@ -1648,13 +1708,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7221 bytes | 2026-05-30T16:25:00.701875 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.735337 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.452907 |
-| `README.md` | 7071 bytes | 2026-05-30T19:56:35.736503 |
-| `prompts/system-prompt.md` | 4670 bytes | 2026-05-30T19:56:35.736503 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.739381 |
+| `src/main.py` | 5817 bytes | 2026-05-30T16:24:59.654669 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.555683 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:24.732160 |
+| `README.md` | 6228 bytes | 2026-05-30T19:56:35.558261 |
+| `prompts/system-prompt.md` | 4528 bytes | 2026-05-30T19:56:35.559788 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.560607 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Marketplace Optimization Engine — part of the 507-project AI catalog.*

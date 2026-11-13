@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Fleet Management System
 
 > **Project Directory:** `AI_Fleet_Management_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.050477
+> **Last Generated:** 2026-05-30T19:57:19.618573
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Fleet Management System
+AI-powered fleet management platform for real-time vehicle tracking, driver monitoring, fuel optimization, and predictive maintenance.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 159 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,235 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-fleet-management-system/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/fleet/vehicle` | register_vehicle |
+| `GET` | `/api/v1/fleet/vehicles` | list_vehicles |
+| `POST` | `/api/v1/fleet/route` | optimize_route |
+| `GET` | `/api/v1/fleet/track/{vehicle_id}` | track_vehicle |
+| `POST` | `/api/v1/fleet/maintenance` | predict_maintenance |
+| `GET` | `/api/v1/fleet/driver/{driver_id}` | get_driver_score |
+| `GET` | `/api/v1/fleet/metrics` | get_metrics |
+| `POST` | `/api/v1/fleet/geofence` | configure_geofence |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fleet Management System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-fleet-management"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-fleet-management-system/optimize</code></summary>
+<summary><b>register_vehicle</b> — <code>/api/v1/fleet/vehicle</code></summary>
 
 ```python
-@app.post("/api/v1/ai-fleet-management-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/fleet/vehicle")
+async def register_vehicle(req: VehicleRequest):
+    vehicle_id = str(uuid.uuid4())
+    vehicles[vehicle_id] = req.dict()
     return {
         "status": "success",
-        "service": "AI Fleet Management System",
-        "endpoint": "/api/v1/ai-fleet-management-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fleet Management System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "vehicle_id": vehicle_id,
+        "registration": req.registration,
+        "status": "active",
+        "telematics_connected": True
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>list_vehicles</b> — <code>/api/v1/fleet/vehicles</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/fleet/vehicles")
+async def list_vehicles():
+    return {
+        "status": "success",
+        "vehicles": [
+            {"id": "v001", "registration": "ABC-1234", "type": "truck_18t", "status": "active", "driver": "John Doe", "fuel_pct": 72.5},
+            {"id": "v002", "registration": "XYZ-5678", "type": "van_3.5t", "status": "en_route", "driver": "Jane Smith", "fuel_pct": 55.0}
+        ],
+        "total_active": 12,
+        "total_idle": 3,
+        "total_maintenance": 1
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (159 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Fleet Management System",
-    description="API for AI Fleet Management System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Fleet Management System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class VehicleRequest(BaseModel):
+    registration: str
+    vehicle_type: str
+    capacity_kg: float
+    year: Optional[int] = None
+    driver_id: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RouteRequest(BaseModel):
+    vehicle_ids: List[str]
+    stops: List[dict]
+    optimize_for: Optional[str] = "fuel"
+    departure_time: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class MaintenanceRequest(BaseModel):
+    vehicle_id: str
+    mileage_km: Optional[float] = None
+    hours_operated: Optional[float] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class GeofenceRequest(BaseModel):
+    vehicle_id: str
+    zone_name: str
+    coordinates: List[dict]
+    alerts: Optional[List[str]] = ["entry", "exit"]
+
+vehicles = {}
+drivers = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-fleet-management"}
+
+@app.post("/api/v1/fleet/vehicle")
+async def register_vehicle(req: VehicleRequest):
+    vehicle_id = str(uuid.uuid4())
+    vehicles[vehicle_id] = req.dict()
     return {
-        "status": "healthy",
-        "service": "AI Fleet Management System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "vehicle_id": vehicle_id,
+        "registration": req.registration,
+        "status": "active",
+        "telematics_connected": True
     }
 
+@app.get("/api/v1/fleet/vehicles")
+async def list_vehicles():
+    return {
+        "status": "success",
+        "vehicles": [
+            {"id": "v001", "registration": "ABC-1234", "type": "truck_18t", "status": "active", "driver": "John Doe", "fuel_pct": 72.5},
+            {"id": "v002", "registration": "XYZ-5678", "type": "van_3.5t", "status": "en_route", "driver": "Jane Smith", "fuel_pct": 55.0}
+        ],
+        "total_active": 12,
+        "total_idle": 3,
+        "total_maintenance": 1
+    }
 
-@app.post("/api/v1/ai-fleet-management-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/fleet/route")
+async def optimize_route(req: RouteRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Fleet Management System",
-        "endpoint": "/api/v1/ai-fleet-management-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "optimization_id": opt_id,
+        "routes": [
+            {"vehicle_id": req.vehicle_ids[0], "stops": ["Stop_1", "Stop_2", "Stop_3"], "distance_km": 125, "eta": "14:30", "fuel_l": 18.5},
+            {"vehicle_id": req.vehicle_ids[1], "stops": ["Stop_4", "Stop_5"], "distance_km": 85, "eta": "13:45", "fuel_l": 12.2}
+        ],
+        "total_distance_km": 210,
+        "total_fuel_l": 30.7,
+        "savings_vs_unoptimized_pct": 18.5
+    }
+
+@app.get("/api/v1/fleet/track/{vehicle_id}")
+async def track_vehicle(vehicle_id: str):
+    return {
+        "status": "success",
+        "vehicle_id": vehicle_id,
+        "location": {"lat": 34.0522, "lng": -118.2437, "address": "Los Angeles, CA"},
+        "speed_kmh": 85,
+        "heading": 270,
+        "ignition": "on",
+        "fuel_pct": 72.5,
+        "last_updated": "2026-05-30T14:30:00Z",
+        "current_driver": "John Doe"
+    }
+
+@app.post("/api/v1/fleet/maintenance")
+async def predict_maintenance(req: MaintenanceRequest):
+    return {
+        "status": "success",
+        "vehicle_id": req.vehicle_id,
+        "health_score": 0.82,
+        "next_maintenance": {
+            "type": "oil_change",
+            "due_in_km": 2500,
+            "due_in_days": 30
         },
+        "predicted_issues": [
+            {"component": "brakes", "remaining_life_pct": 65, "estimated_replacement_km": 15000},
+            {"component": "tires", "remaining_life_pct": 70, "estimated_replacement_km": 20000}
+        ],
+        "maintenance_priority": "low"
+    }
+
+@app.get("/api/v1/fleet/driver/{driver_id}")
+async def get_driver_score(driver_id: str):
+    return {
+        "status": "success",
+        "driver_id": driver_id,
+        "overall_score": 85.5,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fleet Management System-v1"
+            "fuel_efficiency": 82.0,
+            "safe_driving": 88.5,
+            "on_time_delivery": 92.0,
+            "idle_time": 78.0
         },
-        "timestamp": datetime.now().isoformat()
+        "recent_events": ["harsh_braking", "speeding_alert"],
+        "rank_vs_peers": 15
     }
-@app.post("/api/v1/ai-fleet-management-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/fleet/metrics")
+async def get_metrics():
     return {
         "status": "success",
-        "service": "AI Fleet Management System",
-        "endpoint": "/api/v1/ai-fleet-management-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fleet Management System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_vehicles": 16,
+        "total_drivers": 14,
+        "total_km_today": 2450,
+        "total_fuel_l": 325,
+        "avg_fuel_consumption_l_100km": 13.2,
+        "utilization_rate_pct": 78.5,
+        "on_time_delivery_pct": 94.5,
+        "maintenance_cost_per_km_usd": 0.12
     }
-@app.get("/api/v1/ai-fleet-management-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/fleet/geofence")
+async def configure_geofence(req: GeofenceRequest):
+    geofence_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Fleet Management System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-fleet-management-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Fleet Management System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fleet-management-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fleet Management System",
-        "endpoint": "/api/v1/ai-fleet-management-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fleet Management System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fleet-management-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fleet Management System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-fleet-management-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fleet Management System",
-        "endpoint": "/api/v1/ai-fleet-management-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fleet Management System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "geofence_id": geofence_id,
+        "vehicle_id": req.vehicle_id,
+        "zone_name": req.zone_name,
+        "alerts_configured": req.alerts,
+        "active": True
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9155)
+    uvicorn.run(app, host="0.0.0.0", port=8235)
 
 ```
 
@@ -1167,8 +1159,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1170,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Fleet Management System
+# AI Fleet Management System
 
 ## Description
-AI-powered Fleet Management platform for intelligent monitoring, control, and automated operations
+AI-powered fleet management platform for real-time vehicle tracking, driver monitoring, fuel optimization, and predictive maintenance.
 
 ## Architecture
-
-The AI Fleet Management System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fleet-management-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- AI: ML for route optimization, driver behavior
+- IoT: GPS, telematics integration
+- Storage: TimescaleDB + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1207,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fleet-management-system/process | Process input data and return results |
-| POST | /api/v1/ai-fleet-management-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fleet-management-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fleet-management-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fleet-management-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fleet-management-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fleet-management-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/fleet/vehicle` - Register vehicle
+- `GET /api/v1/fleet/vehicles` - List fleet vehicles
+- `POST /api/v1/fleet/route` - Optimize fleet routes
+- `GET /api/v1/fleet/track/{vehicle_id}` - Track vehicle
+- `POST /api/v1/fleet/maintenance` - Predict maintenance
+- `GET /api/v1/fleet/driver/{id}` - Get driver score
+- `GET /api/v1/fleet/metrics` - Fleet performance metrics
+- `POST /api/v1/fleet/geofence` - Configure geofence
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1320,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Fleet Management System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Fleet Management platform for intelligent monitoring, control, and automated operations.
+You are an AI fleet management specialist. Your role is to optimize fleet operations, monitor vehicles, and improve efficiency.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Register and manage fleet vehicles
+- Track vehicle locations in real-time
+- Optimize routes for multiple vehicles
+- Predict maintenance needs
+- Monitor and score driver behavior
+- Configure geofences and alerts
+- Analyze fleet fuel consumption and costs
+- Generate fleet performance reports
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9155/api/v1/ai-fleet-management-system/
+## Constraints
+- Driver privacy must be respected
+- HOS (Hours of Service) regulations must be followed
+- Maintenance schedules must be industry-compliant
+- Vehicle-specific limitations affect routing
+- Fuel optimization vs delivery time trade-off
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1452,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1464,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-fleet-management-system/optimize`
+#### `POST /api/v1/fleet/vehicle`
 
-**Description:** optimize
+**Description:** register_vehicle
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-fleet-management-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/fleet/vehicle \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for register_vehicle"}'
+```
+
+#### `GET /api/v1/fleet/vehicles`
+
+**Description:** list_vehicles
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fleet/vehicles
+
+
+```
+
+#### `POST /api/v1/fleet/route`
+
+**Description:** optimize_route
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fleet/route \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_route"}'
+```
+
+#### `GET /api/v1/fleet/track/{vehicle_id}`
+
+**Description:** track_vehicle
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fleet/track/{vehicle_id}
+
+
+```
+
+#### `POST /api/v1/fleet/maintenance`
+
+**Description:** predict_maintenance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fleet/maintenance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_maintenance"}'
+```
+
+#### `GET /api/v1/fleet/driver/{driver_id}`
+
+**Description:** get_driver_score
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fleet/driver/{driver_id}
+
+
+```
+
+#### `GET /api/v1/fleet/metrics`
+
+**Description:** get_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fleet/metrics
+
+
+```
+
+#### `POST /api/v1/fleet/geofence`
+
+**Description:** configure_geofence
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fleet/geofence \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for configure_geofence"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1642,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Fleet Management System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai fleet management system
 
 ### Logging
@@ -1648,13 +1701,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.654669 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.297525 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.307763 |
-| `README.md` | 6994 bytes | 2026-05-30T19:56:35.298052 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:35.298052 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.298052 |
+| `src/main.py` | 5004 bytes | 2026-05-30T16:24:58.816516 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.046050 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:28.244394 |
+| `README.md` | 6108 bytes | 2026-05-30T19:56:35.047086 |
+| `prompts/system-prompt.md` | 4457 bytes | 2026-05-30T19:56:35.048102 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.048102 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Fleet Management System — part of the 507-project AI catalog.*

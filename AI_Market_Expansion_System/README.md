@@ -1,19 +1,14 @@
-﻿# AI Market Expansion System
+# AI Market Expansion System
 
 ## Description
-AI-powered Market Expansion platform for intelligent monitoring, control, and automated operations
+An AI system that analyzes markets and designs expansion strategies for businesses entering new geographies, verticals, or customer segments. Provides market analysis, entry strategy, localization planning, and risk assessment.
 
 ## Architecture
-
-The AI Market Expansion System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-market-expansion-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Researcher**: Deep analysis of target markets and segments
+- **Entry Strategist**: Designs market entry strategies and plans
+- **Localization Planner**: Plans product and content localization
+- **Competitive Analyzer**: Analyzes local competition landscape
+- **Risk Assessor**: Evaluates market expansion risks
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-market-expansion-system/process | Process input data and return results |
-| POST | /api/v1/ai-market-expansion-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-market-expansion-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-market-expansion-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-market-expansion-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-market-expansion-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-market-expansion-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/expansion/market-analyze` | Analyze target market |
+| POST | `/api/v1/expansion/strategy` | Design entry strategy |
+| POST | `/api/v1/expansion/localization` | Plan localization |
+| POST | `/api/v1/expansion/competitive` | Analyze local competition |
+| POST | `/api/v1/expansion/risk-assess` | Assess expansion risks |
+| POST | `/api/v1/expansion/feasibility` | Evaluate expansion feasibility |
+| POST | `/api/v1/expansion/roadmap` | Generate expansion roadmap |
+| POST | `/api/v1/expansion/partner` | Identify local partners |
 
 ## Real-Time AI Integration
 

@@ -35,6 +35,7 @@
 | React | UI component library |
 | ChromaDB | Lightweight vector database |
 | Qdrant | Vector similarity search |
+| PostgreSQL | Relational data persistence |
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
 | LangChain | LLM orchestration and chain composition |
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: brain_query, brain_insights, brain_decide, brain_workflow_run, brain_knowledge_search, brain_impact_analyze, brain_trends, brain_recommend
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

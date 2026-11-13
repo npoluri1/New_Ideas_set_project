@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI OS Enterprise**
+**AI Operating System for Enterprises (AI-OS 2.0)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, setup_company, init_department, create_workflow, query_brain, dashboard, compliance_check
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

@@ -1,19 +1,13 @@
-﻿# AI Factory Simulation Platform
+# AI Factory Simulation Platform
 
 ## Description
-AI-powered intelligent platform providing scalable infrastructure and orchestration services
+AI-powered discrete event simulation platform for manufacturing systems modeling, bottleneck analysis, and production optimization.
 
 ## Architecture
-
-The AI Factory Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-factory-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery workers
+- Simulation: Custom discrete event engine
+- AI: ML for parameter optimization
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-factory-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-factory-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-factory-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-factory-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-factory-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-factory-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-factory-simulation-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/sim/model` - Create simulation model
+- `POST /api/v1/sim/run` - Run simulation
+- `GET /api/v1/sim/status/{run_id}` - Get simulation status
+- `GET /api/v1/sim/results/{run_id}` - Get simulation results
+- `POST /api/v1/sim/optimize` - Optimize model parameters
+- `POST /api/v1/sim/experiment` - Design experiment
+- `GET /api/v1/sim/scenarios` - List available scenarios
+- `POST /api/v1/sim/validate` - Validate simulation model
 
 ## Real-Time AI Integration
 

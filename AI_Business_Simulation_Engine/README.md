@@ -1,19 +1,14 @@
-﻿# AI Business Simulation Engine
+# AI Business Simulation Engine
 
 ## Description
-AI-powered Business platform for advanced reasoning, computation, and decision intelligence
+An AI-powered business simulation platform that models complex business environments, runs what-if scenarios, simulates market dynamics, and predicts outcomes of strategic decisions. Enables risk-free strategy experimentation.
 
 ## Architecture
-
-The AI Business Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Simulator**: Models market dynamics and competitive behavior
+- **Financial Simulator**: Projects financial outcomes under different scenarios
+- **Decision Simulator**: Models impact of strategic decisions
+- **Monte Carlo Engine**: Probabilistic simulation with confidence intervals
+- **Scenario Comparator**: Compares outcomes across multiple scenarios
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-business-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-business-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-simulation-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/simulate/scenario` | Run business scenario simulation |
+| POST | `/api/v1/simulate/market` | Simulate market dynamics |
+| POST | `/api/v1/simulate/decision` | Simulate decision impact |
+| POST | `/api/v1/simulate/monte-carlo` | Run Monte Carlo simulation |
+| POST | `/api/v1/simulate/compare` | Compare scenario outcomes |
+| POST | `/api/v1/simulate/sensitivity` | Run sensitivity analysis |
+| POST | `/api/v1/simulate/forecast` | Generate probabilistic forecast |
+| POST | `/api/v1/simulate/optimize` | Optimize for desired outcome |
 
 ## Real-Time AI Integration
 

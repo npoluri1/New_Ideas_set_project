@@ -1,19 +1,14 @@
-﻿# AI Full Stack Developer Agent
+# AI Full Stack Developer Agent
 
 ## Description
-AI-powered Full Stack Developer platform for autonomous agent execution and orchestration
+An autonomous AI agent capable of building complete full-stack applications from requirements. Handles frontend, backend, database, API design, and deployment configuration with end-to-end project generation.
 
 ## Architecture
-
-The AI Full Stack Developer Agent follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-full-stack-developer-agent/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Requirement Analyzer**: Parses and structures project requirements
+- **Architecture Planner**: Designs full application architecture
+- **Backend Generator**: Creates API, database, and business logic
+- **Frontend Generator**: Builds UI components and pages
+- **Integration Engine**: Wires frontend to backend with proper API calls
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-full-stack-developer-agent/process | Process input data and return results |
-| POST | /api/v1/ai-full-stack-developer-agent/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-full-stack-developer-agent/status | Get system status and health metrics |
-| PUT | /api/v1/ai-full-stack-developer-agent/configure | Update system configuration parameters |
-| POST | /api/v1/ai-full-stack-developer-agent/predict | Generate predictions based on input |
-| GET | /api/v1/ai-full-stack-developer-agent/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-full-stack-developer-agent/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/app/plan` | Plan application from requirements |
+| POST | `/api/v1/app/generate` | Generate full application |
+| POST | `/api/v1/app/backend` | Generate backend code |
+| POST | `/api/v1/app/frontend` | Generate frontend code |
+| POST | `/api/v1/app/database` | Design database schema |
+| POST | `/api/v1/app/api` | Design and generate API |
+| POST | `/api/v1/app/integrate` | Integrate frontend and backend |
+| POST | `/api/v1/app/deploy-config` | Generate deployment configuration |
 
 ## Real-Time AI Integration
 

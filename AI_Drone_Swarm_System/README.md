@@ -1,19 +1,14 @@
-﻿# AI Drone Swarm System
+# AI Drone Swarm System
 
-## Description
-AI-powered Drone Swarm platform for intelligent monitoring, control, and automated operations
+Autonomous drone swarm management system for aerial missions including surveying, delivery, search-and-rescue, and monitoring.
 
 ## Architecture
 
-The AI Drone Swarm System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drone-swarm-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Mission Plan] -> [Swarm Coordinator] -> [Individual Drone Control] -> [Telemetry Aggregation]
+                        |
+                 [Airspace / No-Fly DB]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-drone-swarm-system/process | Process input data and return results |
-| POST | /api/v1/ai-drone-swarm-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drone-swarm-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drone-swarm-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drone-swarm-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drone-swarm-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drone-swarm-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/drone/mission-plan` | Plan drone mission |
+| POST | `/api/v1/drone/launch` | Launch mission |
+| POST | `/api/v1/drone/telemetry` | Ingest telemetry |
+| POST | `/api/v1/drone/survey` | Plan survey area |
+| POST | `/api/v1/drone/return-to-base` | Return drones to base |
+| GET | `/api/v1/drone/fleet-status` | Fleet status |
+| POST | `/api/v1/drone/emergency-land` | Emergency landing |
 
 ## Real-Time AI Integration
 

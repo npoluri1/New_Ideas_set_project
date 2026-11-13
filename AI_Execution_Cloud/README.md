@@ -1,19 +1,15 @@
-﻿# AI Execution Cloud
+# AI Execution Cloud (AEC)
 
-## Description
-AI-powered Execution platform for cloud-native intelligence and distributed computing
+The "AWS for Intelligence" — a cloud platform purpose-built for running AI agents, multi-agent workflows, autonomous systems, and intelligence at scale. Deploy, execute, monitor, and scale intelligence like cloud computing.
 
 ## Architecture
 
-The AI Execution Cloud follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-execution-cloud/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Agent Runtime Engine** — Serverless agent execution with auto-scaling
+- **Event Streaming Layer** — Kafka-based event-driven agent communication
+- **Memory Layer** — Global + private memory with semantic search
+- **Tool Execution Layer** — MCP-based tool registry and sandboxed execution
+- **Multi-Agent Orchestrator** — LangGraph-powered workflow engine
+- **Governance Layer** — Permissions, audit, compliance, cost tracking
 
 
 ## Unified Tech Stack
@@ -41,16 +37,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-execution-cloud/process | Process input data and return results |
-| POST | /api/v1/ai-execution-cloud/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-execution-cloud/status | Get system status and health metrics |
-| PUT | /api/v1/ai-execution-cloud/configure | Update system configuration parameters |
-| POST | /api/v1/ai-execution-cloud/predict | Generate predictions based on input |
-| GET | /api/v1/ai-execution-cloud/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-execution-cloud/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aec/agents/deploy` — Deploy agent to cloud
+- `POST /api/v1/aec/workflows/run` — Execute workflow
+- `GET /api/v1/aec/agents/{id}/logs` — Agent execution logs
+- `POST /api/v1/aec/tools/register` — Register tool
+- `GET /api/v1/aec/usage` — Usage and billing metrics
+- `POST /api/v1/aec/memory/store` — Store to global memory
 
 ## Real-Time AI Integration
 

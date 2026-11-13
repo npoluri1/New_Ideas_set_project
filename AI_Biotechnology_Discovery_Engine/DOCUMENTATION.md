@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Biotechnology Discovery Engine
 
 > **Project Directory:** `AI_Biotechnology_Discovery_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.021876
+> **Last Generated:** 2026-05-30T19:57:16.935599
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Biotechnology Discovery Engine
+AI-powered biotechnology discovery platform for enzyme engineering, protein design, metabolic pathway optimization, synthetic biology, and biomanufacturing process development.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 61 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,119 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-biotechnology-discovery-engine/optimize` | optimize |
+| `POST` | `/api/v1/biotech/enzyme-design` | design_enzyme |
+| `POST` | `/api/v1/biotech/protein-design` | design_protein |
+| `POST` | `/api/v1/biotech/pathway` | optimize_pathway |
+| `POST` | `/api/v1/biotech/genetic-circuit` | design_circuit |
+| `POST` | `/api/v1/biotech/fermentation` | optimize_fermentation |
+| `POST` | `/api/v1/biotech/evolution` | evolution_simulation |
+| `POST` | `/api/v1/biotech/characterize` | characterize_product |
+| `GET` | `/api/v1/biotech/report` | discovery_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>design_enzyme</b> — <code>/api/v1/biotech/enzyme-design</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Biotechnology Discovery Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biotech/enzyme-design")
+async def design_enzyme(req: EnzymeRequest):
+    return {"status": "success", "result": {"enzyme_id": f"ENZ-{datetime.now().strftime('%Y%m%d%H%M%S')}", "sequence": "MKTFFV...", "mutations": ["M45S", "V82A", "T145R"], "predicted_activity": 2.5, "activity_vs_wildtype": "+150%", "thermostability_tm": 62.5, "kcat_km": 12500, "substrate_specificity": "improved", "soluble_expression": True}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-biotechnology-discovery-engine/optimize</code></summary>
+<summary><b>design_protein</b> — <code>/api/v1/biotech/protein-design</code></summary>
 
 ```python
-@app.post("/api/v1/ai-biotechnology-discovery-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "endpoint": "/api/v1/ai-biotechnology-discovery-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biotechnology Discovery Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biotech/protein-design")
+async def design_protein(req: ProteinDesignRequest):
+    return {"status": "success", "result": {"protein_id": f"PROT-{datetime.now().strftime('%Y%m%d%H%M%S')}", "sequence_length": 250, "predicted_structure": "alphafold_model.pdb", "plddt": 88.5, "solubility": 0.85, "expressibility": "high", "function": req.function, "recommended_host": req.expression_host}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_pathway</b> — <code>/api/v1/biotech/pathway</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/biotech/pathway")
+async def optimize_pathway(req: PathwayRequest):
+    return {"status": "success", "result": {"pathway_id": f"PWY-{datetime.now().strftime('%Y%m%d%H%M%S')}", "product": req.product, "host": req.host_organism, "predicted_yield_g_L": 25.5, "pathway_steps": 8, "bottleneck_enzyme": "PAL", "flux_distribution": [{"step": "Substrate -> Intermediate A", "flux": 0.85}, {"step": "Intermediate A -> Product", "flux": 0.72}], "suggested_modifications": ["Overexpress PAL", "Knockout competing pathway"]}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (61 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Biotechnology Discovery Engine",
-    description="API for AI Biotechnology Discovery Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Biotechnology Discovery Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class EnzymeRequest(BaseModel):
+    substrate: str
+    desired_reaction: str
+    parent_enzyme: Optional[str] = None
+    optimization_targets: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ProteinDesignRequest(BaseModel):
+    function: str
+    target_stability: Optional[float] = None
+    expression_host: str = "E. coli"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PathwayRequest(BaseModel):
+    product: str
+    host_organism: str
+    optimization_objective: str = "yield"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/biotech/enzyme-design")
+async def design_enzyme(req: EnzymeRequest):
+    return {"status": "success", "result": {"enzyme_id": f"ENZ-{datetime.now().strftime('%Y%m%d%H%M%S')}", "sequence": "MKTFFV...", "mutations": ["M45S", "V82A", "T145R"], "predicted_activity": 2.5, "activity_vs_wildtype": "+150%", "thermostability_tm": 62.5, "kcat_km": 12500, "substrate_specificity": "improved", "soluble_expression": True}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Biotechnology Discovery Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biotech/protein-design")
+async def design_protein(req: ProteinDesignRequest):
+    return {"status": "success", "result": {"protein_id": f"PROT-{datetime.now().strftime('%Y%m%d%H%M%S')}", "sequence_length": 250, "predicted_structure": "alphafold_model.pdb", "plddt": 88.5, "solubility": 0.85, "expressibility": "high", "function": req.function, "recommended_host": req.expression_host}}
 
+@app.post("/api/v1/biotech/pathway")
+async def optimize_pathway(req: PathwayRequest):
+    return {"status": "success", "result": {"pathway_id": f"PWY-{datetime.now().strftime('%Y%m%d%H%M%S')}", "product": req.product, "host": req.host_organism, "predicted_yield_g_L": 25.5, "pathway_steps": 8, "bottleneck_enzyme": "PAL", "flux_distribution": [{"step": "Substrate -> Intermediate A", "flux": 0.85}, {"step": "Intermediate A -> Product", "flux": 0.72}], "suggested_modifications": ["Overexpress PAL", "Knockout competing pathway"]}}
 
-@app.post("/api/v1/ai-biotechnology-discovery-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "endpoint": "/api/v1/ai-biotechnology-discovery-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biotechnology Discovery Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-biotechnology-discovery-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "endpoint": "/api/v1/ai-biotechnology-discovery-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biotechnology Discovery Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-biotechnology-discovery-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-biotechnology-discovery-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-biotechnology-discovery-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "endpoint": "/api/v1/ai-biotechnology-discovery-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biotechnology Discovery Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-biotechnology-discovery-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-biotechnology-discovery-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biotechnology Discovery Engine",
-        "endpoint": "/api/v1/ai-biotechnology-discovery-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biotechnology Discovery Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biotech/genetic-circuit")
+async def design_circuit(circuit_function: str, inputs: List[str], outputs: List[str]):
+    return {"status": "success", "result": {"circuit_id": f"CIRC-{datetime.now().strftime('%Y%m%d%H%M%S')}", "function": circuit_function, "design": {"promoters": ["pTet", "pLac"], "genes": ["GFP", "RFP"], "terminators": ["T1", "T2"]}, "predicted_performance": {"delay_minutes": 15, "switch_ratio": 45, "noise": 0.12}, "orthogonality_score": 0.85}}
+
+@app.post("/api/v1/biotech/fermentation")
+async def optimize_fermentation(strain: str, product: str, scale: str = "lab"):
+    return {"status": "success", "result": {"process_id": f"FERM-{datetime.now().strftime('%Y%m%d%H%M%S')}", "strain": strain, "product": product, "optimal_conditions": {"temperature_c": 37, "ph": 7.0, "dissolved_oxygen": 0.35, "feed_rate_ml_h": 2.5}, "predicted_titer_g_L": 25.5, "yield_g_g_substrate": 0.35, "productivity_g_L_h": 0.85, "downstream_efficiency": 0.75}}
+
+@app.post("/api/v1/biotech/evolution")
+async def evolution_simulation(protein_sequence: str, rounds: int = 5):
+    return {"status": "success", "result": {"starting_sequence": protein_sequence[:20] + "...", "rounds": rounds, "improved_variants": [{"round": 1, "activity": 1.5, "mutations": "2"}, {"round": 3, "activity": 3.2, "mutations": "5"}, {"round": 5, "activity": 5.8, "mutations": "8"}], "best_variant": {"activity_improvement": "+480%", "mutations": ["E34K", "S82N", "V125I", "T189A", "L222M"]}}}
+
+@app.post("/api/v1/biotech/characterize")
+async def characterize_product(product_data: dict):
+    return {"status": "success", "result": {"product_type": product_data.get("type", "protein"), "purity": 0.95, "activity": 25000, "stability": {"shelf_life_months": 24, "thermal_stability_c": 45}, "endotoxin_level": 0.5, "aggregation_pct": 0.5, "qc_status": "pass"}}
+
+@app.get("/api/v1/biotech/report")
+async def discovery_report(project_id: str):
+    return {"status": "success", "result": {"project_id": project_id, "generated_at": datetime.now().isoformat(), "summary": {"enzymes_designed": 45, "best_activity_improvement": 4.8, "pathways_optimized": 12, "circuits_designed": 8}, "lead_candidate": {"type": "Engineered PETase", "activity_improvement": "480%", "current_status": "scale_up_ready"}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9118)
+    uvicorn.run(app, host="0.0.0.0", port=8191)
 
 ```
 
@@ -1167,8 +1042,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1053,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Biotechnology Discovery Engine
+# AI Biotechnology Discovery Engine
 
 ## Description
-AI-powered Biotechnology Discovery platform for advanced reasoning, computation, and decision intelligence
+AI-powered biotechnology discovery platform for enzyme engineering, protein design, metabolic pathway optimization, synthetic biology, and biomanufacturing process development.
 
 ## Architecture
-
-The AI Biotechnology Discovery Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-biotechnology-discovery-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Protein Engineer**: AI-driven protein design and directed evolution
+- **Enzyme Designer**: Enzyme activity and substrate specificity optimization
+- **Pathway Modeler**: Metabolic pathway design and flux analysis
+- **Synthetic Biology**: Genetic circuit design and optimization
+- **Biomanufacturing**: Fermentation and downstream process optimization
 
 
 ## Unified Tech Stack
@@ -1222,16 +1091,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-biotechnology-discovery-engine/process | Process input data and return results |
-| POST | /api/v1/ai-biotechnology-discovery-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-biotechnology-discovery-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-biotechnology-discovery-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-biotechnology-discovery-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-biotechnology-discovery-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-biotechnology-discovery-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/biotech/enzyme-design` | POST | Design novel enzyme |
+| `/api/v1/biotech/protein-design` | POST | Design protein sequence |
+| `/api/v1/biotech/pathway` | POST | Optimize metabolic pathway |
+| `/api/v1/biotech/genetic-circuit` | POST | Design genetic circuit |
+| `/api/v1/biotech/fermentation` | POST | Optimize fermentation process |
+| `/api/v1/biotech/evolution` | POST | Directed evolution simulation |
+| `/api/v1/biotech/characterize` | POST | Characterize bioproduct |
+| `/api/v1/biotech/report` | GET | Generate discovery report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1206,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Biotechnology Discovery Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Biotechnology Discovery platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Biotechnology Discovery Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Enzyme Design: Engineer enzymes with improved activity, stability, and specificity.
+2. Protein Design: Design novel proteins with desired functions.
+3. Pathway Engineering: Optimize metabolic pathways for product biosynthesis.
+4. Genetic Circuits: Design synthetic gene circuits for cellular control.
+5. Bioprocess Optimization: Optimize fermentation and purification processes.
+6. Directed Evolution: Simulate directed evolution experiments.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9118/api/v1/ai-biotechnology-discovery-engine/
+Guidelines:
+- Design for expression in appropriate host systems.
+- Consider protein stability and solubility.
+- Optimize metabolic flux analysis.
+- Ensure biosafety in synthetic designs.
+- Support biomanufacturing scalability.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1335,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/biotech/enzyme-design`
 
-**Description:** health_check
+**Description:** design_enzyme
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/biotech/enzyme-design \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_enzyme"}'
 ```
 
-#### `POST /api/v1/ai-biotechnology-discovery-engine/optimize`
+#### `POST /api/v1/biotech/protein-design`
 
-**Description:** optimize
+**Description:** design_protein
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-biotechnology-discovery-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/biotech/protein-design \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for design_protein"}'
+```
+
+#### `POST /api/v1/biotech/pathway`
+
+**Description:** optimize_pathway
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biotech/pathway \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_pathway"}'
+```
+
+#### `POST /api/v1/biotech/genetic-circuit`
+
+**Description:** design_circuit
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biotech/genetic-circuit \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_circuit"}'
+```
+
+#### `POST /api/v1/biotech/fermentation`
+
+**Description:** optimize_fermentation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biotech/fermentation \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_fermentation"}'
+```
+
+#### `POST /api/v1/biotech/evolution`
+
+**Description:** evolution_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biotech/evolution \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for evolution_simulation"}'
+```
+
+#### `POST /api/v1/biotech/characterize`
+
+**Description:** characterize_product
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biotech/characterize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for characterize_product"}'
+```
+
+#### `GET /api/v1/biotech/report`
+
+**Description:** discovery_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/biotech/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1515,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Biotechnology Discovery Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai biotechnology discovery engine
 
 ### Logging
@@ -1648,13 +1574,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:24:58.055140 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.332500 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.035313 |
-| `README.md` | 7072 bytes | 2026-05-30T19:56:34.335809 |
-| `prompts/system-prompt.md` | 4679 bytes | 2026-05-30T19:56:34.364608 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.364608 |
+| `src/main.py` | 4514 bytes | 2026-05-30T16:24:57.736431 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.118655 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:02:55.490038 |
+| `README.md` | 6553 bytes | 2026-05-30T19:56:34.146885 |
+| `prompts/system-prompt.md` | 4518 bytes | 2026-05-30T19:56:34.149754 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.151824 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Biotechnology Discovery Engine — part of the 507-project AI catalog.*

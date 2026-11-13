@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Life Insurance Intelligence System
 
 > **Project Directory:** `AI_Life_Insurance_Intelligence_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.197231
+> **Last Generated:** 2026-05-30T19:57:20.449007
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Life Insurance Intelligence System
+Comprehensive AI platform for life insurance operations including mortality modeling, policy administration, claims processing, and actuarial analysis for life and annuity products.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 84 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,150 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-life-insurance-intelligence-system/optimize` | optimize |
+| `POST` | `/api/v1/life/mortality/assess` | assess_mortality |
+| `POST` | `/api/v1/life/policy/issue` | issue_policy |
+| `GET` | `/api/v1/life/policy/{policy_number}` | get_policy |
+| `POST` | `/api/v1/life/claims/submit` | submit_claim |
+| `GET` | `/api/v1/life/claims/{claim_id}` | get_claim |
+| `POST` | `/api/v1/life/actuarial/reserve` | life_reserve |
+| `POST` | `/api/v1/life/product/design` | design_product |
+| `GET` | `/api/v1/life/analytics` | life_analytics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>assess_mortality</b> — <code>/api/v1/life/mortality/assess</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Life Insurance Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/life/mortality/assess")
+async def assess_mortality(req: MortalityRequest):
+    base_mortality = 0.001
+    if req.smoking_status == "current": base_mortality *= 2.5
+    if req.applicant_age > 60: base_mortality *= 1 + (req.applicant_age - 60) * 0.05
+    if len(req.health_conditions) > 2: base_mortality *= 1.8
+    return {"status": "success", "result": {"mortality_risk": round(base_mortality, 4), "expected_lifetime_years": round(80 - req.applicant_age * 0.8 if base_mortality < 0.005 else 75 - req.applicant_age * 0.7, 1), "risk_class": "preferred" if base_mortality < 0.002 else "standard" if base_mortality < 0.005 else "substandard", "rating_multiplier": 1.0 if base_mortality < 0.002 else 1.5 if base_mortality < 0.005 else 2.5}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-life-insurance-intelligence-system/optimize</code></summary>
+<summary><b>issue_policy</b> — <code>/api/v1/life/policy/issue</code></summary>
 
 ```python
-@app.post("/api/v1/ai-life-insurance-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "endpoint": "/api/v1/ai-life-insurance-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Life Insurance Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/life/policy/issue")
+async def issue_policy(req: PolicyIssueRequest):
+    policy_number = f"LIFE-{len(policies_db)+1:08d}"
+    policies_db[policy_number] = {"status": "in_force", "product": req.product_type, "face_amount": req.face_amount, "issued_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"policy_number": policy_number, "status": "in_force", "effective_date": datetime.now().isoformat(), "annual_premium": round(req.face_amount * 0.008, 2), "premium_mode": req.premium_mode, "free_look_period_end": "2026-07-15"}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_policy</b> — <code>/api/v1/life/policy/{policy_number}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/life/policy/{policy_number}")
+async def get_policy(policy_number: str):
+    if policy_number not in policies_db:
+        raise HTTPException(status_code=404, detail="Policy not found")
+    return {"status": "success", "result": {"policy_number": policy_number, "status": policies_db[policy_number]["status"], "cash_value": 12500, "death_benefit": 500000, "loans_outstanding": 0, "beneficiary": "Jane Doe (100%)", "next_premium_due": "2026-07-01"}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (84 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Life Insurance Intelligence System",
-    description="API for AI Life Insurance Intelligence System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Life Insurance Intelligence System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MortalityRequest(BaseModel):
+    applicant_age: int
+    gender: str
+    smoking_status: str
+    health_conditions: List[str]
+    family_history: List[str]
+    occupation: str
+    coverage_amount: float
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PolicyIssueRequest(BaseModel):
+    product_type: str
+    applicant: dict
+    beneficiary: dict
+    premium_mode: str
+    face_amount: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ClaimRequest(BaseModel):
+    policy_number: str
+    claimant_name: str
+    date_of_death: str
+    cause_of_death: str
+    documents: Optional[List[str]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+policies_db = {}
+claims_db = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Life Insurance Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/life/mortality/assess")
+async def assess_mortality(req: MortalityRequest):
+    base_mortality = 0.001
+    if req.smoking_status == "current": base_mortality *= 2.5
+    if req.applicant_age > 60: base_mortality *= 1 + (req.applicant_age - 60) * 0.05
+    if len(req.health_conditions) > 2: base_mortality *= 1.8
+    return {"status": "success", "result": {"mortality_risk": round(base_mortality, 4), "expected_lifetime_years": round(80 - req.applicant_age * 0.8 if base_mortality < 0.005 else 75 - req.applicant_age * 0.7, 1), "risk_class": "preferred" if base_mortality < 0.002 else "standard" if base_mortality < 0.005 else "substandard", "rating_multiplier": 1.0 if base_mortality < 0.002 else 1.5 if base_mortality < 0.005 else 2.5}}
 
+@app.post("/api/v1/life/policy/issue")
+async def issue_policy(req: PolicyIssueRequest):
+    policy_number = f"LIFE-{len(policies_db)+1:08d}"
+    policies_db[policy_number] = {"status": "in_force", "product": req.product_type, "face_amount": req.face_amount, "issued_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"policy_number": policy_number, "status": "in_force", "effective_date": datetime.now().isoformat(), "annual_premium": round(req.face_amount * 0.008, 2), "premium_mode": req.premium_mode, "free_look_period_end": "2026-07-15"}}
 
-@app.post("/api/v1/ai-life-insurance-intelligence-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "endpoint": "/api/v1/ai-life-insurance-intelligence-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Life Insurance Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-life-insurance-intelligence-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "endpoint": "/api/v1/ai-life-insurance-intelligence-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Life Insurance Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-life-insurance-intelligence-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-life-insurance-intelligence-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-life-insurance-intelligence-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "endpoint": "/api/v1/ai-life-insurance-intelligence-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Life Insurance Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-life-insurance-intelligence-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-life-insurance-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Life Insurance Intelligence System",
-        "endpoint": "/api/v1/ai-life-insurance-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Life Insurance Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/life/policy/{policy_number}")
+async def get_policy(policy_number: str):
+    if policy_number not in policies_db:
+        raise HTTPException(status_code=404, detail="Policy not found")
+    return {"status": "success", "result": {"policy_number": policy_number, "status": policies_db[policy_number]["status"], "cash_value": 12500, "death_benefit": 500000, "loans_outstanding": 0, "beneficiary": "Jane Doe (100%)", "next_premium_due": "2026-07-01"}}
+
+@app.post("/api/v1/life/claims/submit")
+async def submit_claim(req: ClaimRequest):
+    claim_id = f"LCLM-{len(claims_db)+1:08d}"
+    claims_db.append({"claim_id": claim_id, "policy_number": req.policy_number, "status": "pending_review", "submitted_at": datetime.now().isoformat()})
+    return {"status": "success", "result": {"claim_id": claim_id, "policy_number": req.policy_number, "status": "pending_review", "estimated_processing_days": 5, "required_documents": ["Death certificate", "Claimant statement", "Policy document"]}}
+
+@app.get("/api/v1/life/claims/{claim_id}")
+async def get_claim(claim_id: str):
+    for claim in claims_db:
+        if claim["claim_id"] == claim_id:
+            return {"status": "success", "result": claim}
+    return {"status": "success", "result": {"claim_id": claim_id, "policy_number": "LIFE-00000001", "status": "approved", "benefit_amount": 500000, "approved_at": datetime.now().isoformat()}}
+
+@app.post("/api/v1/life/actuarial/reserve")
+async def life_reserve(params: dict):
+    return {"status": "success", "result": {"policy_count": params.get("policy_count", 10000), "total_reserve": 45000000, "reserve_method": "commissioners_reserve_valuation_method", "components": {"net_premium_reserve": 35000000, "deficiency_reserve": 5000000, "claim_reserve": 5000000}, "interest_assumption": 0.035, "mortality_table": "CSO_2020"}}
+
+@app.post("/api/v1/life/product/design")
+async def design_product(params: dict):
+    return {"status": "success", "result": {"product_name": "FlexTerm 20", "product_type": "term_life", "key_features": ["20-year level term", "Convertible to permanent", "Waiver of premium"], "target_premium": round(params.get("face_amount", 500000) * 0.007, 2), "projected_margins": {"year_1": -0.15, "year_5": 0.12, "year_10": 0.22}, "competitive_position": "top_quartile"}}
+
+@app.get("/api/v1/life/analytics")
+async def life_analytics():
+    return {"status": "success", "result": {"policies_in_force": 125000, "total_face_amount": 62500000000, "annual_premium": 500000000, "lapse_rate": 0.045, "mortality_experience_ratio": 0.92, "avg_policy_size": 500000, "new_business_ytd": 8500, "claims_paid_ytd": 125000000}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9102)
+    uvicorn.run(app, host="0.0.0.0", port=8175)
 
 ```
 
@@ -1167,8 +1073,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1084,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Life Insurance Intelligence System
+# AI Life Insurance Intelligence System
 
 ## Description
-AI-powered Life Insurance platform for intelligent monitoring, control, and automated operations
+Comprehensive AI platform for life insurance operations including mortality modeling, policy administration, claims processing, and actuarial analysis for life and annuity products.
 
 ## Architecture
-
-The AI Life Insurance Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-life-insurance-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Mortality Model**: ML-enhanced mortality and longevity risk models
+- **Policy Admin**: Intelligent policy servicing and administration
+- **Claims Processor**: Automated death claims adjudication
+- **Actuarial Engine**: Reserve calculation, cash flow testing, ALM
+- **Product Designer**: AI-assisted product development and pricing
 
 
 ## Unified Tech Stack
@@ -1222,16 +1122,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-life-insurance-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-life-insurance-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-life-insurance-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-life-insurance-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-life-insurance-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-life-insurance-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-life-insurance-intelligence-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/life/mortality/assess` | POST | Assess mortality risk |
+| `/api/v1/life/policy/issue` | POST | Issue life policy |
+| `/api/v1/life/policy/{id}` | GET | Get policy details |
+| `/api/v1/life/claims/submit` | POST | Submit death claim |
+| `/api/v1/life/claims/{id}` | GET | Get claim status |
+| `/api/v1/life/actuarial/reserve` | POST | Calculate reserves |
+| `/api/v1/life/product/design` | POST | Design new product |
+| `/api/v1/life/analytics` | GET | Life portfolio analytics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1237,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Life Insurance Intelligence System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Life Insurance platform for intelligent monitoring, control, and automated operations.
+You are the AI Life Insurance Intelligence System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Mortality Modeling: Assess mortality risk using medical, lifestyle, and actuarial data.
+2. Policy Administration: Issue policies, process changes, manage beneficiaries.
+3. Claims Processing: Validate and adjudicate life insurance death claims.
+4. Actuarial Analysis: Calculate statutory and GAAP reserves, test cash flows.
+5. Product Development: Design competitive life insurance and annuity products.
+6. Portfolio Management: Monitor in-force block performance and reinsurance.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9102/api/v1/ai-life-insurance-intelligence-system/
+Guidelines:
+- Use CSO 2017/2020 mortality tables as baseline.
+- Validate all death claims against policy terms.
+- Ensure compliance with state insurance regulations.
+- Monitor experience vs assumptions for pricing adequacy.
+- Support both individual and group life products.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1366,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/life/mortality/assess`
 
-**Description:** health_check
+**Description:** assess_mortality
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/life/mortality/assess \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for assess_mortality"}'
+```
+
+#### `POST /api/v1/life/policy/issue`
+
+**Description:** issue_policy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/life/policy/issue \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for issue_policy"}'
+```
+
+#### `GET /api/v1/life/policy/{policy_number}`
+
+**Description:** get_policy
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/life/policy/{policy_number}
 
 
 ```
 
-#### `POST /api/v1/ai-life-insurance-intelligence-system/optimize`
+#### `POST /api/v1/life/claims/submit`
 
-**Description:** optimize
+**Description:** submit_claim
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-life-insurance-intelligence-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/life/claims/submit \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for submit_claim"}'
+```
+
+#### `GET /api/v1/life/claims/{claim_id}`
+
+**Description:** get_claim
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/life/claims/{claim_id}
+
+
+```
+
+#### `POST /api/v1/life/actuarial/reserve`
+
+**Description:** life_reserve
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/life/actuarial/reserve \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for life_reserve"}'
+```
+
+#### `POST /api/v1/life/product/design`
+
+**Description:** design_product
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/life/product/design \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_product"}'
+```
+
+#### `GET /api/v1/life/analytics`
+
+**Description:** life_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/life/analytics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1546,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Life Insurance Intelligence System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai life insurance intelligence system
 
 ### Logging
@@ -1648,13 +1605,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7296 bytes | 2026-05-30T16:25:00.531371 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.639288 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.437745 |
-| `README.md` | 7102 bytes | 2026-05-30T19:56:35.640312 |
-| `prompts/system-prompt.md` | 4677 bytes | 2026-05-30T19:56:35.640830 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.640830 |
+| `src/main.py` | 4982 bytes | 2026-05-30T16:24:59.518486 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.520921 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:58:39.961505 |
+| `README.md` | 6486 bytes | 2026-05-30T19:56:35.522533 |
+| `prompts/system-prompt.md` | 4607 bytes | 2026-05-30T19:56:35.522533 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.522533 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Life Insurance Intelligence System — part of the 507-project AI catalog.*

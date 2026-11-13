@@ -1,19 +1,13 @@
-﻿# AI Cargo Optimization Engine
+# AI Cargo Optimization Engine
 
 ## Description
-AI-powered Cargo Optimization platform for advanced reasoning, computation, and decision intelligence
+AI-powered cargo optimization platform for maximizing container utilization, load planning, and weight distribution across transport modes.
 
 ## Architecture
-
-The AI Cargo Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cargo-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: 3D bin packing, constraint optimization
+- Integration: Terminal operating systems
+- Storage: PostgreSQL + S3
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-cargo-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-cargo-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cargo-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cargo-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cargo-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cargo-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cargo-optimization-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/cargo/optimize` - Optimize cargo loading
+- `POST /api/v1/cargo/container` - Plan container loading
+- `POST /api/v1/cargo/load-plan` - Generate load plan
+- `GET /api/v1/cargo/container-status/{id}` - Get container status
+- `POST /api/v1/cargo/weight-dist` - Optimize weight distribution
+- `POST /api/v1/cargo/consolidate` - Consolidate shipments
+- `GET /api/v1/cargo/utilization` - Get utilization metrics
+- `POST /api/v1/cargo/manifest` - Generate cargo manifest
 
 ## Real-Time AI Integration
 

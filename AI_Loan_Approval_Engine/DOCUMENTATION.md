@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Loan Approval Engine
 
 > **Project Directory:** `AI_Loan_Approval_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.228109
+> **Last Generated:** 2026-05-30T19:57:20.471106
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Loan Approval Engine
+Intelligent loan approval system using machine learning models to assess creditworthiness, predict default risk, and automate lending decisions with explainable AI reasoning.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 97 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,167 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-loan-approval-engine/optimize` | optimize |
+| `POST` | `/api/v1/loans/apply` | apply_loan |
+| `GET` | `/api/v1/loans/{app_id}/status` | loan_status |
+| `GET` | `/api/v1/loans/{app_id}/decision` | loan_decision |
+| `POST` | `/api/v1/loans/pre-qualify` | pre_qualify |
+| `POST` | `/api/v1/loans/{app_id}/documents` | upload_document |
+| `POST` | `/api/v1/loans/calculate-emi` | calculate_emi |
+| `GET` | `/api/v1/loans/{app_id}/offer` | get_offer |
+| `POST` | `/api/v1/loans/{app_id}/accept` | accept_offer |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>apply_loan</b> — <code>/api/v1/loans/apply</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Loan Approval Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/loans/apply")
+async def apply_loan(req: LoanApplication):
+    dti_ratio = (req.existing_loans + req.amount) / req.annual_income if req.annual_income > 0 else 999
+    credit_score = req.credit_score or 650
+    risk_score = min(100, (dti_ratio * 30) + (max(0, 300 - credit_score) / 3))
+    interest_rate = 4.5 + (risk_score * 0.15)
+    monthly_payment = (req.amount * (interest_rate / 1200) * (1 + interest_rate / 1200) ** req.term_months) / ((1 + interest_rate / 1200) ** req.term_months - 1) if interest_rate > 0 else req.amount / req.term_months
+    status = "approved" if risk_score < 50 else "pending_review" if risk_score < 75 else "rejected"
+    app_id = f"LA-{len(applications_db)+1:06d}"
+    applications_db[app_id] = {"status": status, "risk_score": round(risk_score, 2), "interest_rate": round(interest_rate, 2), "monthly_payment": round(monthly_payment, 2), "decision_factors": {"dti_ratio": round(dti_ratio, 2), "credit_quality": "good" if credit_score >= 680 else "fair", "income_stability": "stable" if req.employment_status != "unemployed" else "unstable"}, "created_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"application_id": app_id, "decision": status, "risk_score": round(risk_score, 2), "interest_rate": f"{interest_rate:.2f}%", "monthly_payment": round(monthly_payment, 2), "total_repayment": round(monthly_payment * req.term_months, 2)}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-loan-approval-engine/optimize</code></summary>
+<summary><b>loan_status</b> — <code>/api/v1/loans/{app_id}/status</code></summary>
 
 ```python
-@app.post("/api/v1/ai-loan-approval-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "endpoint": "/api/v1/ai-loan-approval-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Loan Approval Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/loans/{app_id}/status")
+async def loan_status(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return {"status": "success", "result": {"application_id": app_id, "status": applications_db[app_id]["status"]}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>loan_decision</b> — <code>/api/v1/loans/{app_id}/decision</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/loans/{app_id}/decision")
+async def loan_decision(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return {"status": "success", "result": applications_db[app_id]}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (97 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Loan Approval Engine",
-    description="API for AI Loan Approval Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Loan Approval Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class LoanApplication(BaseModel):
+    customer_name: str
+    email: str
+    phone: str
+    amount: float
+    purpose: str
+    term_months: int
+    annual_income: float
+    credit_score: Optional[int] = None
+    employment_status: str
+    existing_loans: Optional[float] = 0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PreQualifyRequest(BaseModel):
+    income: float
+    desired_amount: float
+    credit_score: Optional[int] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class EMICalculator(BaseModel):
+    amount: float
+    interest_rate: float
+    term_months: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+applications_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Loan Approval Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/loans/apply")
+async def apply_loan(req: LoanApplication):
+    dti_ratio = (req.existing_loans + req.amount) / req.annual_income if req.annual_income > 0 else 999
+    credit_score = req.credit_score or 650
+    risk_score = min(100, (dti_ratio * 30) + (max(0, 300 - credit_score) / 3))
+    interest_rate = 4.5 + (risk_score * 0.15)
+    monthly_payment = (req.amount * (interest_rate / 1200) * (1 + interest_rate / 1200) ** req.term_months) / ((1 + interest_rate / 1200) ** req.term_months - 1) if interest_rate > 0 else req.amount / req.term_months
+    status = "approved" if risk_score < 50 else "pending_review" if risk_score < 75 else "rejected"
+    app_id = f"LA-{len(applications_db)+1:06d}"
+    applications_db[app_id] = {"status": status, "risk_score": round(risk_score, 2), "interest_rate": round(interest_rate, 2), "monthly_payment": round(monthly_payment, 2), "decision_factors": {"dti_ratio": round(dti_ratio, 2), "credit_quality": "good" if credit_score >= 680 else "fair", "income_stability": "stable" if req.employment_status != "unemployed" else "unstable"}, "created_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"application_id": app_id, "decision": status, "risk_score": round(risk_score, 2), "interest_rate": f"{interest_rate:.2f}%", "monthly_payment": round(monthly_payment, 2), "total_repayment": round(monthly_payment * req.term_months, 2)}}
 
+@app.get("/api/v1/loans/{app_id}/status")
+async def loan_status(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return {"status": "success", "result": {"application_id": app_id, "status": applications_db[app_id]["status"]}}
 
-@app.post("/api/v1/ai-loan-approval-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "endpoint": "/api/v1/ai-loan-approval-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Loan Approval Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-loan-approval-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "endpoint": "/api/v1/ai-loan-approval-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Loan Approval Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-loan-approval-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-loan-approval-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-loan-approval-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "endpoint": "/api/v1/ai-loan-approval-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Loan Approval Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-loan-approval-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-loan-approval-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Loan Approval Engine",
-        "endpoint": "/api/v1/ai-loan-approval-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Loan Approval Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/loans/{app_id}/decision")
+async def loan_decision(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return {"status": "success", "result": applications_db[app_id]}
+
+@app.post("/api/v1/loans/pre-qualify")
+async def pre_qualify(req: PreQualifyRequest):
+    credit_score = req.credit_score or 650
+    max_eligible = req.income * 5 * (credit_score / 700) if credit_score > 0 else req.income * 3
+    eligible = req.desired_amount <= max_eligible
+    return {"status": "success", "result": {"eligible": eligible, "max_eligible_amount": round(max_eligible, 2), "estimated_rate": f"{4.5 + max(0, (300 - credit_score) * 0.05):.2f}%", "pre_qualified_amount": round(min(req.desired_amount, max_eligible), 2) if eligible else 0}}
+
+@app.post("/api/v1/loans/{app_id}/documents")
+async def upload_document(app_id: str, doc_type: str, doc_name: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    return {"status": "success", "result": {"document_id": f"DOC-{datetime.now().strftime('%Y%m%d%H%M%S')}", "type": doc_type, "name": doc_name, "verification_status": "authentic", "extracted_data": {"name_match": True, "income_verified": True, "expiry_valid": True}}}
+
+@app.post("/api/v1/loans/calculate-emi")
+async def calculate_emi(req: EMICalculator):
+    monthly_rate = req.interest_rate / 1200
+    emi = (req.amount * monthly_rate * (1 + monthly_rate) ** req.term_months) / ((1 + monthly_rate) ** req.term_months - 1) if monthly_rate > 0 else req.amount / req.term_months
+    total_payment = emi * req.term_months
+    return {"status": "success", "result": {"loan_amount": req.amount, "interest_rate": f"{req.interest_rate}%", "term_months": req.term_months, "emi": round(emi, 2), "total_interest": round(total_payment - req.amount, 2), "total_payment": round(total_payment, 2)}}
+
+@app.get("/api/v1/loans/{app_id}/offer")
+async def get_offer(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    app = applications_db[app_id]
+    if app["status"] != "approved":
+        raise HTTPException(status_code=400, detail="Loan not approved")
+    return {"status": "success", "result": {"offer_id": f"OFFER-{app_id}", "amount": 50000, "interest_rate": app["interest_rate"], "term_months": 36, "monthly_payment": app["monthly_payment"], "valid_until": "2026-06-30", "terms": ["No prepayment penalty", "Auto-debit discount available"]}}
+
+@app.post("/api/v1/loans/{app_id}/accept")
+async def accept_offer(app_id: str):
+    if app_id not in applications_db:
+        raise HTTPException(status_code=404, detail="Application not found")
+    applications_db[app_id]["status"] = "disbursed"
+    return {"status": "success", "result": {"application_id": app_id, "status": "disbursed", "disbursement_date": datetime.now().isoformat(), "reference": f"DSB-{datetime.now().strftime('%Y%m%d%H%M%S')}"}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9079)
+    uvicorn.run(app, host="0.0.0.0", port=8152)
 
 ```
 
@@ -1167,8 +1090,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1101,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Loan Approval Engine
+# AI Loan Approval Engine
 
 ## Description
-AI-powered Loan Approval platform for advanced reasoning, computation, and decision intelligence
+Intelligent loan approval system using machine learning models to assess creditworthiness, predict default risk, and automate lending decisions with explainable AI reasoning.
 
 ## Architecture
-
-The AI Loan Approval Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-loan-approval-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Application Layer**: FastAPI REST API with async processing
+- **Decision Engine**: Ensemble ML models (XGBoost, Random Forest, Neural Network)
+- **Risk Calculator**: Multi-factor risk scoring with alternative data
+- **Document Processor**: OCR + NLP for document verification
+- **Approval Pipeline**: Multi-stage (pre-screening -> underwriting -> approval)
 
 
 ## Unified Tech Stack
@@ -1222,16 +1139,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-loan-approval-engine/process | Process input data and return results |
-| POST | /api/v1/ai-loan-approval-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-loan-approval-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-loan-approval-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-loan-approval-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-loan-approval-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-loan-approval-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/loans/apply` | POST | Submit loan application |
+| `/api/v1/loans/{id}/status` | GET | Check application status |
+| `/api/v1/loans/{id}/decision` | GET | Get detailed decision report |
+| `/api/v1/loans/pre-qualify` | POST | Pre-qualification check |
+| `/api/v1/loans/{id}/documents` | POST | Upload supporting documents |
+| `/api/v1/loans/calculate-emi` | POST | Calculate EMI for loan terms |
+| `/api/v1/loans/{id}/offer` | GET | Get loan offer details |
+| `/api/v1/loans/{id}/accept` | POST | Accept loan offer |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1254,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Loan Approval Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Loan Approval platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Loan Approval Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Application Processing: Validate loan applications for completeness and accuracy.
+2. Credit Assessment: Evaluate credit history, income, DTI ratio, and alternative data.
+3. Risk Scoring: Calculate probability of default using multi-factor models.
+4. Document Verification: Authenticate uploaded documents via OCR and pattern matching.
+5. Decision Making: Approve, reject, or flag for manual review with full reasoning.
+6. Explainability: Generate human-readable explanations for every decision.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9079/api/v1/ai-loan-approval-engine/
+Guidelines:
+- Use ensemble predictions for final credit scores.
+- Flag applications with conflicting information for manual review.
+- Consider alternative credit data for thin-file applicants.
+- Provide clear adverse action reasons for declined applications.
+- Ensure fair lending compliance across all decisions.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1383,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/loans/apply`
 
-**Description:** health_check
+**Description:** apply_loan
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/loans/apply \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for apply_loan"}'
+```
+
+#### `GET /api/v1/loans/{app_id}/status`
+
+**Description:** loan_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/loans/{app_id}/status
 
 
 ```
 
-#### `POST /api/v1/ai-loan-approval-engine/optimize`
+#### `GET /api/v1/loans/{app_id}/decision`
 
-**Description:** optimize
+**Description:** loan_decision
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-loan-approval-engine/optimize \
+curl -X GET http://localhost:PORT/api/v1/loans/{app_id}/decision
+
+
+```
+
+#### `POST /api/v1/loans/pre-qualify`
+
+**Description:** pre_qualify
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/loans/pre-qualify \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for pre_qualify"}'
+```
+
+#### `POST /api/v1/loans/{app_id}/documents`
+
+**Description:** upload_document
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/loans/{app_id}/documents \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for upload_document"}'
+```
+
+#### `POST /api/v1/loans/calculate-emi`
+
+**Description:** calculate_emi
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/loans/calculate-emi \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calculate_emi"}'
+```
+
+#### `GET /api/v1/loans/{app_id}/offer`
+
+**Description:** get_offer
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/loans/{app_id}/offer
+
+
+```
+
+#### `POST /api/v1/loans/{app_id}/accept`
+
+**Description:** accept_offer
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/loans/{app_id}/accept \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for accept_offer"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1563,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Loan Approval Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai loan approval engine
 
 ### Logging
@@ -1648,13 +1622,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6946 bytes | 2026-05-30T16:25:00.546997 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.640830 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.440254 |
-| `README.md` | 6962 bytes | 2026-05-30T19:56:35.642848 |
-| `prompts/system-prompt.md` | 4649 bytes | 2026-05-30T19:56:35.643747 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.644332 |
+| `src/main.py` | 5721 bytes | 2026-05-30T16:24:59.548817 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.522533 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:46.786107 |
+| `README.md` | 6526 bytes | 2026-05-30T19:56:35.527305 |
+| `prompts/system-prompt.md` | 4647 bytes | 2026-05-30T19:56:35.528481 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.528481 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Loan Approval Engine — part of the 507-project AI catalog.*

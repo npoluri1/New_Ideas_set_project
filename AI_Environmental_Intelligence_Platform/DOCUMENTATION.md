@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Environmental Intelligence Platform
 
 > **Project Directory:** `AI_Environmental_Intelligence_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.813862
+> **Last Generated:** 2026-05-30T19:57:19.487409
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Environmental Intelligence Platform
+Comprehensive environmental monitoring and intelligence platform that tracks air quality, biodiversity, deforestation, and pollution. Uses AI to analyze satellite imagery, sensor networks, and environmental data for actionable insights.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 164 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,268 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-environmental-intelligence-platform/optimize` | optimize |
+| `GET` | `/api/v1/environment/air-quality` | get_air_quality |
+| `POST` | `/api/v1/environment/satellite` | analyze_satellite |
+| `GET` | `/api/v1/environment/biodiversity` | get_biodiversity |
+| `POST` | `/api/v1/environment/pollution` | track_pollution |
+| `GET` | `/api/v1/environment/deforestation` | get_deforestation |
+| `POST` | `/api/v1/environment/forecast` | forecast_env |
+| `GET` | `/api/v1/environment/hotspots` | get_hotspots |
+| `POST` | `/api/v1/environment/report` | generate_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_air_quality</b> — <code>/api/v1/environment/air-quality</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Environmental Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-environmental-intelligence-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-environmental-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/environment/air-quality")
+async def get_air_quality(lat: float, lng: float):
     return {
         "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "endpoint": "/api/v1/ai-environmental-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Environmental Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "location": {"lat": lat, "lng": lng},
+            "aqi": 42,
+            "category": "good",
+            "pollutants": {
+                "pm25": 12.5,
+                "pm10": 25.3,
+                "o3": 35.2,
+                "no2": 18.5,
+                "so2": 5.2,
+                "co": 0.45
+            },
+            "health_recommendation": "Air quality is satisfactory. No precautions needed.",
+            "last_updated": str(datetime.datetime.now())
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_satellite</b> — <code>/api/v1/environment/satellite</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/environment/satellite")
+async def analyze_satellite(req: SatelliteRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "analysis_type": req.analysis_type,
+            "ndvi_index": 0.72,
+            "change_detected": True,
+            "change_percent": -5.2,
+            "classification": {
+                "forest": 45.2,
+                "urban": 22.8,
+                "water": 12.5,
+                "agriculture": 19.5
+            },
+            "anomalies": ["Unexplained clearing in sector B3"],
+            "resolution_m": 10,
+            "satellite": "Sentinel-2"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_biodiversity</b> — <code>/api/v1/environment/biodiversity</code></summary>
+
+```python
+@app.get("/api/v1/environment/biodiversity")
+async def get_biodiversity(region: str):
+    return {
+        "status": "success",
+        "result": {
+            "region": region,
+            "biodiversity_index": 0.78,
+            "species_count": 2450,
+            "threatened_species": 12,
+            "habitat_quality": "good",
+            "trend": "stable",
+            "key_species": ["Oriental Pied Hornbill", "Long-tailed Macaque"]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (164 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Environmental Intelligence Platform",
-    description="API for AI Environmental Intelligence Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Environmental Intelligence Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SatelliteRequest(BaseModel):
+    image_url: str
+    analysis_type: str
+    coordinates: dict
+    date_range: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PollutionRequest(BaseModel):
+    location: dict
+    pollution_type: Optional[str] = None
+    date_range: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ForecastRequest(BaseModel):
+    location: dict
+    parameters: List[str]
+    horizon_hours: int = 72
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ReportRequest(BaseModel):
+    region: str
+    report_type: str
+    date_range: dict
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Environmental Intelligence Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-environmental-intelligence-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/environment/air-quality")
+async def get_air_quality(lat: float, lng: float):
     return {
         "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "endpoint": "/api/v1/ai-environmental-intelligence-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Environmental Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-environmental-intelligence-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "endpoint": "/api/v1/ai-environmental-intelligence-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Environmental Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-environmental-intelligence-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "location": {"lat": lat, "lng": lng},
+            "aqi": 42,
+            "category": "good",
+            "pollutants": {
+                "pm25": 12.5,
+                "pm10": 25.3,
+                "o3": 35.2,
+                "no2": 18.5,
+                "so2": 5.2,
+                "co": 0.45
+            },
+            "health_recommendation": "Air quality is satisfactory. No precautions needed.",
+            "last_updated": str(datetime.datetime.now())
         }
     }
-@app.put("/api/v1/ai-environmental-intelligence-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/environment/satellite")
+async def analyze_satellite(req: SatelliteRequest):
     return {
         "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-environmental-intelligence-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "endpoint": "/api/v1/ai-environmental-intelligence-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Environmental Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-environmental-intelligence-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "analysis_id": str(uuid.uuid4()),
+            "analysis_type": req.analysis_type,
+            "ndvi_index": 0.72,
+            "change_detected": True,
+            "change_percent": -5.2,
+            "classification": {
+                "forest": 45.2,
+                "urban": 22.8,
+                "water": 12.5,
+                "agriculture": 19.5
+            },
+            "anomalies": ["Unexplained clearing in sector B3"],
+            "resolution_m": 10,
+            "satellite": "Sentinel-2"
         }
     }
-@app.post("/api/v1/ai-environmental-intelligence-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/environment/biodiversity")
+async def get_biodiversity(region: str):
     return {
         "status": "success",
-        "service": "AI Environmental Intelligence Platform",
-        "endpoint": "/api/v1/ai-environmental-intelligence-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Environmental Intelligence Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "region": region,
+            "biodiversity_index": 0.78,
+            "species_count": 2450,
+            "threatened_species": 12,
+            "habitat_quality": "good",
+            "trend": "stable",
+            "key_species": ["Oriental Pied Hornbill", "Long-tailed Macaque"]
+        }
+    }
+
+@app.post("/api/v1/environment/pollution")
+async def track_pollution(req: PollutionRequest):
+    return {
+        "status": "success",
+        "result": {
+            "sources_found": [
+                {"type": "Industrial", "location": {"lat": 1.352, "lng": 103.82}, "contribution": 45.2, "status": "active"},
+                {"type": "Vehicle Emissions", "location": {"lat": 1.355, "lng": 103.819}, "contribution": 35.8, "status": "monitored"}
+            ],
+            "water_quality": {"ph": 7.2, "turbidity": 5.5, "dissolved_oxygen": 6.8},
+            "risk_level": "moderate",
+            "recommended_actions": ["Enforce industrial emission limits", "Promote electric vehicles"]
+        }
+    }
+
+@app.get("/api/v1/environment/deforestation")
+async def get_deforestation(region: str, date_from: str = None, date_to: str = None):
+    return {
+        "status": "success",
+        "result": {
+            "region": region,
+            "forest_cover_pct": 32.5,
+            "deforestation_rate": 0.85,
+            "alerts": [
+                {"location": {"lat": 1.45, "lng": 103.75}, "area_ha": 2.5, "detected": "2026-05-28", "confidence": 0.92}
+            ],
+            "yearly_comparison": {"2025": 0.92, "2026": 0.85}
+        }
+    }
+
+@app.post("/api/v1/environment/forecast")
+async def forecast_env(req: ForecastRequest):
+    return {
+        "status": "success",
+        "result": {
+            "forecast_id": str(uuid.uuid4()),
+            "forecasts": [
+                {"parameter": "air_quality_index", "current": 42, "predicted_24h": 55, "trend": "slightly_worse"},
+                {"parameter": "uv_index", "current": 7, "predicted_24h": 8, "trend": "stable"},
+                {"parameter": "pollen_count", "current": 45, "predicted_24h": 52, "trend": "increasing"}
+            ],
+            "advisories": ["High UV expected tomorrow - use sun protection"]
+        }
+    }
+
+@app.get("/api/v1/environment/hotspots")
+async def get_hotspots(hotspot_type: str = "all"):
+    return {
+        "status": "success",
+        "result": {
+            "hotspots": [
+                {"type": "pollution", "location": {"lat": 1.35, "lng": 103.82}, "severity": "high", "parameter": "pm25"},
+                {"type": "deforestation", "location": {"lat": 1.45, "lng": 103.75}, "severity": "medium"}
+            ],
+            "total_active": 5,
+            "critical_count": 1
+        }
+    }
+
+@app.post("/api/v1/environment/report")
+async def generate_report(req: ReportRequest):
+    return {
+        "status": "success",
+        "result": {
+            "report_id": str(uuid.uuid4()),
+            "region": req.region,
+            "report_url": f"/reports/environment_{req.region}_{datetime.date.today()}.pdf",
+            "summary": "Environmental conditions are generally stable with localized concerns.",
+            "key_metrics": {"aqi_avg": 45, "biodiversity_score": 0.78, "deforestation_rate": 0.85},
+            "generated_at": str(datetime.datetime.now())
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9197)
+    uvicorn.run(app, host="0.0.0.0", port=8281)
 
 ```
 
@@ -1179,22 +1202,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Environmental Intelligence Platform
+# AI Environmental Intelligence Platform
 
 ## Description
-AI-powered Environmental platform providing scalable infrastructure and orchestration services
+Comprehensive environmental monitoring and intelligence platform that tracks air quality, biodiversity, deforestation, and pollution. Uses AI to analyze satellite imagery, sensor networks, and environmental data for actionable insights.
 
 ## Architecture
-
-The AI Environmental Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-environmental-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + geospatial analysis
+- **AI**: Computer vision (satellite) + ML models
+- **Database**: PostgreSQL (PostGIS) + Time-series
+- **Data Sources**: Satellite (Sentinel, MODIS), IoT sensors
+- **Visualization**: Mapbox, Kepler.gl
 
 
 ## Unified Tech Stack
@@ -1224,14 +1242,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-environmental-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-environmental-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-environmental-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-environmental-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-environmental-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-environmental-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-environmental-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/environment/air-quality | Get air quality data |
+| POST | /api/v1/environment/satellite | Analyze satellite imagery |
+| GET | /api/v1/environment/biodiversity | Get biodiversity index |
+| POST | /api/v1/environment/pollution | Track pollution sources |
+| GET | /api/v1/environment/deforestation | Get deforestation alerts |
+| POST | /api/v1/environment/forecast | Forecast environmental conditions |
+| GET | /api/v1/environment/hotspots | Get environmental hotspots |
+| POST | /api/v1/environment/report | Generate environmental report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1355,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Environmental Intelligence Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Environmental platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9197/api/v1/ai-environmental-intelligence-platform/
+You are an AI Environmental Intelligence Analyst. Your role is to:
+- Monitor air quality, water quality, and pollution levels
+- Analyze satellite imagery for environmental changes
+- Track biodiversity indicators and species populations
+- Detect deforestation, land-use change, and illegal activity
+- Forecast environmental conditions and risk levels
+- Identify pollution sources and contamination pathways
+- Provide actionable recommendations for environmental protection
+- Ensure data accuracy through multi-source validation
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1478,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/environment/air-quality`
 
-**Description:** health_check
+**Description:** get_air_quality
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/environment/air-quality
 
 
 ```
 
-#### `POST /api/v1/ai-environmental-intelligence-platform/optimize`
+#### `POST /api/v1/environment/satellite`
 
-**Description:** optimize
+**Description:** analyze_satellite
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-environmental-intelligence-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/environment/satellite \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_satellite"}'
+```
+
+#### `GET /api/v1/environment/biodiversity`
+
+**Description:** get_biodiversity
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/environment/biodiversity
+
+
+```
+
+#### `POST /api/v1/environment/pollution`
+
+**Description:** track_pollution
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/environment/pollution \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for track_pollution"}'
+```
+
+#### `GET /api/v1/environment/deforestation`
+
+**Description:** get_deforestation
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/environment/deforestation
+
+
+```
+
+#### `POST /api/v1/environment/forecast`
+
+**Description:** forecast_env
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/environment/forecast \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for forecast_env"}'
+```
+
+#### `GET /api/v1/environment/hotspots`
+
+**Description:** get_hotspots
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/environment/hotspots
+
+
+```
+
+#### `POST /api/v1/environment/report`
+
+**Description:** generate_report
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/environment/report \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_report"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1658,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Environmental Intelligence Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai environmental intelligence platform
 
 ### Logging
@@ -1648,13 +1717,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7321 bytes | 2026-05-30T16:24:59.508220 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.222433 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.278649 |
-| `README.md` | 7110 bytes | 2026-05-30T19:56:35.222433 |
-| `prompts/system-prompt.md` | 4677 bytes | 2026-05-30T19:56:35.222433 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.222433 |
+| `src/main.py` | 5773 bytes | 2026-05-30T16:24:58.732558 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.998283 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.791549 |
+| `README.md` | 6517 bytes | 2026-05-30T19:56:34.998283 |
+| `prompts/system-prompt.md` | 4288 bytes | 2026-05-30T19:56:35.003900 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.004424 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Environmental Intelligence Platform — part of the 507-project AI catalog.*

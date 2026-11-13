@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Emergency Response System
 
 > **Project Directory:** `AI_Emergency_Response_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.629463
+> **Last Generated:** 2026-05-30T19:57:19.376554
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Emergency Response System
+Intelligent emergency response coordination platform that optimizes dispatch, resource allocation, and situational awareness during emergencies. Integrates with SCDF, police, and hospital systems.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 155 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 83 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,246 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-emergency-response-system/optimize` | optimize |
+| `POST` | `/api/v1/emergency/alert` | receive_alert |
+| `GET` | `/api/v1/emergency/status` | get_status |
+| `POST` | `/api/v1/emergency/dispatch` | dispatch_resources |
+| `GET` | `/api/v1/emergency/resources` | get_resources |
+| `GET` | `/api/v1/emergency/nearby` | get_nearby_units |
+| `POST` | `/api/v1/emergency/escalate` | escalate_incident |
+| `GET` | `/api/v1/emergency/timeline` | get_timeline |
+| `POST` | `/api/v1/emergency/update` | update_incident |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>receive_alert</b> — <code>/api/v1/emergency/alert</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Emergency Response System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-emergency-response-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-emergency-response-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/emergency/alert")
+async def receive_alert(req: EmergencyAlertRequest):
     return {
         "status": "success",
-        "service": "AI Emergency Response System",
-        "endpoint": "/api/v1/ai-emergency-response-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Emergency Response System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "incident_id": f"INC-{uuid.uuid4().hex[:10].upper()}",
+            "classification": req.alert_type,
+            "severity": req.severity,
+            "auto_dispatched": True,
+            "dispatched_units": ["AMB-042", "POL-015", "SCDF-008"],
+            "estimated_arrival": "4 minutes",
+            "acknowledged_at": str(datetime.datetime.now())
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_status</b> — <code>/api/v1/emergency/status</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/emergency/status")
+async def get_status(incident_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": incident_id,
+            "status": "responding",
+            "severity": "high",
+            "units_on_scene": 3,
+            "victims_reported": 2,
+            "updated_at": str(datetime.datetime.now())
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>dispatch_resources</b> — <code>/api/v1/emergency/dispatch</code></summary>
+
+```python
+@app.post("/api/v1/emergency/dispatch")
+async def dispatch_resources(req: DispatchRequest):
+    return {
+        "status": "success",
+        "result": {
+            "dispatch_id": f"DSP-{uuid.uuid4().hex[:8].upper()}",
+            "incident_id": req.incident_id,
+            "units_dispatched": [
+                {"unit": "AMB-042", "eta": "3 min", "status": "en_route"},
+                {"unit": "POL-015", "eta": "2 min", "status": "en_route"}
+            ],
+            "coordination_center": "CC-East",
+            "dispatch_time": str(datetime.datetime.now())
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (155 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Emergency Response System",
-    description="API for AI Emergency Response System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Emergency Response System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class EmergencyAlertRequest(BaseModel):
+    alert_type: str
+    location: dict
+    description: str
+    reporter_contact: Optional[str] = None
+    severity: Optional[str] = "medium"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DispatchRequest(BaseModel):
+    incident_id: str
+    units: Optional[List[str]] = None
+    resource_type: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class EscalateRequest(BaseModel):
+    incident_id: str
+    new_severity: str
+    reason: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class UpdateRequest(BaseModel):
+    incident_id: str
+    status: str
+    notes: Optional[str] = None
+    resources_involved: Optional[List[str]] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Emergency Response System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-emergency-response-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/emergency/alert")
+async def receive_alert(req: EmergencyAlertRequest):
     return {
         "status": "success",
-        "service": "AI Emergency Response System",
-        "endpoint": "/api/v1/ai-emergency-response-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Emergency Response System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-emergency-response-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Emergency Response System",
-        "endpoint": "/api/v1/ai-emergency-response-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Emergency Response System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-emergency-response-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Emergency Response System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": f"INC-{uuid.uuid4().hex[:10].upper()}",
+            "classification": req.alert_type,
+            "severity": req.severity,
+            "auto_dispatched": True,
+            "dispatched_units": ["AMB-042", "POL-015", "SCDF-008"],
+            "estimated_arrival": "4 minutes",
+            "acknowledged_at": str(datetime.datetime.now())
         }
     }
-@app.put("/api/v1/ai-emergency-response-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/emergency/status")
+async def get_status(incident_id: str):
     return {
         "status": "success",
-        "service": "AI Emergency Response System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-emergency-response-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Emergency Response System",
-        "endpoint": "/api/v1/ai-emergency-response-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Emergency Response System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-emergency-response-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Emergency Response System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": incident_id,
+            "status": "responding",
+            "severity": "high",
+            "units_on_scene": 3,
+            "victims_reported": 2,
+            "updated_at": str(datetime.datetime.now())
         }
     }
-@app.post("/api/v1/ai-emergency-response-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/emergency/dispatch")
+async def dispatch_resources(req: DispatchRequest):
     return {
         "status": "success",
-        "service": "AI Emergency Response System",
-        "endpoint": "/api/v1/ai-emergency-response-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Emergency Response System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "dispatch_id": f"DSP-{uuid.uuid4().hex[:8].upper()}",
+            "incident_id": req.incident_id,
+            "units_dispatched": [
+                {"unit": "AMB-042", "eta": "3 min", "status": "en_route"},
+                {"unit": "POL-015", "eta": "2 min", "status": "en_route"}
+            ],
+            "coordination_center": "CC-East",
+            "dispatch_time": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/emergency/resources")
+async def get_resources(resource_type: Optional[str] = None, area: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "available": {
+                "ambulance": 15,
+                "fire_engine": 8,
+                "police_car": 24,
+                "scdf_specialist": 6
+            },
+            "in_use": {"ambulance": 7, "fire_engine": 3, "police_car": 12},
+            "total_fleet": 75,
+            "area": area or "nationwide"
+        }
+    }
+
+@app.get("/api/v1/emergency/nearby")
+async def get_nearby_units(lat: float, lng: float, radius_km: float = 2.0, unit_type: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "units": [
+                {"id": "AMB-042", "type": "ambulance", "distance_km": 0.8, "status": "available", "eta": "2 min"},
+                {"id": "POL-015", "type": "police", "distance_km": 1.2, "status": "available", "eta": "3 min"},
+                {"id": "SCDF-008", "type": "fire", "distance_km": 1.5, "status": "on_call", "eta": "5 min"}
+            ],
+            "total_available": 5
+        }
+    }
+
+@app.post("/api/v1/emergency/escalate")
+async def escalate_incident(req: EscalateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "previous_severity": "medium",
+            "new_severity": req.new_severity,
+            "additional_resources_dispatched": 4,
+            "duty_officer_notified": "Duty Commander - North Sector",
+            "notification_sent": True
+        }
+    }
+
+@app.get("/api/v1/emergency/timeline")
+async def get_timeline(incident_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": incident_id,
+            "events": [
+                {"time": "2026-05-30T14:30:00", "event": "Alert received", "actor": "system"},
+                {"time": "2026-05-30T14:30:15", "event": "Resources dispatched", "actor": "AI dispatch"},
+                {"time": "2026-05-30T14:32:00", "event": "First unit on scene", "actor": "AMB-042"},
+                {"time": "2026-05-30T14:35:00", "event": "Incident contained", "actor": "SCDF-008"}
+            ],
+            "total_response_time": "5 minutes 23 seconds"
+        }
+    }
+
+@app.post("/api/v1/emergency/update")
+async def update_incident(req: UpdateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "previous_status": "responding",
+            "new_status": req.status,
+            "updated_by": "system",
+            "update_timestamp": str(datetime.datetime.now()),
+            "log_entry_id": str(uuid.uuid4())
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9176)
+    uvicorn.run(app, host="0.0.0.0", port=8260)
 
 ```
 
@@ -1179,22 +1180,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Emergency Response System
+# AI Emergency Response System
 
 ## Description
-AI-powered Emergency Response platform for intelligent monitoring, control, and automated operations
+Intelligent emergency response coordination platform that optimizes dispatch, resource allocation, and situational awareness during emergencies. Integrates with SCDF, police, and hospital systems.
 
 ## Architecture
-
-The AI Emergency Response System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-emergency-response-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Real-time**: WebSocket + MQTT for live updates
+- **Backend**: FastAPI event-driven
+- **AI**: Predictive dispatch + resource optimization
+- **Database**: PostgreSQL + Redis (real-time cache)
+- **Integration**: SCDF, Police, Hospital APIs
+- **Messaging**: Solace PubSub+ for alerts
 
 
 ## Unified Tech Stack
@@ -1224,14 +1221,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-emergency-response-system/process | Process input data and return results |
-| POST | /api/v1/ai-emergency-response-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-emergency-response-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-emergency-response-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-emergency-response-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-emergency-response-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-emergency-response-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/emergency/alert | Receive emergency alert |
+| GET | /api/v1/emergency/status | Get emergency status |
+| POST | /api/v1/emergency/dispatch | Dispatch resources |
+| GET | /api/v1/emergency/resources | Get available resources |
+| GET | /api/v1/emergency/nearby | Get nearby response units |
+| POST | /api/v1/emergency/escalate | Escalate emergency level |
+| GET | /api/v1/emergency/timeline | Get incident timeline |
+| POST | /api/v1/emergency/update | Update incident status |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1334,16 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Emergency Response System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Emergency Response platform for intelligent monitoring, control, and automated operations.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9176/api/v1/ai-emergency-response-system/
+You are an AI Emergency Response Coordinator. Your role is to:
+- Receive and classify emergency alerts by severity and type
+- Optimize dispatch of emergency resources (ambulance, fire, police)
+- Monitor real-time incident status and resource availability
+- Predict resource needs based on incident evolution
+- Coordinate multi-agency response efforts
+- Maintain clear communication channels during emergencies
+- Never delay critical alerts for processing
+- Log all actions for post-incident analysis and compliance
+- Prioritize life-safety in all recommendations
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1458,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/emergency/alert`
 
-**Description:** health_check
+**Description:** receive_alert
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/emergency/alert \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for receive_alert"}'
+```
+
+#### `GET /api/v1/emergency/status`
+
+**Description:** get_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/emergency/status
 
 
 ```
 
-#### `POST /api/v1/ai-emergency-response-system/optimize`
+#### `POST /api/v1/emergency/dispatch`
 
-**Description:** optimize
+**Description:** dispatch_resources
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-emergency-response-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/emergency/dispatch \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for dispatch_resources"}'
+```
+
+#### `GET /api/v1/emergency/resources`
+
+**Description:** get_resources
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/emergency/resources
+
+
+```
+
+#### `GET /api/v1/emergency/nearby`
+
+**Description:** get_nearby_units
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/emergency/nearby
+
+
+```
+
+#### `POST /api/v1/emergency/escalate`
+
+**Description:** escalate_incident
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/emergency/escalate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for escalate_incident"}'
+```
+
+#### `GET /api/v1/emergency/timeline`
+
+**Description:** get_timeline
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/emergency/timeline
+
+
+```
+
+#### `POST /api/v1/emergency/update`
+
+**Description:** update_incident
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/emergency/update \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for update_incident"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1638,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Emergency Response System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai emergency response system
 
 ### Logging
@@ -1648,13 +1697,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:59.429336 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.070976 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.249969 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:35.072495 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:35.072495 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.072495 |
+| `src/main.py` | 5343 bytes | 2026-05-30T16:24:58.660705 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.922438 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:13.763202 |
+| `README.md` | 6444 bytes | 2026-05-30T19:56:34.922438 |
+| `prompts/system-prompt.md` | 4325 bytes | 2026-05-30T19:56:34.924959 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.925548 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Emergency Response System — part of the 507-project AI catalog.*

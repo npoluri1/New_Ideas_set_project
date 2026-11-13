@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Energy Optimization Platform
 
 > **Project Directory:** `AI_Energy_Optimization_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.665009
+> **Last Generated:** 2026-05-30T19:57:19.397345
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Energy Optimization Platform
+Energy consumption optimization platform for commercial and industrial buildings. Uses AI to analyze usage patterns, optimize HVAC, lighting, and equipment schedules, reducing energy costs while maintaining comfort.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 174 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,281 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-energy-optimization-platform/optimize` | optimize |
+| `POST` | `/api/v1/energy/audit` | run_audit |
+| `GET` | `/api/v1/energy/profile` | get_profile |
+| `POST` | `/api/v1/energy/optimize` | optimize_energy |
+| `POST` | `/api/v1/energy/hvac` | control_hvac |
+| `GET` | `/api/v1/energy/savings` | get_savings |
+| `POST` | `/api/v1/energy/anomaly` | detect_anomaly |
+| `GET` | `/api/v1/energy/benchmark` | get_benchmarks |
+| `POST` | `/api/v1/energy/lighting` | optimize_lighting |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>run_audit</b> — <code>/api/v1/energy/audit</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Energy Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-energy-optimization-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-energy-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/energy/audit")
+async def run_audit(req: AuditRequest):
     return {
         "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "endpoint": "/api/v1/ai-energy-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "audit_id": str(uuid.uuid4()),
+            "building_id": req.building_id,
+            "annual_consumption_kwh": 2500000,
+            "energy_cost_annual": 425000.0,
+            "savings_potential": [
+                {"measure": "HVAC Optimization", "savings_kwh": 125000, "cost_savings": 21250.0, "roi": "18 months"},
+                {"measure": "LED Retrofit", "savings_kwh": 85000, "cost_savings": 14450.0, "roi": "12 months"},
+                {"measure": "Solar Installation", "savings_kwh": 200000, "cost_savings": 34000.0, "roi": "5 years"}
+            ],
+            "total_potential_savings": 69700.0,
+            "efficiency_score": 62.5
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_profile</b> — <code>/api/v1/energy/profile</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/energy/profile")
+async def get_profile(building_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "building_id": building_id,
+            "consumption_pattern": {
+                "peak_daily_kwh": 8500,
+                "off_peak_daily_kwh": 4200,
+                "peak_hours": "10:00-12:00, 14:00-16:00"
+            },
+            "breakdown": {
+                "hvac": 45.2,
+                "lighting": 22.5,
+                "equipment": 18.3,
+                "other": 14.0
+            },
+            "peak_demand_kw": 520,
+            "load_factor": 0.72,
+            "carbon_footprint_tonnes": 1050
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>optimize_energy</b> — <code>/api/v1/energy/optimize</code></summary>
+
+```python
+@app.post("/api/v1/energy/optimize")
+async def optimize_energy(req: OptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization_id": str(uuid.uuid4()),
+            "strategy": "Load shifting + HVAC optimization",
+            "estimated_savings_kwh": 145000,
+            "estimated_cost_savings": 24650.0,
+            "recommended_actions": [
+                "Shift HVAC pre-cooling to 5 AM",
+                "Reduce lighting levels by 20% in corridors",
+                "Install occupancy sensors in low-traffic areas"
+            ],
+            "implementation_cost": 45000.0,
+            "payback_period_months": 22
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (174 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Energy Optimization Platform",
-    description="API for AI Energy Optimization Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Energy Optimization Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AuditRequest(BaseModel):
+    building_id: str
+    audit_depth: str = "standard"
+    include_equipment: Optional[bool] = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    building_id: str
+    optimization_target: str = "cost"
+    constraints: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class HVACRequest(BaseModel):
+    building_id: str
+    zone: str
+    schedule: dict
+    optimization_mode: Optional[str] = "comfort"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class AnomalyRequest(BaseModel):
+    building_id: str
+    sensor_data: dict
+    sensitivity: float = 0.8
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Energy Optimization Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-energy-optimization-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/energy/audit")
+async def run_audit(req: AuditRequest):
     return {
         "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "endpoint": "/api/v1/ai-energy-optimization-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-energy-optimization-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "endpoint": "/api/v1/ai-energy-optimization-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-energy-optimization-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "audit_id": str(uuid.uuid4()),
+            "building_id": req.building_id,
+            "annual_consumption_kwh": 2500000,
+            "energy_cost_annual": 425000.0,
+            "savings_potential": [
+                {"measure": "HVAC Optimization", "savings_kwh": 125000, "cost_savings": 21250.0, "roi": "18 months"},
+                {"measure": "LED Retrofit", "savings_kwh": 85000, "cost_savings": 14450.0, "roi": "12 months"},
+                {"measure": "Solar Installation", "savings_kwh": 200000, "cost_savings": 34000.0, "roi": "5 years"}
+            ],
+            "total_potential_savings": 69700.0,
+            "efficiency_score": 62.5
         }
     }
-@app.put("/api/v1/ai-energy-optimization-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/energy/profile")
+async def get_profile(building_id: str):
     return {
         "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-energy-optimization-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "endpoint": "/api/v1/ai-energy-optimization-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-energy-optimization-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "building_id": building_id,
+            "consumption_pattern": {
+                "peak_daily_kwh": 8500,
+                "off_peak_daily_kwh": 4200,
+                "peak_hours": "10:00-12:00, 14:00-16:00"
+            },
+            "breakdown": {
+                "hvac": 45.2,
+                "lighting": 22.5,
+                "equipment": 18.3,
+                "other": 14.0
+            },
+            "peak_demand_kw": 520,
+            "load_factor": 0.72,
+            "carbon_footprint_tonnes": 1050
         }
     }
-@app.post("/api/v1/ai-energy-optimization-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/energy/optimize")
+async def optimize_energy(req: OptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Energy Optimization Platform",
-        "endpoint": "/api/v1/ai-energy-optimization-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "optimization_id": str(uuid.uuid4()),
+            "strategy": "Load shifting + HVAC optimization",
+            "estimated_savings_kwh": 145000,
+            "estimated_cost_savings": 24650.0,
+            "recommended_actions": [
+                "Shift HVAC pre-cooling to 5 AM",
+                "Reduce lighting levels by 20% in corridors",
+                "Install occupancy sensors in low-traffic areas"
+            ],
+            "implementation_cost": 45000.0,
+            "payback_period_months": 22
+        }
+    }
+
+@app.post("/api/v1/energy/hvac")
+async def control_hvac(req: HVACRequest):
+    return {
+        "status": "success",
+        "result": {
+            "schedule_id": str(uuid.uuid4()),
+            "building_id": req.building_id,
+            "zone": req.zone,
+            "schedule": req.schedule,
+            "temperature_setpoints": {"occupied": 24.0, "unoccupied": 27.0},
+            "estimated_energy_saving": 12.5,
+            "comfort_impact": "minimal"
+        }
+    }
+
+@app.get("/api/v1/energy/savings")
+async def get_savings(building_id: str, date_from: str = None, date_to: str = None):
+    return {
+        "status": "success",
+        "result": {
+            "building_id": building_id,
+            "period_savings_kwh": 28500,
+            "period_cost_savings": 4845.0,
+            "cumulative_savings_kwh": 152000,
+            "cumulative_cost_savings": 25840.0,
+            "year_over_year_change": -15.2,
+            "measures_active": ["HVAC schedule", "LED lighting"]
+        }
+    }
+
+@app.post("/api/v1/energy/anomaly")
+async def detect_anomaly(req: AnomalyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "anomaly_id": str(uuid.uuid4()),
+            "anomaly_detected": True,
+            "type": "unexpected_consumption_spike",
+            "severity": "medium",
+            "location": "Server Room A",
+            "deviation_percent": 35.2,
+            "possible_causes": ["Cooling system failure", "New equipment added"],
+            "recommended_action": "Inspect cooling system in Server Room A"
+        }
+    }
+
+@app.get("/api/v1/energy/benchmark")
+async def get_benchmarks(building_id: str, building_type: str = "commercial"):
+    return {
+        "status": "success",
+        "result": {
+            "building_id": building_id,
+            "kwh_per_sqft": 18.5,
+            "industry_average": 22.3,
+            "top_percentile": 14.2,
+            "eu_label": "B",
+            "percentile_rank": 72,
+            "comparison": [
+                {"metric": "Energy Intensity", "value": 18.5, "benchmark": 22.3, "status": "better"},
+                {"metric": "Peak Demand", "value": 5.2, "benchmark": 6.1, "status": "better"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Optimization Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/energy/lighting")
+async def optimize_lighting(building_id: str, zone: str, schedule_type: str = "occupancy_based"):
+    return {
+        "status": "success",
+        "result": {
+            "schedule_id": str(uuid.uuid4()),
+            "zone": zone,
+            "recommended_schedule": {
+                "monday": "07:00-19:00: 100%, 19:00-22:00: 50%, 22:00-07:00: 10%",
+                "weekend": "08:00-18:00: 50%, otherwise: 10%"
+            },
+            "estimated_savings_kwh": 28000,
+            "estimated_cost_savings": 4760.0
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9189)
+    uvicorn.run(app, host="0.0.0.0", port=8273)
 
 ```
 
@@ -1179,22 +1215,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Energy Optimization Platform
+# AI Energy Optimization Platform
 
 ## Description
-AI-powered Energy Optimization platform providing scalable infrastructure and orchestration services
+Energy consumption optimization platform for commercial and industrial buildings. Uses AI to analyze usage patterns, optimize HVAC, lighting, and equipment schedules, reducing energy costs while maintaining comfort.
 
 ## Architecture
-
-The AI Energy Optimization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-energy-optimization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **IoT**: Building sensors, smart meters
+- **Backend**: FastAPI + ML optimization
+- **AI**: Reinforcement learning for HVAC control
+- **Database**: Time-series + PostgreSQL
+- **Integration**: BMS (Building Management Systems)
 
 
 ## Unified Tech Stack
@@ -1224,14 +1255,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-energy-optimization-platform/process | Process input data and return results |
-| POST | /api/v1/ai-energy-optimization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-energy-optimization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-energy-optimization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-energy-optimization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-energy-optimization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-energy-optimization-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/energy/audit | Run energy audit |
+| GET | /api/v1/energy/profile | Get consumption profile |
+| POST | /api/v1/energy/optimize | Optimize energy usage |
+| POST | /api/v1/energy/hvac | Control HVAC schedule |
+| GET | /api/v1/energy/savings | Get savings report |
+| POST | /api/v1/energy/anomaly | Detect energy anomalies |
+| GET | /api/v1/energy/benchmark | Compare to benchmarks |
+| POST | /api/v1/energy/lighting | Optimize lighting schedule |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1368,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Energy Optimization Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Energy Optimization platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9189/api/v1/ai-energy-optimization-platform/
+You are an AI Energy Optimization Specialist. Your role is to:
+- Analyze building energy consumption patterns in detail
+- Identify energy waste and cost-saving opportunities
+- Optimize HVAC, lighting, and equipment schedules
+- Implement demand-side management strategies
+- Detect anomalies in energy usage
+- Maintain occupant comfort while reducing consumption
+- Provide clear ROI analysis for energy measures
+- Support sustainability and net-zero goals
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1491,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/energy/audit`
 
-**Description:** health_check
+**Description:** run_audit
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/energy/audit \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_audit"}'
+```
+
+#### `GET /api/v1/energy/profile`
+
+**Description:** get_profile
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/energy/profile
 
 
 ```
 
-#### `POST /api/v1/ai-energy-optimization-platform/optimize`
+#### `POST /api/v1/energy/optimize`
 
-**Description:** optimize
+**Description:** optimize_energy
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-energy-optimization-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/energy/optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_energy"}'
+```
+
+#### `POST /api/v1/energy/hvac`
+
+**Description:** control_hvac
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/energy/hvac \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for control_hvac"}'
+```
+
+#### `GET /api/v1/energy/savings`
+
+**Description:** get_savings
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/energy/savings
+
+
+```
+
+#### `POST /api/v1/energy/anomaly`
+
+**Description:** detect_anomaly
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/energy/anomaly \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for detect_anomaly"}'
+```
+
+#### `GET /api/v1/energy/benchmark`
+
+**Description:** get_benchmarks
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/energy/benchmark
+
+
+```
+
+#### `POST /api/v1/energy/lighting`
+
+**Description:** optimize_lighting
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/energy/lighting \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_lighting"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1671,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Energy Optimization Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai energy optimization platform
 
 ### Logging
@@ -1648,13 +1730,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7146 bytes | 2026-05-30T16:24:59.451425 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.185390 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.265065 |
-| `README.md` | 7046 bytes | 2026-05-30T19:56:35.205180 |
-| `prompts/system-prompt.md` | 4669 bytes | 2026-05-30T19:56:35.205180 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.205180 |
+| `src/main.py` | 5993 bytes | 2026-05-30T16:24:58.682401 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.925548 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.784582 |
+| `README.md` | 6377 bytes | 2026-05-30T19:56:34.927566 |
+| `prompts/system-prompt.md` | 4215 bytes | 2026-05-30T19:56:34.928268 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.928268 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Energy Optimization Platform — part of the 507-project AI catalog.*

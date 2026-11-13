@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Energy Trading Platform
 
 > **Project Directory:** `AI_Energy_Trading_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.725191
+> **Last Generated:** 2026-05-30T19:57:19.429335
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Energy Trading Platform
+AI-powered energy trading platform for wholesale electricity markets, renewable energy certificates (RECs), and carbon credits. Uses predictive analytics and automated trading strategies to optimize energy portfolio performance.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 174 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,274 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-energy-trading-platform/optimize` | optimize |
+| `POST` | `/api/v1/trading/forecast` | price_forecast |
+| `POST` | `/api/v1/trading/strategy` | create_strategy |
+| `POST` | `/api/v1/trading/execute` | execute_trade |
+| `GET` | `/api/v1/trading/portfolio` | get_portfolio |
+| `GET` | `/api/v1/trading/risk` | get_risk |
+| `POST` | `/api/v1/trading/rec` | trade_recs |
+| `GET` | `/api/v1/trading/history` | get_trading_history |
+| `GET` | `/api/v1/trading/market` | get_market_data |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>price_forecast</b> — <code>/api/v1/trading/forecast</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Energy Trading Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-energy-trading-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-energy-trading-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/trading/forecast")
+async def price_forecast(req: ForecastRequest):
     return {
         "status": "success",
-        "service": "AI Energy Trading Platform",
-        "endpoint": "/api/v1/ai-energy-trading-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Trading Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "market": req.market,
+            "product": req.product,
+            "forecast": [
+                {"timestamp": "2026-05-31T00:00:00", "price_per_mwh": 85.50, "confidence_lower": 78.20, "confidence_upper": 92.80},
+                {"timestamp": "2026-05-31T06:00:00", "price_per_mwh": 72.30, "confidence_lower": 65.10, "confidence_upper": 79.50},
+                {"timestamp": "2026-05-31T12:00:00", "price_per_mwh": 95.80, "confidence_lower": 88.40, "confidence_upper": 103.20}
+            ],
+            "volatility_index": 0.32,
+            "recommendation": "Buy during off-peak hours (02:00-06:00)"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>create_strategy</b> — <code>/api/v1/trading/strategy</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/trading/strategy")
+async def create_strategy(req: StrategyRequest):
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": str(uuid.uuid4()),
+            "name": req.name,
+            "market": req.market,
+            "backtest_results": {
+                "sharpe_ratio": 1.85,
+                "max_drawdown": -12.5,
+                "annual_return": 18.2,
+                "win_rate": 62.5,
+                "total_trades": 1250
+            },
+            "risk_rating": req.risk_tolerance,
+            "status": "active"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>execute_trade</b> — <code>/api/v1/trading/execute</code></summary>
+
+```python
+@app.post("/api/v1/trading/execute")
+async def execute_trade(req: TradeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "trade_id": f"TRD-{uuid.uuid4().hex[:12].upper()}",
+            "executed": True,
+            "product": req.product,
+            "side": req.side,
+            "quantity_mwh": req.quantity_mwh,
+            "price_per_mwh": 85.50,
+            "total_value": req.quantity_mwh * 85.50,
+            "fees": 125.0,
+            "timestamp": str(datetime.datetime.now())
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (174 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Energy Trading Platform",
-    description="API for AI Energy Trading Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Energy Trading Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ForecastRequest(BaseModel):
+    market: str
+    product: str
+    horizon_hours: int = 24
+    include_volatility: Optional[bool] = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class StrategyRequest(BaseModel):
+    name: str
+    market: str
+    parameters: dict
+    risk_tolerance: str = "medium"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class TradeRequest(BaseModel):
+    strategy_id: str
+    product: str
+    side: str
+    quantity_mwh: float
+    order_type: str = "limit"
+    price_limit: Optional[float] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class TradeRecRequest(BaseModel):
+    certificate_type: str
+    quantity: int
+    vintage_year: int
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Energy Trading Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-energy-trading-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/trading/forecast")
+async def price_forecast(req: ForecastRequest):
     return {
         "status": "success",
-        "service": "AI Energy Trading Platform",
-        "endpoint": "/api/v1/ai-energy-trading-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Trading Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-energy-trading-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Energy Trading Platform",
-        "endpoint": "/api/v1/ai-energy-trading-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Trading Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-energy-trading-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Energy Trading Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "market": req.market,
+            "product": req.product,
+            "forecast": [
+                {"timestamp": "2026-05-31T00:00:00", "price_per_mwh": 85.50, "confidence_lower": 78.20, "confidence_upper": 92.80},
+                {"timestamp": "2026-05-31T06:00:00", "price_per_mwh": 72.30, "confidence_lower": 65.10, "confidence_upper": 79.50},
+                {"timestamp": "2026-05-31T12:00:00", "price_per_mwh": 95.80, "confidence_lower": 88.40, "confidence_upper": 103.20}
+            ],
+            "volatility_index": 0.32,
+            "recommendation": "Buy during off-peak hours (02:00-06:00)"
         }
     }
-@app.put("/api/v1/ai-energy-trading-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/trading/strategy")
+async def create_strategy(req: StrategyRequest):
     return {
         "status": "success",
-        "service": "AI Energy Trading Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-energy-trading-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Energy Trading Platform",
-        "endpoint": "/api/v1/ai-energy-trading-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Trading Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-energy-trading-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Energy Trading Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "strategy_id": str(uuid.uuid4()),
+            "name": req.name,
+            "market": req.market,
+            "backtest_results": {
+                "sharpe_ratio": 1.85,
+                "max_drawdown": -12.5,
+                "annual_return": 18.2,
+                "win_rate": 62.5,
+                "total_trades": 1250
+            },
+            "risk_rating": req.risk_tolerance,
+            "status": "active"
         }
     }
-@app.post("/api/v1/ai-energy-trading-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/trading/execute")
+async def execute_trade(req: TradeRequest):
     return {
         "status": "success",
-        "service": "AI Energy Trading Platform",
-        "endpoint": "/api/v1/ai-energy-trading-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "trade_id": f"TRD-{uuid.uuid4().hex[:12].upper()}",
+            "executed": True,
+            "product": req.product,
+            "side": req.side,
+            "quantity_mwh": req.quantity_mwh,
+            "price_per_mwh": 85.50,
+            "total_value": req.quantity_mwh * 85.50,
+            "fees": 125.0,
+            "timestamp": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/trading/portfolio")
+async def get_portfolio(strategy_id: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "total_value": 12500000.0,
+            "cash_balance": 3200000.0,
+            "positions": [
+                {"product": "Base Load Futures Q3 2026", "quantity_mwh": 50000, "avg_price": 82.50, "pnl_unrealized": 125000.0},
+                {"product": "Solar RECs 2025", "quantity": 15000, "avg_price": 45.00, "pnl_unrealized": 45000.0}
+            ],
+            "total_pnl": 320000.0,
+            "daily_pnl": 12500.0
+        }
+    }
+
+@app.get("/api/v1/trading/risk")
+async def get_risk(strategy_id: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "var_95": 450000.0,
+            "var_99": 680000.0,
+            "exposure": 9300000.0,
+            "margin_used": 1250000.0,
+            "risk_metrics": {
+                "sharpe": 1.85,
+                "sortino": 2.12,
+                "calmar": 1.45,
+                "beta": 0.72
+            },
+            "concentration_risk": [
+                {"sector": "Solar", "exposure": 35.2, "limit": 40.0},
+                {"sector": "Wind", "exposure": 28.5, "limit": 40.0}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Energy Trading Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/trading/rec")
+async def trade_recs(req: TradeRecRequest):
+    return {
+        "status": "success",
+        "result": {
+            "trade_id": str(uuid.uuid4()),
+            "certificate_type": req.certificate_type,
+            "quantity": req.quantity,
+            "vintage_year": req.vintage_year,
+            "price_per_unit": 48.50,
+            "total_cost": req.quantity * 48.50,
+            "retirement_benefit_tco2e": req.quantity * 1.0
+        }
+    }
+
+@app.get("/api/v1/trading/history")
+async def get_trading_history(strategy_id: Optional[str] = None, limit: int = 50):
+    return {
+        "status": "success",
+        "result": {
+            "trades": [
+                {"id": "TRD-001", "product": "Base Load", "side": "buy", "quantity": 5000, "price": 82.50, "pnl": 0, "timestamp": "2026-05-30T10:30:00"},
+                {"id": "TRD-002", "product": "Peak Load", "side": "sell", "quantity": 2000, "price": 95.00, "pnl": 12500, "timestamp": "2026-05-30T11:00:00"}
+            ],
+            "total": 1250,
+            "limit": limit
+        }
+    }
+
+@app.get("/api/v1/trading/market")
+async def get_market_data(market: str, product: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "market": market,
+            "products": [
+                {"name": "Base Load Futures", "bid": 84.50, "ask": 85.00, "last": 84.75, "volume": 15000},
+                {"name": "Peak Load Futures", "bid": 94.00, "ask": 94.80, "last": 94.50, "volume": 8000},
+                {"name": "Solar REC", "bid": 47.00, "ask": 49.00, "last": 48.50, "volume": 500}
+            ],
+            "market_hours": "24/7",
+            "last_updated": str(datetime.datetime.now())
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9195)
+    uvicorn.run(app, host="0.0.0.0", port=8279)
 
 ```
 
@@ -1179,22 +1208,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Energy Trading Platform
+# AI Energy Trading Platform
 
 ## Description
-AI-powered Energy Trading platform providing scalable infrastructure and orchestration services
+AI-powered energy trading platform for wholesale electricity markets, renewable energy certificates (RECs), and carbon credits. Uses predictive analytics and automated trading strategies to optimize energy portfolio performance.
 
 ## Architecture
-
-The AI Energy Trading Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-energy-trading-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + trading engine
+- **AI**: Price forecasting + RL trading agents
+- **Database**: PostgreSQL + Redis (real-time)
+- **Integration**: Energy exchanges, market APIs
+- **Risk**: Real-time risk management system
 
 
 ## Unified Tech Stack
@@ -1224,14 +1248,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-energy-trading-platform/process | Process input data and return results |
-| POST | /api/v1/ai-energy-trading-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-energy-trading-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-energy-trading-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-energy-trading-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-energy-trading-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-energy-trading-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/trading/forecast | Price forecast |
+| POST | /api/v1/trading/strategy | Create trading strategy |
+| POST | /api/v1/trading/execute | Execute trade |
+| GET | /api/v1/trading/portfolio | Get portfolio status |
+| GET | /api/v1/trading/risk | Get risk analysis |
+| POST | /api/v1/trading/rec | Trade RECs |
+| GET | /api/v1/trading/history | Get trading history |
+| GET | /api/v1/trading/market | Get market data |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1361,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Energy Trading Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Energy Trading platform providing scalable infrastructure and orchestration services.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9195/api/v1/ai-energy-trading-platform/
+You are an AI Energy Trading Analyst. Your role is to:
+- Forecast energy prices using market data and ML models
+- Develop and backtest automated trading strategies
+- Execute trades within risk parameters
+- Monitor portfolio performance and risk exposure
+- Trade renewable energy certificates and carbon credits
+- Ensure compliance with market regulations
+- Never engage in market manipulation practices
+- Maintain audit trails of all trading decisions
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1484,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/trading/forecast`
 
-**Description:** health_check
+**Description:** price_forecast
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/trading/forecast \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for price_forecast"}'
+```
+
+#### `POST /api/v1/trading/strategy`
+
+**Description:** create_strategy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trading/strategy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_strategy"}'
+```
+
+#### `POST /api/v1/trading/execute`
+
+**Description:** execute_trade
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trading/execute \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for execute_trade"}'
+```
+
+#### `GET /api/v1/trading/portfolio`
+
+**Description:** get_portfolio
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/trading/portfolio
 
 
 ```
 
-#### `POST /api/v1/ai-energy-trading-platform/optimize`
+#### `GET /api/v1/trading/risk`
 
-**Description:** optimize
+**Description:** get_risk
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-energy-trading-platform/optimize \
+curl -X GET http://localhost:PORT/api/v1/trading/risk
+
+
+```
+
+#### `POST /api/v1/trading/rec`
+
+**Description:** trade_recs
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trading/rec \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for trade_recs"}'
+```
+
+#### `GET /api/v1/trading/history`
+
+**Description:** get_trading_history
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/trading/history
+
+
+```
+
+#### `GET /api/v1/trading/market`
+
+**Description:** get_market_data
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/trading/market
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1664,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Energy Trading Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai energy trading platform
 
 ### Logging
@@ -1648,13 +1723,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.468362 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.208332 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.269589 |
-| `README.md` | 6991 bytes | 2026-05-30T19:56:35.212179 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:35.212179 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.214216 |
+| `src/main.py` | 5994 bytes | 2026-05-30T16:24:58.697310 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.928268 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.791549 |
+| `README.md` | 6353 bytes | 2026-05-30T19:56:34.993225 |
+| `prompts/system-prompt.md` | 4213 bytes | 2026-05-30T19:56:34.995232 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.996240 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Energy Trading Platform — part of the 507-project AI catalog.*

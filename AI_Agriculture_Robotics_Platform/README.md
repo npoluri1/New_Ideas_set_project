@@ -1,19 +1,12 @@
-﻿# AI Agriculture Robotics Platform
+# AI Agriculture Robotics Platform
 
-## Description
-AI-powered Agriculture Robotics platform providing scalable infrastructure and orchestration services
+Autonomous farming robotics system for crop monitoring, spraying, harvesting, and field operations with AI-driven crop health analysis.
 
 ## Architecture
 
-The AI Agriculture Robotics Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-agriculture-robotics-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Field Sensors] -> [Crop Health AI] -> [Operation Planner] -> [Robot Fleet] -> [Harvest Management]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +34,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-agriculture-robotics-platform/process | Process input data and return results |
-| POST | /api/v1/ai-agriculture-robotics-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-agriculture-robotics-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-agriculture-robotics-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-agriculture-robotics-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-agriculture-robotics-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-agriculture-robotics-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/agri/operation` | Schedule field operation |
+| POST | `/api/v1/agri/crop-health` | Analyze crop health |
+| POST | `/api/v1/agri/harvest` | Plan harvest operation |
+| POST | `/api/v1/agri/spray` | Plan spraying operation |
+| GET | `/api/v1/agri/field/{id}` | Get field status |
+| GET | `/api/v1/agri/robots` | List agriculture robots |
 
 ## Real-Time AI Integration
 

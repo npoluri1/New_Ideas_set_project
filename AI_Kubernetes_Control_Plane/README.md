@@ -1,19 +1,14 @@
-﻿# AI Kubernetes Control Plane
+# AI Kubernetes Control Plane
 
 ## Description
-AI-powered Kubernetes platform for centralized orchestration and policy management
+An AI-augmented control plane for Kubernetes clusters that provides autonomous cluster management, intelligent workload scheduling, automated scaling, and predictive operations. Extends Kubernetes with AI-driven decision making for cluster operations.
 
 ## Architecture
-
-The AI Kubernetes Control Plane follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-kubernetes-control-plane/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cluster Analyzer**: Real-time cluster health and performance analysis
+- **Scheduling Optimizer**: AI-enhanced pod scheduling and bin packing
+- **Autoscaler Engine**: Predictive horizontal and vertical pod autoscaling
+- **Chaos Monkey**: Intelligent chaos engineering for resilience testing
+- **Policy Enforcer**: Automated governance and security policy enforcement
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-kubernetes-control-plane/process | Process input data and return results |
-| POST | /api/v1/ai-kubernetes-control-plane/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-kubernetes-control-plane/status | Get system status and health metrics |
-| PUT | /api/v1/ai-kubernetes-control-plane/configure | Update system configuration parameters |
-| POST | /api/v1/ai-kubernetes-control-plane/predict | Generate predictions based on input |
-| GET | /api/v1/ai-kubernetes-control-plane/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-kubernetes-control-plane/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/k8s/cluster-health` | Assess cluster health |
+| POST | `/api/v1/k8s/schedule-optimize` | Optimize workload scheduling |
+| POST | `/api/v1/k8s/autoscale` | Trigger predictive autoscaling |
+| POST | `/api/v1/k8s/chaos-run` | Execute chaos experiment |
+| POST | `/api/v1/k8s/policy-enforce` | Enforce cluster policies |
+| POST | `/api/v1/k8s/resource-optimize` | Optimize resource allocation |
+| POST | `/api/v1/k8s/node-analyze` | Analyze node performance |
+| POST | `/api/v1/k8s/workload-forecast` | Forecast workload demands |
 
 ## Real-Time AI Integration
 

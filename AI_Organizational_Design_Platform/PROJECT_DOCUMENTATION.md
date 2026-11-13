@@ -33,15 +33,16 @@
 |-----------|---------------|
 | LangGraph | Stateful multi-step agent workflows |
 | React | UI component library |
-| ChromaDB | Lightweight vector database |
+| FastAPI | High-performance Python API framework |
 | Qdrant | Vector similarity search |
+| ChromaDB | Lightweight vector database |
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
-| LangChain | LLM orchestration and chain composition |
 | MCP | Model Context Protocol for tool execution |
-| Neo4j | Graph database for relationships |
-| FastAPI | High-performance Python API framework |
+| TypeScript | Frontend user interface |
+| LangChain | LLM orchestration and chain composition |
 | PyTorch | Deep learning framework |
+| Neo4j | Graph database for relationships |
 
 
 ---
@@ -76,14 +77,14 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8129)
+    run_app(app, host="0.0.0.0", port=8128)
 ```
 
 ---
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: org_design, org_analyze, org_team_compose, org_communication, org_culture, org_restructure, org_effectiveness, org_benchmark
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

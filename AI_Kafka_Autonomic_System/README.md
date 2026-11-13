@@ -1,19 +1,14 @@
-﻿# AI Kafka Autonomic System
+# AI Kafka Autonomic System
 
 ## Description
-AI-powered Kafka Autonomic platform for intelligent monitoring, control, and automated operations
+An autonomous management system for Apache Kafka clusters that automates topic management, partition balancing, consumer group monitoring, and cluster tuning. Provides self-optimizing Kafka operations with minimal human intervention.
 
 ## Architecture
-
-The AI Kafka Autonomic System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-kafka-autonomic-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cluster Monitor**: Real-time Kafka cluster health and performance monitoring
+- **Topic Manager**: Automated topic creation, configuration, and lifecycle management
+- **Rebalance Engine**: Intelligent partition rebalancing and optimization
+- **Consumer Tracker**: Consumer lag monitoring and alerting
+- **Tuning Advisor**: AI-driven cluster configuration optimization
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-kafka-autonomic-system/process | Process input data and return results |
-| POST | /api/v1/ai-kafka-autonomic-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-kafka-autonomic-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-kafka-autonomic-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-kafka-autonomic-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-kafka-autonomic-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-kafka-autonomic-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/kafka/cluster-health` | Get cluster health status |
+| POST | `/api/v1/kafka/topic/create` | Create and configure topic |
+| POST | `/api/v1/kafka/rebalance` | Trigger partition rebalancing |
+| POST | `/api/v1/kafka/consumer-lag` | Get consumer group lag |
+| POST | `/api/v1/kafka/tune` | Get tuning recommendations |
+| POST | `/api/v1/kafka/throughput` | Analyze cluster throughput |
+| POST | `/api/v1/kafka/topic/optimize` | Optimize topic configuration |
+| POST | `/api/v1/kafka/anomaly/detect` | Detect Kafka anomalies |
 
 ## Real-Time AI Integration
 

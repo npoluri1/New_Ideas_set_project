@@ -1,19 +1,14 @@
-﻿# AI Digital Security Twin
+# AI Digital Security Twin
 
-## Description
-AI-powered Digital Security platform for digital simulation, modeling, and real-time mirroring
+Creates real-time digital twins of your security infrastructure for simulation, testing, and continuous security validation without impacting production.
 
 ## Architecture
 
-The AI Digital Security Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-digital-security-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Production Assets] -> [Twin Sync Engine] -> [Digital Twin Store] -> [Simulation Engine] -> [Security Insights]
+                            |
+                     [ML Model / Graph DB]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-digital-security-twin/process | Process input data and return results |
-| POST | /api/v1/ai-digital-security-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-digital-security-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-digital-security-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-digital-security-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-digital-security-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-digital-security-twin/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/twin/create` | Create digital twin |
+| POST | `/api/v1/twin/sync-state` | Sync twin state |
+| POST | `/api/v1/twin/simulate-attack` | Simulate attack on twin |
+| GET | `/api/v1/twin/{id}` | Get twin details |
+| GET | `/api/v1/twin/{id}/history` | Get twin event history |
+| POST | `/api/v1/twin/remediate` | Test remediation on twin |
 
 ## Real-Time AI Integration
 

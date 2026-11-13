@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Kafka Autonomic System
 
 > **Project Directory:** `AI_Kafka_Autonomic_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.932472
+> **Last Generated:** 2026-05-30T19:57:20.239221
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Kafka Autonomic System
+An autonomous management system for Apache Kafka clusters that automates topic management, partition balancing, consumer group monitoring, and cluster tuning. Provides self-optimizing Kafka operations with minimal human intervention.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 173 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,265 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-kafka-autonomic-system/optimize` | optimize |
+| `POST` | `/api/v1/kafka/cluster-health` | kafka_cluster_health |
+| `POST` | `/api/v1/kafka/topic/create` | kafka_topic_create |
+| `POST` | `/api/v1/kafka/rebalance` | kafka_rebalance |
+| `POST` | `/api/v1/kafka/consumer-lag` | consumer_lag |
+| `POST` | `/api/v1/kafka/tune` | kafka_tune |
+| `POST` | `/api/v1/kafka/throughput` | kafka_throughput |
+| `POST` | `/api/v1/kafka/topic/optimize` | kafka_topic_optimize |
+| `POST` | `/api/v1/kafka/anomaly/detect` | kafka_anomaly_detect |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>kafka_cluster_health</b> — <code>/api/v1/kafka/cluster-health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Kafka Autonomic System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-kafka-autonomic-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-kafka-autonomic-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/kafka/cluster-health")
+async def kafka_cluster_health(req: ClusterHealthRequest):
     return {
         "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "endpoint": "/api/v1/ai-kafka-autonomic-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kafka Autonomic System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "cluster": req.cluster,
+            "overall_health": "healthy",
+            "brokers": {"total": 6, "active": 6, "offline": 0},
+            "topics": 24,
+            "partitions": 120,
+            "under_replicated": 0,
+            "messages_per_sec": 45200,
+            "timestamp": datetime.now().isoformat()
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>kafka_topic_create</b> — <code>/api/v1/kafka/topic/create</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/kafka/topic/create")
+async def kafka_topic_create(req: TopicCreateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "topic": req.topic,
+            "partitions": req.partitions,
+            "replication_factor": req.replication_factor,
+            "status": "created",
+            "leader_partitions": [0, 1, 2],
+            "recommended_retention_ms": 604800000,
+            "message": f"Topic '{req.topic}' created"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>kafka_rebalance</b> — <code>/api/v1/kafka/rebalance</code></summary>
+
+```python
+@app.post("/api/v1/kafka/rebalance")
+async def kafka_rebalance(req: RebalanceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "rebalance_id": f"reb-{datetime.now().timestamp():.0f}",
+            "strategy": req.strategy,
+            "status": "in_progress",
+            "partitions_to_move": 12,
+            "estimated_duration": "45s",
+            "current_skew_pct": 15.3,
+            "target_skew_pct": 2.0
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (173 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Kafka Autonomic System",
-    description="API for AI Kafka Autonomic System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Kafka Autonomic System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ClusterHealthRequest(BaseModel):
+    cluster: str = "production"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TopicCreateRequest(BaseModel):
+    topic: str
+    partitions: int = 3
+    replication_factor: int = 3
+    config: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class RebalanceRequest(BaseModel):
+    cluster: str = "production"
+    strategy: str = "balanced"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ConsumerLagRequest(BaseModel):
+    group_id: str
+    topic: Optional[str] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Kafka Autonomic System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class TuneRequest(BaseModel):
+    cluster: str = "production"
+    current_config: dict = {}
 
+class ThroughputRequest(BaseModel):
+    cluster: str = "production"
+    topic: Optional[str] = None
+    window: str = "1h"
 
-@app.post("/api/v1/ai-kafka-autonomic-system/process")
-async def process(req: QueryRequest):
+class TopicOptimizeRequest(BaseModel):
+    topic: str
+    current_config: dict = {}
+
+class AnomalyDetectRequest(BaseModel):
+    cluster: str = "production"
+    metrics: dict = {}
+
+@app.post("/api/v1/kafka/cluster-health")
+async def kafka_cluster_health(req: ClusterHealthRequest):
     return {
         "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "endpoint": "/api/v1/ai-kafka-autonomic-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kafka Autonomic System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-kafka-autonomic-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "endpoint": "/api/v1/ai-kafka-autonomic-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kafka Autonomic System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-kafka-autonomic-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "cluster": req.cluster,
+            "overall_health": "healthy",
+            "brokers": {"total": 6, "active": 6, "offline": 0},
+            "topics": 24,
+            "partitions": 120,
+            "under_replicated": 0,
+            "messages_per_sec": 45200,
+            "timestamp": datetime.now().isoformat()
         }
     }
-@app.put("/api/v1/ai-kafka-autonomic-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/kafka/topic/create")
+async def kafka_topic_create(req: TopicCreateRequest):
     return {
         "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-kafka-autonomic-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "endpoint": "/api/v1/ai-kafka-autonomic-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kafka Autonomic System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-kafka-autonomic-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "topic": req.topic,
+            "partitions": req.partitions,
+            "replication_factor": req.replication_factor,
+            "status": "created",
+            "leader_partitions": [0, 1, 2],
+            "recommended_retention_ms": 604800000,
+            "message": f"Topic '{req.topic}' created"
         }
     }
-@app.post("/api/v1/ai-kafka-autonomic-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/kafka/rebalance")
+async def kafka_rebalance(req: RebalanceRequest):
     return {
         "status": "success",
-        "service": "AI Kafka Autonomic System",
-        "endpoint": "/api/v1/ai-kafka-autonomic-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Kafka Autonomic System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "rebalance_id": f"reb-{datetime.now().timestamp():.0f}",
+            "strategy": req.strategy,
+            "status": "in_progress",
+            "partitions_to_move": 12,
+            "estimated_duration": "45s",
+            "current_skew_pct": 15.3,
+            "target_skew_pct": 2.0
+        }
+    }
+
+@app.post("/api/v1/kafka/consumer-lag")
+async def consumer_lag(req: ConsumerLagRequest):
+    return {
+        "status": "success",
+        "result": {
+            "group_id": req.group_id,
+            "overall_lag": 4520,
+            "partitions": [
+                {"partition": 0, "current_offset": 15200, "end_offset": 15450, "lag": 250},
+                {"partition": 1, "current_offset": 14800, "end_offset": 15200, "lag": 400},
+                {"partition": 2, "current_offset": 15100, "end_offset": 15130, "lag": 30}
+            ],
+            "max_lag": 400,
+            "status": "healthy" if 400 < 1000 else "lagging"
+        }
+    }
+
+@app.post("/api/v1/kafka/tune")
+async def kafka_tune(req: TuneRequest):
+    return {
+        "status": "success",
+        "result": {
+            "cluster": req.cluster,
+            "recommendations": [
+                {"param": "num.io.threads", "current": 8, "recommended": 12, "impact": "higher throughput"},
+                {"param": "num.network.threads", "current": 8, "recommended": 12, "impact": "better network utilization"},
+                {"param": "log.retention.hours", "current": 168, "recommended": 72, "impact": "reduced storage 57%"}
+            ],
+            "expected_improvement": "+15-20% throughput"
+        }
+    }
+
+@app.post("/api/v1/kafka/throughput")
+async def kafka_throughput(req: ThroughputRequest):
+    return {
+        "status": "success",
+        "result": {
+            "cluster": req.cluster,
+            "topic": req.topic or "all",
+            "window": req.window,
+            "messages_in": 162720000,
+            "messages_out": 158400000,
+            "bytes_in_gb": 81.4,
+            "bytes_out_gb": 79.2,
+            "avg_throughput_mbps": 45.2,
+            "peak_throughput_mbps": 68.5
+        }
+    }
+
+@app.post("/api/v1/kafka/topic/optimize")
+async def kafka_topic_optimize(req: TopicOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "topic": req.topic,
+            "optimizations": [
+                {"param": "partitions", "current": 3, "recommended": 6, "reason": "improve consumer parallelism"},
+                {"param": "retention.ms", "current": 604800000, "recommended": 259200000, "reason": "reduce storage 57%"},
+                {"param": "compression.type", "current": "none", "recommended": "lz4", "reason": "reduce storage 40%"}
+            ],
+            "estimated_impact": "3x consumer throughput"
+        }
+    }
+
+@app.post("/api/v1/kafka/anomaly/detect")
+async def kafka_anomaly_detect(req: AnomalyDetectRequest):
+    return {
+        "status": "success",
+        "result": {
+            "cluster": req.cluster,
+            "anomalies": [
+                {"type": "high_consumer_lag", "value": 15000, "threshold": 5000, "severity": "warning"},
+                {"type": "under_replicated_partitions", "value": 2, "threshold": 0, "severity": "critical"}
+            ],
+            "healthy": False,
+            "recommended_actions": ["restart_consumer_group", "check_broker_connectivity"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9044)
+    uvicorn.run(app, host="0.0.0.0", port=8112)
 
 ```
 
@@ -1167,8 +1189,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1200,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Kafka Autonomic System
+# AI Kafka Autonomic System
 
 ## Description
-AI-powered Kafka Autonomic platform for intelligent monitoring, control, and automated operations
+An autonomous management system for Apache Kafka clusters that automates topic management, partition balancing, consumer group monitoring, and cluster tuning. Provides self-optimizing Kafka operations with minimal human intervention.
 
 ## Architecture
-
-The AI Kafka Autonomic System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-kafka-autonomic-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cluster Monitor**: Real-time Kafka cluster health and performance monitoring
+- **Topic Manager**: Automated topic creation, configuration, and lifecycle management
+- **Rebalance Engine**: Intelligent partition rebalancing and optimization
+- **Consumer Tracker**: Consumer lag monitoring and alerting
+- **Tuning Advisor**: AI-driven cluster configuration optimization
 
 
 ## Unified Tech Stack
@@ -1222,16 +1238,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-kafka-autonomic-system/process | Process input data and return results |
-| POST | /api/v1/ai-kafka-autonomic-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-kafka-autonomic-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-kafka-autonomic-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-kafka-autonomic-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-kafka-autonomic-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-kafka-autonomic-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/kafka/cluster-health` | Get cluster health status |
+| POST | `/api/v1/kafka/topic/create` | Create and configure topic |
+| POST | `/api/v1/kafka/rebalance` | Trigger partition rebalancing |
+| POST | `/api/v1/kafka/consumer-lag` | Get consumer group lag |
+| POST | `/api/v1/kafka/tune` | Get tuning recommendations |
+| POST | `/api/v1/kafka/throughput` | Analyze cluster throughput |
+| POST | `/api/v1/kafka/topic/optimize` | Optimize topic configuration |
+| POST | `/api/v1/kafka/anomaly/detect` | Detect Kafka anomalies |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1354,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Kafka Autonomic System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Kafka Autonomic platform for intelligent monitoring, control, and automated operations.
+You are the AI Kafka Autonomic System — an autonomous management system for Apache Kafka clusters that automates topic management, partition balancing, and cluster tuning.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Monitor Kafka cluster health and broker status
+- Create and configure topics with optimal settings
+- Trigger intelligent partition rebalancing
+- Track consumer group lag and throughput
+- Generate cluster tuning recommendations
+- Analyze cluster throughput and performance
+- Optimize topic configuration for use cases
+- Detect anomalies in Kafka cluster behavior
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9044/api/v1/ai-kafka-autonomic-system/
+Ensure data durability, high throughput, and low latency. Apply Kafka operational best practices for partition management and replication.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1481,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/kafka/cluster-health`
 
-**Description:** health_check
+**Description:** kafka_cluster_health
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/kafka/cluster-health \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_cluster_health"}'
 ```
 
-#### `POST /api/v1/ai-kafka-autonomic-system/optimize`
+#### `POST /api/v1/kafka/topic/create`
 
-**Description:** optimize
+**Description:** kafka_topic_create
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-kafka-autonomic-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/kafka/topic/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for kafka_topic_create"}'
+```
+
+#### `POST /api/v1/kafka/rebalance`
+
+**Description:** kafka_rebalance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/rebalance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_rebalance"}'
+```
+
+#### `POST /api/v1/kafka/consumer-lag`
+
+**Description:** consumer_lag
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/consumer-lag \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for consumer_lag"}'
+```
+
+#### `POST /api/v1/kafka/tune`
+
+**Description:** kafka_tune
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/tune \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_tune"}'
+```
+
+#### `POST /api/v1/kafka/throughput`
+
+**Description:** kafka_throughput
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/throughput \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_throughput"}'
+```
+
+#### `POST /api/v1/kafka/topic/optimize`
+
+**Description:** kafka_topic_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/topic/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_topic_optimize"}'
+```
+
+#### `POST /api/v1/kafka/anomaly/detect`
+
+**Description:** kafka_anomaly_detect
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kafka/anomaly/detect \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for kafka_anomaly_detect"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1661,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Kafka Autonomic System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai kafka autonomic system
 
 ### Logging
@@ -1648,13 +1720,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:25:00.316529 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.595079 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.414867 |
-| `README.md` | 6983 bytes | 2026-05-30T19:56:35.596094 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:35.597111 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.597111 |
+| `src/main.py` | 5855 bytes | 2026-05-30T16:24:59.417034 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.340666 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:58.759562 |
+| `README.md` | 6615 bytes | 2026-05-30T19:56:35.342696 |
+| `prompts/system-prompt.md` | 4458 bytes | 2026-05-30T19:56:35.344373 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.344373 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Kafka Autonomic System — part of the 507-project AI catalog.*

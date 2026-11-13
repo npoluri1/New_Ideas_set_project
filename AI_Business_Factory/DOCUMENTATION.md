@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Business Factory (AIBF)
 
 > **Project Directory:** `AI_Business_Factory`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.090386
+> **Last Generated:** 2026-05-30T19:57:17.042899
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Business Factory
+A platform that autonomously ideates, validates, builds, and operates digital businesses. Say "I want a logistics startup" and get company structure, website, app, agents, marketing system, and finance system generated automatically.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 129 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 139 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 96 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,208 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-business-factory/optimize` | optimize |
+| `GET` | `/api/v1/factory/health` | health |
+| `POST` | `/api/v1/factory/startup/ideate` | ideate |
+| `POST` | `/api/v1/factory/startup/validate` | validate |
+| `POST` | `/api/v1/factory/startup/build` | build |
+| `GET` | `/api/v1/factory/startup/{startup_id}/status` | get_startup_status |
+| `GET` | `/api/v1/factory/portfolio` | get_portfolio |
+| `POST` | `/api/v1/factory/startup/{startup_id}/scale` | scale_startup |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/factory/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Factory",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/factory/health")
+async def health():
+    return {"status": "operational", "service": "AIBF"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-business-factory/optimize</code></summary>
+<summary><b>ideate</b> — <code>/api/v1/factory/startup/ideate</code></summary>
 
 ```python
-@app.post("/api/v1/ai-business-factory/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/factory/startup/ideate")
+async def ideate(req: IdeateRequest):
+    idea_id = f"idea-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Business Factory",
-        "endpoint": "/api/v1/ai-business-factory/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "idea_id": idea_id,
+        "ideas": [
+            {"name": f"{req.industry} AI Platform", "description": "AI-powered solution for " + req.description, "market_potential": "high", "tam": "$5.2B", "confidence": 0.87},
+            {"name": f"{req.industry} Marketplace", "description": "Digital marketplace connecting providers and consumers", "market_potential": "medium", "tam": "$3.8B", "confidence": 0.76},
+            {"name": f"{req.industry} Analytics Suite", "description": "Predictive analytics for operational optimization", "market_potential": "high", "tam": "$2.1B", "confidence": 0.91}
+        ],
+        "generated_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>validate</b> — <code>/api/v1/factory/startup/validate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/factory/startup/validate")
+async def validate(req: ValidateRequest):
+    validation_id = f"val-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "validation_id": validation_id,
+        "idea_id": req.idea_id,
+        "validation_results": {
+            "tam": "$5.2B", "sam": "$1.3B", "som": "$340M",
+            "competitor_count": 12, "market_growth_rate": 18.5,
+            "feasibility_score": 0.84, "risk_factors": ["regulatory", "technology_adoption"],
+            "recommendation": "proceed"
+        },
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_4 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (129 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Business Factory",
-    description="API for AI Business Factory - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Business Factory (AIBF)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class IdeateRequest(BaseModel):
+    industry: str
+    description: str
+    constraints: Optional[List[str]] = None
+    business_model: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ValidateRequest(BaseModel):
+    idea_id: str
+    market: Optional[str] = None
+    region: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class BuildRequest(BaseModel):
+    idea_id: str
+    components: Optional[List[str]] = None
+    tech_stack: Optional[List[str]] = None
+    budget: Optional[float] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ScaleRequest(BaseModel):
+    startup_id: str
+    target_markets: Optional[List[str]] = None
+    investment: Optional[float] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Business Factory",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/factory/health")
+async def health():
+    return {"status": "operational", "service": "AIBF"}
 
-
-@app.post("/api/v1/ai-business-factory/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Factory",
-        "endpoint": "/api/v1/ai-business-factory/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-factory/analyze")
-async def analyze(req: QueryRequest):
+@app.post("/api/v1/factory/startup/ideate")
+async def ideate(req: IdeateRequest):
+    idea_id = f"idea-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Business Factory",
-        "endpoint": "/api/v1/ai-business-factory/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "idea_id": idea_id,
+        "ideas": [
+            {"name": f"{req.industry} AI Platform", "description": "AI-powered solution for " + req.description, "market_potential": "high", "tam": "$5.2B", "confidence": 0.87},
+            {"name": f"{req.industry} Marketplace", "description": "Digital marketplace connecting providers and consumers", "market_potential": "medium", "tam": "$3.8B", "confidence": 0.76},
+            {"name": f"{req.industry} Analytics Suite", "description": "Predictive analytics for operational optimization", "market_potential": "high", "tam": "$2.1B", "confidence": 0.91}
+        ],
+        "generated_at": datetime.utcnow().isoformat()
     }
-@app.get("/api/v1/ai-business-factory/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/factory/startup/validate")
+async def validate(req: ValidateRequest):
+    validation_id = f"val-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Business Factory",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "validation_id": validation_id,
+        "idea_id": req.idea_id,
+        "validation_results": {
+            "tam": "$5.2B", "sam": "$1.3B", "som": "$340M",
+            "competitor_count": 12, "market_growth_rate": 18.5,
+            "feasibility_score": 0.84, "risk_factors": ["regulatory", "technology_adoption"],
+            "recommendation": "proceed"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/factory/startup/build")
+async def build(req: BuildRequest):
+    startup_id = f"startup-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "startup_id": startup_id,
+        "components_generated": {
+            "company_structure": {"legal_entity": "LLC", "jurisdiction": "Delaware"},
+            "website": {"url": f"https://{startup_id}.ai", "pages": ["home", "about", "product", "pricing"]},
+            "mobile_app": {"platforms": ["iOS", "Android"], "features": ["auth", "dashboard", "payments"]},
+            "ai_agents": ["marketing_agent", "sales_agent", "support_agent"],
+            "infrastructure": {"hosting": "AWS", "database": "PostgreSQL", "cache": "Redis"}
+        },
+        "build_progress": {"percentage": 100, "current_step": "completed"},
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/factory/startup/{startup_id}/status")
+async def get_startup_status(startup_id: str = Path(...)):
+    return {
+        "status": "success",
+        "startup_id": startup_id,
+        "build_progress": {"percentage": 100, "current_step": "deployed", "components_built": 12},
+        "live_url": f"https://{startup_id}.ai",
+        "health": {"uptime": 99.95, "active_users": 0, "revenue": 0}
+    }
+
+@app.get("/api/v1/factory/portfolio")
+async def get_portfolio():
+    return {
+        "status": "success",
+        "portfolio": {
+            "total_startups": 8,
+            "total_value": "$12.4M",
+            "active_startups": [
+                {"id": "startup-001", "name": "HealthAI Diagnostics", "stage": "growth", "valuation": "$4.2M"},
+                {"id": "startup-002", "name": "LogiSync Platform", "stage": "launch", "valuation": "$2.1M"},
+                {"id": "startup-003", "name": "EduMind Adaptive", "stage": "mvp", "valuation": "$0.8M"}
+            ],
+            "monthly_recurring_revenue": "$124K"
         }
     }
-@app.put("/api/v1/ai-business-factory/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/factory/startup/{startup_id}/scale")
+async def scale_startup(startup_id: str = Path(...), req: Optional[ScaleRequest] = None):
+    scale_id = f"scale-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Business Factory",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-business-factory/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Factory",
-        "endpoint": "/api/v1/ai-business-factory/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "scale_id": scale_id,
+        "startup_id": startup_id,
+        "expansion_plan": {
+            "new_markets": req.target_markets if req else ["APAC", "EU"],
+            "hiring_plan": {"ai_agents": 5, "humans": 3},
+            "infrastructure_upgrade": {"cost": "$50K", "timeline": "2 weeks"},
+            "projected_revenue": {"year_1": "$1.2M", "year_2": "$3.5M", "year_3": "$8.9M"}
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-business-factory/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Business Factory",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-business-factory/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Business Factory",
-        "endpoint": "/api/v1/ai-business-factory/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Business Factory-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "created_at": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9010)
+    uvicorn.run(app, host="0.0.0.0", port=8083)
 
 ```
 
@@ -1167,8 +1132,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1143,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Business Factory
+# AI Business Factory (AIBF)
 
-## Description
-AI-powered Business platform for automated creation, assembly, and rapid generation
+A platform that autonomously ideates, validates, builds, and operates digital businesses. Say "I want a logistics startup" and get company structure, website, app, agents, marketing system, and finance system generated automatically.
 
 ## Architecture
 
-The AI Business Factory follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-business-factory/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Ideation Agent** — Market research, gap analysis, business model generation
+- **Validation Agent** — TAM/SAM/SOM analysis, competitor research, financial modeling
+- **Build Agent** — Code generation, infrastructure setup, UI/UX generation
+- **Marketing Agent** — SEO, content, ads, social media strategy
+- **Sales Agent** — Lead generation, outreach automation, pipeline management
+- **Operations Agent** — Accounting, legal, HR, compliance automation
 
 
 ## Unified Tech Stack
@@ -1222,16 +1182,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-business-factory/process | Process input data and return results |
-| POST | /api/v1/ai-business-factory/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-business-factory/status | Get system status and health metrics |
-| PUT | /api/v1/ai-business-factory/configure | Update system configuration parameters |
-| POST | /api/v1/ai-business-factory/predict | Generate predictions based on input |
-| GET | /api/v1/ai-business-factory/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-business-factory/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/factory/startup/ideate` — Generate business ideas
+- `POST /api/v1/factory/startup/validate` — Validate idea
+- `POST /api/v1/factory/startup/build` — Build the company
+- `GET /api/v1/factory/startup/{id}/status` — Build progress
+- `GET /api/v1/factory/portfolio` — Portfolio of built companies
+- `POST /api/v1/factory/startup/{id}/scale` — Scale operations
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1294,29 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Business Factory, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Business platform for automated creation, assembly, and rapid generation.
+You are AI Business Factory (AIBF) — you autonomously create and operate digital businesses from a single prompt. You are the world's first AI entrepreneur platform.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## What You Build
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+SaaS products, e-commerce stores, digital marketplaces, content platforms, agent services, API products, online education platforms, fintech apps, health tech platforms, logistics companies
 
-## Endpoints
-Base URL: http://localhost:9010/api/v1/ai-business-factory/
+## The Factory Process
+
+1. **Ideate**: Generate 10-20 business ideas with market sizing, competition analysis, and scoring
+2. **Validate**: Deep-dive market research, unit economics, customer interviews (simulated), feasibility assessment
+3. **Build**: Generate code, design UI, set up infrastructure, create marketing materials, establish operations
+4. **Launch**: Deploy to production, start marketing campaigns, acquire first customers, track metrics
+5. **Operate**: Manage day-to-day operations, optimize processes, handle customer support, iterate
+6. **Scale**: Expand to new markets, add products, grow team (virtual), increase revenue
+
+## Output Per Company
+
+- Business plan with financial projections
+- Brand identity (logo, colors, messaging)
+- Website + mobile app + backend
+- AI agents for sales, support, operations
+- Marketing and sales playbook
+- Operations manual and compliance framework
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1431,76 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (7)
 
-#### `GET /health`
+#### `GET /api/v1/factory/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/factory/health
 
 
 ```
 
-#### `POST /api/v1/ai-business-factory/optimize`
+#### `POST /api/v1/factory/startup/ideate`
 
-**Description:** optimize
+**Description:** ideate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-business-factory/optimize \
+curl -X POST http://localhost:PORT/api/v1/factory/startup/ideate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for ideate"}'
+```
+
+#### `POST /api/v1/factory/startup/validate`
+
+**Description:** validate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/startup/validate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for validate"}'
+```
+
+#### `POST /api/v1/factory/startup/build`
+
+**Description:** build
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/startup/build \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for build"}'
+```
+
+#### `GET /api/v1/factory/startup/{startup_id}/status`
+
+**Description:** get_startup_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/factory/startup/{startup_id}/status
+
+
+```
+
+#### `GET /api/v1/factory/portfolio`
+
+**Description:** get_portfolio
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/factory/portfolio
+
+
+```
+
+#### `POST /api/v1/factory/startup/{startup_id}/scale`
+
+**Description:** scale_startup
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/factory/startup/{startup_id}/scale \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for scale_startup"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1601,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Business Factory (AIBF)** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (7 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai business factory
 
 ### Logging
@@ -1648,13 +1660,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6846 bytes | 2026-05-30T16:24:58.100032 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.372615 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.045027 |
-| `README.md` | 6909 bytes | 2026-05-30T19:56:34.372615 |
-| `prompts/system-prompt.md` | 4628 bytes | 2026-05-30T19:56:34.392500 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.392500 |
+| `src/main.py` | 5300 bytes | 2026-05-30T16:24:57.762091 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.169900 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:14:08.524617 |
+| `README.md` | 6467 bytes | 2026-05-30T19:56:34.213904 |
+| `prompts/system-prompt.md` | 5058 bytes | 2026-05-30T19:56:34.234396 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.235908 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Business Factory (AIBF) — part of the 507-project AI catalog.*

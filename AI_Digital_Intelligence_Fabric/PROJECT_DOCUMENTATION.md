@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Digital Intelligence Fabric**
+**AI Digital Intelligence Fabric (ADIF)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, weave_fabric, process_intelligence, generate_insights, fabric_status, deploy_model, stream_intelligence, optimize_fabric
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

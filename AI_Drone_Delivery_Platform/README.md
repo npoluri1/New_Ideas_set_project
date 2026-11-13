@@ -1,19 +1,13 @@
-﻿# AI Drone Delivery Platform
+# AI Drone Delivery Platform
 
 ## Description
-AI-powered Drone Delivery platform providing scalable infrastructure and orchestration services
+AI-powered drone delivery platform for autonomous aerial package delivery, including flight planning, fleet management, and airspace integration.
 
 ## Architecture
-
-The AI Drone Delivery Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drone-delivery-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- AI: Path planning, obstacle avoidance
+- Integration: UTM, weather APIs
+- Storage: PostgreSQL + TimescaleDB
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-drone-delivery-platform/process | Process input data and return results |
-| POST | /api/v1/ai-drone-delivery-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drone-delivery-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drone-delivery-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drone-delivery-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drone-delivery-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drone-delivery-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/drone/delivery` - Schedule drone delivery
+- `POST /api/v1/drone/launch` - Launch delivery drone
+- `GET /api/v1/drone/track/{drone_id}` - Track drone
+- `POST /api/v1/drone/fleet` - Manage drone fleet
+- `GET /api/v1/drone/airspace` - Get airspace status
+- `POST /api/v1/drone/plan-flight` - Plan drone flight path
+- `GET /api/v1/drone/metrics` - Delivery metrics
+- `POST /api/v1/drone/battery` - Optimize battery management
 
 ## Real-Time AI Integration
 

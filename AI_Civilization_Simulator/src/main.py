@@ -1,180 +1,123 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Civilization Simulator",
-    description="API for AI Civilization Simulator - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Civilization Simulator", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CivilizationConfig(BaseModel):
+    name: str
+    starting_era: str
+    population: int
+    resources: dict
+    ai_agents: bool = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PolicyDecision(BaseModel):
+    civilization_id: str
+    policy_type: str
+    decision: str
+    expected_impact: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SimulationTick(BaseModel):
+    civilization_id: str
+    years_to_simulate: int = 10
+    events: Optional[List[dict]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Civilization Simulator",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-civilization-simulator/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/civ-sim/initialize")
+async def initialize_civilization(config: CivilizationConfig):
     return {
         "status": "success",
-        "service": "AI Civilization Simulator",
-        "endpoint": "/api/v1/ai-civilization-simulator/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
+        "civilization_id": str(uuid.uuid4()),
+        "name": config.name,
+        "era": config.starting_era,
+        "population": config.population,
+        "resources": config.resources,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civilization Simulator-v1"
+            "gdp_per_capita": 25000,
+            "hdi": 0.75,
+            "gini_coefficient": 0.35,
+            "carbon_emissions_tco2": 5000000,
+            "technology_level": 0.45,
+            "social_stability": 0.80
         },
-        "timestamp": datetime.now().isoformat()
+        "agent_count": 100 if config.ai_agents else 0,
+        "initialized_at": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-civilization-simulator/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/civ-sim/tick")
+async def simulate_tick(tick: SimulationTick):
     return {
         "status": "success",
-        "service": "AI Civilization Simulator",
-        "endpoint": "/api/v1/ai-civilization-simulator/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "civilization_id": tick.civilization_id,
+        "years_elapsed": tick.years_to_simulate,
+        "new_era": "INFORMATION_AGE",
+        "events": [
+            {"year": 2, "event": "Technological breakthrough in energy storage", "impact": "+15% industrial output"},
+            {"year": 5, "event": "Major conflict between neighboring states", "impact": "-8% GDP, +5% military spending"},
+            {"year": 8, "event": "Climate policy implemented", "impact": "-20% emissions, -2% GDP growth"}
+        ],
+        "updated_metrics": {
+            "gdp_per_capita": 32000,
+            "hdi": 0.82,
+            "gini_coefficient": 0.32,
+            "carbon_emissions_tco2": 4000000,
+            "technology_level": 0.62,
+            "social_stability": 0.72
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civilization Simulator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "simulation_speed": "1M years/second"
     }
-@app.get("/api/v1/ai-civilization-simulator/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/civ-sim/policy")
+async def apply_policy(policy: PolicyDecision):
     return {
         "status": "success",
-        "service": "AI Civilization Simulator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "policy_id": str(uuid.uuid4()),
+        "civilization_id": policy.civilization_id,
+        "policy": policy.policy_type,
+        "decision": policy.decision,
+        "projected_outcomes": {
+            "short_term_5yrs": {"gdp_impact": -0.02, "emissions_impact": -0.30},
+            "medium_term_20yrs": {"gdp_impact": 0.08, "hdi_impact": 0.05},
+            "long_term_50yrs": {"sustainability_score": 0.85, "risk_reduction": 0.40}
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "simulation_confidence": 0.78
     }
-@app.put("/api/v1/ai-civilization-simulator/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/civ-sim/what-if")
+async def what_if_scenario(civilization_id: str, scenario_parameters: dict):
     return {
         "status": "success",
-        "service": "AI Civilization Simulator",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "scenario_id": str(uuid.uuid4()),
+        "civilization_id": civilization_id,
+        "baseline_outcome": {"survival_probability": 0.85, "ascension_timeline_years": 150},
+        "scenario_outcome": {"survival_probability": 0.62, "ascension_timeline_years": 200},
+        "divergence_points": [
+            {"year": 15, "event": "Resource shortage triggers conflict", "probability": 0.45},
+            {"year": 40, "event": "Technological singularity", "probability": 0.30}
+        ],
+        "key_factors": ["Resource management", "Technological investment", "Social cohesion"]
     }
-@app.post("/api/v1/ai-civilization-simulator/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/civ-sim/history/{civilization_id}")
+async def get_civilization_history(civilization_id: str):
     return {
-        "status": "success",
-        "service": "AI Civilization Simulator",
-        "endpoint": "/api/v1/ai-civilization-simulator/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civilization Simulator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-civilization-simulator/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Civilization Simulator",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-civilization-simulator/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Civilization Simulator",
-        "endpoint": "/api/v1/ai-civilization-simulator/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Civilization Simulator-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "civilization_id": civilization_id,
+        "name": "Test Civilization",
+        "age_years": 500,
+        "population": 85000000,
+        "era": "SPACE_AGE",
+        "major_events": [
+            {"year": 0, "event": "Founded", "era": "AGRICULTURAL"},
+            {"year": 150, "event": "Industrial Revolution", "era": "INDUSTRIAL"},
+            {"year": 300, "event": "Information Age", "era": "INFORMATION"},
+            {"year": 450, "event": "Space Colonization", "era": "SPACE_AGE"}
+        ],
+        "current_state": {"stability": "HIGH", "threats": ["Climate change", "AI alignment"]}
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9245)
+    uvicorn.run(app, host="0.0.0.0", port=8335)

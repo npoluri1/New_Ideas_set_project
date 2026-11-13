@@ -1,180 +1,120 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Execution Cloud",
-    description="API for AI Execution Cloud - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Execution Cloud (AEC)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
+class AgentDeployRequest(BaseModel):
+    name: str
+    agent_type: str
+    runtime: str = "serverless"
+    env_vars: Optional[Dict[str, str]] = None
+    scaling: Optional[Dict[str, Any]] = None
+
+class WorkflowRunRequest(BaseModel):
+    workflow_id: str
+    input_data: Optional[Dict[str, Any]] = None
     parameters: Optional[Dict[str, Any]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ToolRegisterRequest(BaseModel):
+    name: str
+    endpoint: str
+    auth_type: str = "api_key"
+    schema: Optional[Dict[str, Any]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class MemoryStoreRequest(BaseModel):
+    key: str
+    value: Any
+    namespace: str = "global"
+    ttl: Optional[int] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.get("/api/v1/aec/health")
+async def health():
+    return {"status": "operational", "service": "AEC", "timestamp": datetime.utcnow().isoformat()}
 
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/aec/agents/deploy")
+async def deploy_agent(req: AgentDeployRequest):
+    agent_id = f"aec-agent-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Execution Cloud",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "agent_id": agent_id,
+        "name": req.name,
+        "runtime": req.runtime,
+        "endpoint": f"https://aec.cloud/agents/{agent_id}",
+        "scaling_policy": req.scaling or {"min": 1, "max": 10, "target_cpu": 70},
+        "deployed_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/aec/workflows/run")
+async def run_workflow(req: WorkflowRunRequest):
+    execution_id = f"wf-exec-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "execution_id": execution_id,
+        "workflow_id": req.workflow_id,
+        "status": "running",
+        "steps_completed": 0,
+        "total_steps": 5,
+        "started_at": datetime.utcnow().isoformat()
+    }
 
-@app.post("/api/v1/ai-execution-cloud/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/aec/agents/{agent_id}/logs")
+async def get_agent_logs(agent_id: str = Path(...), limit: int = 100):
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "agent_id": agent_id,
+        "logs": [
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Agent initialized"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Processing task #1423"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "WARN", "message": "High memory usage detected"}
+        ],
+        "total_logs": 3,
+        "limit": limit
     }
-@app.post("/api/v1/ai-execution-cloud/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/aec/tools/register")
+async def register_tool(req: ToolRegisterRequest):
+    tool_id = f"tool-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "tool_id": tool_id,
+        "name": req.name,
+        "endpoint": req.endpoint,
+        "auth_type": req.auth_type,
+        "registered_at": datetime.utcnow().isoformat()
     }
-@app.get("/api/v1/ai-execution-cloud/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/aec/usage")
+async def get_usage(agent_id: Optional[str] = None, start: Optional[str] = None, end: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "usage": {
+            "total_requests": 142356,
+            "total_compute_hours": 2345.6,
+            "active_agents": 18,
+            "cost": {"current_month": 1245.50, "currency": "USD"},
+            "avg_latency_ms": 185,
+            "errors": {"total": 23, "rate": 0.016}
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "period": {"start": start or "2024-01-01", "end": end or datetime.utcnow().isoformat()}
     }
-@app.put("/api/v1/ai-execution-cloud/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/aec/memory/store")
+async def store_memory(req: MemoryStoreRequest):
+    memory_id = f"mem-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-execution-cloud/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-execution-cloud/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-execution-cloud/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "memory_id": memory_id,
+        "key": req.key,
+        "namespace": req.namespace,
+        "ttl": req.ttl,
+        "stored_at": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9001)
+    uvicorn.run(app, host="0.0.0.0", port=8081)

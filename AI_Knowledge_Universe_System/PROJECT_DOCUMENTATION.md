@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Knowledge Universe System**
+**AI Knowledge Universe System (AKUS)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, ingest_knowledge, search_knowledge, connect_knowledge, get_knowledge_graph, build_ontology, discover_insights, subscribe_knowledge
 
 **domain_routes.py**: personalize_learning, generate_curriculum, assess_knowledge, generate_questions, predict_performance, list_features
 

@@ -1,19 +1,13 @@
-﻿# AI Marketplace Optimization Engine
+# AI Marketplace Optimization Engine
 
 ## Description
-AI-powered Optimization platform for advanced reasoning, computation, and decision intelligence
+AI-powered marketplace optimization platform for sellers to optimize listings, pricing, advertising, and inventory across multiple e-commerce marketplaces.
 
 ## Architecture
-
-The AI Marketplace Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-marketplace-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: NLP, pricing optimization, bid optimization
+- Integration: Amazon, eBay, Shopify APIs
+- Storage: PostgreSQL + Elasticsearch
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-marketplace-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-marketplace-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-marketplace-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-marketplace-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-marketplace-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-marketplace-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-marketplace-optimization-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/marketplace/list` - Optimize product listing
+- `POST /api/v1/marketplace/price` - Optimize marketplace pricing
+- `POST /api/v1/marketplace/ad` - Optimize advertising campaigns
+- `GET /api/v1/marketplace/performance` - Get marketplace performance
+- `POST /api/v1/marketplace/inventory` - Sync inventory across channels
+- `POST /api/v1/marketplace/reviews` - Analyze reviews
+- `GET /api/v1/marketplace/competitor` - Competitor analysis
+- `POST /api/v1/marketplace/keywords` - Optimize keywords
 
 ## Real-Time AI Integration
 

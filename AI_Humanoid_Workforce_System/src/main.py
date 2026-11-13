@@ -1,180 +1,111 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Humanoid Workforce System",
-    description="API for AI Humanoid Workforce System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Humanoid Workforce System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class WorkerTask(BaseModel):
+    worker_id: str
+    task_type: str
+    description: str
+    location: dict
+    required_skills: List[str] = []
+    estimated_duration_minutes: float
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ShiftSchedule(BaseModel):
+    worker_id: str
+    start_time: str
+    end_time: str
+    tasks: List[str] = []
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PerformanceReport(BaseModel):
+    worker_id: str
+    metrics: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Humanoid Workforce System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-humanoid-workforce-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/workforce/assign-task")
+async def assign_task(task: WorkerTask):
     return {
         "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "endpoint": "/api/v1/ai-humanoid-workforce-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
+        "assignment_id": str(uuid.uuid4()),
+        "worker_id": task.worker_id,
+        "task_type": task.task_type,
+        "skill_match_score": 0.94,
+        "estimated_completion": "2026-05-30T11:30:00Z",
+        "battery_check": {"sufficient": True, "estimated_drain": 0.15},
+        "assigned_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/workforce/schedule")
+async def create_schedule(schedule: ShiftSchedule):
+    return {
+        "status": "success",
+        "schedule_id": str(uuid.uuid4()),
+        "worker_id": schedule.worker_id,
+        "shift_duration_hours": 8.0,
+        "tasks_assigned": len(schedule.tasks),
+        "breaks_scheduled": 2,
+        "optimization_score": 0.87
+    }
+
+@app.get("/api/v1/workforce/workers")
+async def list_workers(status: Optional[str] = None):
+    return {
+        "status": "success",
+        "workers": [
+            {"worker_id": "HUM-001", "model": "AtlasGen-2", "status": "ACTIVE", "battery": 0.85, "location": "Warehouse-A", "current_task": "Packing"},
+            {"worker_id": "HUM-002", "model": "Optimus-X", "status": "ACTIVE", "battery": 0.62, "location": "Assembly-B", "current_task": "Welding"},
+            {"worker_id": "HUM-003", "model": "Digit-Pro", "status": "CHARGING", "battery": 0.95, "location": "Dock-01", "current_task": None}
+        ],
+        "total": 3
+    }
+
+@app.get("/api/v1/workforce/workers/{worker_id}")
+async def get_worker(worker_id: str):
+    return {
+        "worker_id": worker_id,
+        "model": "AtlasGen-2",
+        "status": "ACTIVE",
+        "battery": 0.78,
+        "location": {"x": 45.2, "y": 12.8, "z": 0.0, "zone": "Assembly-B"},
+        "skills": ["ASSEMBLY", "PACKING", "WELDING", "INSPECTION"],
+        "current_task": "Assemble component #4521",
+        "tasks_completed_today": 47,
+        "uptime_hours": 6.5,
+        "maintenance_due_in_hours": 120
+    }
+
+@app.post("/api/v1/workforce/performance")
+async def report_performance(report: PerformanceReport):
+    return {
+        "status": "success",
+        "worker_id": report.worker_id,
+        "performance_score": 0.92,
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Humanoid Workforce System-v1"
+            "tasks_completed": 47,
+            "avg_completion_time_minutes": 8.2,
+            "defect_rate": 0.003,
+            "idle_time_percentage": 0.05,
+            "energy_efficiency": 0.88
         },
-        "timestamp": datetime.now().isoformat()
+        "benchmark_percentile": 87
     }
-@app.post("/api/v1/ai-humanoid-workforce-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/workforce/train")
+async def train_worker(worker_id: str, skill: str):
     return {
         "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "endpoint": "/api/v1/ai-humanoid-workforce-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Humanoid Workforce System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-humanoid-workforce-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-humanoid-workforce-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-humanoid-workforce-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "endpoint": "/api/v1/ai-humanoid-workforce-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Humanoid Workforce System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-humanoid-workforce-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-humanoid-workforce-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Humanoid Workforce System",
-        "endpoint": "/api/v1/ai-humanoid-workforce-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Humanoid Workforce System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "worker_id": worker_id,
+        "skill": skill,
+        "training_duration_minutes": 30,
+        "pre_training_proficiency": 0.45,
+        "post_training_proficiency": 0.88,
+        "next_certification_date": "2026-06-30"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9222)
+    uvicorn.run(app, host="0.0.0.0", port=8312)

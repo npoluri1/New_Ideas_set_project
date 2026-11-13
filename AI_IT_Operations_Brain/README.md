@@ -1,19 +1,14 @@
-﻿# AI IT Operations Brain
+# AI IT Operations Brain
 
 ## Description
-AI-powered IT Operations platform for advanced reasoning, computation, and decision intelligence
+A unified AI operations center that integrates all IT operations data, provides intelligent insights, automates routine decisions, and acts as a central nervous system for the entire IT organization. Combines observability, automation, and AI-driven decision support.
 
 ## Architecture
-
-The AI IT Operations Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-it-operations-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Unified Data Layer**: Aggregates metrics, logs, events, and topology data
+- **Insight Engine**: AI-powered pattern detection and trend analysis
+- **Decision Engine**: Automated operational decision-making with explainability
+- **Workflow Automator**: End-to-end automation of IT processes
+- **Knowledge Graph**: Connected representation of all IT entities and relationships
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-it-operations-brain/process | Process input data and return results |
-| POST | /api/v1/ai-it-operations-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-it-operations-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-it-operations-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-it-operations-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-it-operations-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-it-operations-brain/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/brain/query` | Query the IT operations brain |
+| POST | `/api/v1/brain/insights` | Get AI-generated operational insights |
+| POST | `/api/v1/brain/decide` | Make an operational decision |
+| POST | `/api/v1/brain/workflow/run` | Execute automated workflow |
+| POST | `/api/v1/brain/knowledge/search` | Search IT knowledge graph |
+| POST | `/api/v1/brain/impact-analyze` | Analyze change impact |
+| POST | `/api/v1/brain/trends` | Detect operational trends |
+| POST | `/api/v1/brain/recommend` | Get operational recommendations |
 
 ## Real-Time AI Integration
 

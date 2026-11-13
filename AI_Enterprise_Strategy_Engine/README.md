@@ -1,19 +1,14 @@
-﻿# AI Enterprise Strategy Engine
+# AI Enterprise Strategy Engine
 
 ## Description
-AI-powered Enterprise Strategy platform for advanced reasoning, computation, and decision intelligence
+An AI-powered strategic planning engine that helps enterprises analyze markets, formulate strategies, evaluate competitive positions, and plan long-term business initiatives. Combines data analysis with strategic frameworks.
 
 ## Architecture
-
-The AI Enterprise Strategy Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-enterprise-strategy-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Analyzer**: Deep market analysis and trend identification
+- **Strategy Formulator**: Generates strategic options and recommendations
+- **Competitive Intel**: Competitive landscape analysis and positioning
+- **Scenario Planner**: Multi-scenario strategy evaluation
+- **Strategy Tracker**: Monitors strategy execution and outcomes
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-enterprise-strategy-engine/process | Process input data and return results |
-| POST | /api/v1/ai-enterprise-strategy-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-enterprise-strategy-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-enterprise-strategy-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-enterprise-strategy-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-enterprise-strategy-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-enterprise-strategy-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/strategy/analyze-market` | Analyze market dynamics |
+| POST | `/api/v1/strategy/formulate` | Formulate strategic options |
+| POST | `/api/v1/strategy/competitive` | Analyze competitive landscape |
+| POST | `/api/v1/strategy/scenario` | Run scenario planning |
+| POST | `/api/v1/strategy/swot` | Perform SWOT analysis |
+| POST | `/api/v1/strategy/roadmap` | Generate strategic roadmap |
+| POST | `/api/v1/strategy/scorecard` | Evaluate strategy scorecard |
+| POST | `/api/v1/strategy/align` | Align strategy with execution |
 
 ## Real-Time AI Integration
 

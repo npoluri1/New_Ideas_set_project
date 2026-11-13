@@ -1,14 +1,14 @@
-# Install dependencies
+# AI 6G Intelligence System
 
 > **Project Directory:** `AI_6G_Intelligence_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.579638
+> **Last Generated:** 2026-05-30T19:57:16.509474
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI 6G Intelligence System
+Pioneering AI platform for 6G network research, design, and optimization. Incorporates terahertz communications, holographic radio, AI-native air interface, and integrated sensing and communication (ISAC).
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 151 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,245 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-6g-intelligence-system/optimize` | optimize |
+| `POST` | `/api/v1/6g/channel` | model_channel |
+| `POST` | `/api/v1/6g/air-interface` | design_air_interface |
+| `GET` | `/api/v1/6g/simulation` | get_simulation |
+| `POST` | `/api/v1/6g/isac` | configure_isac |
+| `GET` | `/api/v1/6g/beamforming` | get_holographic_beamforming |
+| `POST` | `/api/v1/6g/reconfigurable` | configure_ris |
+| `GET` | `/api/v1/6g/research` | get_research |
+| `POST` | `/api/v1/6g/capacity` | evaluate_capacity |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>model_channel</b> — <code>/api/v1/6g/channel</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI 6G Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-6g-intelligence-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-6g-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/6g/channel")
+async def model_channel(req: ChannelRequest):
     return {
         "status": "success",
-        "service": "AI 6G Intelligence System",
-        "endpoint": "/api/v1/ai-6g-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 6G Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "channel_id": str(uuid.uuid4()),
+            "frequency_ghz": req.frequency_ghz,
+            "path_loss_db": 125.5,
+            "delay_spread_ns": 2.5,
+            "doppler_shift_hz": 45.2,
+            "channel_capacity_gbps": 85.2,
+            "sparsity_level": 0.85,
+            "recommended_waveform": "OTFS"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>design_air_interface</b> — <code>/api/v1/6g/air-interface</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/6g/air-interface")
+async def design_air_interface(req: AirInterfaceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "design_id": str(uuid.uuid4()),
+            "recommended_waveform": "B-OTFS",
+            "numerology": {"subcarrier_spacing_khz": 240, "fft_size": 4096, "cp_length_us": 0.5},
+            "ai_components": ["Channel estimation DNN", "Detection Transformer"],
+            "predicted_throughput_gbps": 125,
+            "latency_us": 25
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_simulation</b> — <code>/api/v1/6g/simulation</code></summary>
+
+```python
+@app.get("/api/v1/6g/simulation")
+async def get_simulation(simulation_id: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": simulation_id or "SIM-6G-001",
+            "scenario": "Urban microcell at 140 GHz",
+            "results": {
+                "coverage_probability": 0.92,
+                "throughput_gbps": 85.5,
+                "blockage_probability": 0.15,
+                "handover_success_rate": 0.98
+            },
+            "ray_tracing_paths": 1250,
+            "computation_time_hours": 4.5
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (151 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI 6G Intelligence System",
-    description="API for AI 6G Intelligence System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI 6G Intelligence System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ChannelRequest(BaseModel):
+    frequency_ghz: float = 140
+    distance_m: float = 100
+    environment: str = "urban"
+    mobility_kmh: float = 0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class AirInterfaceRequest(BaseModel):
+    waveform_type: str
+    bandwidth_mhz: int = 1000
+    numerology: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ISACRequest(BaseModel):
+    sensing_target: str
+    communication_rate_mbps: float
+    frequency_ghz: float = 140
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class RISRequest(BaseModel):
+    elements_count: int = 1024
+    phase_configuration: Optional[List[float]] = None
+    optimization_target: str = "reflection"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI 6G Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-6g-intelligence-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/6g/channel")
+async def model_channel(req: ChannelRequest):
     return {
         "status": "success",
-        "service": "AI 6G Intelligence System",
-        "endpoint": "/api/v1/ai-6g-intelligence-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 6G Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-6g-intelligence-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI 6G Intelligence System",
-        "endpoint": "/api/v1/ai-6g-intelligence-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 6G Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-6g-intelligence-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI 6G Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "channel_id": str(uuid.uuid4()),
+            "frequency_ghz": req.frequency_ghz,
+            "path_loss_db": 125.5,
+            "delay_spread_ns": 2.5,
+            "doppler_shift_hz": 45.2,
+            "channel_capacity_gbps": 85.2,
+            "sparsity_level": 0.85,
+            "recommended_waveform": "OTFS"
         }
     }
-@app.put("/api/v1/ai-6g-intelligence-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/6g/air-interface")
+async def design_air_interface(req: AirInterfaceRequest):
     return {
         "status": "success",
-        "service": "AI 6G Intelligence System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-6g-intelligence-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI 6G Intelligence System",
-        "endpoint": "/api/v1/ai-6g-intelligence-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 6G Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-6g-intelligence-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI 6G Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "design_id": str(uuid.uuid4()),
+            "recommended_waveform": "B-OTFS",
+            "numerology": {"subcarrier_spacing_khz": 240, "fft_size": 4096, "cp_length_us": 0.5},
+            "ai_components": ["Channel estimation DNN", "Detection Transformer"],
+            "predicted_throughput_gbps": 125,
+            "latency_us": 25
         }
     }
-@app.post("/api/v1/ai-6g-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/6g/simulation")
+async def get_simulation(simulation_id: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI 6G Intelligence System",
-        "endpoint": "/api/v1/ai-6g-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI 6G Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "simulation_id": simulation_id or "SIM-6G-001",
+            "scenario": "Urban microcell at 140 GHz",
+            "results": {
+                "coverage_probability": 0.92,
+                "throughput_gbps": 85.5,
+                "blockage_probability": 0.15,
+                "handover_success_rate": 0.98
+            },
+            "ray_tracing_paths": 1250,
+            "computation_time_hours": 4.5
+        }
+    }
+
+@app.post("/api/v1/6g/isac")
+async def configure_isac(req: ISACRequest):
+    return {
+        "status": "success",
+        "result": {
+            "config_id": str(uuid.uuid4()),
+            "waveform": "OFDM + PMCW hybrid",
+            "sensing_resolution_m": 0.25,
+            "communication_rate_gbps": 85.0,
+            "sensing_range_m": 200,
+            "target_detection_probability": 0.95
+        }
+    }
+
+@app.get("/api/v1/6g/beamforming")
+async def get_holographic_beamforming(array_size: int = 1024, frequency_ghz: float = 140):
+    return {
+        "status": "success",
+        "result": {
+            "array_configuration": "Holographic MIMO",
+            "elements": array_size,
+            "beam_gain_db": 35.5,
+            "beam_width_deg": 1.2,
+            "grating_lobes_suppression_db": 25,
+            "energy_efficiency_bits_j": 12.5
+        }
+    }
+
+@app.post("/api/v1/6g/reconfigurable")
+async def configure_ris(req: RISRequest):
+    return {
+        "status": "success",
+        "result": {
+            "ris_id": str(uuid.uuid4()),
+            "elements": req.elements_count,
+            "phase_shifts_quantized": True,
+            "bits_per_element": 4,
+            "reflection_gain_db": 28.5,
+            "coverage_extension_pct": 45
+        }
+    }
+
+@app.get("/api/v1/6g/research")
+async def get_research(area: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "benchmarks": [
+                {"parameter": "Peak Data Rate", "target": "1 Tbps", "current_best": "850 Gbps"},
+                {"parameter": "Latency", "target": "0.1 ms", "current_best": "0.25 ms"},
+                {"parameter": "Area Capacity", "target": "100 Gbps/m²", "current_best": "72 Gbps/m²"}
+            ],
+            "research_papers": 245,
+            "patents_filed": 38
+        }
+    }
+
+@app.post("/api/v1/6g/capacity")
+async def evaluate_capacity(bandwidth_mhz: int = 1000, snr_db: float = 20, antenna_count: int = 256):
+    return {
+        "status": "success",
+        "result": {
+            "shannon_capacity_gbps": 1250.5,
+            "achievable_capacity_gbps": 850.2,
+            "gap_to_capacity": 32.0,
+            "limiting_factors": ["Channel estimation error", "Phase noise"],
+            "ai_gain_over_classical": 2.5
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9202)
+    uvicorn.run(app, host="0.0.0.0", port=8286)
 
 ```
 
@@ -1179,22 +1179,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI 6G Intelligence System
+# AI 6G Intelligence System
 
 ## Description
-AI-powered 6G platform for intelligent monitoring, control, and automated operations
+Pioneering AI platform for 6G network research, design, and optimization. Incorporates terahertz communications, holographic radio, AI-native air interface, and integrated sensing and communication (ISAC).
 
 ## Architecture
-
-The AI 6G Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-6g-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + simulation
+- **AI**: Deep learning for physical layer
+- **Database**: Time-series + PostgreSQL
+- **Simulation**: Ray-tracing, channel modeling
+- **Research**: Jupyter, MATLAB integration
 
 
 ## Unified Tech Stack
@@ -1224,14 +1219,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-6g-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-6g-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-6g-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-6g-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-6g-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-6g-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-6g-intelligence-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/6g/channel | Model THz channel |
+| POST | /api/v1/6g/air-interface | Design AI air interface |
+| GET | /api/v1/6g/simulation | Get simulation results |
+| POST | /api/v1/6g/isac | Configure ISAC parameters |
+| GET | /api/v1/6g/beamforming | Get holographic beamforming |
+| POST | /api/v1/6g/reconfigurable | Configure RIS elements |
+| GET | /api/v1/6g/research | Get research benchmarks |
+| POST | /api/v1/6g/capacity | Evaluate capacity bounds |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1332,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI 6G Intelligence System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered 6G platform for intelligent monitoring, control, and automated operations.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9202/api/v1/ai-6g-intelligence-system/
+You are an AI 6G Research Engineer. Your role is to:
+- Model terahertz channel propagation characteristics
+- Design AI-native air interface protocols
+- Simulate holographic beamforming and RIS configurations
+- Implement integrated sensing and communication systems
+- Research novel physical layer techniques
+- Benchmark performance against theoretical limits
+- Support 6G standardization efforts
+- Document research findings and methodologies
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1455,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/6g/channel`
 
-**Description:** health_check
+**Description:** model_channel
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/6g/channel \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for model_channel"}'
+```
+
+#### `POST /api/v1/6g/air-interface`
+
+**Description:** design_air_interface
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/6g/air-interface \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_air_interface"}'
+```
+
+#### `GET /api/v1/6g/simulation`
+
+**Description:** get_simulation
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/6g/simulation
 
 
 ```
 
-#### `POST /api/v1/ai-6g-intelligence-system/optimize`
+#### `POST /api/v1/6g/isac`
 
-**Description:** optimize
+**Description:** configure_isac
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-6g-intelligence-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/6g/isac \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for configure_isac"}'
+```
+
+#### `GET /api/v1/6g/beamforming`
+
+**Description:** get_holographic_beamforming
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/6g/beamforming
+
+
+```
+
+#### `POST /api/v1/6g/reconfigurable`
+
+**Description:** configure_ris
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/6g/reconfigurable \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for configure_ris"}'
+```
+
+#### `GET /api/v1/6g/research`
+
+**Description:** get_research
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/6g/research
+
+
+```
+
+#### `POST /api/v1/6g/capacity`
+
+**Description:** evaluate_capacity
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/6g/capacity \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for evaluate_capacity"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1635,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI 6G Intelligence System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai 6g intelligence system
 
 ### Logging
@@ -1648,13 +1694,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:24:57.796807 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.921897 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.002410 |
-| `README.md` | 6970 bytes | 2026-05-30T19:56:33.957015 |
-| `prompts/system-prompt.md` | 4641 bytes | 2026-05-30T19:56:33.958118 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.959681 |
+| `src/main.py` | 4964 bytes | 2026-05-30T16:24:57.609299 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.740659 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:15.308491 |
+| `README.md` | 6348 bytes | 2026-05-30T19:56:33.762338 |
+| `prompts/system-prompt.md` | 4204 bytes | 2026-05-30T19:56:33.774344 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.774344 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI 6G Intelligence System — part of the 507-project AI catalog.*

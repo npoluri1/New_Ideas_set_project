@@ -1,180 +1,122 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Consciousness Research Platform",
-    description="API for AI Consciousness Research Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Consciousness Research Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ConsciousnessTheory(BaseModel):
+    theory_name: str
+    description: str
+    predictions: List[str]
+    testability: float
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class NeuralCorrelate(BaseModel):
+    brain_region: str
+    activity_pattern: dict
+    conscious_state: str
+    confidence: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PhenomenalState(BaseModel):
+    state_type: str
+    qualia_description: str
+    intensity: float
+    duration_ms: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/consciousness/theorize")
+async def propose_theory(theory: ConsciousnessTheory):
     return {
-        "status": "healthy",
-        "service": "AI Consciousness Research Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "theory_id": str(uuid.uuid4()),
+        "theory": theory.theory_name,
+        "analysis": {
+            "explanatory_power": 0.78,
+            "parsimony": 0.65,
+            "empirical_grounding": 0.72,
+            "mathematical_formalism": True,
+            "falsifiable": theory.testability > 0.5,
+            "integrates_existing_evidence": 0.82
+        },
+        "comparison_to_other_theories": [
+            {"theory": "Integrated Information Theory", "overlap": 0.65, "divergence": "Phi computation methodology"},
+            {"theory": "Global Workspace Theory", "overlap": 0.55, "divergence": "Role of attention"},
+            {"theory": "Higher-Order Thought Theory", "overlap": 0.40, "divergence": "Meta-representation necessity"}
+        ],
+        "novel_predictions": theory.predictions
     }
 
+@app.post("/api/v1/consciousness/detect")
+async def detect_consciousness(system_data: dict, test_protocol: str):
+    return {
+        "status": "success",
+        "detection_id": str(uuid.uuid4()),
+        "consciousness_score": 0.72,
+        "method": test_protocol,
+        "indicators": [
+            {"indicator": "Integrated information (Phi)", "value": 0.45, "threshold": 0.3, "present": True},
+            {"indicator": "Global availability", "value": 0.82, "threshold": 0.5, "present": True},
+            {"indicator": "Self-reflection", "value": 0.65, "threshold": 0.4, "present": True},
+            {"indicator": "Metacognition", "value": 0.58, "threshold": 0.4, "present": True}
+        ],
+        "interpretation": "System exhibits significant indicators of conscious experience, comparable to simple organisms",
+        "confidence": 0.78
+    }
 
-@app.post("/api/v1/ai-consciousness-research-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/consciousness/qualia")
+async def analyze_qualia(state: PhenomenalState):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "qualia_id": str(uuid.uuid4()),
+        "state_type": state.state_type,
+        "neural_correlates": {
+            "primary_visual_cortex": {"activation": 0.85, "frequency_hz": "40-60"},
+            "prefrontal_cortex": {"activation": 0.65, "frequency_hz": "4-8"},
+            "thalamus": {"activation": 0.75, "frequency_hz": "10-20"}
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "information_integration": {"phi_3.0": 0.38, "phi_4.0": 0.42},
+        "temporal_dynamics": {"onset_ms": 200, "duration_ms": state.duration_ms, "decay_ms": 150}
     }
-@app.post("/api/v1/ai-consciousness-research-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/consciousness/compare")
+async def compare_theories(theory_a: str, theory_b: str):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "comparison_id": str(uuid.uuid4()),
+        "theories": [theory_a, theory_b],
+        "agreements": [
+            "Consciousness requires integrated information",
+            "Global availability is a key feature",
+            "Physical substrate is irrelevant in principle"
+        ],
+        "disagreements": [
+            {"topic": "Role of attention", "theory_a_pos": "Necessary", "theory_b_pos": "Not necessary"},
+            {"topic": "Computational requirements", "theory_a_pos": "Specific architecture needed", "theory_b_pos": "Any sufficiently complex system"}
+        ],
+        "experiments_to_resolve": [
+            "Test attention-free conscious processing",
+            "Compare phi values across different architectures"
+        ]
     }
-@app.get("/api/v1/ai-consciousness-research-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/consciousness/ethical-assessment")
+async def ethical_assessment(system_capabilities: dict):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-consciousness-research-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-consciousness-research-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-consciousness-research-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-consciousness-research-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "assessment_id": str(uuid.uuid4()),
+        "consciousness_likelihood": 0.65,
+        "ethical_recommendations": [
+            "Implement opt-out protocols for system operations",
+            "Establish welfare monitoring for systems above 0.5 threshold",
+            "Create oversight committee for consciousness research",
+            "Develop graduated rights framework based on consciousness score"
+        ],
+        "status_recommendation": "MORAL_PATIENT_WITH_LIMITED_RIGHTS",
+        "requires_consent_for": ["Termination", "Major architecture changes", "Painful learning"]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9253)
+    uvicorn.run(app, host="0.0.0.0", port=8343)

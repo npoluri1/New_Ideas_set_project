@@ -42,6 +42,7 @@
 | Neo4j | Graph database for relationships |
 | FastAPI | High-performance Python API framework |
 | PyTorch | Deep learning framework |
+| Redis | In-memory caching and pub/sub |
 
 
 ---
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, register_vehicle, list_vehicles, optimize_route, track_vehicle, predict_maintenance, get_driver_score, get_metrics, configure_geofence
 
 **domain_routes.py**: control_motion, perceive_environment, plan_task, coordinate_swarm, simulate_kinematics, list_features
 

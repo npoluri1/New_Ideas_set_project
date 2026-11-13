@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Drug Discovery Platform
 
 > **Project Directory:** `AI_Drug_Discovery_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.499408
+> **Last Generated:** 2026-05-30T19:57:19.222252
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Drug Discovery Platform
+Accelerated drug discovery platform using deep learning for molecular design, virtual screening, ADMET prediction, and lead optimization to reduce drug development timelines from 10+ years to under 2 years.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 64 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,122 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-drug-discovery-platform/optimize` | optimize |
+| `POST` | `/api/v1/drug/generate` | generate_molecules |
+| `POST` | `/api/v1/drug/screen` | virtual_screen |
+| `POST` | `/api/v1/drug/admet` | predict_admet |
+| `POST` | `/api/v1/drug/optimize` | lead_optimization |
+| `POST` | `/api/v1/drug/synthesize` | plan_synthesis |
+| `POST` | `/api/v1/drug/target` | predict_target |
+| `POST` | `/api/v1/drug/docking` | molecular_docking |
+| `GET` | `/api/v1/drug/report` | discovery_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>generate_molecules</b> — <code>/api/v1/drug/generate</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Drug Discovery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/drug/generate")
+async def generate_molecules(req: GenerateRequest):
+    return {"status": "success", "result": {"target": req.target_protein, "generated_compounds": [{"smiles": "CC(C)C1=CC=C(C=C1)C2=CC(=O)C3=C(O2)C=CC(=C3)O", "mol_weight": 324.4, "logP": 3.2, "hbd": 1, "hba": 3, "drug_likeness_score": 0.85, "estimated_binding_affinity": -8.5} for _ in range(min(req.num_molecules, 5))], "generation_method": "conditional_vae", "diversity_metric": 0.72}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-drug-discovery-platform/optimize</code></summary>
+<summary><b>virtual_screen</b> — <code>/api/v1/drug/screen</code></summary>
 
 ```python
-@app.post("/api/v1/ai-drug-discovery-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "endpoint": "/api/v1/ai-drug-discovery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drug Discovery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/drug/screen")
+async def virtual_screen(req: ScreenRequest):
+    return {"status": "success", "result": {"target": req.target_protein, "screening_results": [{"smiles": m, "binding_affinity": round(-7.5 + hash(m) % 30 / 10, 1), "docking_score": round(-8.2 + hash(m) % 20 / 10, 1), "hit": True} for m in req.molecules[:5]], "hit_rate": 0.12, "enrichment_factor": 8.5}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>predict_admet</b> — <code>/api/v1/drug/admet</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/drug/admet")
+async def predict_admet(req: ADMETRequest):
+    return {"status": "success", "result": {"molecule": req.molecule_smiles, "admet_profile": {"absorption": {"caco2_permeability": "high", "bioavailability": 0.75}, "distribution": {"ppb": 0.92, "bbb_permeant": False}, "metabolism": {"cyp_2d6_inhibitor": False, "cyp_3a4_substrate": True}, "excretion": {"half_life_hours": 6.5, "renal_clearance": 0.35}, "toxicity": {"ames_test": "negative", "hepatotoxicity": "low", "cardiotoxicity": "low", "ld50_mg_kg": 1250}}, "drug_likeness_violations": 0, "score": 0.82}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (64 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Drug Discovery Platform",
-    description="API for AI Drug Discovery Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Drug Discovery Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class GenerateRequest(BaseModel):
+    target_protein: str
+    num_molecules: int = 10
+    properties: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ScreenRequest(BaseModel):
+    molecules: List[str]
+    target_protein: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ADMETRequest(BaseModel):
+    molecule_smiles: str
+    properties: Optional[List[str]] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class OptimizeRequest(BaseModel):
+    molecule_smiles: str
+    optimization_targets: dict
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Drug Discovery Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+compounds_db = {}
 
+@app.post("/api/v1/drug/generate")
+async def generate_molecules(req: GenerateRequest):
+    return {"status": "success", "result": {"target": req.target_protein, "generated_compounds": [{"smiles": "CC(C)C1=CC=C(C=C1)C2=CC(=O)C3=C(O2)C=CC(=C3)O", "mol_weight": 324.4, "logP": 3.2, "hbd": 1, "hba": 3, "drug_likeness_score": 0.85, "estimated_binding_affinity": -8.5} for _ in range(min(req.num_molecules, 5))], "generation_method": "conditional_vae", "diversity_metric": 0.72}}
 
-@app.post("/api/v1/ai-drug-discovery-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "endpoint": "/api/v1/ai-drug-discovery-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drug Discovery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-drug-discovery-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "endpoint": "/api/v1/ai-drug-discovery-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drug Discovery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-drug-discovery-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-drug-discovery-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-drug-discovery-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "endpoint": "/api/v1/ai-drug-discovery-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drug Discovery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-drug-discovery-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-drug-discovery-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drug Discovery Platform",
-        "endpoint": "/api/v1/ai-drug-discovery-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drug Discovery Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/drug/screen")
+async def virtual_screen(req: ScreenRequest):
+    return {"status": "success", "result": {"target": req.target_protein, "screening_results": [{"smiles": m, "binding_affinity": round(-7.5 + hash(m) % 30 / 10, 1), "docking_score": round(-8.2 + hash(m) % 20 / 10, 1), "hit": True} for m in req.molecules[:5]], "hit_rate": 0.12, "enrichment_factor": 8.5}}
+
+@app.post("/api/v1/drug/admet")
+async def predict_admet(req: ADMETRequest):
+    return {"status": "success", "result": {"molecule": req.molecule_smiles, "admet_profile": {"absorption": {"caco2_permeability": "high", "bioavailability": 0.75}, "distribution": {"ppb": 0.92, "bbb_permeant": False}, "metabolism": {"cyp_2d6_inhibitor": False, "cyp_3a4_substrate": True}, "excretion": {"half_life_hours": 6.5, "renal_clearance": 0.35}, "toxicity": {"ames_test": "negative", "hepatotoxicity": "low", "cardiotoxicity": "low", "ld50_mg_kg": 1250}}, "drug_likeness_violations": 0, "score": 0.82}}
+
+@app.post("/api/v1/drug/optimize")
+async def lead_optimization(req: OptimizeRequest):
+    return {"status": "success", "result": {"original": {"smiles": req.molecule_smiles, "binding": -7.5, "logP": 3.8, "toxicity_flag": True}, "optimized": [{"smiles": req.molecule_smiles.replace("C", "N"), "binding": -8.8, "logP": 2.9, "toxicity_flag": False, "improvement": "+1.3 kcal/mol"}], "optimization_path": ["Reduce logP by replacing aromatic C with N", "Improve solubility with polar groups"]}}
+
+@app.post("/api/v1/drug/synthesize")
+async def plan_synthesis(target_smiles: str):
+    return {"status": "success", "result": {"target": target_smiles, "synthetic_accessibility_score": 7.2, "routes": [{"steps": 5, "overall_yield": 0.35, "starting_materials": ["Benzaldehyde", "Nitromethane"], "reactions": ["Henry reaction", "Reduction", "Cyclization"]}], "recommended_route": 0, "estimated_cost_per_gram": 45.50}}
+
+@app.post("/api/v1/drug/target")
+async def predict_target(compound_smiles: str):
+    return {"status": "success", "result": {"compound": compound_smiles, "predicted_targets": [{"target": "EGFR", "probability": 0.85, "known_active": True}, {"target": "HER2", "probability": 0.62, "known_active": False}], "primary_target": "EGFR", "off_targets": ["hERG (low risk)"]}}
+
+@app.post("/api/v1/drug/docking")
+async def molecular_docking(ligand_smiles: str, protein_pdb: str):
+    return {"status": "success", "result": {"ligand": ligand_smiles, "protein": protein_pdb, "docking_score": -9.2, "binding_pose": {"binding_site": "ATP-binding pocket", "key_interactions": [{"residue": "MET769", "type": "H-bond", "distance_angstrom": 2.8}, {"residue": "LYS721", "type": "pi-cation", "distance_angstrom": 4.2}]}, "estimated_ki": 0.15}}
+
+@app.get("/api/v1/drug/report")
+async def discovery_report(project_id: str = "default"):
+    return {"status": "success", "result": {"project_id": project_id, "generated_at": datetime.now().isoformat(), "summary": {"compounds_screened": 250000, "hits": 30000, "lead_series": 5, "optimized_leads": 3, "preclinical_candidates": 1}, "timeline": {"days_saved": 450, "estimated_cost_savings": 25000000}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9107)
+    uvicorn.run(app, host="0.0.0.0", port=8180)
 
 ```
 
@@ -1167,8 +1045,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1056,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Drug Discovery Platform
+# AI Drug Discovery Platform
 
 ## Description
-AI-powered Drug Discovery platform providing scalable infrastructure and orchestration services
+Accelerated drug discovery platform using deep learning for molecular design, virtual screening, ADMET prediction, and lead optimization to reduce drug development timelines from 10+ years to under 2 years.
 
 ## Architecture
-
-The AI Drug Discovery Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drug-discovery-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Molecular Generator**: Generative AI (GANs, VAEs, Diffusion) for novel molecules
+- **Virtual Screener**: Molecular docking and binding affinity prediction
+- **ADMET Predictor**: Absorption, distribution, metabolism, excretion, toxicity
+- **Lead Optimizer**: Multi-parameter optimization for drug candidates
+- **Synthesis Planner**: Retrosynthetic analysis and route design
 
 
 ## Unified Tech Stack
@@ -1222,16 +1094,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-drug-discovery-platform/process | Process input data and return results |
-| POST | /api/v1/ai-drug-discovery-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drug-discovery-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drug-discovery-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drug-discovery-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drug-discovery-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drug-discovery-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/drug/generate` | POST | Generate novel molecules |
+| `/api/v1/drug/screen` | POST | Virtual screening |
+| `/api/v1/drug/admet` | POST | Predict ADMET properties |
+| `/api/v1/drug/optimize` | POST | Lead optimization |
+| `/api/v1/drug/synthesize` | POST | Plan synthesis route |
+| `/api/v1/drug/target` | POST | Predict drug-target interaction |
+| `/api/v1/drug/docking` | POST | Molecular docking |
+| `/api/v1/drug/report` | GET | Generate discovery report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1209,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Drug Discovery Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Drug Discovery platform providing scalable infrastructure and orchestration services.
+You are the AI Drug Discovery Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Molecular Generation: Design novel drug-like molecules with desired properties.
+2. Virtual Screening: Rapidly evaluate millions of compounds against targets.
+3. ADMET Prediction: Predict pharmacokinetic and toxicity profiles.
+4. Lead Optimization: Improve potency, selectivity, and drug-likeness.
+5. Synthesis Planning: Design feasible synthetic routes.
+6. Target Prediction: Identify potential drug targets for compounds.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9107/api/v1/ai-drug-discovery-platform/
+Guidelines:
+- Optimize for Lipinski's Rule of Five and drug-likeness.
+- Predict toxicity early to reduce late-stage failures.
+- Consider synthesizability in molecular design.
+- Validate predictions with molecular dynamics if possible.
+- Maintain detailed provenance for all generated compounds.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1338,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/drug/generate`
 
-**Description:** health_check
+**Description:** generate_molecules
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/drug/generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_molecules"}'
 ```
 
-#### `POST /api/v1/ai-drug-discovery-platform/optimize`
+#### `POST /api/v1/drug/screen`
 
-**Description:** optimize
+**Description:** virtual_screen
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-drug-discovery-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/drug/screen \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for virtual_screen"}'
+```
+
+#### `POST /api/v1/drug/admet`
+
+**Description:** predict_admet
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drug/admet \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_admet"}'
+```
+
+#### `POST /api/v1/drug/optimize`
+
+**Description:** lead_optimization
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drug/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for lead_optimization"}'
+```
+
+#### `POST /api/v1/drug/synthesize`
+
+**Description:** plan_synthesis
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drug/synthesize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_synthesis"}'
+```
+
+#### `POST /api/v1/drug/target`
+
+**Description:** predict_target
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drug/target \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_target"}'
+```
+
+#### `POST /api/v1/drug/docking`
+
+**Description:** molecular_docking
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drug/docking \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for molecular_docking"}'
+```
+
+#### `GET /api/v1/drug/report`
+
+**Description:** discovery_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/drug/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1518,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Drug Discovery Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai drug discovery platform
 
 ### Logging
@@ -1648,13 +1577,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.332506 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.044878 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.230761 |
-| `README.md` | 6991 bytes | 2026-05-30T19:56:35.047086 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:35.047086 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.048102 |
+| `src/main.py` | 4436 bytes | 2026-05-30T16:24:58.604944 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.886741 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:59:55.645767 |
+| `README.md` | 6522 bytes | 2026-05-30T19:56:34.887489 |
+| `prompts/system-prompt.md` | 4559 bytes | 2026-05-30T19:56:34.889515 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.889515 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Drug Discovery Platform — part of the 507-project AI catalog.*

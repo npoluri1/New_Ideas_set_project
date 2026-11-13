@@ -1,180 +1,149 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Dev Assistant Platform",
-    description="API for AI Dev Assistant Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Dev Assistant Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class AskRequest(BaseModel):
+    question: str
+    context: Optional[dict] = None
+
+class ReviewRequest(BaseModel):
+    code: str
+    language: str = "python"
+    context: Optional[str] = None
+
+class ExplainRequest(BaseModel):
+    code: str
+    language: str = "python"
+
+class SuggestRequest(BaseModel):
+    code: str
+    language: str = "python"
+    focus: str = "improvement"
+
+class DocLookupRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    library: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RefactorRequest(BaseModel):
+    code: str
+    language: str = "python"
+    goal: str = "readability"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CommitMsgRequest(BaseModel):
+    changes: str
+    style: str = "conventional"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class WorkflowRequest(BaseModel):
+    task: str
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Dev Assistant Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-dev-assistant-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/assistant/ask")
+async def assistant_ask(req: AskRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-dev-assistant-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-dev-assistant-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "answer": f"To solve '{req.question}', you can use the Strategy pattern. Create an interface and implement concrete strategies for each algorithm variant.",
+            "confidence": 0.92,
+            "code_example": "class Strategy:\n    def execute(self, data): pass",
+            "related_topics": ["design patterns", "dependency injection"]
         }
     }
-@app.put("/api/v1/ai-dev-assistant-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/assistant/review")
+async def assistant_review(req: ReviewRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-dev-assistant-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-dev-assistant-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "issues": [
+                {"line": 3, "severity": "warning", "message": "Function too long (25 lines)", "suggestion": "Extract helper functions"},
+                {"line": 12, "severity": "info", "message": "Variable name could be more descriptive"}
+            ],
+            "score": 8.2,
+            "summary": "Good code quality. Minor improvements suggested."
         }
     }
-@app.post("/api/v1/ai-dev-assistant-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/assistant/explain")
+async def assistant_explain(req: ExplainRequest):
     return {
         "status": "success",
-        "service": "AI Dev Assistant Platform",
-        "endpoint": "/api/v1/ai-dev-assistant-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dev Assistant Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "explanation": "This is a FastAPI route handler that accepts GET requests at /api/v1/items. It queries the database, applies pagination, and returns serialized results.",
+            "key_concepts": ["route handler", "dependency injection", "async/await"],
+            "difficulty": "intermediate"
+        }
+    }
+
+@app.post("/api/v1/assistant/suggest")
+async def assistant_suggest(req: SuggestRequest):
+    return {
+        "status": "success",
+        "result": {
+            "suggestions": [
+                {"type": "performance", "message": "Consider using async database queries", "effort": "medium"},
+                {"type": "maintainability", "message": "Add type hints for better IDE support", "effort": "low"}
+            ],
+            "overall_assessment": "Code is functional. Improvements can enhance maintainability."
+        }
+    }
+
+@app.post("/api/v1/assistant/doc-lookup")
+async def assistant_doc_lookup(req: DocLookupRequest):
+    return {
+        "status": "success",
+        "result": {
+            "results": [
+                {"title": "FastAPI - Path Parameters", "url": "https://fastapi.tiangolo.com/tutorial/path-params/", "snippet": "You can declare path parameters with the same syntax as Python format strings."},
+                {"title": "FastAPI - Query Parameters", "url": "https://fastapi.tiangolo.com/tutorial/query-params/", "snippet": "When you declare other function parameters that are not path parameters, they are automatically interpreted as query parameters."}
+            ],
+            "query": req.query
+        }
+    }
+
+@app.post("/api/v1/assistant/refactor")
+async def assistant_refactor(req: RefactorRequest):
+    return {
+        "status": "success",
+        "result": {
+            "refactored_code": "class DataProcessor:\n    def __init__(self, source):\n        self.source = source\n\n    def process(self):\n        data = self._load()\n        return self._transform(data)\n\n    def _load(self):\n        ...\n\n    def _transform(self, data):\n        ...",
+            "changes": ["Extracted class", "Separated concerns", "Improved naming"],
+            "goal": req.goal
+        }
+    }
+
+@app.post("/api/v1/assistant/commit-msg")
+async def assistant_commit_msg(req: CommitMsgRequest):
+    return {
+        "status": "success",
+        "result": {
+            "commit_message": "feat(api): add pagination support for list endpoints\n\nAdd cursor-based pagination to improve performance for large datasets.\nIncludes backward compatibility with existing offset-based pagination.\n\nCloses #1234",
+            "type": "conventional",
+            "summary": "feat(api): add pagination support"
+        }
+    }
+
+@app.post("/api/v1/assistant/workflow")
+async def assistant_workflow(req: WorkflowRequest):
+    return {
+        "status": "success",
+        "result": {
+            "workflow_id": f"wf-{datetime.now().timestamp():.0f}",
+            "task": req.task,
+            "steps": [
+                {"step": 1, "action": "Check prerequisites", "status": "completed"},
+                {"step": 2, "action": "Execute main task", "status": "running"},
+                {"step": 3, "action": "Verify result", "status": "pending"}
+            ],
+            "output": f"Task '{req.task}' is in progress"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9058)
+    uvicorn.run(app, host="0.0.0.0", port=8126)

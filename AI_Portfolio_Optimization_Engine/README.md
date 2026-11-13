@@ -1,19 +1,14 @@
-﻿# AI Portfolio Optimization Engine
+# AI Portfolio Optimization Engine
 
 ## Description
-AI-powered Portfolio Optimization platform for advanced reasoning, computation, and decision intelligence
+Advanced portfolio optimization engine using modern portfolio theory, Black-Litterman model, risk parity, and AI-driven factor models to construct optimal investment portfolios.
 
 ## Architecture
-
-The AI Portfolio Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-portfolio-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Optimization Core**: Mean-variance, Black-Litterman, Risk Parity, CVaR optimization
+- **Factor Model**: Statistical and fundamental factor models (Fama-French, BARRA)
+- **Constraint Engine**: Customizable constraints (sector, liquidity, concentration)
+- **Scenario Analysis**: Monte Carlo simulation with regime-switching
+- **Reporting**: Performance attribution, risk decomposition, optimization reports
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-portfolio-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-portfolio-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-portfolio-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-portfolio-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-portfolio-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-portfolio-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-portfolio-optimization-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/optimize/mean-variance` | POST | Run mean-variance optimization |
+| `/api/v1/optimize/risk-parity` | POST | Risk parity optimization |
+| `/api/v1/optimize/black-litterman` | POST | Black-Litterman model optimization |
+| `/api/v1/optimize/factor-exposure` | POST | Calculate factor exposures |
+| `/api/v1/optimize/efficient-frontier` | GET | Get efficient frontier points |
+| `/api/v1/optimize/constraints` | POST | Add optimization constraints |
+| `/api/v1/optimize/rebalance-proposal` | GET | Get rebalance proposal |
+| `/api/v1/optimize/attribution` | GET | Get performance attribution |
 
 ## Real-Time AI Integration
 

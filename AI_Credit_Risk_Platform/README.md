@@ -1,19 +1,14 @@
-﻿# AI Credit Risk Platform
+# AI Credit Risk Platform
 
 ## Description
-AI-powered Credit Risk platform providing scalable infrastructure and orchestration services
+Enterprise credit risk management platform leveraging machine learning for portfolio risk assessment, stress testing, loss forecasting, and regulatory capital calculation under Basel III/IV frameworks.
 
 ## Architecture
-
-The AI Credit Risk Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-credit-risk-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Risk Engine**: Monte Carlo simulation + ML models for PD, LGD, EAD
+- **Portfolio Manager**: Multi-asset risk aggregation and concentration analysis
+- **Stress Testing**: Scenario-based capital adequacy assessment
+- **Regulatory Module**: Basel III/IV compliant capital calculation
+- **Reporting**: Automated risk reports for management and regulators
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-credit-risk-platform/process | Process input data and return results |
-| POST | /api/v1/ai-credit-risk-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-credit-risk-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-credit-risk-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-credit-risk-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-credit-risk-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-credit-risk-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/risk/score` | POST | Calculate credit risk score for entity |
+| `/api/v1/risk/portfolio` | GET | Get portfolio risk summary |
+| `/api/v1/risk/stress-test` | POST | Run stress test scenarios |
+| `/api/v1/risk/pd-calc` | POST | Calculate Probability of Default |
+| `/api/v1/risk/lgd-calc` | POST | Calculate Loss Given Default |
+| `/api/v1/risk/exposure` | GET | Get exposure at default |
+| `/api/v1/risk/concentration` | GET | Get concentration risk analysis |
+| `/api/v1/risk/capital` | GET | Calculate regulatory capital |
 
 ## Real-Time AI Integration
 

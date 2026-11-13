@@ -84,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: kafka_cluster_health, kafka_topic_create, kafka_rebalance, consumer_lag, kafka_tune, kafka_throughput, kafka_topic_optimize, kafka_anomaly_detect
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

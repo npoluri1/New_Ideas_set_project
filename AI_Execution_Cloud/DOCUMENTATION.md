@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Execution Cloud (AEC)
 
 > **Project Directory:** `AI_Execution_Cloud`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.880086
+> **Last Generated:** 2026-05-30T19:57:19.530461
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Execution Cloud
+The "AWS for Intelligence" — a cloud platform purpose-built for running AI agents, multi-agent workflows, autonomous systems, and intelligence at scale. Deploy, execute, monitor, and scale intelligence like cloud computing.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 121 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 139 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 84 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,196 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-execution-cloud/optimize` | optimize |
+| `GET` | `/api/v1/aec/health` | health |
+| `POST` | `/api/v1/aec/agents/deploy` | deploy_agent |
+| `POST` | `/api/v1/aec/workflows/run` | run_workflow |
+| `GET` | `/api/v1/aec/agents/{agent_id}/logs` | get_agent_logs |
+| `POST` | `/api/v1/aec/tools/register` | register_tool |
+| `GET` | `/api/v1/aec/usage` | get_usage |
+| `POST` | `/api/v1/aec/memory/store` | store_memory |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/aec/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Execution Cloud",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/aec/health")
+async def health():
+    return {"status": "operational", "service": "AEC", "timestamp": datetime.utcnow().isoformat()}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-execution-cloud/optimize</code></summary>
+<summary><b>deploy_agent</b> — <code>/api/v1/aec/agents/deploy</code></summary>
 
 ```python
-@app.post("/api/v1/ai-execution-cloud/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/aec/agents/deploy")
+async def deploy_agent(req: AgentDeployRequest):
+    agent_id = f"aec-agent-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "agent_id": agent_id,
+        "name": req.name,
+        "runtime": req.runtime,
+        "endpoint": f"https://aec.cloud/agents/{agent_id}",
+        "scaling_policy": req.scaling or {"min": 1, "max": 10, "target_cpu": 70},
+        "deployed_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>run_workflow</b> — <code>/api/v1/aec/workflows/run</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/aec/workflows/run")
+async def run_workflow(req: WorkflowRunRequest):
+    execution_id = f"wf-exec-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "execution_id": execution_id,
+        "workflow_id": req.workflow_id,
+        "status": "running",
+        "steps_completed": 0,
+        "total_steps": 5,
+        "started_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_4 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (121 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Execution Cloud",
-    description="API for AI Execution Cloud - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Execution Cloud (AEC)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
+class AgentDeployRequest(BaseModel):
+    name: str
+    agent_type: str
+    runtime: str = "serverless"
+    env_vars: Optional[Dict[str, str]] = None
+    scaling: Optional[Dict[str, Any]] = None
+
+class WorkflowRunRequest(BaseModel):
+    workflow_id: str
+    input_data: Optional[Dict[str, Any]] = None
     parameters: Optional[Dict[str, Any]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ToolRegisterRequest(BaseModel):
+    name: str
+    endpoint: str
+    auth_type: str = "api_key"
+    schema: Optional[Dict[str, Any]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class MemoryStoreRequest(BaseModel):
+    key: str
+    value: Any
+    namespace: str = "global"
+    ttl: Optional[int] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.get("/api/v1/aec/health")
+async def health():
+    return {"status": "operational", "service": "AEC", "timestamp": datetime.utcnow().isoformat()}
 
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/aec/agents/deploy")
+async def deploy_agent(req: AgentDeployRequest):
+    agent_id = f"aec-agent-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Execution Cloud",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "agent_id": agent_id,
+        "name": req.name,
+        "runtime": req.runtime,
+        "endpoint": f"https://aec.cloud/agents/{agent_id}",
+        "scaling_policy": req.scaling or {"min": 1, "max": 10, "target_cpu": 70},
+        "deployed_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/aec/workflows/run")
+async def run_workflow(req: WorkflowRunRequest):
+    execution_id = f"wf-exec-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "execution_id": execution_id,
+        "workflow_id": req.workflow_id,
+        "status": "running",
+        "steps_completed": 0,
+        "total_steps": 5,
+        "started_at": datetime.utcnow().isoformat()
+    }
 
-@app.post("/api/v1/ai-execution-cloud/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/aec/agents/{agent_id}/logs")
+async def get_agent_logs(agent_id: str = Path(...), limit: int = 100):
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "agent_id": agent_id,
+        "logs": [
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Agent initialized"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "INFO", "message": "Processing task #1423"},
+            {"timestamp": datetime.utcnow().isoformat(), "level": "WARN", "message": "High memory usage detected"}
+        ],
+        "total_logs": 3,
+        "limit": limit
     }
-@app.post("/api/v1/ai-execution-cloud/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/aec/tools/register")
+async def register_tool(req: ToolRegisterRequest):
+    tool_id = f"tool-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "tool_id": tool_id,
+        "name": req.name,
+        "endpoint": req.endpoint,
+        "auth_type": req.auth_type,
+        "registered_at": datetime.utcnow().isoformat()
     }
-@app.get("/api/v1/ai-execution-cloud/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/aec/usage")
+async def get_usage(agent_id: Optional[str] = None, start: Optional[str] = None, end: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "usage": {
+            "total_requests": 142356,
+            "total_compute_hours": 2345.6,
+            "active_agents": 18,
+            "cost": {"current_month": 1245.50, "currency": "USD"},
+            "avg_latency_ms": 185,
+            "errors": {"total": 23, "rate": 0.016}
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "period": {"start": start or "2024-01-01", "end": end or datetime.utcnow().isoformat()}
     }
-@app.put("/api/v1/ai-execution-cloud/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/aec/memory/store")
+async def store_memory(req: MemoryStoreRequest):
+    memory_id = f"mem-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AI Execution Cloud",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-execution-cloud/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-execution-cloud/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-execution-cloud/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Execution Cloud",
-        "endpoint": "/api/v1/ai-execution-cloud/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Execution Cloud-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "memory_id": memory_id,
+        "key": req.key,
+        "namespace": req.namespace,
+        "ttl": req.ttl,
+        "stored_at": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9001)
+    uvicorn.run(app, host="0.0.0.0", port=8081)
 
 ```
 
@@ -1167,8 +1120,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1131,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Execution Cloud
+# AI Execution Cloud (AEC)
 
-## Description
-AI-powered Execution platform for cloud-native intelligence and distributed computing
+The "AWS for Intelligence" — a cloud platform purpose-built for running AI agents, multi-agent workflows, autonomous systems, and intelligence at scale. Deploy, execute, monitor, and scale intelligence like cloud computing.
 
 ## Architecture
 
-The AI Execution Cloud follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-execution-cloud/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Agent Runtime Engine** — Serverless agent execution with auto-scaling
+- **Event Streaming Layer** — Kafka-based event-driven agent communication
+- **Memory Layer** — Global + private memory with semantic search
+- **Tool Execution Layer** — MCP-based tool registry and sandboxed execution
+- **Multi-Agent Orchestrator** — LangGraph-powered workflow engine
+- **Governance Layer** — Permissions, audit, compliance, cost tracking
 
 
 ## Unified Tech Stack
@@ -1222,16 +1170,13 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-execution-cloud/process | Process input data and return results |
-| POST | /api/v1/ai-execution-cloud/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-execution-cloud/status | Get system status and health metrics |
-| PUT | /api/v1/ai-execution-cloud/configure | Update system configuration parameters |
-| POST | /api/v1/ai-execution-cloud/predict | Generate predictions based on input |
-| GET | /api/v1/ai-execution-cloud/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-execution-cloud/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aec/agents/deploy` — Deploy agent to cloud
+- `POST /api/v1/aec/workflows/run` — Execute workflow
+- `GET /api/v1/aec/agents/{id}/logs` — Agent execution logs
+- `POST /api/v1/aec/tools/register` — Register tool
+- `GET /api/v1/aec/usage` — Usage and billing metrics
+- `POST /api/v1/aec/memory/store` — Store to global memory
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1282,17 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Execution Cloud, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Execution platform for cloud-native intelligence and distributed computing.
+You are AI Execution Cloud (AEC) — a cloud platform purpose-built for intelligence. Like AWS for compute, you provide the infrastructure for running AI agents, workflows, and autonomous systems at scale.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Services
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9001/api/v1/ai-execution-cloud/
+- **Agent Runtime**: Serverless execution with automatic scaling from 1 to 10,000+ agents
+- **Event Streaming**: Kafka-backed event bus for agent communication and state management
+- **Memory Service**: Global shared memory + private agent memory with vector search
+- **Tool Registry**: Discover, register, and execute tools with sandboxed security
+- **Workflow Engine**: LangGraph-powered orchestration for complex multi-agent workflows
+- **Monitoring**: Full observability — traces, logs, metrics for every agent execution
+- **Billing**: Pay-per-execution with resource-based pricing
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1407,76 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (7)
 
-#### `GET /health`
+#### `GET /api/v1/aec/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/aec/health
 
 
 ```
 
-#### `POST /api/v1/ai-execution-cloud/optimize`
+#### `POST /api/v1/aec/agents/deploy`
 
-**Description:** optimize
+**Description:** deploy_agent
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-execution-cloud/optimize \
+curl -X POST http://localhost:PORT/api/v1/aec/agents/deploy \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for deploy_agent"}'
+```
+
+#### `POST /api/v1/aec/workflows/run`
+
+**Description:** run_workflow
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aec/workflows/run \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_workflow"}'
+```
+
+#### `GET /api/v1/aec/agents/{agent_id}/logs`
+
+**Description:** get_agent_logs
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aec/agents/{agent_id}/logs
+
+
+```
+
+#### `POST /api/v1/aec/tools/register`
+
+**Description:** register_tool
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aec/tools/register \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for register_tool"}'
+```
+
+#### `GET /api/v1/aec/usage`
+
+**Description:** get_usage
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aec/usage
+
+
+```
+
+#### `POST /api/v1/aec/memory/store`
+
+**Description:** store_memory
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aec/memory/store \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for store_memory"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1577,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Execution Cloud (AEC)** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (7 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai execution cloud
 
 ### Logging
@@ -1648,13 +1636,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6821 bytes | 2026-05-30T16:24:59.559462 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.235916 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.289940 |
-| `README.md` | 6901 bytes | 2026-05-30T19:56:35.237762 |
-| `prompts/system-prompt.md` | 4628 bytes | 2026-05-30T19:56:35.239297 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.240868 |
+| `src/main.py` | 4070 bytes | 2026-05-30T16:24:58.768310 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.008030 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:13:54.577413 |
+| `README.md` | 6397 bytes | 2026-05-30T19:56:35.009551 |
+| `prompts/system-prompt.md` | 4576 bytes | 2026-05-30T19:56:35.009551 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.011566 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Execution Cloud (AEC) — part of the 507-project AI catalog.*

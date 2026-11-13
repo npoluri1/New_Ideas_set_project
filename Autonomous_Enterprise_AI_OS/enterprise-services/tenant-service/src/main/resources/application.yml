@@ -1,0 +1,12 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: tenant-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aios_tenant
+    username: aios
+    password: aiospass
+  jpa:
+    hibernate:
+      ddl-auto: update

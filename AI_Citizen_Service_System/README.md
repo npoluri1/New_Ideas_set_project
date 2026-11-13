@@ -1,19 +1,14 @@
-﻿# AI Citizen Service System
+# AI Citizen Service System
 
 ## Description
-AI-powered Citizen Service platform for intelligent monitoring, control, and automated operations
+Intelligent citizen service platform providing 24/7 automated support for government services, inquiries, and applications. Multi-channel support with natural language understanding in English, Chinese, Malay, and Tamil.
 
 ## Architecture
-
-The AI Citizen Service System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-citizen-service-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: Multi-channel (Web, Mobile, Telegram, WhatsApp)
+- **Backend**: FastAPI + WebSocket for real-time
+- **AI**: NLU engine with multilingual support
+- **Database**: PostgreSQL + MongoDB (conversation logs)
+- **Integration**: GovTech APEX gateway, Singpass
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-citizen-service-system/process | Process input data and return results |
-| POST | /api/v1/ai-citizen-service-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-citizen-service-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-citizen-service-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-citizen-service-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-citizen-service-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-citizen-service-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/chat/message | Process citizen message |
+| GET | /api/v1/service/catalog | List government services |
+| POST | /api/v1/ticket/create | Create support ticket |
+| GET | /api/v1/ticket/status | Check ticket status |
+| POST | /api/v1/feedback/submit | Submit feedback |
+| GET | /api/v1/citizen/profile | Get citizen profile |
+| POST | /api/v1/notification/send | Send notification |
+| GET | /api/v1/analytics/sentiment | Get sentiment analytics |
 
 ## Real-Time AI Integration
 

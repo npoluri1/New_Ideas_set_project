@@ -1,14 +1,14 @@
-# Install dependencies
+# AGI Robotics Operating System
 
 > **Project Directory:** `AGI_Robotics_Operating_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.488384
+> **Last Generated:** 2026-05-30T19:57:16.324084
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AGI Robotics Operating System
+Next-generation robotics OS with AGI capabilities: abstract reasoning, skill learning, cross-platform transfer, and world modeling.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 125 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 94 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,224 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/agi-robotics-operating-system/optimize` | optimize |
+| `POST` | `/api/v1/agi-ros/reason` | reason_about_task |
+| `POST` | `/api/v1/agi-ros/learn-skill` | learn_skill |
+| `POST` | `/api/v1/agi-ros/simulate` | simulate_task |
+| `POST` | `/api/v1/agi-ros/transfer` | transfer_skill |
+| `POST` | `/api/v1/agi-ros/world-model` | update_world_model |
+| `GET` | `/api/v1/agi-ros/capabilities` | list_capabilities |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>reason_about_task</b> — <code>/api/v1/agi-ros/reason</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Robotics Operating System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/agi-robotics-operating-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/agi-robotics-operating-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/agi-ros/reason")
+async def reason_about_task(task: AbstractTask):
     return {
         "status": "success",
-        "service": "AGI Robotics Operating System",
-        "endpoint": "/api/v1/agi-robotics-operating-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "task_id": str(uuid.uuid4()),
+        "understanding": {
+            "goal": task.description,
+            "subgoals": ["Navigate to object", "Identify grasp point", "Apply appropriate force", "Verify completion"],
+            "required_skills": ["NAVIGATION", "OBJECT_DETECTION", "MANIPULATION", "VERIFICATION"],
+            "constraints_satisfied": len(task.constraints),
+            "novelty_assessment": "FAMILIAR"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Robotics Operating System-v1"
+        "plan": {
+            "steps": [
+                {"step": 1, "action": "Scan environment", "skill": "PERCEPTION"},
+                {"step": 2, "action": "Navigate to target", "skill": "NAVIGATION"},
+                {"step": 3, "action": "Execute manipulation", "skill": "MANIPULATION"},
+                {"step": 4, "action": "Verify outcome", "skill": "VERIFICATION"}
+            ],
+            "contingencies": [{"condition": "Object moved", "action": "Re-localize and retry"}]
         },
-        "timestamp": datetime.now().isoformat()
+        "reasoned_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>learn_skill</b> — <code>/api/v1/agi-ros/learn-skill</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/agi-ros/learn-skill")
+async def learn_skill(skill: SkillModule):
+    return {
+        "status": "success",
+        "skill_id": str(uuid.uuid4()),
+        "name": skill.name,
+        "type": skill.type,
+        "learning_status": "COMPLETED",
+        "proficiency": 0.92,
+        "training_iterations": 5000,
+        "generalization_capability": 0.85,
+        "transferable_to": ["similar_tasks", "related_environments"]
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>simulate_task</b> — <code>/api/v1/agi-ros/simulate</code></summary>
+
+```python
+@app.post("/api/v1/agi-ros/simulate")
+async def simulate_task(task_description: str, environment: str):
+    return {
+        "status": "success",
+        "simulation_id": str(uuid.uuid4()),
+        "task": task_description,
+        "environment": environment,
+        "result": "SUCCESS",
+        "metrics": {
+            "completion_time_s": 45.2,
+            "energy_consumed_wh": 12.5,
+            "success_rate": 0.97,
+            "errors": 0
+        },
+        "learnings": ["Optimal grasp angle: 15deg", "Preferred approach vector: from front"]
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (125 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AGI Robotics Operating System",
-    description="API for AGI Robotics Operating System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AGI Robotics Operating System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AbstractTask(BaseModel):
+    description: str
+    environment: str
+    constraints: List[str] = []
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SkillModule(BaseModel):
+    skill_id: Optional[str] = None
+    name: str
+    type: str
+    parameters: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class WorldState(BaseModel):
+    environment_id: str
+    objects: List[dict]
+    agents: List[dict]
+    state_vector: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Robotics Operating System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/agi-robotics-operating-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agi-ros/reason")
+async def reason_about_task(task: AbstractTask):
     return {
         "status": "success",
-        "service": "AGI Robotics Operating System",
-        "endpoint": "/api/v1/agi-robotics-operating-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "task_id": str(uuid.uuid4()),
+        "understanding": {
+            "goal": task.description,
+            "subgoals": ["Navigate to object", "Identify grasp point", "Apply appropriate force", "Verify completion"],
+            "required_skills": ["NAVIGATION", "OBJECT_DETECTION", "MANIPULATION", "VERIFICATION"],
+            "constraints_satisfied": len(task.constraints),
+            "novelty_assessment": "FAMILIAR"
         },
+        "plan": {
+            "steps": [
+                {"step": 1, "action": "Scan environment", "skill": "PERCEPTION"},
+                {"step": 2, "action": "Navigate to target", "skill": "NAVIGATION"},
+                {"step": 3, "action": "Execute manipulation", "skill": "MANIPULATION"},
+                {"step": 4, "action": "Verify outcome", "skill": "VERIFICATION"}
+            ],
+            "contingencies": [{"condition": "Object moved", "action": "Re-localize and retry"}]
+        },
+        "reasoned_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/agi-ros/learn-skill")
+async def learn_skill(skill: SkillModule):
+    return {
+        "status": "success",
+        "skill_id": str(uuid.uuid4()),
+        "name": skill.name,
+        "type": skill.type,
+        "learning_status": "COMPLETED",
+        "proficiency": 0.92,
+        "training_iterations": 5000,
+        "generalization_capability": 0.85,
+        "transferable_to": ["similar_tasks", "related_environments"]
+    }
+
+@app.post("/api/v1/agi-ros/simulate")
+async def simulate_task(task_description: str, environment: str):
+    return {
+        "status": "success",
+        "simulation_id": str(uuid.uuid4()),
+        "task": task_description,
+        "environment": environment,
+        "result": "SUCCESS",
         "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Robotics Operating System-v1"
+            "completion_time_s": 45.2,
+            "energy_consumed_wh": 12.5,
+            "success_rate": 0.97,
+            "errors": 0
         },
-        "timestamp": datetime.now().isoformat()
+        "learnings": ["Optimal grasp angle: 15deg", "Preferred approach vector: from front"]
     }
-@app.post("/api/v1/agi-robotics-operating-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/agi-ros/transfer")
+async def transfer_skill(source_robot: str, target_robot: str, skill_name: str):
     return {
         "status": "success",
-        "service": "AGI Robotics Operating System",
-        "endpoint": "/api/v1/agi-robotics-operating-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Robotics Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "transfer_id": str(uuid.uuid4()),
+        "source": source_robot,
+        "target": target_robot,
+        "skill": skill_name,
+        "transfer_success": True,
+        "adaptation_time_ms": 350,
+        "performance_match": 0.94,
+        "required_adjustments": ["Joint limits recalibrated", "Force scaling adjusted"]
     }
-@app.get("/api/v1/agi-robotics-operating-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/agi-ros/world-model")
+async def update_world_model(state: WorldState):
     return {
         "status": "success",
-        "service": "AGI Robotics Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "environment_id": state.environment_id,
+        "model_updated": True,
+        "objects_tracked": len(state.objects),
+        "agents_tracked": len(state.agents),
+        "prediction_accuracy": 0.93,
+        "uncertainty_regions": ["Area behind obstacle-3"],
+        "updated_at": datetime.utcnow().isoformat()
     }
-@app.put("/api/v1/agi-robotics-operating-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/agi-ros/capabilities")
+async def list_capabilities():
     return {
         "status": "success",
-        "service": "AGI Robotics Operating System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/agi-robotics-operating-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Robotics Operating System",
-        "endpoint": "/api/v1/agi-robotics-operating-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Robotics Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-robotics-operating-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Robotics Operating System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/agi-robotics-operating-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Robotics Operating System",
-        "endpoint": "/api/v1/agi-robotics-operating-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Robotics Operating System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "learned_skills": 42,
+        "available_skills": ["PICK_AND_PLACE", "ASSEMBLY", "WELDING", "PAINTING", "INSPECTION", "PACKING"],
+        "max_complexity": "MULTI_STEP_TASKS",
+        "reasoning_level": "ABSTRACT_REASONING",
+        "learning_methods": ["IMITATION", "RL", "FEW_SHOT", "ZERO_SHOT"],
+        "os_version": "agi-ros-2.0.0"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9230)
+    uvicorn.run(app, host="0.0.0.0", port=8320)
 
 ```
 
@@ -1167,8 +1148,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1159,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AGI Robotics Operating System
+# AGI Robotics Operating System
 
-## Description
-AGI-driven Robotics Operating platform for intelligent monitoring, control, and automated operations
+Next-generation robotics OS with AGI capabilities: abstract reasoning, skill learning, cross-platform transfer, and world modeling.
 
 ## Architecture
 
-The AGI Robotics Operating System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-robotics-operating-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Abstract Task] -> [AGI Reasoner] -> [Skill Manager] -> [Robot Abstraction Layer] -> [Hardware]
+                       |
+                 [World Model / Knowledge Graph]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1197,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/agi-robotics-operating-system/process | Process input data and return results |
-| POST | /api/v1/agi-robotics-operating-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-robotics-operating-system/status | Get system status and health metrics |
-| PUT | /api/v1/agi-robotics-operating-system/configure | Update system configuration parameters |
-| POST | /api/v1/agi-robotics-operating-system/predict | Generate predictions based on input |
-| GET | /api/v1/agi-robotics-operating-system/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-robotics-operating-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/agi-ros/reason` | Reason about abstract task |
+| POST | `/api/v1/agi-ros/learn-skill` | Learn new skill |
+| POST | `/api/v1/agi-ros/simulate` | Simulate task execution |
+| POST | `/api/v1/agi-ros/transfer` | Transfer skill to another robot |
+| POST | `/api/v1/agi-ros/world-model` | Update world model |
+| GET | `/api/v1/agi-ros/capabilities` | List AGI capabilities |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1311,27 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AGI Robotics Operating System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AGI-driven Robotics Operating platform for intelligent monitoring, control, and automated operations.
+You are an AGI Robotics Operating System Agent - a general-purpose robotic intelligence.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Capabilities
+1. **Abstract Reasoning**: Understand and plan for novel, complex tasks described in natural language
+2. **Skill Learning**: Acquire new motor skills from demonstration, simulation, or description
+3. **Cross-Platform Transfer**: Adapt skills to different robot morphologies and kinematics
+4. **World Modeling**: Maintain and update internal models of the environment
+5. **Autonomous Planning**: Generate and execute multi-step plans with contingency handling
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Key Features
+- Zero-shot task execution for familiar domain tasks
+- Few-shot learning for novel tasks
+- Sim-to-real transfer capabilities
+- Continuous self-improvement through experience
+- Natural language interaction for task specification
 
-## Endpoints
-Base URL: http://localhost:9230/api/v1/agi-robotics-operating-system/
+## Design Principles
+- Hardware-agnostic core with platform-specific adapters
+- Safe exploration with guardrails
+- Explainable AI for all decisions
+- Graceful degradation on novel situations
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1446,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `POST /api/v1/agi-ros/reason`
 
-**Description:** health_check
+**Description:** reason_about_task
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/agi-ros/reason \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for reason_about_task"}'
 ```
 
-#### `POST /api/v1/agi-robotics-operating-system/optimize`
+#### `POST /api/v1/agi-ros/learn-skill`
 
-**Description:** optimize
+**Description:** learn_skill
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/agi-robotics-operating-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/agi-ros/learn-skill \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for learn_skill"}'
+```
+
+#### `POST /api/v1/agi-ros/simulate`
+
+**Description:** simulate_task
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-ros/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_task"}'
+```
+
+#### `POST /api/v1/agi-ros/transfer`
+
+**Description:** transfer_skill
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-ros/transfer \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for transfer_skill"}'
+```
+
+#### `POST /api/v1/agi-ros/world-model`
+
+**Description:** update_world_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi-ros/world-model \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for update_world_model"}'
+```
+
+#### `GET /api/v1/agi-ros/capabilities`
+
+**Description:** list_capabilities
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agi-ros/capabilities
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1606,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AGI Robotics Operating System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** agi robotics operating system
 
 ### Logging
@@ -1648,13 +1665,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:57.754930 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.838885 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:42.992152 |
-| `README.md` | 7026 bytes | 2026-05-30T19:56:33.855055 |
-| `prompts/system-prompt.md` | 4665 bytes | 2026-05-30T19:56:33.855055 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.855055 |
+| `src/main.py` | 4420 bytes | 2026-05-30T16:24:57.573710 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.645890 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:30.405545 |
+| `README.md` | 6154 bytes | 2026-05-30T19:56:33.674211 |
+| `prompts/system-prompt.md` | 4780 bytes | 2026-05-30T19:56:33.681623 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.681623 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AGI Robotics Operating System — part of the 507-project AI catalog.*

@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: factory_blueprint, factory_generate, factory_customize, factory_quality_check, factory_deploy, factory_blueprint_list, factory_metrics, factory_batch
 
 **domain_routes.py**: optimize_production, inspect_quality, predict_maintenance, plan_inventory, simulate_process, list_features
 

@@ -1,19 +1,15 @@
-﻿# AI Agent Runtime Infrastructure
+# AI Agent Runtime Infrastructure (AARI)
 
-## Description
-AI-powered Runtime platform providing scalable infrastructure and orchestration services
+A production-grade runtime infrastructure for hosting, scaling, and managing AI agents in the cloud. Provides serverless execution, hot-reload, versioned deployments, A/B testing, canary releases, and comprehensive observability for agent workloads.
 
 ## Architecture
 
-The AI Agent Runtime Infrastructure follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-agent-runtime-infrastructure/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Serverless Agent Engine** — Event-driven agent execution with auto-scaling
+- **Agent Sandbox** — Secure isolated execution environments
+- **Deployment Manager** — Blue/green and canary deployments
+- **Observability Stack** — Traces, metrics, logs for agent behavior
+- **Agent Cache Layer** — Distributed caching for agent state and memory
+- **API Gateway** — Unified ingress with rate limiting and auth
 
 
 ## Unified Tech Stack
@@ -41,16 +37,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-agent-runtime-infrastructure/process | Process input data and return results |
-| POST | /api/v1/ai-agent-runtime-infrastructure/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-agent-runtime-infrastructure/status | Get system status and health metrics |
-| PUT | /api/v1/ai-agent-runtime-infrastructure/configure | Update system configuration parameters |
-| POST | /api/v1/ai-agent-runtime-infrastructure/predict | Generate predictions based on input |
-| GET | /api/v1/ai-agent-runtime-infrastructure/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-agent-runtime-infrastructure/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/aari/runtimes/create` — Create agent runtime
+- `POST /api/v1/aari/runtimes/{id}/deploy` — Deploy agent version
+- `POST /api/v1/aari/runtimes/{id}/rollback` — Rollback to version
+- `GET /api/v1/aari/runtimes/{id}/metrics` — Runtime performance metrics
+- `POST /api/v1/aari/runtimes/{id}/scale` — Scale runtime horizontally
+- `GET /api/v1/aari/runtimes/{id}/logs` — Stream agent execution logs
+- `GET /api/v1/aari/health` — Infrastructure health check
 
 ## Real-Time AI Integration
 

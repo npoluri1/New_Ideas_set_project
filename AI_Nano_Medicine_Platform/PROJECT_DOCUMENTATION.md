@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: design_nanoparticle, optimize_loading, design_targeting, predict_corona, simulate_delivery, predict_toxicity, characterize, nano_report
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

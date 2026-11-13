@@ -1,19 +1,14 @@
-﻿# AI Cancer Detection System
+# AI Cancer Detection System
 
 ## Description
-AI-powered Cancer Detection platform for intelligent monitoring, control, and automated operations
+Multi-modal AI system for early cancer detection using medical imaging, liquid biopsy analysis, genomic markers, and clinical data integration to enable early diagnosis and treatment planning.
 
 ## Architecture
-
-The AI Cancer Detection System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cancer-detection-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Imaging Analysis**: CT, MRI, mammography, pathology slide analysis
+- **Liquid Biopsy**: ctDNA detection and methylation analysis
+- **Genomic Profiling**: Tumor mutation burden, MSI, HRD scoring
+- **Risk Assessment**: Multi-factor cancer risk prediction
+- **Treatment Planning**: AI-assisted oncology decision support
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-cancer-detection-system/process | Process input data and return results |
-| POST | /api/v1/ai-cancer-detection-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cancer-detection-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cancer-detection-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cancer-detection-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cancer-detection-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cancer-detection-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/cancer/screen` | POST | Cancer screening assessment |
+| `/api/v1/cancer/detect-image` | POST | Detect cancer in medical image |
+| `/api/v1/cancer/biopsy` | POST | Analyze liquid biopsy |
+| `/api/v1/cancer/genomic-profile` | POST | Genomic tumor profiling |
+| `/api/v1/cancer/risk` | POST | Calculate cancer risk |
+| `/api/v1/cancer/staging` | POST | TNM staging prediction |
+| `/api/v1/cancer/treatment` | POST | Treatment recommendation |
+| `/api/v1/cancer/monitor` | GET | Treatment response monitoring |
 
 ## Real-Time AI Integration
 

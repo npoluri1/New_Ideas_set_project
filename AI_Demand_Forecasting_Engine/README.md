@@ -1,19 +1,13 @@
-﻿# AI Demand Forecasting Engine
+# AI Demand Forecasting Engine
 
 ## Description
-AI-powered Demand Forecasting platform for advanced reasoning, computation, and decision intelligence
+Advanced AI demand forecasting platform that predicts product demand using deep learning, time-series analysis, and external market signals.
 
 ## Architecture
-
-The AI Demand Forecasting Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-demand-forecasting-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: LSTM, Transformer, Ensemble models
+- Data: Historical sales, promotions, external data
+- Storage: TimescaleDB + Data Lake
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-demand-forecasting-engine/process | Process input data and return results |
-| POST | /api/v1/ai-demand-forecasting-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-demand-forecasting-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-demand-forecasting-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-demand-forecasting-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-demand-forecasting-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-demand-forecasting-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/forecast/demand` - Forecast product demand
+- `POST /api/v1/forecast/batch` - Batch demand forecasting
+- `GET /api/v1/forecast/accuracy/{model_id}` - Get forecast accuracy
+- `POST /api/v1/forecast/promotion` - Forecast promotion impact
+- `POST /api/v1/forecast/new-product` - Forecast new product demand
+- `GET /api/v1/forecast/seasonality` - Get seasonality patterns
+- `POST /api/v1/forecast/model/train` - Train forecasting model
+- `GET /api/v1/forecast/dashboard` - Forecast dashboard
 
 ## Real-Time AI Integration
 

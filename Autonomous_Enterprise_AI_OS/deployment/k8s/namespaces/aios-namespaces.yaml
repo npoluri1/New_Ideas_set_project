@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aios-core
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aios-services
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aios-data
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aios-observability

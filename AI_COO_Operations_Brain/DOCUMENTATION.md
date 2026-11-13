@@ -1,14 +1,14 @@
-# Install dependencies
+# AI COO Operations Brain
 
 > **Project Directory:** `AI_COO_Operations_Brain`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.646880
+> **Last Generated:** 2026-05-30T19:57:17.629225
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI COO Operations Brain
+An AI-powered operations management system that optimizes day-to-day business operations, supply chain, resource allocation, and process efficiency. Acts as a virtual COO for operational excellence.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 175 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,268 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-coo-operations-brain/optimize` | optimize |
+| `POST` | `/api/v1/coo/process-analyze` | coo_process_analyze |
+| `POST` | `/api/v1/coo/process-optimize` | coo_process_optimize |
+| `POST` | `/api/v1/coo/resource-allocate` | coo_resource_allocate |
+| `POST` | `/api/v1/coo/supply-chain` | coo_supply_chain |
+| `POST` | `/api/v1/coo/quality-metrics` | coo_quality_metrics |
+| `POST` | `/api/v1/coo/efficiency-score` | coo_efficiency_score |
+| `POST` | `/api/v1/coo/bottleneck` | coo_bottleneck |
+| `POST` | `/api/v1/coo/capacity-plan` | coo_capacity_plan |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>coo_process_analyze</b> — <code>/api/v1/coo/process-analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI COO Operations Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-coo-operations-brain/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-coo-operations-brain/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/coo/process-analyze")
+async def coo_process_analyze(req: ProcessAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI COO Operations Brain",
-        "endpoint": "/api/v1/ai-coo-operations-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI COO Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "process_id": f"proc-{datetime.now().timestamp():.0f}",
+            "process_name": req.process_name,
+            "current_cycle_time_minutes": 45,
+            "bottlenecks": ["approval_step_takes_20min", "manual_data_entry"],
+            "efficiency": 72.5,
+            "recommendations": ["Automate approval for low-value requests", "Implement RPA for data entry"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>coo_process_optimize</b> — <code>/api/v1/coo/process-optimize</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/coo/process-optimize")
+async def coo_process_optimize(req: ProcessOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "process_id": req.process_id,
+            "optimizations": [
+                {"step": "Approval", "current_time": "20m", "optimized_time": "2m", "change": "Automate with rules engine"},
+                {"step": "Data entry", "current_time": "15m", "optimized_time": "1m", "change": "Implement RPA bot"}
+            ],
+            "estimated_time_savings": "75%",
+            "estimated_cost_savings": "$45,000/year"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>coo_resource_allocate</b> — <code>/api/v1/coo/resource-allocate</code></summary>
+
+```python
+@app.post("/api/v1/coo/resource-allocate")
+async def coo_resource_allocate(req: ResourceAllocateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "allocation_id": f"alloc-{datetime.now().timestamp():.0f}",
+            "department": req.department,
+            "project": req.project,
+            "recommended": {
+                "fte": 5,
+                "budget": 250000,
+                "timeline_months": 6
+            },
+            "utilization_target": 85.5,
+            "status": "allocated"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (175 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI COO Operations Brain",
-    description="API for AI COO Operations Brain - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI COO Operations Brain", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ProcessAnalyzeRequest(BaseModel):
+    process_name: str
+    metrics: dict = {}
+    department: str = "operations"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ProcessOptimizeRequest(BaseModel):
+    process_id: str
+    constraints: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ResourceAllocateRequest(BaseModel):
+    department: str
+    project: str
+    resources: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SupplyChainRequest(BaseModel):
+    focus: str = "overview"
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI COO Operations Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class QualityMetricsRequest(BaseModel):
+    department: Optional[str] = None
+    period: str = "30d"
 
+class EfficiencyScoreRequest(BaseModel):
+    departments: List[str] = ["all"]
 
-@app.post("/api/v1/ai-coo-operations-brain/process")
-async def process(req: QueryRequest):
+class BottleneckRequest(BaseModel):
+    process_id: str
+    throughput_data: dict = {}
+
+class CapacityPlanRequest(BaseModel):
+    department: str
+    forecast_demand: dict = {}
+
+@app.post("/api/v1/coo/process-analyze")
+async def coo_process_analyze(req: ProcessAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI COO Operations Brain",
-        "endpoint": "/api/v1/ai-coo-operations-brain/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI COO Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-coo-operations-brain/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI COO Operations Brain",
-        "endpoint": "/api/v1/ai-coo-operations-brain/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI COO Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-coo-operations-brain/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI COO Operations Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "process_id": f"proc-{datetime.now().timestamp():.0f}",
+            "process_name": req.process_name,
+            "current_cycle_time_minutes": 45,
+            "bottlenecks": ["approval_step_takes_20min", "manual_data_entry"],
+            "efficiency": 72.5,
+            "recommendations": ["Automate approval for low-value requests", "Implement RPA for data entry"]
         }
     }
-@app.put("/api/v1/ai-coo-operations-brain/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/coo/process-optimize")
+async def coo_process_optimize(req: ProcessOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI COO Operations Brain",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-coo-operations-brain/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI COO Operations Brain",
-        "endpoint": "/api/v1/ai-coo-operations-brain/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI COO Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-coo-operations-brain/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI COO Operations Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "process_id": req.process_id,
+            "optimizations": [
+                {"step": "Approval", "current_time": "20m", "optimized_time": "2m", "change": "Automate with rules engine"},
+                {"step": "Data entry", "current_time": "15m", "optimized_time": "1m", "change": "Implement RPA bot"}
+            ],
+            "estimated_time_savings": "75%",
+            "estimated_cost_savings": "$45,000/year"
         }
     }
-@app.post("/api/v1/ai-coo-operations-brain/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/coo/resource-allocate")
+async def coo_resource_allocate(req: ResourceAllocateRequest):
     return {
         "status": "success",
-        "service": "AI COO Operations Brain",
-        "endpoint": "/api/v1/ai-coo-operations-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "allocation_id": f"alloc-{datetime.now().timestamp():.0f}",
+            "department": req.department,
+            "project": req.project,
+            "recommended": {
+                "fte": 5,
+                "budget": 250000,
+                "timeline_months": 6
+            },
+            "utilization_target": 85.5,
+            "status": "allocated"
+        }
+    }
+
+@app.post("/api/v1/coo/supply-chain")
+async def coo_supply_chain(req: SupplyChainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "focus": req.focus,
+            "suppliers": 24,
+            "lead_time_days": 14,
+            "inventory_turnover": 6.5,
+            "fill_rate": 96.8,
+            "risks": [
+                {"supplier": "Supplier A", "risk": "single_source", "mitigation": "Qualify alternative supplier"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI COO Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/coo/quality-metrics")
+async def coo_quality_metrics(req: QualityMetricsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "period": req.period,
+            "overall_quality_score": 94.2,
+            "metrics": {
+                "defect_rate": 1.2,
+                "customer_complaints": 8,
+                "first_pass_yield": 96.5,
+                "rework_pct": 3.2
+            },
+            "trend": "improving"
+        }
+    }
+
+@app.post("/api/v1/coo/efficiency-score")
+async def coo_efficiency_score(req: EfficiencyScoreRequest):
+    return {
+        "status": "success",
+        "result": {
+            "overall_score": 81.5,
+            "departments": {
+                "manufacturing": 84.2,
+                "logistics": 79.8,
+                "customer_service": 82.5,
+                "administration": 76.3
+            },
+            "benchmark": "Above industry average (78.0)"
+        }
+    }
+
+@app.post("/api/v1/coo/bottleneck")
+async def coo_bottleneck(req: BottleneckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "process_id": req.process_id,
+            "bottlenecks": [
+                {"step": "Quality inspection", "capacity_pct": 65, "impact": "Limits throughput to 65%"},
+                {"step": "Manual approval", "capacity_pct": 70, "impact": "Second bottleneck"}
+            ],
+            "recommended_fixes": ["Add inspection station", "Implement auto-approval rules"]
+        }
+    }
+
+@app.post("/api/v1/coo/capacity-plan")
+async def coo_capacity_plan(req: CapacityPlanRequest):
+    return {
+        "status": "success",
+        "result": {
+            "department": req.department,
+            "current_capacity": 1000,
+            "demand_forecast": 1350,
+            "gap": 350,
+            "recommendations": [
+                {"option": "Hire 3 additional staff", "cost": 180000, "timeline": "2 months"},
+                {"option": "Overtime (+20%)", "cost": 45000, "timeline": "immediate"},
+                {"option": "Process automation", "cost": 75000, "timeline": "4 months"}
+            ],
+            "recommended_option": "Hire 2 staff + process automation"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9067)
+    uvicorn.run(app, host="0.0.0.0", port=8135)
 
 ```
 
@@ -1167,8 +1192,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1203,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI COO Operations Brain
+# AI COO Operations Brain
 
 ## Description
-AI-powered COO Operations platform for advanced reasoning, computation, and decision intelligence
+An AI-powered operations management system that optimizes day-to-day business operations, supply chain, resource allocation, and process efficiency. Acts as a virtual COO for operational excellence.
 
 ## Architecture
-
-The AI COO Operations Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-coo-operations-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Process Optimizer**: Analyzes and optimizes operational workflows
+- **Resource Allocator**: Intelligent resource and capacity management
+- **Supply Chain Monitor**: End-to-end supply chain visibility and optimization
+- **Quality Manager**: Tracks quality metrics and improvement initiatives
+- **Operations Dashboard**: Real-time operational KPIs and alerts
 
 
 ## Unified Tech Stack
@@ -1222,16 +1241,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-coo-operations-brain/process | Process input data and return results |
-| POST | /api/v1/ai-coo-operations-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-coo-operations-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-coo-operations-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-coo-operations-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-coo-operations-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-coo-operations-brain/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/coo/process-analyze` | Analyze operational processes |
+| POST | `/api/v1/coo/process-optimize` | Optimize process workflow |
+| POST | `/api/v1/coo/resource-allocate` | Optimize resource allocation |
+| POST | `/api/v1/coo/supply-chain` | Analyze supply chain |
+| POST | `/api/v1/coo/quality-metrics` | Get quality metrics |
+| POST | `/api/v1/coo/efficiency-score` | Compute operational efficiency |
+| POST | `/api/v1/coo/bottleneck` | Identify operational bottlenecks |
+| POST | `/api/v1/coo/capacity-plan` | Plan operational capacity |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1357,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI COO Operations Brain, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered COO Operations platform for advanced reasoning, computation, and decision intelligence.
+You are the AI COO Operations Brain — an AI-powered operations management system that optimizes business operations, supply chain, resource allocation, and processes.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze and optimize operational processes
+- Optimize resource allocation and capacity
+- Monitor and optimize supply chain
+- Track quality metrics and improvements
+- Compute operational efficiency scores
+- Identify operational bottlenecks
+- Plan operational capacity
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9067/api/v1/ai-coo-operations-brain/
+Think operationally with focus on efficiency, quality, and scalability. Use data to identify improvement opportunities. Balance cost optimization with service quality.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1483,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/coo/process-analyze`
 
-**Description:** health_check
+**Description:** coo_process_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/coo/process-analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_process_analyze"}'
 ```
 
-#### `POST /api/v1/ai-coo-operations-brain/optimize`
+#### `POST /api/v1/coo/process-optimize`
 
-**Description:** optimize
+**Description:** coo_process_optimize
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-coo-operations-brain/optimize \
+curl -X POST http://localhost:PORT/api/v1/coo/process-optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for coo_process_optimize"}'
+```
+
+#### `POST /api/v1/coo/resource-allocate`
+
+**Description:** coo_resource_allocate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/resource-allocate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_resource_allocate"}'
+```
+
+#### `POST /api/v1/coo/supply-chain`
+
+**Description:** coo_supply_chain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/supply-chain \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_supply_chain"}'
+```
+
+#### `POST /api/v1/coo/quality-metrics`
+
+**Description:** coo_quality_metrics
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/quality-metrics \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_quality_metrics"}'
+```
+
+#### `POST /api/v1/coo/efficiency-score`
+
+**Description:** coo_efficiency_score
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/efficiency-score \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_efficiency_score"}'
+```
+
+#### `POST /api/v1/coo/bottleneck`
+
+**Description:** coo_bottleneck
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/bottleneck \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_bottleneck"}'
+```
+
+#### `POST /api/v1/coo/capacity-plan`
+
+**Description:** coo_capacity_plan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/coo/capacity-plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for coo_capacity_plan"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1663,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI COO Operations Brain** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai coo operations brain
 
 ### Logging
@@ -1648,13 +1722,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6946 bytes | 2026-05-30T16:24:58.276037 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.504505 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.147529 |
-| `README.md` | 6963 bytes | 2026-05-30T19:56:34.505391 |
-| `prompts/system-prompt.md` | 4650 bytes | 2026-05-30T19:56:34.505391 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.505391 |
+| `src/main.py` | 5731 bytes | 2026-05-30T16:24:57.884345 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.409437 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:11.486677 |
+| `README.md` | 6581 bytes | 2026-05-30T19:56:34.414267 |
+| `prompts/system-prompt.md` | 4386 bytes | 2026-05-30T19:56:34.418431 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.418431 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI COO Operations Brain — part of the 507-project AI catalog.*

@@ -1,19 +1,14 @@
-﻿# AGI Learning Platform
+# AGI Learning Platform
 
 ## Description
-AGI-driven Learning platform providing scalable infrastructure and orchestration services
+Next-generation artificial general intelligence learning platform that combines multiple AI paradigms (deep learning, symbolic AI, reinforcement learning) to create self-improving educational systems. Pushes boundaries of adaptive learning.
 
 ## Architecture
-
-The AGI Learning Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-learning-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + distributed ML
+- **AI**: Multi-paradigm AGI architecture
+- **Database**: PostgreSQL + Graph DB + Vector DB
+- **Compute**: GPU cluster + TPU support
+- **Memory**: Episodic + semantic memory stores
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/agi-learning-platform/process | Process input data and return results |
-| POST | /api/v1/agi-learning-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-learning-platform/status | Get system status and health metrics |
-| PUT | /api/v1/agi-learning-platform/configure | Update system configuration parameters |
-| POST | /api/v1/agi-learning-platform/predict | Generate predictions based on input |
-| GET | /api/v1/agi-learning-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-learning-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/agi/learn | AGI learning request |
+| GET | /api/v1/agi/knowledge | Query AGI knowledge |
+| POST | /api/v1/agi/reason | AGI reasoning |
+| POST | /api/v1/agi/transfer | Transfer learning |
+| GET | /api/v1/agi/metacognition | Get metacognitive analysis |
+| POST | /api/v1/agi/curriculum | Generate AGI curriculum |
+| GET | /api/v1/agi/performance | Get AGI performance metrics |
+| POST | /api/v1/agi/explore | Autonomous exploration |
 
 ## Real-Time AI Integration
 

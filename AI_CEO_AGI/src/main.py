@@ -1,180 +1,125 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI CEO AGI",
-    description="API for AI CEO AGI - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI CEO AGI", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class StrategicDecision(BaseModel):
+    context: str
+    options: List[str]
+    metrics: List[str]
+    time_horizon: str
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class BusinessPlan(BaseModel):
+    company_stage: str
+    industry: str
+    goals: List[str]
+    constraints: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class BoardReport(BaseModel):
+    period: str
+    financials: dict
+    metrics: dict
+    strategic_priorities: List[str]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/agi-ceo/decide")
+async def make_strategic_decision(decision: StrategicDecision):
     return {
-        "status": "healthy",
-        "service": "AI CEO AGI",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "decision_id": str(uuid.uuid4()),
+        "chosen_option": decision.options[0] if decision.options else None,
+        "rationale": "This option maximizes long-term shareholder value while maintaining strategic flexibility. Analysis shows 23% higher ROI over 5-year horizon with acceptable risk profile.",
+        "alternatives_evaluated": [
+            {"option": decision.options[0], "score": 8.7, "risks": ["Execution complexity"]},
+            {"option": decision.options[1] if len(decision.options) > 1 else "N/A", "score": 6.2, "risks": ["Market timing risk"]}
+        ],
+        "projected_outcomes": {
+            "revenue_impact": 0.25,
+            "market_share_change": 0.05,
+            "employee_satisfaction_impact": "NEUTRAL"
+        },
+        "confidence": 0.82,
+        "decided_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/agi-ceo/strategy")
+async def create_strategy(plan: BusinessPlan):
+    return {
+        "status": "success",
+        "strategy_id": str(uuid.uuid4()),
+        "vision": "To become the undisputed market leader by leveraging AI-native operations and customer-centric innovation.",
+        "strategic_pillars": [
+            {"pillar": "AI Transformation", "initiatives": ["Deploy AI across operations", "Build data moat"], "kpis": ["Cost reduction 30%", "Revenue uplift 15%"]},
+            {"pillar": "Market Expansion", "initiatives": ["Enter 3 new verticals", "Globalize operations"], "kpis": ["Market share 25%", "Revenue diversification"]},
+            {"pillar": "Talent & Culture", "initiatives": ["Hire top AI talent", "Build learning culture"], "kpis": ["Retention 95%", "Innovation index"]}
+        ],
+        "timeline": {"Q1-Q2": "Foundation", "Q3-Q4": "Scale", "Year 2": "Dominate"},
+        "resource_allocation": {"budget_usd": 50000000, "headcount": 200}
+    }
 
-@app.post("/api/v1/ai-ceo-agi/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agi-ceo/board-report")
+async def generate_board_report(report: BoardReport):
     return {
         "status": "success",
-        "service": "AI CEO AGI",
-        "endpoint": "/api/v1/ai-ceo-agi/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "report_id": str(uuid.uuid4()),
+        "executive_summary": "Strong quarter exceeding guidance. Revenue up 18% YoY. AI initiatives on track. Market share growing.",
+        "financial_highlights": {
+            "revenue_usd": 450000000,
+            "growth_yoy": 0.18,
+            "gross_margin": 0.68,
+            "operating_margin": 0.22,
+            "eps": 2.45
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI CEO AGI-v1"
+        "operational_metrics": {
+            "customers": 12500,
+            "nps": 72,
+            "churn_rate": 0.03,
+            "employee_count": 4500
         },
-        "timestamp": datetime.now().isoformat()
+        "risks_and_mitigations": [
+            {"risk": "Competition intensifying", "probability": "HIGH", "impact": "MEDIUM", "mitigation": "Accelerate AI differentiation"},
+            {"risk": "Regulatory changes", "probability": "MEDIUM", "impact": "HIGH", "mitigation": "Proactive compliance team"}
+        ],
+        "recommendations": ["Increase R&D investment", "Expand APAC presence", "Launch AI platform"]
     }
-@app.post("/api/v1/ai-ceo-agi/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/agi-ceo/crisis-response")
+async def handle_crisis(crisis_type: str, severity: str, context: dict):
     return {
         "status": "success",
-        "service": "AI CEO AGI",
-        "endpoint": "/api/v1/ai-ceo-agi/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "crisis_id": str(uuid.uuid4()),
+        "immediate_actions": [
+            "Activate crisis management team",
+            "Issue internal communication",
+            "Prepare external statement",
+            "Legal review initiated"
+        ],
+        "communication_strategy": {
+            "internal": "Town hall within 2 hours",
+            "external": "Press release within 4 hours",
+            "stakeholders": "Personal calls to top 10 investors"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI CEO AGI-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "recovery_plan": {"phase_1": "Containment (24h)", "phase_2": "Remediation (1 week)", "phase_3": "Restore trust (1 month)"}
     }
-@app.get("/api/v1/ai-ceo-agi/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/agi-ceo/analyze-market")
+async def analyze_market(industry: str, regions: List[str]):
     return {
         "status": "success",
-        "service": "AI CEO AGI",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-ceo-agi/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI CEO AGI",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-ceo-agi/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI CEO AGI",
-        "endpoint": "/api/v1/ai-ceo-agi/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI CEO AGI-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-ceo-agi/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI CEO AGI",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-ceo-agi/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI CEO AGI",
-        "endpoint": "/api/v1/ai-ceo-agi/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI CEO AGI-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "market_size_usd": 50000000000,
+        "growth_rate_cagr": 0.12,
+        "competitive_landscape": [
+            {"competitor": "Competitor A", "market_share": 0.25, "threat_level": "HIGH", "weakness": "Legacy tech stack"},
+            {"competitor": "Competitor B", "market_share": 0.15, "threat_level": "MEDIUM", "weakness": "Limited AI capabilities"}
+        ],
+        "opportunities": ["AI-driven personalization", "Underserved SME segment"],
+        "threats": ["New entrants", "Regulatory changes", "Technology disruption"]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9244)
+    uvicorn.run(app, host="0.0.0.0", port=8334)

@@ -1,19 +1,14 @@
-﻿# AI Personalized Learning Platform
+# AI Personalized Learning Platform
 
 ## Description
-AI-powered Personalized Learning platform providing scalable infrastructure and orchestration services
+Adaptive learning platform that personalizes educational content, pacing, and assessment based on individual student performance, learning style, and knowledge gaps using AI-driven recommendations.
 
 ## Architecture
-
-The AI Personalized Learning Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-personalized-learning-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + mobile app
+- **Backend**: FastAPI with ML engine
+- **AI**: Reinforcement learning + knowledge tracing
+- **Database**: PostgreSQL + Neo4j (knowledge graph)
+- **CDN**: Content delivery for learning materials
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-personalized-learning-platform/process | Process input data and return results |
-| POST | /api/v1/ai-personalized-learning-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-personalized-learning-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-personalized-learning-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-personalized-learning-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-personalized-learning-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-personalized-learning-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/learning/profile | Create learner profile |
+| GET | /api/v1/learning/recommend | Get personalized recommendations |
+| POST | /api/v1/learning/progress | Track learning progress |
+| GET | /api/v1/learning/assessment | Get adaptive assessment |
+| POST | /api/v1/learning/content | Get learning content |
+| GET | /api/v1/learning/analytics | Get learning analytics |
+| POST | /api/v1/learning/goal | Set learning goals |
+| GET | /api/v1/learning/path | Get learning path |
 
 ## Real-Time AI Integration
 

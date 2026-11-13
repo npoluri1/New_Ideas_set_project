@@ -1,19 +1,14 @@
-﻿# AI Fraud Detection Network
+# AI Fraud Detection Network
 
 ## Description
-AI-powered Fraud Detection platform for distributed connectivity and intelligent communication
+Real-time AI-powered fraud detection system for banking transactions using graph neural networks, anomaly detection, and behavioral analytics to prevent financial fraud across multiple channels.
 
 ## Architecture
-
-The AI Fraud Detection Network follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fraud-detection-network/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Stream Processor**: Kafka + Flink for real-time transaction analysis
+- **ML Models**: Graph Neural Networks, Isolation Forest, XGBoost ensembles
+- **Rule Engine**: Configurable business rules for compliance
+- **Case Management**: Investigation workflow with alert triage
+- **Dashboard**: Real-time fraud monitoring and reporting
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fraud-detection-network/process | Process input data and return results |
-| POST | /api/v1/ai-fraud-detection-network/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fraud-detection-network/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fraud-detection-network/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fraud-detection-network/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fraud-detection-network/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fraud-detection-network/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/fraud/analyze` | POST | Analyze transaction for fraud |
+| `/api/v1/fraud/alerts` | GET | Get active fraud alerts |
+| `/api/v1/fraud/alerts/{id}` | GET | Get alert details |
+| `/api/v1/fraud/alerts/{id}/action` | POST | Take action on alert |
+| `/api/v1/fraud/rules` | GET | Get fraud detection rules |
+| `/api/v1/fraud/rules` | POST | Create new fraud rule |
+| `/api/v1/fraud/network` | GET | Get fraud network graph |
+| `/api/v1/fraud/metrics` | GET | Get fraud detection metrics |
 
 ## Real-Time AI Integration
 

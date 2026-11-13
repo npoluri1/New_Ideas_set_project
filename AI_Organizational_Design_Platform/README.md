@@ -1,19 +1,14 @@
-﻿# AI Organizational Design Platform
+# AI Organizational Design Platform
 
 ## Description
-AI-powered Organizational Design platform providing scalable infrastructure and orchestration services
+An AI-powered platform that designs, analyzes, and optimizes organizational structures. Recommends team structures, reporting lines, spans of control, and communication flows based on business strategy and culture goals.
 
 ## Architecture
-
-The AI Organizational Design Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-organizational-design-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Structure Designer**: Creates optimal organizational structures
+- **Team Composer**: Designs teams with balanced skills and roles
+- **Communication Analyzer**: Models and optimizes information flow
+- **Culture Designer**: Recommends culture-building practices
+- **Change Planner**: Creates organizational change management plans
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-organizational-design-platform/process | Process input data and return results |
-| POST | /api/v1/ai-organizational-design-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-organizational-design-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-organizational-design-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-organizational-design-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-organizational-design-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-organizational-design-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/org/design` | Design organizational structure |
+| POST | `/api/v1/org/analyze` | Analyze current organization |
+| POST | `/api/v1/org/team-compose` | Compose optimal teams |
+| POST | `/api/v1/org/communication` | Analyze communication flows |
+| POST | `/api/v1/org/culture` | Design culture initiatives |
+| POST | `/api/v1/org/restructure` | Plan restructuring |
+| POST | `/api/v1/org/effectiveness` | Measure organizational effectiveness |
+| POST | `/api/v1/org/benchmark` | Benchmark against industry |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Longevity Research System
+# AI Longevity Research System
 
 ## Description
-AI-powered Longevity Research platform for intelligent monitoring, control, and automated operations
+AI-powered longevity research platform for aging clock analysis, biological age assessment, drug target discovery for aging, and personalized longevity intervention recommendations.
 
 ## Architecture
-
-The AI Longevity Research System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-longevity-research-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Aging Clocks**: DNA methylation, transcriptomic, proteomic aging models
+- **Target Discovery**: Drug target identification for aging pathways
+- **Intervention Testing**: In silico screening of longevity compounds
+- **Biomarker Analysis**: Biological age and healthspan biomarkers
+- **Personalized Longevity**: Tailored intervention recommendations
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-longevity-research-system/process | Process input data and return results |
-| POST | /api/v1/ai-longevity-research-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-longevity-research-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-longevity-research-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-longevity-research-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-longevity-research-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-longevity-research-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/longevity/biological-age` | POST | Calculate biological age |
+| `/api/v1/longevity/aging-clock` | POST | DNA methylation age clock |
+| `/api/v1/longevity/targets` | POST | Identify longevity targets |
+| `/api/v1/longevity/interventions` | POST | Screen interventions |
+| `/api/v1/longevity/biomarkers` | POST | Analyze aging biomarkers |
+| `/api/v1/longevity/plan` | POST | Personalized longevity plan |
+| `/api/v1/longevity/lifespan-predict` | POST | Predict lifespan/healthspan |
+| `/api/v1/longevity/report` | GET | Generate longevity report |
 
 ## Real-Time AI Integration
 

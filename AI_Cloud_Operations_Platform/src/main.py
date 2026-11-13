@@ -1,180 +1,160 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cloud Operations Platform",
-    description="API for AI Cloud Operations Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cloud Operations Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ProvisionRequest(BaseModel):
+    provider: str = "aws"
+    resources: List[dict]
+    region: str = "us-east-1"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CostAnalyzeRequest(BaseModel):
+    provider: Optional[str] = None
+    period: str = "30d"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OptimizeRequest(BaseModel):
+    provider: str = "aws"
+    services: List[str] = []
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ComplianceRequest(BaseModel):
+    provider: str
+    framework: str = "SOC2"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cloud Operations Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class SecurityScanRequest(BaseModel):
+    provider: str
+    scope: str = "all"
 
+class InventoryRequest(BaseModel):
+    provider: Optional[str] = None
 
-@app.post("/api/v1/ai-cloud-operations-platform/process")
-async def process(req: QueryRequest):
+class RightsizeRequest(BaseModel):
+    provider: str = "aws"
+    resources: List[str] = []
+
+class CostForecastRequest(BaseModel):
+    provider: str
+    months_ahead: int = 3
+
+@app.post("/api/v1/cloud/provision")
+async def cloud_provision(req: ProvisionRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cloud-operations-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cloud-operations-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "provision_id": f"prov-{datetime.now().timestamp():.0f}",
+            "provider": req.provider,
+            "resources_provisioned": len(req.resources),
+            "details": [{"type": r.get("type", "unknown"), "id": f"{r.get('type', 'res')}-{i}"} for i, r in enumerate(req.resources)],
+            "estimated_monthly_cost": round(random.uniform(500, 5000), 2),
+            "status": "provisioning"
         }
     }
-@app.put("/api/v1/ai-cloud-operations-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/cloud/cost-analyze")
+async def cloud_cost_analyze(req: CostAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cloud-operations-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cloud-operations-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "period": req.period,
+            "total_spend": 45230.50,
+            "by_service": {"EC2": 18500, "RDS": 8900, "Lambda": 3200, "S3": 2100, "Other": 12530.50},
+            "trend": "+5.2% vs previous period",
+            "anomalies": ["Lambda costs increased 23% - investigate"]
         }
     }
-@app.post("/api/v1/ai-cloud-operations-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/cloud/optimize")
+async def cloud_optimize(req: OptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "provider": req.provider,
+            "savings_opportunities": [
+                {"resource": "web-server-asg", "type": "rightsize", "estimated_savings": 3200, "action": "Change from t3.xlarge to t3.large"},
+                {"resource": "db-primary", "type": "reserved_instance", "estimated_savings": 5400, "action": "Purchase 1yr RI"},
+                {"resource": "dev-env", "type": "schedule", "estimated_savings": 1800, "action": "Implement auto-shutdown nights/weekends"}
+            ],
+            "total_potential_savings": 10400
+        }
+    }
+
+@app.post("/api/v1/cloud/compliance")
+async def cloud_compliance(req: ComplianceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "framework": req.framework,
+            "overall_compliance": 94.5,
+            "checks": [
+                {"control": "CM-01", "description": "Encryption at rest", "status": "pass"},
+                {"control": "CM-02", "description": "Access logging", "status": "pass"},
+                {"control": "CM-03", "description": "Network segmentation", "status": "fail"},
+                {"control": "CM-04", "description": "Backup retention", "status": "pass"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/cloud/security-scan")
+async def cloud_security_scan(req: SecurityScanRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "findings": [
+                {"severity": "high", "resource": "s3-bucket-data", "issue": "Publicly accessible", "fix": "Enable block public access"},
+                {"severity": "medium", "resource": "sg-web", "issue": "Port 22 open to 0.0.0.0/0", "fix": "Restrict SSH access"},
+                {"severity": "low", "resource": "iam-role-app", "issue": "Overprivileged", "fix": "Apply least privilege"}
+            ],
+            "score": 78.5
+        }
+    }
+
+@app.post("/api/v1/cloud/inventory")
+async def cloud_inventory(req: InventoryRequest):
+    return {
+        "status": "success",
+        "result": {
+            "total_resources": 342,
+            "by_type": {"compute": 45, "database": 12, "storage": 67, "network": 89, "other": 129},
+            "by_provider": {"aws": 210, "azure": 88, "gcp": 44}
+        }
+    }
+
+@app.post("/api/v1/cloud/rightsize")
+async def cloud_rightsize(req: RightsizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "recommendations": [
+                {"resource": "app-server-01", "current": "t3.xlarge", "recommended": "t3.large", "utilization": 23, "savings_pct": 50},
+                {"resource": "worker-02", "current": "m5.2xlarge", "recommended": "m5.xlarge", "utilization": 35, "savings_pct": 50}
+            ]
+        }
+    }
+
+@app.post("/api/v1/cloud/cost-forecast")
+async def cloud_cost_forecast(req: CostForecastRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "months_ahead": req.months_ahead,
+            "forecast": [
+                {"month": "Jun 2026", "estimated": 46800, "lower_bound": 43200, "upper_bound": 50400},
+                {"month": "Jul 2026", "estimated": 48500, "lower_bound": 44500, "upper_bound": 52500},
+                {"month": "Aug 2026", "estimated": 50200, "lower_bound": 46000, "upper_bound": 54400}
+            ],
+            "growth_rate": "3.5% month-over-month",
+            "confidence": "medium"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9042)
+    uvicorn.run(app, host="0.0.0.0", port=8110)

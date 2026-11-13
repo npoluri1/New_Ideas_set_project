@@ -1,19 +1,14 @@
-﻿# AI Industrial Robotics System
+# AI Industrial Robotics System
 
-## Description
-AI-powered Industrial Robotics platform for intelligent monitoring, control, and automated operations
+AI-powered industrial automation platform for manufacturing. Handles production planning, quality control, machine optimization, and predictive maintenance.
 
 ## Architecture
 
-The AI Industrial Robotics System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-industrial-robotics-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Orders] -> [Production Planner] -> [Machine Control] -> [Quality Inspection] -> [Analytics]
+                                          |
+                                   [Predictive Maintenance]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-industrial-robotics-system/process | Process input data and return results |
-| POST | /api/v1/ai-industrial-robotics-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-industrial-robotics-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-industrial-robotics-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-industrial-robotics-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-industrial-robotics-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-industrial-robotics-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/production/plan` | Create production plan |
+| POST | `/api/v1/production/report-status` | Report machine status |
+| POST | `/api/v1/quality/inspect` | Quality inspection |
+| GET | `/api/v1/production/line/{id}` | Production line status |
+| POST | `/api/v1/production/optimize` | Optimize production |
+| POST | `/api/v1/maintenance/schedule` | Schedule maintenance |
 
 ## Real-Time AI Integration
 

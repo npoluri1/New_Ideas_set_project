@@ -1,19 +1,14 @@
-﻿# AI Identity Protection System
+# AI Identity Protection System
 
-## Description
-AI-powered Identity Protection platform for intelligent monitoring, control, and automated operations
+Protects user identities across the enterprise with behavioral biometrics, risk-based authentication, and continuous monitoring. Detects credential theft, account takeover, and insider threats.
 
 ## Architecture
 
-The AI Identity Protection System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-identity-protection-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Auth Events] -> [Behavioral Engine] -> [Risk Assessment] -> [Protection Actions]
+                     |
+              [ML Models / UEBA]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-identity-protection-system/process | Process input data and return results |
-| POST | /api/v1/ai-identity-protection-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-identity-protection-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-identity-protection-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-identity-protection-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-identity-protection-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-identity-protection-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/identity/verify-login` | Verify login attempt |
+| POST | `/api/v1/identity/analyze-behavior` | Analyze user behavior |
+| POST | `/api/v1/identity/risk-profile` | Get/create risk profile |
+| POST | `/api/v1/identity/events` | Report identity event |
+| GET | `/api/v1/identity/protection-status` | System status |
+| POST | `/api/v1/identity/revoke-sessions` | Revoke user sessions |
+| POST | `/api/v1/identity/credential-check` | Check credential safety |
 
 ## Real-Time AI Integration
 

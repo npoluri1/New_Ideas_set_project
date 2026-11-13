@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Enterprise Strategy Engine
 
 > **Project Directory:** `AI_Enterprise_Strategy_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.756312
+> **Last Generated:** 2026-05-30T19:57:19.465743
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Enterprise Strategy Engine
+An AI-powered strategic planning engine that helps enterprises analyze markets, formulate strategies, evaluate competitive positions, and plan long-term business initiatives. Combines data analysis with strategic frameworks.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 172 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,265 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-enterprise-strategy-engine/optimize` | optimize |
+| `POST` | `/api/v1/strategy/analyze-market` | strategy_market_analyze |
+| `POST` | `/api/v1/strategy/formulate` | strategy_formulate |
+| `POST` | `/api/v1/strategy/competitive` | strategy_competitive |
+| `POST` | `/api/v1/strategy/scenario` | strategy_scenario |
+| `POST` | `/api/v1/strategy/swot` | strategy_swot |
+| `POST` | `/api/v1/strategy/roadmap` | strategy_roadmap |
+| `POST` | `/api/v1/strategy/scorecard` | strategy_scorecard |
+| `POST` | `/api/v1/strategy/align` | strategy_align |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>strategy_market_analyze</b> — <code>/api/v1/strategy/analyze-market</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Enterprise Strategy Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-enterprise-strategy-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-enterprise-strategy-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/strategy/analyze-market")
+async def strategy_market_analyze(req: MarketAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "endpoint": "/api/v1/ai-enterprise-strategy-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Enterprise Strategy Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "market": req.market,
+            "region": req.region,
+            "tam": "$45B",
+            "sam": "$12B",
+            "som": "$3.5B",
+            "growth_rate": "12.5% CAGR",
+            "trends": ["AI adoption accelerating", "Regulatory changes pending", "Remote work driving demand"],
+            "key_players": ["Competitor A (25%)", "Competitor B (18%)", "Competitor C (12%)"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>strategy_formulate</b> — <code>/api/v1/strategy/formulate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/strategy/formulate")
+async def strategy_formulate(req: StrategyFormulateRequest):
+    strategy_id = f"strat-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": strategy_id,
+            "direction": "Differentiated leadership through AI-powered solutions",
+            "pillars": [
+                {"pillar": "Product Innovation", "initiatives": ["AI features", "Platform API"], "investment": "$5M"},
+                {"pillar": "Market Expansion", "initiatives": ["Enterprise segment", "Asia Pacific"], "investment": "$3M"},
+                {"pillar": "Operational Excellence", "initiatives": ["Automation", "Cost optimization"], "investment": "$2M"}
+            ],
+            "total_investment": "$10M over 3 years"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>strategy_competitive</b> — <code>/api/v1/strategy/competitive</code></summary>
+
+```python
+@app.post("/api/v1/strategy/competitive")
+async def strategy_competitive(req: CompetitiveRequest):
+    return {
+        "status": "success",
+        "result": {
+            "market": req.market,
+            "matrix": [
+                {"competitor": c, "strengths": ["Brand", "Distribution"], "weaknesses": ["Innovation speed", "Cost structure"], "threat_level": "medium"}
+                for c in req.competitors
+            ],
+            "our_positioning": "Premium AI-first solution with superior customer experience"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (172 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Enterprise Strategy Engine",
-    description="API for AI Enterprise Strategy Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Enterprise Strategy Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MarketAnalyzeRequest(BaseModel):
+    market: str
+    region: str = "global"
+    segments: List[str] = []
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class StrategyFormulateRequest(BaseModel):
+    company_context: str
+    objectives: List[str] = []
+    constraints: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CompetitiveRequest(BaseModel):
+    competitors: List[str]
+    market: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ScenarioRequest(BaseModel):
+    strategy_id: str
+    variables: dict = {}
+    horizon: str = "3 years"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Enterprise Strategy Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class SwotRequest(BaseModel):
+    company: str
+    industry: str
 
+class RoadmapRequest(BaseModel):
+    strategy_id: str
+    horizon_years: int = 3
 
-@app.post("/api/v1/ai-enterprise-strategy-engine/process")
-async def process(req: QueryRequest):
+class ScorecardRequest(BaseModel):
+    strategy_id: str
+    metrics: dict = {}
+
+class AlignRequest(BaseModel):
+    strategy_id: str
+    departments: List[str] = []
+
+@app.post("/api/v1/strategy/analyze-market")
+async def strategy_market_analyze(req: MarketAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "endpoint": "/api/v1/ai-enterprise-strategy-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Enterprise Strategy Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-enterprise-strategy-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "endpoint": "/api/v1/ai-enterprise-strategy-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Enterprise Strategy Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-enterprise-strategy-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "market": req.market,
+            "region": req.region,
+            "tam": "$45B",
+            "sam": "$12B",
+            "som": "$3.5B",
+            "growth_rate": "12.5% CAGR",
+            "trends": ["AI adoption accelerating", "Regulatory changes pending", "Remote work driving demand"],
+            "key_players": ["Competitor A (25%)", "Competitor B (18%)", "Competitor C (12%)"]
         }
     }
-@app.put("/api/v1/ai-enterprise-strategy-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/strategy/formulate")
+async def strategy_formulate(req: StrategyFormulateRequest):
+    strategy_id = f"strat-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-enterprise-strategy-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "endpoint": "/api/v1/ai-enterprise-strategy-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Enterprise Strategy Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-enterprise-strategy-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "strategy_id": strategy_id,
+            "direction": "Differentiated leadership through AI-powered solutions",
+            "pillars": [
+                {"pillar": "Product Innovation", "initiatives": ["AI features", "Platform API"], "investment": "$5M"},
+                {"pillar": "Market Expansion", "initiatives": ["Enterprise segment", "Asia Pacific"], "investment": "$3M"},
+                {"pillar": "Operational Excellence", "initiatives": ["Automation", "Cost optimization"], "investment": "$2M"}
+            ],
+            "total_investment": "$10M over 3 years"
         }
     }
-@app.post("/api/v1/ai-enterprise-strategy-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/strategy/competitive")
+async def strategy_competitive(req: CompetitiveRequest):
     return {
         "status": "success",
-        "service": "AI Enterprise Strategy Engine",
-        "endpoint": "/api/v1/ai-enterprise-strategy-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "market": req.market,
+            "matrix": [
+                {"competitor": c, "strengths": ["Brand", "Distribution"], "weaknesses": ["Innovation speed", "Cost structure"], "threat_level": "medium"}
+                for c in req.competitors
+            ],
+            "our_positioning": "Premium AI-first solution with superior customer experience"
+        }
+    }
+
+@app.post("/api/v1/strategy/scenario")
+async def strategy_scenario(req: ScenarioRequest):
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": req.strategy_id,
+            "horizon": req.horizon,
+            "scenarios": [
+                {"name": "Accelerated Growth", "probability": 0.25, "revenue_impact": "+40%", "actions": ["Hire aggressively", "Expand globally"]},
+                {"name": "Base Case", "probability": 0.50, "revenue_impact": "+20%", "actions": ["Steady execution", "Optimize operations"]},
+                {"name": "Market Downturn", "probability": 0.25, "revenue_impact": "-10%", "actions": ["Preserve cash", "Focus on core"]}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Enterprise Strategy Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/strategy/swot")
+async def strategy_swot(req: SwotRequest):
+    return {
+        "status": "success",
+        "result": {
+            "company": req.company,
+            "swot": {
+                "strengths": ["Strong brand", "Patent portfolio", "Talented team"],
+                "weaknesses": ["High cost structure", "Slow decision making"],
+                "opportunities": ["AI market growth", "International expansion", "Strategic partnerships"],
+                "threats": ["New entrants", "Regulatory changes", "Economic uncertainty"]
+            },
+            "recommended_strategy": "S-O: Leverage strengths to capture AI market opportunity"
+        }
+    }
+
+@app.post("/api/v1/strategy/roadmap")
+async def strategy_roadmap(req: RoadmapRequest):
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": req.strategy_id,
+            "horizon_years": req.horizon_years,
+            "phases": [
+                {"year": 1, "focus": "Foundation & core growth", "milestones": ["Product launch", "50 enterprise customers"]},
+                {"year": 2, "focus": "Scale & expand", "milestones": ["International expansion", "Platform API"]},
+                {"year": 3, "focus": "Market leadership", "milestones": ["Market share: 20%", "Adjacent markets"]}
+            ]
+        }
+    }
+
+@app.post("/api/v1/strategy/scorecard")
+async def strategy_scorecard(req: ScorecardRequest):
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": req.strategy_id,
+            "scorecard": {
+                "financial": {"score": 85, "metrics": ["revenue_growth", "profit_margin", "roi"]},
+                "customer": {"score": 80, "metrics": ["satisfaction", "retention", "acquisition"]},
+                "internal": {"score": 75, "metrics": ["efficiency", "quality", "cycle_time"]},
+                "learning": {"score": 82, "metrics": ["training", "innovation", "engagement"]}
+            },
+            "overall": 80.5
+        }
+    }
+
+@app.post("/api/v1/strategy/align")
+async def strategy_align(req: AlignRequest):
+    return {
+        "status": "success",
+        "result": {
+            "strategy_id": req.strategy_id,
+            "alignment_checks": [
+                {"department": d, "alignment_score": round(random.uniform(0.6, 0.95), 2), "gaps": [], "recommendations": ["Align OKRs"]}
+                for d in req.departments
+            ],
+            "overall_alignment": 0.78
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9068)
+    uvicorn.run(app, host="0.0.0.0", port=8136)
 
 ```
 
@@ -1167,8 +1189,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1200,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Enterprise Strategy Engine
+# AI Enterprise Strategy Engine
 
 ## Description
-AI-powered Enterprise Strategy platform for advanced reasoning, computation, and decision intelligence
+An AI-powered strategic planning engine that helps enterprises analyze markets, formulate strategies, evaluate competitive positions, and plan long-term business initiatives. Combines data analysis with strategic frameworks.
 
 ## Architecture
-
-The AI Enterprise Strategy Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-enterprise-strategy-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Market Analyzer**: Deep market analysis and trend identification
+- **Strategy Formulator**: Generates strategic options and recommendations
+- **Competitive Intel**: Competitive landscape analysis and positioning
+- **Scenario Planner**: Multi-scenario strategy evaluation
+- **Strategy Tracker**: Monitors strategy execution and outcomes
 
 
 ## Unified Tech Stack
@@ -1222,16 +1238,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-enterprise-strategy-engine/process | Process input data and return results |
-| POST | /api/v1/ai-enterprise-strategy-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-enterprise-strategy-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-enterprise-strategy-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-enterprise-strategy-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-enterprise-strategy-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-enterprise-strategy-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/strategy/analyze-market` | Analyze market dynamics |
+| POST | `/api/v1/strategy/formulate` | Formulate strategic options |
+| POST | `/api/v1/strategy/competitive` | Analyze competitive landscape |
+| POST | `/api/v1/strategy/scenario` | Run scenario planning |
+| POST | `/api/v1/strategy/swot` | Perform SWOT analysis |
+| POST | `/api/v1/strategy/roadmap` | Generate strategic roadmap |
+| POST | `/api/v1/strategy/scorecard` | Evaluate strategy scorecard |
+| POST | `/api/v1/strategy/align` | Align strategy with execution |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1354,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Enterprise Strategy Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Enterprise Strategy platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Enterprise Strategy Engine — an AI-powered strategic planning system that helps enterprises analyze markets, formulate strategies, and evaluate competitive positions.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze market dynamics and trends
+- Formulate strategic options and recommendations
+- Analyze competitive landscape and positioning
+- Run multi-scenario strategic planning
+- Perform SWOT analysis
+- Generate strategic roadmaps
+- Evaluate strategy with balanced scorecard
+- Align strategy with execution
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9068/api/v1/ai-enterprise-strategy-engine/
+Apply strategic management frameworks. Think long-term while considering short-term implications. Base recommendations on data and market realities.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1481,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/strategy/analyze-market`
 
-**Description:** health_check
+**Description:** strategy_market_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/strategy/analyze-market \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_market_analyze"}'
 ```
 
-#### `POST /api/v1/ai-enterprise-strategy-engine/optimize`
+#### `POST /api/v1/strategy/formulate`
 
-**Description:** optimize
+**Description:** strategy_formulate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-enterprise-strategy-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/strategy/formulate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for strategy_formulate"}'
+```
+
+#### `POST /api/v1/strategy/competitive`
+
+**Description:** strategy_competitive
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/competitive \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_competitive"}'
+```
+
+#### `POST /api/v1/strategy/scenario`
+
+**Description:** strategy_scenario
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/scenario \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_scenario"}'
+```
+
+#### `POST /api/v1/strategy/swot`
+
+**Description:** strategy_swot
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/swot \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_swot"}'
+```
+
+#### `POST /api/v1/strategy/roadmap`
+
+**Description:** strategy_roadmap
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/roadmap \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_roadmap"}'
+```
+
+#### `POST /api/v1/strategy/scorecard`
+
+**Description:** strategy_scorecard
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/scorecard \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_scorecard"}'
+```
+
+#### `POST /api/v1/strategy/align`
+
+**Description:** strategy_align
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/strategy/align \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for strategy_align"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1661,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Enterprise Strategy Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai enterprise strategy engine
 
 ### Logging
@@ -1648,13 +1720,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:59.487666 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.214216 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.273628 |
-| `README.md` | 7028 bytes | 2026-05-30T19:56:35.214216 |
-| `prompts/system-prompt.md` | 4667 bytes | 2026-05-30T19:56:35.218656 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.219665 |
+| `src/main.py` | 6451 bytes | 2026-05-30T16:24:58.708804 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.997261 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:11.851018 |
+| `README.md` | 6580 bytes | 2026-05-30T19:56:34.998283 |
+| `prompts/system-prompt.md` | 4419 bytes | 2026-05-30T19:56:34.998283 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.998283 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Enterprise Strategy Engine — part of the 507-project AI catalog.*

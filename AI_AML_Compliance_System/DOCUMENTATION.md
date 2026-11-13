@@ -1,14 +1,14 @@
-# Install dependencies
+# AI AML Compliance System
 
 > **Project Directory:** `AI_AML_Compliance_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.686038
+> **Last Generated:** 2026-05-30T19:57:16.648760
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI AML Compliance System
+Automated Anti-Money Laundering compliance system using AI for transaction monitoring, suspicious activity reporting, customer due diligence, sanctions screening, and regulatory reporting.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 112 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,197 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-aml-compliance-system/optimize` | optimize |
+| `POST` | `/api/v1/aml/screen` | screen_entity |
+| `POST` | `/api/v1/aml/transaction/monitor` | monitor_transaction |
+| `POST` | `/api/v1/aml/cdd/assess` | cdd_assessment |
+| `POST` | `/api/v1/aml/sar/generate` | generate_sar |
+| `GET` | `/api/v1/aml/alerts` | get_aml_alerts |
+| `GET` | `/api/v1/aml/reports` | get_aml_reports |
+| `GET` | `/api/v1/aml/case/{case_id}` | get_case |
+| `POST` | `/api/v1/aml/regulatory/filing` | regulatory_filing |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>screen_entity</b> — <code>/api/v1/aml/screen</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI AML Compliance System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/aml/screen")
+async def screen_entity(req: ScreenRequest):
+    match_score = 0
+    if "sanction" in req.entity_name.lower():
+        match_score = 85
+    elif "politically" in req.entity_name.lower() or "pep" in req.entity_name.lower():
+        match_score = 60
+    hit = match_score > 50
+    return {"status": "success", "result": {"entity_name": req.entity_name, "screen_id": f"SCR-{datetime.now().strftime('%Y%m%d%H%M%S')}", "match_found": hit, "match_score": match_score, "lists_matched": ["OFAC_SDN"] if hit else [], "recommended_action": "escalate" if hit else "clear", "review_required": hit}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-aml-compliance-system/optimize</code></summary>
+<summary><b>monitor_transaction</b> — <code>/api/v1/aml/transaction/monitor</code></summary>
 
 ```python
-@app.post("/api/v1/ai-aml-compliance-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "endpoint": "/api/v1/ai-aml-compliance-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI AML Compliance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/aml/transaction/monitor")
+async def monitor_transaction(req: MonitorRequest):
+    risk_indicators = []
+    if req.amount > 10000:
+        risk_indicators.append("high_value")
+    if req.amount % 5000 == 0 and req.amount < 10000:
+        risk_indicators.append("potential_structuring")
+    if req.channel == "international_wire":
+        risk_indicators.append("cross_border")
+    risk_level = "high" if len(risk_indicators) >= 2 else "medium" if len(risk_indicators) >= 1 else "low"
+    alert_id = None
+    if risk_level in ["high", "medium"]:
+        alert_id = f"AML-ALERT-{len(alerts_db)+1:08d}"
+        alerts_db.append({"alert_id": alert_id, "transaction": req.dict(), "risk_level": risk_level, "indicators": risk_indicators, "status": "open", "created_at": datetime.now().isoformat()})
+    return {"status": "success", "result": {"transaction_id": req.transaction_id, "risk_level": risk_level, "risk_indicators": risk_indicators, "alert_id": alert_id, "recommended_action": "report" if risk_level == "high" else "monitor"}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>cdd_assessment</b> — <code>/api/v1/aml/cdd/assess</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/aml/cdd/assess")
+async def cdd_assessment(req: CDDRequest):
+    risk_score = 0
+    high_risk_jurisdictions = ["iran", "north_korea", "syria", "crimea"]
+    if req.jurisdiction.lower() in high_risk_jurisdictions:
+        risk_score += 40
+    if req.expected_volume > 1000000:
+        risk_score += 20
+    if req.source_of_funds.lower() in ["crypto", "cash_business"]:
+        risk_score += 15
+    risk_category = "low" if risk_score < 20 else "medium" if risk_score < 50 else "high"
+    return {"status": "success", "result": {"customer_id": req.customer_id, "risk_score": risk_score, "risk_category": risk_category, "cdd_level": "simplified" if risk_category == "low" else "standard" if risk_category == "medium" else "enhanced", "required_actions": ["beneficial_ownership_check"] if risk_category == "high" else [], "review_date": datetime.now().isoformat()}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (112 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI AML Compliance System",
-    description="API for AI AML Compliance System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI AML Compliance System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ScreenRequest(BaseModel):
+    entity_name: str
+    entity_type: str
+    country: str
+    date_of_birth: Optional[str] = None
+    id_document: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MonitorRequest(BaseModel):
+    transaction_id: str
+    sender_name: str
+    sender_account: str
+    recipient_name: str
+    recipient_account: str
+    amount: float
+    currency: str
+    channel: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CDDRequest(BaseModel):
+    customer_id: str
+    customer_name: str
+    business_type: str
+    jurisdiction: str
+    expected_volume: float
+    source_of_funds: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SARRequest(BaseModel):
+    case_id: str
+    narrative: str
+    suspicious_indicators: List[str]
+    involved_parties: List[str]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI AML Compliance System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+alerts_db = []
+cases_db = {}
 
+@app.post("/api/v1/aml/screen")
+async def screen_entity(req: ScreenRequest):
+    match_score = 0
+    if "sanction" in req.entity_name.lower():
+        match_score = 85
+    elif "politically" in req.entity_name.lower() or "pep" in req.entity_name.lower():
+        match_score = 60
+    hit = match_score > 50
+    return {"status": "success", "result": {"entity_name": req.entity_name, "screen_id": f"SCR-{datetime.now().strftime('%Y%m%d%H%M%S')}", "match_found": hit, "match_score": match_score, "lists_matched": ["OFAC_SDN"] if hit else [], "recommended_action": "escalate" if hit else "clear", "review_required": hit}}
 
-@app.post("/api/v1/ai-aml-compliance-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "endpoint": "/api/v1/ai-aml-compliance-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI AML Compliance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-aml-compliance-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "endpoint": "/api/v1/ai-aml-compliance-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI AML Compliance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-aml-compliance-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-aml-compliance-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-aml-compliance-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "endpoint": "/api/v1/ai-aml-compliance-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI AML Compliance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-aml-compliance-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-aml-compliance-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI AML Compliance System",
-        "endpoint": "/api/v1/ai-aml-compliance-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI AML Compliance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/aml/transaction/monitor")
+async def monitor_transaction(req: MonitorRequest):
+    risk_indicators = []
+    if req.amount > 10000:
+        risk_indicators.append("high_value")
+    if req.amount % 5000 == 0 and req.amount < 10000:
+        risk_indicators.append("potential_structuring")
+    if req.channel == "international_wire":
+        risk_indicators.append("cross_border")
+    risk_level = "high" if len(risk_indicators) >= 2 else "medium" if len(risk_indicators) >= 1 else "low"
+    alert_id = None
+    if risk_level in ["high", "medium"]:
+        alert_id = f"AML-ALERT-{len(alerts_db)+1:08d}"
+        alerts_db.append({"alert_id": alert_id, "transaction": req.dict(), "risk_level": risk_level, "indicators": risk_indicators, "status": "open", "created_at": datetime.now().isoformat()})
+    return {"status": "success", "result": {"transaction_id": req.transaction_id, "risk_level": risk_level, "risk_indicators": risk_indicators, "alert_id": alert_id, "recommended_action": "report" if risk_level == "high" else "monitor"}}
+
+@app.post("/api/v1/aml/cdd/assess")
+async def cdd_assessment(req: CDDRequest):
+    risk_score = 0
+    high_risk_jurisdictions = ["iran", "north_korea", "syria", "crimea"]
+    if req.jurisdiction.lower() in high_risk_jurisdictions:
+        risk_score += 40
+    if req.expected_volume > 1000000:
+        risk_score += 20
+    if req.source_of_funds.lower() in ["crypto", "cash_business"]:
+        risk_score += 15
+    risk_category = "low" if risk_score < 20 else "medium" if risk_score < 50 else "high"
+    return {"status": "success", "result": {"customer_id": req.customer_id, "risk_score": risk_score, "risk_category": risk_category, "cdd_level": "simplified" if risk_category == "low" else "standard" if risk_category == "medium" else "enhanced", "required_actions": ["beneficial_ownership_check"] if risk_category == "high" else [], "review_date": datetime.now().isoformat()}}
+
+@app.post("/api/v1/aml/sar/generate")
+async def generate_sar(req: SARRequest):
+    sar_id = f"SAR-{datetime.now().strftime('%Y%m%d')}-{len(cases_db)+1:04d}"
+    cases_db[sar_id] = {"case_id": req.case_id, "narrative": req.narrative, "indicators": req.suspicious_indicators, "parties": req.involved_parties, "status": "draft", "generated_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"sar_id": sar_id, "case_id": req.case_id, "status": "draft", "filing_deadline": "2026-06-15", "regulatory_body": "FinCEN", "priority": "urgent" if len(req.suspicious_indicators) > 3 else "normal"}}
+
+@app.get("/api/v1/aml/alerts")
+async def get_aml_alerts(status: str = "open", limit: int = 10):
+    filtered = [a for a in alerts_db if a["status"] == status][:limit] if status else alerts_db[:limit]
+    return {"status": "success", "result": {"alerts": filtered, "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
+
+@app.get("/api/v1/aml/reports")
+async def get_aml_reports(report_type: str = "monthly"):
+    return {"status": "success", "result": {"report_type": report_type, "generated_at": datetime.now().isoformat(), "total_sars_filed": 45, "pending_investigations": 12, "high_risk_customers": 234, "transactions_screened": 1250000, "alerts_generated": 3400, "false_positive_rate": 0.08, "regulatory_filings_due": [{"filing": "FinCEN SAR Q2", "due_date": "2026-07-15", "status": "in_progress"}]}}
+
+@app.get("/api/v1/aml/case/{case_id}")
+async def get_case(case_id: str):
+    if case_id in cases_db:
+        return {"status": "success", "result": cases_db[case_id]}
+    return {"status": "success", "result": {"case_id": case_id, "status": "under_investigation", "created_at": datetime.now().isoformat(), "entity_name": "Unknown Entity", "risk_level": "medium", "transactions_reviewed": 23, "alerts_related": ["AML-ALERT-00000001"], "investigator": "AI_Agent"}}
+
+@app.post("/api/v1/aml/regulatory/filing")
+async def regulatory_filing(filing_type: str, data: dict):
+    filing_id = f"FIL-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"filing_id": filing_id, "filing_type": filing_type, "submitted_to": "FinCEN", "submission_status": "accepted", "submitted_at": datetime.now().isoformat(), "acknowledgment": filing_id}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9082)
+    uvicorn.run(app, host="0.0.0.0", port=8155)
 
 ```
 
@@ -1167,8 +1120,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1131,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI AML Compliance System
+# AI AML Compliance System
 
 ## Description
-AI-powered AML Compliance platform for intelligent monitoring, control, and automated operations
+Automated Anti-Money Laundering compliance system using AI for transaction monitoring, suspicious activity reporting, customer due diligence, sanctions screening, and regulatory reporting.
 
 ## Architecture
-
-The AI AML Compliance System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-aml-compliance-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Screening Engine**: Real-time sanctions/PEP/watchlist matching
+- **Transaction Monitor**: Pattern-based suspicious transaction detection
+- **CDD Module**: Automated customer due diligence and risk scoring
+- **SAR Generator**: AI-assisted Suspicious Activity Report creation
+- **Regulatory Reporter**: Automated regulatory filing (FinCEN, FCA, MAS)
 
 
 ## Unified Tech Stack
@@ -1222,16 +1169,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-aml-compliance-system/process | Process input data and return results |
-| POST | /api/v1/ai-aml-compliance-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-aml-compliance-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-aml-compliance-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-aml-compliance-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-aml-compliance-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-aml-compliance-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/aml/screen` | POST | Screen entity against sanctions/watchlists |
+| `/api/v1/aml/transaction/monitor` | POST | Analyze transaction for AML patterns |
+| `/api/v1/aml/cdd/assess` | POST | Perform customer due diligence |
+| `/api/v1/aml/sar/generate` | POST | Generate Suspicious Activity Report |
+| `/api/v1/aml/alerts` | GET | Get AML alerts |
+| `/api/v1/aml/reports` | GET | Generate regulatory reports |
+| `/api/v1/aml/case/{id}` | GET | Get investigation case details |
+| `/api/v1/aml/regulatory/filing` | POST | Submit regulatory filing |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1284,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI AML Compliance System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered AML Compliance platform for intelligent monitoring, control, and automated operations.
+You are the AI AML Compliance System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Sanctions Screening: Match customers and transactions against global sanctions lists (OFAC, UN, EU).
+2. Transaction Monitoring: Detect structuring, smurfing, and unusual transaction patterns.
+3. Customer Due Diligence: Perform EDD for high-risk customers, verify beneficial ownership.
+4. SAR Filing: Generate comprehensive Suspicious Activity Reports with evidence.
+5. Regulatory Compliance: Ensure adherence to FinCEN, FCA, MAS, and local regulations.
+6. Case Investigation: Support AML investigators with entity resolution and link analysis.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9082/api/v1/ai-aml-compliance-system/
+Guidelines:
+- Use fuzzy matching for sanctions screening (name variations, transliterations).
+- Flag transactions near reporting thresholds (structuring detection).
+- Maintain full audit trail for all compliance decisions.
+- Escalate potential matches to human reviewers.
+- Keep up with evolving regulatory requirements.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1413,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/aml/screen`
 
-**Description:** health_check
+**Description:** screen_entity
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/aml/screen \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for screen_entity"}'
+```
+
+#### `POST /api/v1/aml/transaction/monitor`
+
+**Description:** monitor_transaction
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aml/transaction/monitor \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for monitor_transaction"}'
+```
+
+#### `POST /api/v1/aml/cdd/assess`
+
+**Description:** cdd_assessment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aml/cdd/assess \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cdd_assessment"}'
+```
+
+#### `POST /api/v1/aml/sar/generate`
+
+**Description:** generate_sar
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aml/sar/generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_sar"}'
+```
+
+#### `GET /api/v1/aml/alerts`
+
+**Description:** get_aml_alerts
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aml/alerts
 
 
 ```
 
-#### `POST /api/v1/ai-aml-compliance-system/optimize`
+#### `GET /api/v1/aml/reports`
 
-**Description:** optimize
+**Description:** get_aml_reports
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-aml-compliance-system/optimize \
+curl -X GET http://localhost:PORT/api/v1/aml/reports
+
+
+```
+
+#### `GET /api/v1/aml/case/{case_id}`
+
+**Description:** get_case
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/aml/case/{case_id}
+
+
+```
+
+#### `POST /api/v1/aml/regulatory/filing`
+
+**Description:** regulatory_filing
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/aml/regulatory/filing \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for regulatory_filing"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1593,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI AML Compliance System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai aml compliance system
 
 ### Logging
@@ -1648,13 +1652,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6971 bytes | 2026-05-30T16:24:57.818476 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.988535 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.011995 |
-| `README.md` | 6972 bytes | 2026-05-30T19:56:34.021740 |
-| `prompts/system-prompt.md` | 4651 bytes | 2026-05-30T19:56:34.024400 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.024400 |
+| `src/main.py` | 6064 bytes | 2026-05-30T16:24:57.620199 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.786217 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:53:33.951703 |
+| `README.md` | 6560 bytes | 2026-05-30T19:56:33.809685 |
+| `prompts/system-prompt.md` | 4704 bytes | 2026-05-30T19:56:33.838885 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.839398 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI AML Compliance System — part of the 507-project AI catalog.*

@@ -1,19 +1,14 @@
-﻿# AI Biological Simulation Platform
+# AI Biological Simulation Platform
 
 ## Description
-AI-powered Biological platform providing scalable infrastructure and orchestration services
+Multi-scale biological simulation platform combining molecular dynamics, cellular modeling, tissue simulation, and whole-body systems biology using AI-accelerated physics simulations.
 
 ## Architecture
-
-The AI Biological Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-biological-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Molecular Dynamics**: GPU-accelerated MD simulations
+- **Cellular Model**: Agent-based cell behavior simulation
+- **Tissue Simulator**: Multi-cellular tissue modeling
+- **Systems Biology**: Whole-body pathway and network modeling
+- **AI Accelerator**: ML surrogates for expensive simulations
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-biological-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-biological-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-biological-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-biological-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-biological-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-biological-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-biological-simulation-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/biosim/molecular` | POST | Run molecular dynamics |
+| `/api/v1/biosim/cellular` | POST | Simulate cellular behavior |
+| `/api/v1/biosim/tissue` | POST | Simulate tissue mechanics |
+| `/api/v1/biosim/pathway` | POST | Simulate biological pathway |
+| `/api/v1/biosim/pharmacokinetics` | POST | PK/PD simulation |
+| `/api/v1/biosim/disease` | POST | Simulate disease progression |
+| `/api/v1/biosim/intervention` | POST | Simulate intervention effects |
+| `/api/v1/biosim/report` | GET | Generate simulation report |
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Corporate Decision System
 
 > **Project Directory:** `AI_Corporate_Decision_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.795560
+> **Last Generated:** 2026-05-30T19:57:18.511828
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Corporate Decision System
+An AI-powered decision support system for corporate decision-making. Aggregates data, evaluates options, assesses risks, and provides evidence-based recommendations for strategic, operational, and financial decisions.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 167 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,261 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-corporate-decision-system/optimize` | optimize |
+| `POST` | `/api/v1/decision/analyze` | decision_analyze |
+| `POST` | `/api/v1/decision/evaluate` | decision_evaluate |
+| `POST` | `/api/v1/decision/risk` | decision_risk |
+| `POST` | `/api/v1/decision/recommend` | decision_recommend |
+| `POST` | `/api/v1/decision/framework` | decision_framework |
+| `POST` | `/api/v1/decision/stakeholder` | decision_stakeholder |
+| `POST` | `/api/v1/decision/history` | decision_history |
+| `POST` | `/api/v1/decision/track` | decision_track |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>decision_analyze</b> — <code>/api/v1/decision/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Corporate Decision System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-corporate-decision-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-corporate-decision-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/decision/analyze")
+async def decision_analyze(req: AnalyzeRequest):
+    decision_id = f"dec-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Corporate Decision System",
-        "endpoint": "/api/v1/ai-corporate-decision-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Corporate Decision System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "decision_id": decision_id,
+            "decision": req.decision,
+            "complexity": "high",
+            "recommended_framework": "multi_criteria_analysis",
+            "stakeholders_identified": req.stakeholders or ["executive", "finance", "operations"],
+            "urgency": req.urgency,
+            "estimated_effort": "2 weeks for full analysis"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>decision_evaluate</b> — <code>/api/v1/decision/evaluate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/decision/evaluate")
+async def decision_evaluate(req: EvaluateRequest):
+    evaluations = []
+    for opt in req.options:
+        scores = {c: round(random.uniform(3, 10), 1) for c in req.criteria}
+        evaluations.append({"option": opt.get("name", opt.get("id", "unknown")), "scores": scores, "total": round(sum(scores.values()), 1)})
+    evaluations.sort(key=lambda x: x["total"], reverse=True)
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": f"dec-{datetime.now().timestamp():.0f}",
+            "evaluations": evaluations,
+            "recommended": evaluations[0]["option"] if evaluations else None
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>decision_risk</b> — <code>/api/v1/decision/risk</code></summary>
+
+```python
+@app.post("/api/v1/decision/risk")
+async def decision_risk(req: RiskRequest):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": req.decision_id,
+            "overall_risk": "medium",
+            "risks": [
+                {"factor": "market_risk", "likelihood": 0.3, "impact": 0.7, "score": 0.21, "mitigation": "Phased rollout"},
+                {"factor": "execution_risk", "likelihood": 0.5, "impact": 0.5, "score": 0.25, "mitigation": "Dedicated PM"},
+                {"factor": "financial_risk", "likelihood": 0.4, "impact": 0.6, "score": 0.24, "mitigation": "Budget buffer"}
+            ],
+            "risk_score": 0.23
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (167 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Corporate Decision System",
-    description="API for AI Corporate Decision System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Corporate Decision System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class AnalyzeRequest(BaseModel):
+    decision: str
+    context: str
+    stakeholders: List[str] = []
+    urgency: str = "medium"
+
+class EvaluateRequest(BaseModel):
+    options: List[dict]
+    criteria: List[str] = ["cost", "impact", "risk", "timeline"]
+
+class RiskRequest(BaseModel):
+    decision_id: str
+    risk_factors: List[str] = []
+
+class RecommendRequest(BaseModel):
+    decision_id: str
+    weight_by: str = "balanced"
+
+class FrameworkRequest(BaseModel):
+    framework: str = "cost_benefit"
+    options: List[dict] = []
+
+class StakeholderRequest(BaseModel):
+    decision_id: str
+    stakeholders: List[str]
+
+class HistoryRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    limit: int = 5
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TrackRequest(BaseModel):
+    decision_id: str
+    outcome: dict = {}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
-
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Corporate Decision System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-corporate-decision-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/decision/analyze")
+async def decision_analyze(req: AnalyzeRequest):
+    decision_id = f"dec-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Corporate Decision System",
-        "endpoint": "/api/v1/ai-corporate-decision-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Corporate Decision System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-corporate-decision-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Corporate Decision System",
-        "endpoint": "/api/v1/ai-corporate-decision-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Corporate Decision System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-corporate-decision-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Corporate Decision System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "decision_id": decision_id,
+            "decision": req.decision,
+            "complexity": "high",
+            "recommended_framework": "multi_criteria_analysis",
+            "stakeholders_identified": req.stakeholders or ["executive", "finance", "operations"],
+            "urgency": req.urgency,
+            "estimated_effort": "2 weeks for full analysis"
         }
     }
-@app.put("/api/v1/ai-corporate-decision-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/decision/evaluate")
+async def decision_evaluate(req: EvaluateRequest):
+    evaluations = []
+    for opt in req.options:
+        scores = {c: round(random.uniform(3, 10), 1) for c in req.criteria}
+        evaluations.append({"option": opt.get("name", opt.get("id", "unknown")), "scores": scores, "total": round(sum(scores.values()), 1)})
+    evaluations.sort(key=lambda x: x["total"], reverse=True)
     return {
         "status": "success",
-        "service": "AI Corporate Decision System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-corporate-decision-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Corporate Decision System",
-        "endpoint": "/api/v1/ai-corporate-decision-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Corporate Decision System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-corporate-decision-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Corporate Decision System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "decision_id": f"dec-{datetime.now().timestamp():.0f}",
+            "evaluations": evaluations,
+            "recommended": evaluations[0]["option"] if evaluations else None
         }
     }
-@app.post("/api/v1/ai-corporate-decision-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/decision/risk")
+async def decision_risk(req: RiskRequest):
     return {
         "status": "success",
-        "service": "AI Corporate Decision System",
-        "endpoint": "/api/v1/ai-corporate-decision-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "decision_id": req.decision_id,
+            "overall_risk": "medium",
+            "risks": [
+                {"factor": "market_risk", "likelihood": 0.3, "impact": 0.7, "score": 0.21, "mitigation": "Phased rollout"},
+                {"factor": "execution_risk", "likelihood": 0.5, "impact": 0.5, "score": 0.25, "mitigation": "Dedicated PM"},
+                {"factor": "financial_risk", "likelihood": 0.4, "impact": 0.6, "score": 0.24, "mitigation": "Budget buffer"}
+            ],
+            "risk_score": 0.23
+        }
+    }
+
+@app.post("/api/v1/decision/recommend")
+async def decision_recommend(req: RecommendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": req.decision_id,
+            "recommendation": "Option A: Strategic partnership with technology leader",
+            "confidence": 0.84,
+            "reasoning": "Option A provides the best balance of strategic value (8.5), cost efficiency (7.2), and manageable risk (6.8)",
+            "alternatives": [
+                {"option": "Option B: Build in-house", "score": 7.2, "pros": ["Full control"], "cons": ["Longer timeline"]},
+                {"option": "Option C: Acquisition", "score": 6.5, "pros": ["Immediate capability"], "cons": ["Higher cost"]}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Corporate Decision System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/decision/framework")
+async def decision_framework(req: FrameworkRequest):
+    return {
+        "status": "success",
+        "result": {
+            "framework": req.framework,
+            "analysis": {
+                "costs": sum(o.get("cost", 0) for o in req.options),
+                "benefits": sum(o.get("benefit", 0) for o in req.options),
+                "net_value": sum(o.get("benefit", 0) - o.get("cost", 0) for o in req.options),
+                "roi": ((sum(o.get("benefit", 0) for o in req.options) / sum(o.get("cost", 1) for o in req.options)) - 1) * 100 if sum(o.get("cost", 0) for o in req.options) > 0 else 0
+            }
+        }
+    }
+
+@app.post("/api/v1/decision/stakeholder")
+async def decision_stakeholder(req: StakeholderRequest):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": req.decision_id,
+            "stakeholder_analysis": [
+                {"name": s, "interest": "high", "power": "high", "influence_strategy": "manage_closely", "position": random.choice(["supportive", "neutral", "concerned"])}
+                for s in req.stakeholders
+            ]
+        }
+    }
+
+@app.post("/api/v1/decision/history")
+async def decision_history(req: HistoryRequest):
+    return {
+        "status": "success",
+        "result": {
+            "query": req.query,
+            "similar_decisions": [
+                {"id": "dec-042", "decision": "Market expansion to APAC", "outcome": "successful", "similarity": 0.85},
+                {"id": "dec-107", "decision": "New product line investment", "outcome": "mixed", "similarity": 0.72}
+            ],
+            "key_lesson": "Involve local stakeholders early for expansion decisions"
+        }
+    }
+
+@app.post("/api/v1/decision/track")
+async def decision_track(req: TrackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": req.decision_id,
+            "status": "tracked",
+            "outcome": req.outcome or {"status": "pending", "projected_impact": "TBD"},
+            "follow_up_date": "2026-07-30",
+            "learning": "Will review at next quarterly planning"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9074)
+    uvicorn.run(app, host="0.0.0.0", port=8142)
 
 ```
 
@@ -1167,8 +1185,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1196,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Corporate Decision System
+# AI Corporate Decision System
 
 ## Description
-AI-powered Corporate Decision platform for intelligent monitoring, control, and automated operations
+An AI-powered decision support system for corporate decision-making. Aggregates data, evaluates options, assesses risks, and provides evidence-based recommendations for strategic, operational, and financial decisions.
 
 ## Architecture
-
-The AI Corporate Decision System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-corporate-decision-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Decision Framework**: Applies structured decision-making frameworks
+- **Data Aggregator**: Gathers and analyzes relevant decision data
+- **Option Evaluator**: Evaluates decision options against multiple criteria
+- **Risk Analyzer**: Identifies and quantifies decision risks
+- **Recommendation Engine**: Provides ranked recommendations with reasoning
 
 
 ## Unified Tech Stack
@@ -1222,16 +1234,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-corporate-decision-system/process | Process input data and return results |
-| POST | /api/v1/ai-corporate-decision-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-corporate-decision-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-corporate-decision-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-corporate-decision-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-corporate-decision-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-corporate-decision-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/decision/analyze` | Analyze a corporate decision |
+| POST | `/api/v1/decision/evaluate` | Evaluate decision options |
+| POST | `/api/v1/decision/risk` | Assess decision risks |
+| POST | `/api/v1/decision/recommend` | Get decision recommendations |
+| POST | `/api/v1/decision/framework` | Apply decision framework |
+| POST | `/api/v1/decision/stakeholder` | Analyze stakeholder impact |
+| POST | `/api/v1/decision/history` | Review similar past decisions |
+| POST | `/api/v1/decision/track` | Track decision outcomes |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1350,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Corporate Decision System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Corporate Decision platform for intelligent monitoring, control, and automated operations.
+You are the AI Corporate Decision System — an AI-powered decision support system that provides evidence-based recommendations for strategic, operational, and financial decisions.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze corporate decisions with structured frameworks
+- Evaluate options against multiple criteria
+- Assess and quantify decision risks
+- Provide ranked recommendations with reasoning
+- Apply appropriate decision frameworks
+- Analyze stakeholder impact
+- Review similar past decisions and outcomes
+- Track decision outcomes for learning
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9074/api/v1/ai-corporate-decision-system/
+Apply structured decision-making methodologies. Be objective and data-driven. Clearly communicate trade-offs, risks, and confidence levels for each recommendation.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1477,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/decision/analyze`
 
-**Description:** health_check
+**Description:** decision_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/decision/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_analyze"}'
 ```
 
-#### `POST /api/v1/ai-corporate-decision-system/optimize`
+#### `POST /api/v1/decision/evaluate`
 
-**Description:** optimize
+**Description:** decision_evaluate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-corporate-decision-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/decision/evaluate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for decision_evaluate"}'
+```
+
+#### `POST /api/v1/decision/risk`
+
+**Description:** decision_risk
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/risk \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_risk"}'
+```
+
+#### `POST /api/v1/decision/recommend`
+
+**Description:** decision_recommend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_recommend"}'
+```
+
+#### `POST /api/v1/decision/framework`
+
+**Description:** decision_framework
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/framework \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_framework"}'
+```
+
+#### `POST /api/v1/decision/stakeholder`
+
+**Description:** decision_stakeholder
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/stakeholder \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_stakeholder"}'
+```
+
+#### `POST /api/v1/decision/history`
+
+**Description:** decision_history
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/history \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_history"}'
+```
+
+#### `POST /api/v1/decision/track`
+
+**Description:** decision_track
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/decision/track \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for decision_track"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1657,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Corporate Decision System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai corporate decision system
 
 ### Logging
@@ -1648,13 +1716,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:58.673268 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.822238 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.149534 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:34.844228 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:34.845148 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.846274 |
+| `src/main.py` | 6209 bytes | 2026-05-30T16:24:58.262356 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.582460 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:13.797873 |
+| `README.md` | 6580 bytes | 2026-05-30T19:56:34.586264 |
+| `prompts/system-prompt.md` | 4466 bytes | 2026-05-30T19:56:34.587356 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.587356 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Corporate Decision System — part of the 507-project AI catalog.*

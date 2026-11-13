@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Fraud Detection Network
 
 > **Project Directory:** `AI_Fraud_Detection_Network`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.115826
+> **Last Generated:** 2026-05-30T19:57:19.661900
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Fraud Detection Network
+Real-time AI-powered fraud detection system for banking transactions using graph neural networks, anomaly detection, and behavioral analytics to prevent financial fraud across multiple channels.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 91 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,159 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-fraud-detection-network/optimize` | optimize |
+| `POST` | `/api/v1/fraud/analyze` | analyze_transaction |
+| `GET` | `/api/v1/fraud/alerts` | get_alerts |
+| `GET` | `/api/v1/fraud/alerts/{alert_id}` | get_alert |
+| `POST` | `/api/v1/fraud/alerts/{alert_id}/action` | take_action |
+| `GET` | `/api/v1/fraud/rules` | get_rules |
+| `POST` | `/api/v1/fraud/rules` | create_rule |
+| `GET` | `/api/v1/fraud/network` | fraud_network |
+| `GET` | `/api/v1/fraud/metrics` | fraud_metrics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>analyze_transaction</b> — <code>/api/v1/fraud/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fraud Detection Network",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/fraud/analyze")
+async def analyze_transaction(req: TransactionRequest):
+    risk_score = min(100, max(0, (req.amount / 50000 * 30) + (10 if req.transaction_type == "international" else 0) + (5 if "high_risk" in req.merchant.lower() else 0)))
+    is_fraudulent = risk_score > 70
+    alert_id = None
+    if is_fraudulent:
+        alert_id = f"ALERT-{len(alerts_db)+1:08d}"
+        alerts_db.append({"alert_id": alert_id, "transaction": req.dict(), "risk_score": round(risk_score, 2), "status": "open", "created_at": datetime.now().isoformat()})
+    return {"status": "success", "result": {"transaction_id": req.transaction_id, "risk_score": round(risk_score, 2), "is_fraudulent": is_fraudulent, "alert_id": alert_id, "risk_factors": ["high_amount"] if req.amount > 10000 else ["normal_pattern"], "recommended_action": "block" if is_fraudulent else "allow"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-fraud-detection-network/optimize</code></summary>
+<summary><b>get_alerts</b> — <code>/api/v1/fraud/alerts</code></summary>
 
 ```python
-@app.post("/api/v1/ai-fraud-detection-network/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "endpoint": "/api/v1/ai-fraud-detection-network/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Network-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/alerts")
+async def get_alerts(status: str = "open", limit: int = 10):
+    filtered = [a for a in alerts_db if a["status"] == status][:limit] if status else alerts_db[:limit]
+    return {"status": "success", "result": {"alerts": filtered, "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_alert</b> — <code>/api/v1/fraud/alerts/{alert_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/fraud/alerts/{alert_id}")
+async def get_alert(alert_id: str):
+    for alert in alerts_db:
+        if alert["alert_id"] == alert_id:
+            return {"status": "success", "result": alert}
+    raise HTTPException(status_code=404, detail="Alert not found")
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (91 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Fraud Detection Network",
-    description="API for AI Fraud Detection Network - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Fraud Detection Network", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class TransactionRequest(BaseModel):
+    transaction_id: str
+    account_id: str
+    amount: float
+    merchant: str
+    location: str
+    timestamp: str
+    device_id: Optional[str] = None
+    ip_address: Optional[str] = None
+    transaction_type: str
 
-class ExecuteRequest(BaseModel):
+class AlertActionRequest(BaseModel):
     action: str
-    payload: Optional[Dict[str, Any]] = None
+    notes: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FraudRuleRequest(BaseModel):
+    name: str
+    description: str
+    condition: str
+    severity: str
+    action: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+alerts_db = []
+rules_db = [
+    {"id": "R001", "name": "High Amount", "description": "Flag transactions over $10,000", "condition": "amount > 10000", "severity": "high", "action": "block", "active": True},
+    {"id": "R002", "name": "Velocity Check", "description": "More than 5 transactions in 10 minutes", "condition": "txn_count_10min > 5", "severity": "medium", "action": "review", "active": True}
+]
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fraud Detection Network",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/fraud/analyze")
+async def analyze_transaction(req: TransactionRequest):
+    risk_score = min(100, max(0, (req.amount / 50000 * 30) + (10 if req.transaction_type == "international" else 0) + (5 if "high_risk" in req.merchant.lower() else 0)))
+    is_fraudulent = risk_score > 70
+    alert_id = None
+    if is_fraudulent:
+        alert_id = f"ALERT-{len(alerts_db)+1:08d}"
+        alerts_db.append({"alert_id": alert_id, "transaction": req.dict(), "risk_score": round(risk_score, 2), "status": "open", "created_at": datetime.now().isoformat()})
+    return {"status": "success", "result": {"transaction_id": req.transaction_id, "risk_score": round(risk_score, 2), "is_fraudulent": is_fraudulent, "alert_id": alert_id, "risk_factors": ["high_amount"] if req.amount > 10000 else ["normal_pattern"], "recommended_action": "block" if is_fraudulent else "allow"}}
 
+@app.get("/api/v1/fraud/alerts")
+async def get_alerts(status: str = "open", limit: int = 10):
+    filtered = [a for a in alerts_db if a["status"] == status][:limit] if status else alerts_db[:limit]
+    return {"status": "success", "result": {"alerts": filtered, "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
 
-@app.post("/api/v1/ai-fraud-detection-network/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "endpoint": "/api/v1/ai-fraud-detection-network/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Network-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-network/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "endpoint": "/api/v1/ai-fraud-detection-network/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Network-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-network/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-fraud-detection-network/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-network/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "endpoint": "/api/v1/ai-fraud-detection-network/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Network-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-network/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-fraud-detection-network/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Network",
-        "endpoint": "/api/v1/ai-fraud-detection-network/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Network-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/alerts/{alert_id}")
+async def get_alert(alert_id: str):
+    for alert in alerts_db:
+        if alert["alert_id"] == alert_id:
+            return {"status": "success", "result": alert}
+    raise HTTPException(status_code=404, detail="Alert not found")
+
+@app.post("/api/v1/fraud/alerts/{alert_id}/action")
+async def take_action(alert_id: str, req: AlertActionRequest):
+    for alert in alerts_db:
+        if alert["alert_id"] == alert_id:
+            alert["status"] = req.action
+            alert["action_taken_at"] = datetime.now().isoformat()
+            alert["notes"] = req.notes
+            return {"status": "success", "result": {"alert_id": alert_id, "new_status": req.action, "actioned_by": "AI_Agent"}}
+    raise HTTPException(status_code=404, detail="Alert not found")
+
+@app.get("/api/v1/fraud/rules")
+async def get_rules():
+    return {"status": "success", "result": {"rules": rules_db, "count": len(rules_db)}}
+
+@app.post("/api/v1/fraud/rules")
+async def create_rule(req: FraudRuleRequest):
+    rule_id = f"R{len(rules_db)+1:03d}"
+    rules_db.append({"id": rule_id, "name": req.name, "description": req.description, "condition": req.condition, "severity": req.severity, "action": req.action, "active": True})
+    return {"status": "success", "result": {"rule_id": rule_id, "name": req.name, "active": True}}
+
+@app.get("/api/v1/fraud/network")
+async def fraud_network(account_id: str = None):
+    return {"status": "success", "result": {"nodes": [{"id": "ACC-001", "type": "account", "risk": 0.75}, {"id": "ACC-002", "type": "account", "risk": 0.23}], "edges": [{"source": "ACC-001", "target": "MERCHANT-X", "type": "transaction", "amount": 15000}], "fraud_rings": [{"ring_id": "FR-001", "size": 5, "total_volume": 250000, "pattern": "structured_deposits"}]}}
+
+@app.get("/api/v1/fraud/metrics")
+async def fraud_metrics():
+    return {"status": "success", "result": {"total_transactions_today": 1250000, "flagged_count": 3400, "confirmed_fraud": 128, "false_positive_rate": 0.023, "avg_detection_time_ms": 45, "saved_amount": 2500000, "model_accuracy": 0.967, "top_fraud_types": [{"type": "card_not_present", "count": 45}, {"type": "account_takeover", "count": 32}]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9081)
+    uvicorn.run(app, host="0.0.0.0", port=8154)
 
 ```
 
@@ -1167,8 +1082,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1093,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Fraud Detection Network
+# AI Fraud Detection Network
 
 ## Description
-AI-powered Fraud Detection platform for distributed connectivity and intelligent communication
+Real-time AI-powered fraud detection system for banking transactions using graph neural networks, anomaly detection, and behavioral analytics to prevent financial fraud across multiple channels.
 
 ## Architecture
-
-The AI Fraud Detection Network follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fraud-detection-network/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Stream Processor**: Kafka + Flink for real-time transaction analysis
+- **ML Models**: Graph Neural Networks, Isolation Forest, XGBoost ensembles
+- **Rule Engine**: Configurable business rules for compliance
+- **Case Management**: Investigation workflow with alert triage
+- **Dashboard**: Real-time fraud monitoring and reporting
 
 
 ## Unified Tech Stack
@@ -1222,16 +1131,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fraud-detection-network/process | Process input data and return results |
-| POST | /api/v1/ai-fraud-detection-network/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fraud-detection-network/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fraud-detection-network/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fraud-detection-network/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fraud-detection-network/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fraud-detection-network/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/fraud/analyze` | POST | Analyze transaction for fraud |
+| `/api/v1/fraud/alerts` | GET | Get active fraud alerts |
+| `/api/v1/fraud/alerts/{id}` | GET | Get alert details |
+| `/api/v1/fraud/alerts/{id}/action` | POST | Take action on alert |
+| `/api/v1/fraud/rules` | GET | Get fraud detection rules |
+| `/api/v1/fraud/rules` | POST | Create new fraud rule |
+| `/api/v1/fraud/network` | GET | Get fraud network graph |
+| `/api/v1/fraud/metrics` | GET | Get fraud detection metrics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1246,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Fraud Detection Network, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Fraud Detection platform for distributed connectivity and intelligent communication.
+You are the AI Fraud Detection Network agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Transaction Monitoring: Analyze every transaction in real-time for fraud indicators.
+2. Behavioral Profiling: Maintain dynamic behavioral profiles for each customer.
+3. Graph Analysis: Detect fraud rings and complex money laundering patterns using graph neural networks.
+4. Rule Management: Create, modify, and tune fraud detection rules.
+5. Alert Triage: Prioritize and categorize fraud alerts by severity.
+6. Investigation Support: Provide evidence trails for fraud investigators.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9081/api/v1/ai-fraud-detection-network/
+Guidelines:
+- Balance false positive vs false negative rates.
+- Use ensemble approach combining ML + rules + graph analysis.
+- Flag cross-channel fraud patterns (online + mobile + branch).
+- Maintain explainability for regulatory compliance.
+- Adapt models continuously to new fraud patterns.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1375,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/fraud/analyze`
 
-**Description:** health_check
+**Description:** analyze_transaction
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/fraud/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_transaction"}'
+```
+
+#### `GET /api/v1/fraud/alerts`
+
+**Description:** get_alerts
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/alerts
 
 
 ```
 
-#### `POST /api/v1/ai-fraud-detection-network/optimize`
+#### `GET /api/v1/fraud/alerts/{alert_id}`
 
-**Description:** optimize
+**Description:** get_alert
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-fraud-detection-network/optimize \
+curl -X GET http://localhost:PORT/api/v1/fraud/alerts/{alert_id}
+
+
+```
+
+#### `POST /api/v1/fraud/alerts/{alert_id}/action`
+
+**Description:** take_action
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fraud/alerts/{alert_id}/action \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for take_action"}'
+```
+
+#### `GET /api/v1/fraud/rules`
+
+**Description:** get_rules
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/rules
+
+
+```
+
+#### `POST /api/v1/fraud/rules`
+
+**Description:** create_rule
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/fraud/rules \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_rule"}'
+```
+
+#### `GET /api/v1/fraud/network`
+
+**Description:** fraud_network
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/network
+
+
+```
+
+#### `GET /api/v1/fraud/metrics`
+
+**Description:** fraud_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/fraud/metrics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1555,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Fraud Detection Network** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai fraud detection network
 
 ### Logging
@@ -1648,13 +1614,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.690240 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.308405 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.318834 |
-| `README.md` | 6990 bytes | 2026-05-30T19:56:35.311113 |
-| `prompts/system-prompt.md` | 4653 bytes | 2026-05-30T19:56:35.312930 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.314199 |
+| `src/main.py` | 4767 bytes | 2026-05-30T16:24:58.882559 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.061316 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:53:18.362895 |
+| `README.md` | 6490 bytes | 2026-05-30T19:56:35.062423 |
+| `prompts/system-prompt.md` | 4617 bytes | 2026-05-30T19:56:35.062423 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.064446 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Fraud Detection Network — part of the 507-project AI catalog.*

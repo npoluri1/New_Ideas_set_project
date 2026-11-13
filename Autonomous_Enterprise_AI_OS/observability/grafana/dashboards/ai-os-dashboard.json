@@ -1,0 +1,51 @@
+{
+  "title": "AI OS - System Overview",
+  "uid": "ai-os-overview",
+  "panels": [
+    {
+      "title": "Agent Pool Status",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 4, "h": 4},
+      "targets": [{"expr": "count(agent_status{status=\"active\"})"}]
+    },
+    {
+      "title": "Tasks Queued",
+      "type": "stat",
+      "gridPos": {"x": 4, "y": 0, "w": 4, "h": 4},
+      "targets": [{"expr": "task_queue_depth"}]
+    },
+    {
+      "title": "P95 Latency (ms)",
+      "type": "stat",
+      "gridPos": {"x": 8, "y": 0, "w": 4, "h": 4},
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(agent_task_duration_seconds_bucket[5m])) by (le))"}]
+    },
+    {
+      "title": "Error Rate",
+      "type": "stat",
+      "gridPos": {"x": 12, "y": 0, "w": 4, "h": 4},
+      "targets": [{"expr": "rate(agent_task_failed_total[5m])"}]
+    },
+    {
+      "title": "Agent Task Throughput",
+      "type": "graph",
+      "gridPos": {"x": 0, "y": 5, "w": 12, "h": 8},
+      "targets": [{"expr": "rate(agent_task_completed_total[1m])"}]
+    },
+    {
+      "title": "Token Usage by Agent Type",
+      "type": "piechart",
+      "gridPos": {"x": 12, "y": 5, "w": 12, "h": 8},
+      "targets": [{"expr": "sum(agent_token_usage_total) by (agent_type)"}]
+    },
+    {
+      "title": "Message Bus Throughput",
+      "type": "graph",
+      "gridPos": {"x": 0, "y": 14, "w": 24, "h": 8},
+      "targets": [
+        {"expr": "rate(message_bus_published_total[1m])"},
+        {"expr": "rate(message_bus_processed_total[1m])"}
+      ]
+    }
+  ]
+}

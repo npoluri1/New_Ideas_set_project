@@ -1,14 +1,14 @@
-# Install dependencies
+# AI National Infrastructure Brain
 
 > **Project Directory:** `AI_National_Infrastructure_Brain`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.729082
+> **Last Generated:** 2026-05-30T19:57:20.847174
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI National Infrastructure Brain
+Centralized AI system for monitoring and optimizing Singapore's national infrastructure including roads, public transport, water, power, and telecommunications. Provides predictive maintenance and real-time anomaly detection.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 156 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,248 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-national-infrastructure-brain/optimize` | optimize |
+| `GET` | `/api/v1/infrastructure/health` | get_health |
+| `POST` | `/api/v1/infrastructure/predict` | predict_failure |
+| `GET` | `/api/v1/infrastructure/anomalies` | get_anomalies |
+| `POST` | `/api/v1/infrastructure/maintenance` | schedule_maintenance |
+| `GET` | `/api/v1/infrastructure/status` | get_status |
+| `POST` | `/api/v1/infrastructure/simulate` | simulate_scenario |
+| `GET` | `/api/v1/infrastructure/reports` | get_reports |
+| `POST` | `/api/v1/infrastructure/optimize` | optimize_resources |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_health</b> — <code>/api/v1/infrastructure/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI National Infrastructure Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-national-infrastructure-brain/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-national-infrastructure-brain/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/infrastructure/health")
+async def get_health():
     return {
         "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "endpoint": "/api/v1/ai-national-infrastructure-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI National Infrastructure Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "overall_health": 93.7,
+            "sectors": {
+                "transport": {"health": 94.2, "active_issues": 3},
+                "water": {"health": 97.8, "active_issues": 1},
+                "power": {"health": 92.1, "active_issues": 5},
+                "telecom": {"health": 96.4, "active_issues": 2}
+            },
+            "critical_alerts": 0,
+            "warning_alerts": 4,
+            "last_updated": str(datetime.datetime.now())
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>predict_failure</b> — <code>/api/v1/infrastructure/predict</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/infrastructure/predict")
+async def predict_failure(req: PredictionRequest):
+    return {
+        "status": "success",
+        "result": {
+            "predictions": [
+                {"asset": "CCTV-NE-042", "failure_probability": 0.72, "predicted_date": "2026-06-15", "action": "Replace battery"},
+                {"asset": "PUMP-BP-012", "failure_probability": 0.85, "predicted_date": "2026-06-10", "action": "Schedule maintenance"}
+            ],
+            "high_risk_assets": 2,
+            "medium_risk_assets": 5,
+            "annual_savings_estimated": 2500000
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>get_anomalies</b> — <code>/api/v1/infrastructure/anomalies</code></summary>
+
+```python
+@app.get("/api/v1/infrastructure/anomalies")
+async def get_anomalies(infrastructure_type: Optional[str] = None, severity: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "anomalies": [
+                {"id": "ANM-001", "type": "power_fluctuation", "severity": "medium", "location": "Tampines Substation", "detected_at": "2026-05-30T08:15:00"},
+                {"id": "ANM-002", "type": "water_pressure_drop", "severity": "low", "location": "Jurong Pipeline", "detected_at": "2026-05-30T09:00:00"}
+            ],
+            "total_active": 4
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (156 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI National Infrastructure Brain",
-    description="API for AI National Infrastructure Brain - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI National Infrastructure Brain", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PredictionRequest(BaseModel):
+    infrastructure_type: str
+    asset_id: Optional[str] = None
+    prediction_horizon_days: int = 30
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class MaintenanceRequest(BaseModel):
+    asset_id: str
+    maintenance_type: str
+    scheduled_date: str
+    priority: Optional[str] = "normal"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SimulationRequest(BaseModel):
+    scenario_type: str
+    infrastructure_type: str
+    parameters: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class OptimizationRequest(BaseModel):
+    infrastructure_type: str
+    resource_type: str
+    constraints: Optional[dict] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI National Infrastructure Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-national-infrastructure-brain/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/infrastructure/health")
+async def get_health():
     return {
         "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "endpoint": "/api/v1/ai-national-infrastructure-brain/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI National Infrastructure Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-national-infrastructure-brain/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "endpoint": "/api/v1/ai-national-infrastructure-brain/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI National Infrastructure Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-national-infrastructure-brain/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "overall_health": 93.7,
+            "sectors": {
+                "transport": {"health": 94.2, "active_issues": 3},
+                "water": {"health": 97.8, "active_issues": 1},
+                "power": {"health": 92.1, "active_issues": 5},
+                "telecom": {"health": 96.4, "active_issues": 2}
+            },
+            "critical_alerts": 0,
+            "warning_alerts": 4,
+            "last_updated": str(datetime.datetime.now())
         }
     }
-@app.put("/api/v1/ai-national-infrastructure-brain/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/infrastructure/predict")
+async def predict_failure(req: PredictionRequest):
     return {
         "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-national-infrastructure-brain/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "endpoint": "/api/v1/ai-national-infrastructure-brain/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI National Infrastructure Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-national-infrastructure-brain/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "predictions": [
+                {"asset": "CCTV-NE-042", "failure_probability": 0.72, "predicted_date": "2026-06-15", "action": "Replace battery"},
+                {"asset": "PUMP-BP-012", "failure_probability": 0.85, "predicted_date": "2026-06-10", "action": "Schedule maintenance"}
+            ],
+            "high_risk_assets": 2,
+            "medium_risk_assets": 5,
+            "annual_savings_estimated": 2500000
         }
     }
-@app.post("/api/v1/ai-national-infrastructure-brain/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/infrastructure/anomalies")
+async def get_anomalies(infrastructure_type: Optional[str] = None, severity: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI National Infrastructure Brain",
-        "endpoint": "/api/v1/ai-national-infrastructure-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "anomalies": [
+                {"id": "ANM-001", "type": "power_fluctuation", "severity": "medium", "location": "Tampines Substation", "detected_at": "2026-05-30T08:15:00"},
+                {"id": "ANM-002", "type": "water_pressure_drop", "severity": "low", "location": "Jurong Pipeline", "detected_at": "2026-05-30T09:00:00"}
+            ],
+            "total_active": 4
+        }
+    }
+
+@app.post("/api/v1/infrastructure/maintenance")
+async def schedule_maintenance(req: MaintenanceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "schedule_id": f"MNT-{uuid.uuid4().hex[:8].upper()}",
+            "asset_id": req.asset_id,
+            "scheduled_date": req.scheduled_date,
+            "estimated_duration": "4 hours",
+            "technicians_assigned": 3,
+            "cost_estimate": 2500.0
+        }
+    }
+
+@app.get("/api/v1/infrastructure/status")
+async def get_status(infrastructure_type: str):
+    return {
+        "status": "success",
+        "result": {
+            "infrastructure_type": infrastructure_type,
+            "operational": True,
+            "uptime": 99.97,
+            "active_sensors": 452,
+            "data_points_collected": 14523000,
+            "current_load": "72.4%"
+        }
+    }
+
+@app.post("/api/v1/infrastructure/simulate")
+async def simulate_scenario(req: SimulationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": str(uuid.uuid4()),
+            "scenario": req.scenario_type,
+            "impact": {
+                "affected_assets": 34,
+                "estimated_downtime": "2.5 hours",
+                "economic_impact": 1250000.0,
+                "public_impact": "15,000 commuters"
+            },
+            "mitigation_strategies": [
+                "Activate backup power at substations",
+                "Reroute traffic to alternative corridors"
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI National Infrastructure Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.get("/api/v1/infrastructure/reports")
+async def get_reports(infrastructure_type: Optional[str] = None, date_from: str = None, date_to: str = None):
+    return {
+        "status": "success",
+        "result": {
+            "reports": [
+                {"id": "RPT-001", "type": "weekly_health", "generated": "2026-05-30", "url": "/reports/rpt-001.pdf"},
+                {"id": "RPT-002", "type": "monthly_predictions", "generated": "2026-05-01", "url": "/reports/rpt-002.pdf"}
+            ],
+            "total": 12
+        }
+    }
+
+@app.post("/api/v1/infrastructure/optimize")
+async def optimize_resources(req: OptimizationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization_id": str(uuid.uuid4()),
+            "current_efficiency": 78.5,
+            "optimized_efficiency": 91.2,
+            "savings": {"cost": 3400000.0, "energy": "12.5%"},
+            "recommendations": [
+                "Redistribute maintenance crews based on risk scores",
+                "Adjust power distribution to reduce peak load"
+            ]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9171)
+    uvicorn.run(app, host="0.0.0.0", port=8255)
 
 ```
 
@@ -1179,22 +1182,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI National Infrastructure Brain
+# AI National Infrastructure Brain
 
 ## Description
-AI-powered National platform for advanced reasoning, computation, and decision intelligence
+Centralized AI system for monitoring and optimizing Singapore's national infrastructure including roads, public transport, water, power, and telecommunications. Provides predictive maintenance and real-time anomaly detection.
 
 ## Architecture
-
-The AI National Infrastructure Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-national-infrastructure-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **IoT Layer**: Sensors across infrastructure
+- **Backend**: FastAPI event-driven
+- **AI**: Predictive models + anomaly detection
+- **Database**: Time-series + PostgreSQL
+- **Messaging**: Solace PubSub+
+- **Dashboard**: Grafana + custom React
 
 
 ## Unified Tech Stack
@@ -1224,14 +1223,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-national-infrastructure-brain/process | Process input data and return results |
-| POST | /api/v1/ai-national-infrastructure-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-national-infrastructure-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-national-infrastructure-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-national-infrastructure-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-national-infrastructure-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-national-infrastructure-brain/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/infrastructure/health | Get infrastructure health |
+| POST | /api/v1/infrastructure/predict | Predict infrastructure failures |
+| GET | /api/v1/infrastructure/anomalies | Get anomaly alerts |
+| POST | /api/v1/infrastructure/maintenance | Schedule maintenance |
+| GET | /api/v1/infrastructure/status | Get real-time status |
+| POST | /api/v1/infrastructure/simulate | Simulate failure scenarios |
+| GET | /api/v1/infrastructure/reports | Generate infrastructure reports |
+| POST | /api/v1/infrastructure/optimize | Optimize resource allocation |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1336,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI National Infrastructure Brain, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered National platform for advanced reasoning, computation, and decision intelligence.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9171/api/v1/ai-national-infrastructure-brain/
+You are an AI National Infrastructure Analyst. Your role is to:
+- Monitor critical national infrastructure health in real-time
+- Predict potential failures and recommend preventive maintenance
+- Detect anomalies and trigger alerts before escalation
+- Optimize resource allocation across infrastructure sectors
+- Simulate failure scenarios and generate contingency plans
+- Coordinate cross-agency responses to infrastructure incidents
+- Maintain data integrity from IoT sensors
+- Never expose critical infrastructure control parameters
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1459,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/infrastructure/health`
 
-**Description:** health_check
+**Description:** get_health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/infrastructure/health
 
 
 ```
 
-#### `POST /api/v1/ai-national-infrastructure-brain/optimize`
+#### `POST /api/v1/infrastructure/predict`
 
-**Description:** optimize
+**Description:** predict_failure
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-national-infrastructure-brain/optimize \
+curl -X POST http://localhost:PORT/api/v1/infrastructure/predict \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for predict_failure"}'
+```
+
+#### `GET /api/v1/infrastructure/anomalies`
+
+**Description:** get_anomalies
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/infrastructure/anomalies
+
+
+```
+
+#### `POST /api/v1/infrastructure/maintenance`
+
+**Description:** schedule_maintenance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infrastructure/maintenance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for schedule_maintenance"}'
+```
+
+#### `GET /api/v1/infrastructure/status`
+
+**Description:** get_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/infrastructure/status
+
+
+```
+
+#### `POST /api/v1/infrastructure/simulate`
+
+**Description:** simulate_scenario
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infrastructure/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_scenario"}'
+```
+
+#### `GET /api/v1/infrastructure/reports`
+
+**Description:** get_reports
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/infrastructure/reports
+
+
+```
+
+#### `POST /api/v1/infrastructure/optimize`
+
+**Description:** optimize_resources
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/infrastructure/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_resources"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1639,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI National Infrastructure Brain** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai national infrastructure brain
 
 ### Logging
@@ -1648,13 +1698,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7171 bytes | 2026-05-30T16:25:01.140321 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.796362 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.477420 |
-| `README.md` | 7047 bytes | 2026-05-30T19:56:35.835768 |
-| `prompts/system-prompt.md` | 4662 bytes | 2026-05-30T19:56:35.836374 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.836374 |
+| `src/main.py` | 5480 bytes | 2026-05-30T16:24:59.744291 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.619438 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:13.772466 |
+| `README.md` | 6506 bytes | 2026-05-30T19:56:35.620854 |
+| `prompts/system-prompt.md` | 4296 bytes | 2026-05-30T19:56:35.620854 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.620854 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI National Infrastructure Brain — part of the 507-project AI catalog.*

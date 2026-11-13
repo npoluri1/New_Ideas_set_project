@@ -1,19 +1,14 @@
-﻿# AI Curriculum Generator
+# AI Curriculum Generator
 
 ## Description
-AI-powered Curriculum Generator platform for automated creation, assembly, and rapid generation
+AI-powered curriculum development system that generates comprehensive, standards-aligned curricula with learning objectives, assessments, and teaching materials. Supports MOE syllabus requirements.
 
 ## Architecture
-
-The AI Curriculum Generator follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-curriculum-generator/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI with LLM pipeline
+- **AI**: GPT-4 for content generation + curriculum mapping
+- **Database**: PostgreSQL + Neo4j (curriculum graph)
+- **Integration**: MOE syllabus database
+- **Export**: PDF, HTML, SCORM
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-curriculum-generator/process | Process input data and return results |
-| POST | /api/v1/ai-curriculum-generator/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-curriculum-generator/status | Get system status and health metrics |
-| PUT | /api/v1/ai-curriculum-generator/configure | Update system configuration parameters |
-| POST | /api/v1/ai-curriculum-generator/predict | Generate predictions based on input |
-| GET | /api/v1/ai-curriculum-generator/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-curriculum-generator/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/curriculum/generate | Generate curriculum |
+| GET | /api/v1/curriculum/framework | Get curriculum frameworks |
+| POST | /api/v1/curriculum/map | Map learning outcomes |
+| GET | /api/v1/curriculum/alignment | Check curriculum alignment |
+| POST | /api/v1/curriculum/revise | Revise curriculum |
+| GET | /api/v1/curriculum/standards | Get education standards |
+| POST | /api/v1/curriculum/assess | Generate assessments |
+| GET | /api/v1/curriculum/sequence | Get learning sequences |
 
 ## Real-Time AI Integration
 

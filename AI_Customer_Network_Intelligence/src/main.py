@@ -1,180 +1,170 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Customer Network Intelligence",
-    description="API for AI Customer Network Intelligence - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Customer Network Intelligence", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ExperienceRequest(BaseModel):
+    customer_id: str
+    service_type: str
+    metrics: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RecommendRequest(BaseModel):
+    customer_id: str
+    segment: Optional[str] = None
+    preferences: Optional[List[str]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ComplaintRequest(BaseModel):
+    customer_id: str
+    complaint_text: str
+    category: Optional[str] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class RetainRequest(BaseModel):
+    customer_id: str
+    churn_risk_score: float
+    budget: Optional[float] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Customer Network Intelligence",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-customer-network-intelligence/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/customer/experience")
+async def analyze_experience(req: ExperienceRequest):
     return {
         "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "endpoint": "/api/v1/ai-customer-network-intelligence/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Network Intelligence-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-customer-network-intelligence/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "endpoint": "/api/v1/ai-customer-network-intelligence/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Network Intelligence-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-customer-network-intelligence/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "customer_id": req.customer_id,
+            "experience_score": 72.5,
+            "qoe_metrics": {
+                "throughput_score": 78,
+                "latency_score": 65,
+                "reliability_score": 82,
+                "support_score": 70
+            },
+            "trend": "declining",
+            "top_issues": ["Intermittent connectivity in evenings"],
+            "recommendation": "Check home router placement"
         }
     }
-@app.put("/api/v1/ai-customer-network-intelligence/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/customer/churn-risk")
+async def get_churn_risk(customer_id: Optional[str] = None, segment: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-customer-network-intelligence/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "endpoint": "/api/v1/ai-customer-network-intelligence/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Network Intelligence-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-customer-network-intelligence/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "high_risk_count": 1250,
+            "medium_risk_count": 3450,
+            "low_risk_count": 12500,
+            "customers": [
+                {"customer_id": customer_id or "CUST-001", "churn_probability": 0.82, "risk_level": "high", "key_driver": "Support complaints", "recommended_action": "Proactive outreach"},
+                {"customer_id": "CUST-002", "churn_probability": 0.45, "risk_level": "medium", "key_driver": "Price sensitivity", "recommended_action": "Discount offer"}
+            ],
+            "overall_churn_prediction": 4.5
         }
     }
-@app.post("/api/v1/ai-customer-network-intelligence/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/customer/recommend")
+async def get_recommendations(req: RecommendRequest):
     return {
         "status": "success",
-        "service": "AI Customer Network Intelligence",
-        "endpoint": "/api/v1/ai-customer-network-intelligence/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "customer_id": req.customer_id,
+            "recommendations": [
+                {"type": "plan_upgrade", "current": "100Mbps", "recommended": "500Mbps", "benefit": "Better streaming experience", "price_increase": 15.0},
+                {"type": "add_on", "product": "Mesh WiFi", "benefit": "Eliminate dead zones", "price": 8.0}
+            ],
+            "personalized_offer": {
+                "title": "Loyalty Upgrade",
+                "description": "Upgrade to 500Mbps at current price for 12 months"
+            }
+        }
+    }
+
+@app.get("/api/v1/customer/segment")
+async def get_segments():
+    return {
+        "status": "success",
+        "result": {
+            "segments": [
+                {"name": "Premium Users", "count": 25000, "arpu": 85.5, "churn_rate": 2.1},
+                {"name": "Standard Users", "count": 85000, "arpu": 45.2, "churn_rate": 4.5},
+                {"name": "Budget Users", "count": 45000, "arpu": 25.0, "churn_rate": 8.2},
+                {"name": "At-Risk", "count": 1250, "arpu": 55.0, "churn_rate": 35.0}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Customer Network Intelligence-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/customer/complaint")
+async def analyze_complaint(req: ComplaintRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "sentiment": "negative",
+            "sentiment_score": 0.25,
+            "category": "service_outage",
+            "urgency": "high",
+            "auto_response": "We apologize for the inconvenience. A technician will contact you within 30 minutes.",
+            "escalation_needed": True
+        }
+    }
+
+@app.get("/api/v1/customer/lifetime-value")
+async def get_clv(customer_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "customer_id": customer_id,
+            "current_clv": 2850.0,
+            "predicted_clv_3yr": 4250.0,
+            "clv_percentile": 72,
+            "factors": {
+                "tenure_years": 3.5,
+                "monthly_spend": 85.5,
+                "service_count": 2,
+                "referrals": 3
+            },
+            "retention_impact_on_clv": {
+                "if_retained": 4250.0,
+                "if_churned": 0.0,
+                "retention_cost_limit": 250.0
+            }
+        }
+    }
+
+@app.post("/api/v1/customer/retain")
+async def generate_retention_offer(req: RetainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "offer_id": str(uuid.uuid4()),
+            "customer_id": req.customer_id,
+            "offer_type": "discount",
+            "offer_details": {
+                "discount_pct": 20,
+                "duration_months": 6,
+                "value": req.budget or 120.0,
+                "condition": "Sign 12-month contract"
+            },
+            "predicted_acceptance_rate": 0.72,
+            "retention_probability_if_accepted": 0.85
+        }
+    }
+
+@app.get("/api/v1/customer/analytics")
+async def get_analytics():
+    return {
+        "status": "success",
+        "result": {
+            "total_customers": 155000,
+            "active_customers": 152000,
+            "churn_rate_monthly": 3.2,
+            "nps_score": 42,
+            "csat_score": 78.5,
+            "avg_lifetime_months": 28,
+            "arpu": 52.5,
+            "top_drivers_of_churn": ["Price", "Coverage", "Customer Support"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9206)
+    uvicorn.run(app, host="0.0.0.0", port=8290)

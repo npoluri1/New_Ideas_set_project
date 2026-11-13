@@ -1,19 +1,14 @@
-﻿# AI AML Compliance System
+# AI AML Compliance System
 
 ## Description
-AI-powered AML Compliance platform for intelligent monitoring, control, and automated operations
+Automated Anti-Money Laundering compliance system using AI for transaction monitoring, suspicious activity reporting, customer due diligence, sanctions screening, and regulatory reporting.
 
 ## Architecture
-
-The AI AML Compliance System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-aml-compliance-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Screening Engine**: Real-time sanctions/PEP/watchlist matching
+- **Transaction Monitor**: Pattern-based suspicious transaction detection
+- **CDD Module**: Automated customer due diligence and risk scoring
+- **SAR Generator**: AI-assisted Suspicious Activity Report creation
+- **Regulatory Reporter**: Automated regulatory filing (FinCEN, FCA, MAS)
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-aml-compliance-system/process | Process input data and return results |
-| POST | /api/v1/ai-aml-compliance-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-aml-compliance-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-aml-compliance-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-aml-compliance-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-aml-compliance-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-aml-compliance-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/aml/screen` | POST | Screen entity against sanctions/watchlists |
+| `/api/v1/aml/transaction/monitor` | POST | Analyze transaction for AML patterns |
+| `/api/v1/aml/cdd/assess` | POST | Perform customer due diligence |
+| `/api/v1/aml/sar/generate` | POST | Generate Suspicious Activity Report |
+| `/api/v1/aml/alerts` | GET | Get AML alerts |
+| `/api/v1/aml/reports` | GET | Generate regulatory reports |
+| `/api/v1/aml/case/{id}` | GET | Get investigation case details |
+| `/api/v1/aml/regulatory/filing` | POST | Submit regulatory filing |
 
 ## Real-Time AI Integration
 

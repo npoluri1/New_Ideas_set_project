@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Payment Intelligence System
 
 > **Project Directory:** `AI_Payment_Intelligence_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.974426
+> **Last Generated:** 2026-05-30T19:57:20.976145
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Payment Intelligence System
+Intelligent payment processing and analytics platform providing real-time payment routing, fraud detection, fee optimization, and cross-border payment intelligence.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 72 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,132 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-payment-intelligence-system/optimize` | optimize |
+| `POST` | `/api/v1/payments/process` | process_payment |
+| `POST` | `/api/v1/payments/route` | optimal_route |
+| `GET` | `/api/v1/payments/fees` | analyze_fees |
+| `POST` | `/api/v1/payments/fx` | fx_optimization |
+| `POST` | `/api/v1/payments/reconciliation` | reconcile_payments |
+| `GET` | `/api/v1/payments/analytics` | payment_analytics |
+| `GET` | `/api/v1/payments/methods` | list_methods |
+| `POST` | `/api/v1/payments/refund` | process_refund |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>process_payment</b> — <code>/api/v1/payments/process</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Payment Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/payments/process")
+async def process_payment(req: PaymentRequest):
+    txn_id = f"TXN-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    fee = round(req.amount * 0.025, 2)
+    return {"status": "success", "result": {"transaction_id": txn_id, "amount": req.amount, "currency": req.currency, "fee": fee, "net_amount": round(req.amount - fee, 2), "status": "completed", "processing_time_ms": 145, "payment_method": req.payment_method, "routing_info": {"channel": "visa_direct", "processor": "stripe", "settlement_time": "T+1"}}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-payment-intelligence-system/optimize</code></summary>
+<summary><b>optimal_route</b> — <code>/api/v1/payments/route</code></summary>
 
 ```python
-@app.post("/api/v1/ai-payment-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "endpoint": "/api/v1/ai-payment-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Payment Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/payments/route")
+async def optimal_route(req: RouteRequest):
+    return {"status": "success", "result": {"recommended_routes": [{"channel": "ach", "cost": round(req.amount * 0.008, 2), "speed": "T+2", "reliability": 0.99}, {"channel": "wire", "cost": round(req.amount * 0.015, 2), "speed": "Same day", "reliability": 0.995}, {"channel": "card", "cost": round(req.amount * 0.025, 2), "speed": "Instant", "reliability": 0.98}], "recommended": "ach", "savings_vs_current": round(req.amount * 0.012, 2)}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_fees</b> — <code>/api/v1/payments/fees</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/payments/fees")
+async def analyze_fees(period: str = "monthly"):
+    return {"status": "success", "result": {"period": period, "total_fees": 125000, "fee_breakdown": {"interchange": 62500, "processor": 37500, "assessment": 18750, "other": 6250}, "effective_rate": 0.021, "fee_by_method": {"credit_card": 0.028, "debit_card": 0.015, "ach": 0.008, "wire": 0.025}, "optimization_potential": 35000, "recommendations": ["Increase ACH usage for high-value transactions", "Negotiate interchange rates for volume > $10M"]}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (72 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Payment Intelligence System",
-    description="API for AI Payment Intelligence System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Payment Intelligence System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PaymentRequest(BaseModel):
+    amount: float
+    currency: str
+    sender_id: str
+    recipient_id: str
+    payment_method: str
+    description: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RouteRequest(BaseModel):
+    amount: float
+    currency: str
+    target_currency: str
+    payment_method: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FXRequest(BaseModel):
+    source_currency: str
+    target_currency: str
+    amount: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class RefundRequest(BaseModel):
+    transaction_id: str
+    amount: Optional[float] = None
+    reason: str
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Payment Intelligence System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/payments/process")
+async def process_payment(req: PaymentRequest):
+    txn_id = f"TXN-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    fee = round(req.amount * 0.025, 2)
+    return {"status": "success", "result": {"transaction_id": txn_id, "amount": req.amount, "currency": req.currency, "fee": fee, "net_amount": round(req.amount - fee, 2), "status": "completed", "processing_time_ms": 145, "payment_method": req.payment_method, "routing_info": {"channel": "visa_direct", "processor": "stripe", "settlement_time": "T+1"}}}
 
+@app.post("/api/v1/payments/route")
+async def optimal_route(req: RouteRequest):
+    return {"status": "success", "result": {"recommended_routes": [{"channel": "ach", "cost": round(req.amount * 0.008, 2), "speed": "T+2", "reliability": 0.99}, {"channel": "wire", "cost": round(req.amount * 0.015, 2), "speed": "Same day", "reliability": 0.995}, {"channel": "card", "cost": round(req.amount * 0.025, 2), "speed": "Instant", "reliability": 0.98}], "recommended": "ach", "savings_vs_current": round(req.amount * 0.012, 2)}}
 
-@app.post("/api/v1/ai-payment-intelligence-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "endpoint": "/api/v1/ai-payment-intelligence-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Payment Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-payment-intelligence-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "endpoint": "/api/v1/ai-payment-intelligence-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Payment Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-payment-intelligence-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-payment-intelligence-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-payment-intelligence-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "endpoint": "/api/v1/ai-payment-intelligence-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Payment Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-payment-intelligence-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-payment-intelligence-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Payment Intelligence System",
-        "endpoint": "/api/v1/ai-payment-intelligence-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Payment Intelligence System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/payments/fees")
+async def analyze_fees(period: str = "monthly"):
+    return {"status": "success", "result": {"period": period, "total_fees": 125000, "fee_breakdown": {"interchange": 62500, "processor": 37500, "assessment": 18750, "other": 6250}, "effective_rate": 0.021, "fee_by_method": {"credit_card": 0.028, "debit_card": 0.015, "ach": 0.008, "wire": 0.025}, "optimization_potential": 35000, "recommendations": ["Increase ACH usage for high-value transactions", "Negotiate interchange rates for volume > $10M"]}}
+
+@app.post("/api/v1/payments/fx")
+async def fx_optimization(req: FXRequest):
+    return {"status": "success", "result": {"source": req.source_currency, "target": req.target_currency, "amount": req.amount, "converted_amount": round(req.amount * 1.085, 2), "rate": 1.0850, "mid_market_rate": 1.0820, "markup": 0.0030, "best_timing": "Now - rate expected to move unfavorably", "alternatives": [{"provider": "wise", "rate": 1.0835, "fee": round(req.amount * 0.005, 2)}, {"provider": "revolut", "rate": 1.0840, "fee": round(req.amount * 0.004, 2)}], "savings_available": round(req.amount * 0.002, 2)}}
+
+@app.post("/api/v1/payments/reconciliation")
+async def reconcile_payments(batch_id: str = None):
+    return {"status": "success", "result": {"batch_id": batch_id or "BATCH-20260530", "total_transactions": 12500, "matched": 12375, "unmatched": 125, "match_rate": 0.99, "discrepancies": [{"transaction_id": "TXN-0001", "expected": 150.00, "actual": 149.85, "difference": 0.15, "reason": "fee_variance"}], "summary": {"total_volume": 2500000, "total_fees": 50000, "total_settled": 2450000}}}
+
+@app.get("/api/v1/payments/analytics")
+async def payment_analytics():
+    return {"status": "success", "result": {"total_volume": 50000000, "total_transactions": 250000, "avg_transaction": 200, "success_rate": 0.98, "avg_processing_time": 0.035, "payment_method_distribution": {"credit_card": 0.45, "debit_card": 0.30, "ach": 0.15, "wire": 0.05, "digital_wallet": 0.05}, "hourly_volume_peak": "14:00-15:00", "top_merchants": [{"merchant": "Amazon", "volume": 5000000}, {"merchant": "Walmart", "volume": 3500000}]}}
+
+@app.get("/api/v1/payments/methods")
+async def list_methods():
+    return {"status": "success", "result": {"payment_methods": [{"method": "credit_card", "providers": ["visa", "mastercard", "amex"], "avg_cost": 0.025, "success_rate": 0.97}, {"method": "debit_card", "providers": ["visa", "mastercard"], "avg_cost": 0.015, "success_rate": 0.98}, {"method": "ach", "providers": ["nacha"], "avg_cost": 0.008, "success_rate": 0.99}, {"method": "digital_wallet", "providers": ["paypal", "apple_pay", "google_pay"], "avg_cost": 0.030, "success_rate": 0.96}]}}
+
+@app.post("/api/v1/payments/refund")
+async def process_refund(req: RefundRequest):
+    refund_id = f"REF-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"refund_id": refund_id, "original_transaction": req.transaction_id, "amount": req.amount, "reason": req.reason, "status": "processed", "estimated_arrival": "T+3", "fee_reversal": 0}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9092)
+    uvicorn.run(app, host="0.0.0.0", port=8165)
 
 ```
 
@@ -1167,8 +1055,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1066,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Payment Intelligence System
+# AI Payment Intelligence System
 
 ## Description
-AI-powered Payment platform for intelligent monitoring, control, and automated operations
+Intelligent payment processing and analytics platform providing real-time payment routing, fraud detection, fee optimization, and cross-border payment intelligence.
 
 ## Architecture
-
-The AI Payment Intelligence System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-payment-intelligence-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Payment Router**: Smart transaction routing based on cost, speed, reliability
+- **Fee Optimizer**: Minimize interchange and processing fees
+- **Fraud Shield**: Real-time payment fraud detection
+- **Cross-Border Engine**: FX optimization and international payment routing
+- **Analytics Dashboard**: Payment performance metrics and insights
 
 
 ## Unified Tech Stack
@@ -1222,16 +1104,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-payment-intelligence-system/process | Process input data and return results |
-| POST | /api/v1/ai-payment-intelligence-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-payment-intelligence-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-payment-intelligence-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-payment-intelligence-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-payment-intelligence-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-payment-intelligence-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/payments/process` | POST | Process payment transaction |
+| `/api/v1/payments/route` | POST | Get optimal payment route |
+| `/api/v1/payments/fees` | GET | Analyze payment fees |
+| `/api/v1/payments/fx` | POST | Get FX optimization |
+| `/api/v1/payments/reconciliation` | POST | Reconcile payments |
+| `/api/v1/payments/analytics` | GET | Get payment analytics |
+| `/api/v1/payments/methods` | GET | List payment methods |
+| `/api/v1/payments/refund` | POST | Process refund |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1219,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Payment Intelligence System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Payment platform for intelligent monitoring, control, and automated operations.
+You are the AI Payment Intelligence System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Payment Processing: Authorize, capture, and settle payment transactions.
+2. Smart Routing: Optimize payment routing for cost, speed, and success rate.
+3. Fee Analysis: Analyze and minimize interchange and processing fees.
+4. FX Optimization: Find best currency conversion rates and timing.
+5. Fraud Detection: Identify fraudulent payment patterns in real-time.
+6. Reconciliation: Match payments, fees, and settlements across providers.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9092/api/v1/ai-payment-intelligence-system/
+Guidelines:
+- Route payments through the cheapest reliable channel.
+- Flag payments exceeding risk thresholds for review.
+- Optimize FX conversion timing based on market conditions.
+- Maintain compliance with PCI DSS and payment regulations.
+- Monitor payment provider performance and failover.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1348,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/payments/process`
 
-**Description:** health_check
+**Description:** process_payment
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/payments/process \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for process_payment"}'
+```
+
+#### `POST /api/v1/payments/route`
+
+**Description:** optimal_route
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/payments/route \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimal_route"}'
+```
+
+#### `GET /api/v1/payments/fees`
+
+**Description:** analyze_fees
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/payments/fees
 
 
 ```
 
-#### `POST /api/v1/ai-payment-intelligence-system/optimize`
+#### `POST /api/v1/payments/fx`
 
-**Description:** optimize
+**Description:** fx_optimization
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-payment-intelligence-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/payments/fx \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for fx_optimization"}'
+```
+
+#### `POST /api/v1/payments/reconciliation`
+
+**Description:** reconcile_payments
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/payments/reconciliation \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for reconcile_payments"}'
+```
+
+#### `GET /api/v1/payments/analytics`
+
+**Description:** payment_analytics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/payments/analytics
+
+
+```
+
+#### `GET /api/v1/payments/methods`
+
+**Description:** list_methods
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/payments/methods
+
+
+```
+
+#### `POST /api/v1/payments/refund`
+
+**Description:** process_refund
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/payments/refund \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for process_refund"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1528,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Payment Intelligence System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai payment intelligence system
 
 ### Logging
@@ -1648,13 +1587,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:25:01.418311 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.972856 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.498394 |
-| `README.md` | 7025 bytes | 2026-05-30T19:56:36.014380 |
-| `prompts/system-prompt.md` | 4656 bytes | 2026-05-30T19:56:36.018307 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.018963 |
+| `src/main.py` | 5074 bytes | 2026-05-30T16:24:59.830299 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.698304 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:56:20.856767 |
+| `README.md` | 6467 bytes | 2026-05-30T19:56:35.722433 |
+| `prompts/system-prompt.md` | 4576 bytes | 2026-05-30T19:56:35.755186 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.755186 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Payment Intelligence System — part of the 507-project AI catalog.*

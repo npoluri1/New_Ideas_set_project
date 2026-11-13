@@ -1,19 +1,14 @@
-﻿# AI Doctor System
+# AI Doctor System
 
 ## Description
-AI-powered Doctor platform for intelligent monitoring, control, and automated operations
+Conversational AI-powered virtual doctor system providing primary care consultations, symptom analysis, diagnosis suggestions, treatment recommendations, and health monitoring through natural language interaction.
 
 ## Architecture
-
-The AI Doctor System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-doctor-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **NLP Engine**: Medical LLM for symptom analysis and diagnosis
+- **Clinical Knowledge Base**: Medical literature, guidelines, drug interactions
+- **Symptom Analyzer**: Triage and differential diagnosis generator
+- **EHR Connector**: Integration with electronic health records
+- **Prescription Module**: Medication recommendation and interaction checking
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-doctor-system/process | Process input data and return results |
-| POST | /api/v1/ai-doctor-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-doctor-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-doctor-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-doctor-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-doctor-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-doctor-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/doctor/consult` | POST | Start consultation |
+| `/api/v1/doctor/symptoms` | POST | Analyze symptoms |
+| `/api/v1/doctor/diagnosis` | POST | Get differential diagnosis |
+| `/api/v1/doctor/treatment` | POST | Get treatment recommendations |
+| `/api/v1/doctor/prescribe` | POST | Medication recommendation |
+| `/api/v1/doctor/refer` | POST | Specialist referral |
+| `/api/v1/doctor/history` | GET | Get consultation history |
+| `/api/v1/doctor/emergency` | POST | Emergency assessment |
 
 ## Real-Time AI Integration
 

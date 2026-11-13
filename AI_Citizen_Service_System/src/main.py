@@ -1,180 +1,145 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Citizen Service System",
-    description="API for AI Citizen Service System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Citizen Service System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ChatRequest(BaseModel):
+    message: str
+    language: Optional[str] = "en"
+    citizen_id: Optional[str] = None
+    channel: Optional[str] = "web"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TicketRequest(BaseModel):
+    citizen_id: str
+    category: str
+    description: str
+    priority: Optional[str] = "normal"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FeedbackRequest(BaseModel):
+    ticket_id: str
+    rating: int
+    comments: Optional[str] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class NotificationRequest(BaseModel):
+    citizen_id: str
+    title: str
+    message: str
+    channel: Optional[str] = "email"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Citizen Service System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-citizen-service-system/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/service/catalog")
+async def get_service_catalog():
     return {
         "status": "success",
-        "service": "AI Citizen Service System",
-        "endpoint": "/api/v1/ai-citizen-service-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Citizen Service System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-citizen-service-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Citizen Service System",
-        "endpoint": "/api/v1/ai-citizen-service-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Citizen Service System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-citizen-service-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Citizen Service System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "services": [
+                {"id": "S001", "name": "Apply for NRIC", "category": "identity"},
+                {"id": "S002", "name": "Register Business", "category": "business"},
+                {"id": "S003", "name": "Apply Housing Grant", "category": "housing"},
+                {"id": "S004", "name": "Renew Passport", "category": "travel"},
+                {"id": "S005", "name": "Tax Filing", "category": "finance"},
+                {"id": "S006", "name": "Healthcare Subsidy", "category": "health"}
+            ],
+            "total": 156
         }
     }
-@app.put("/api/v1/ai-citizen-service-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/chat/message")
+async def process_message(req: ChatRequest):
     return {
         "status": "success",
-        "service": "AI Citizen Service System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-citizen-service-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Citizen Service System",
-        "endpoint": "/api/v1/ai-citizen-service-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Citizen Service System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-citizen-service-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Citizen Service System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "message_id": str(uuid.uuid4()),
+            "response": "I can help you with government services. What would you like to know?",
+            "language": req.language,
+            "intent": "greeting",
+            "confidence": 0.96,
+            "requires_escalation": False,
+            "suggested_actions": ["Apply for Passport", "Check CPF", "Tax Inquiry"]
         }
     }
-@app.post("/api/v1/ai-citizen-service-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/ticket/create")
+async def create_ticket(req: TicketRequest):
     return {
         "status": "success",
-        "service": "AI Citizen Service System",
-        "endpoint": "/api/v1/ai-citizen-service-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Citizen Service System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "ticket_id": f"TKT-{uuid.uuid4().hex[:8].upper()}",
+            "citizen_id": req.citizen_id,
+            "status": "created",
+            "estimated_response_time": "30 minutes",
+            "created_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/ticket/status")
+async def get_ticket_status(ticket_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "ticket_id": ticket_id,
+            "status": "in_progress",
+            "assigned_to": "CSO-042",
+            "last_updated": "2026-05-30T10:15:00",
+            "next_step": "Pending document verification"
+        }
+    }
+
+@app.post("/api/v1/feedback/submit")
+async def submit_feedback(req: FeedbackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "feedback_id": str(uuid.uuid4()),
+            "acknowledged": True,
+            "message": "Thank you for your feedback!"
+        }
+    }
+
+@app.get("/api/v1/citizen/profile")
+async def get_citizen_profile(citizen_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "citizen_id": citizen_id,
+            "active_tickets": 2,
+            "pending_applications": 1,
+            "completed_services": 15,
+            "preferred_language": "en",
+            "notification_channels": ["email", "sms", "telegram"]
+        }
+    }
+
+@app.post("/api/v1/notification/send")
+async def send_notification(req: NotificationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "notification_id": str(uuid.uuid4()),
+            "channel": req.channel,
+            "delivered": True,
+            "sent_at": str(datetime.datetime.now())
+        }
+    }
+
+@app.get("/api/v1/analytics/sentiment")
+async def get_sentiment_analytics(date_from: str = None, date_to: str = None):
+    return {
+        "status": "success",
+        "result": {
+            "overall_sentiment": 0.78,
+            "total_interactions": 45231,
+            "breakdown": {
+                "positive": 65.2,
+                "neutral": 28.4,
+                "negative": 6.4
+            },
+            "top_topics": ["passport renewal", "housing grant", "tax filing"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9167)
+    uvicorn.run(app, host="0.0.0.0", port=8251)

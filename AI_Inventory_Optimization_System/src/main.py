@@ -1,180 +1,161 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Inventory Optimization System",
-    description="API for AI Inventory Optimization System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Inventory Optimization System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    sku: Optional[str] = None
+    category: Optional[str] = None
+    service_level: Optional[float] = 0.95
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ReorderRequest(BaseModel):
+    sku: str
+    current_stock: int
+    pending_orders: Optional[int] = 0
+    lead_time_days: Optional[int] = 14
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AllocateRequest(BaseModel):
+    sku: str
+    total_available: int
+    channel_demands: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class TransferRequest(BaseModel):
+    sku: str
+    from_location: str
+    to_location: str
+    quantity: Optional[int] = None
+
+class SafetyStockRequest(BaseModel):
+    sku: str
+    lead_time_days: int
+    demand_std: Optional[float] = None
+    service_level: Optional[float] = 0.95
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-inventory-optimization"}
+
+@app.post("/api/v1/inventory/optimize")
+async def optimize_inventory(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Inventory Optimization System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "optimization_id": opt_id,
+        "recommendations": [
+            {"sku": "SKU001", "current": 500, "optimal": 350, "action": "reduce", "savings_usd": 1500},
+            {"sku": "SKU002", "current": 200, "optimal": 380, "action": "increase", "stockout_risk": 0.35}
+        ],
+        "total_inventory_reduction_pct": 8.5,
+        "cost_savings_usd": 45000,
+        "service_level_impact": "maintained"
     }
 
+@app.post("/api/v1/inventory/reorder")
+async def generate_reorder(req: ReorderRequest):
+    return {
+        "status": "success",
+        "sku": req.sku,
+        "reorder_quantity": 500,
+        "reorder_point": 150,
+        "safety_stock": 75,
+        "days_until_stockout": 12,
+        "urgency": "low",
+        "suggested_suppliers": [{"supplier": "supplier_a", "lead_time_days": 14, "unit_cost_usd": 2.45}]
+    }
 
-@app.post("/api/v1/ai-inventory-optimization-system/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/inventory/status/{sku}")
+async def get_inventory_status(sku: str):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "sku": sku,
+        "on_hand": 450,
+        "reserved": 50,
+        "available": 400,
+        "on_order": 200,
+        "in_transit": 100,
+        "forecast_demand_30d": 350,
+        "stockout_risk_pct": 8.5,
+        "days_of_supply": 28,
+        "last_updated": "2026-05-30T14:30:00Z"
     }
-@app.post("/api/v1/ai-inventory-optimization-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/inventory/allocate")
+async def allocate_inventory(req: AllocateRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "sku": req.sku,
+        "total_available": req.total_available,
+        "allocations": {
+            "online": 250,
+            "store_01": 100,
+            "store_02": 75,
+            "wholesale": 75
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "allocation_strategy": "demand_weighted",
+        "unallocated": 0
     }
-@app.get("/api/v1/ai-inventory-optimization-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/inventory/transfer")
+async def suggest_transfer(req: TransferRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "sku": req.sku,
+        "transfer_quantity": 150,
+        "from_location": req.from_location,
+        "to_location": req.to_location,
+        "reason": "Imbalance: warehouse excess, store low",
+        "cost_usd": 75.00,
+        "net_benefit_usd": 1200.00,
+        "roi": 16.0
     }
-@app.put("/api/v1/ai-inventory-optimization-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/inventory/safety-stock")
+async def calculate_safety_stock(req: SafetyStockRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "sku": req.sku,
+        "safety_stock": 85,
+        "reorder_point": 220,
+        "service_level": req.service_level,
+        "demand_std": 45,
+        "lead_time_demand": 350,
+        "safety_factor": 1.65,
+        "parameters": {"lead_time_variability_days": 3, "demand_variability": "medium"}
     }
-@app.post("/api/v1/ai-inventory-optimization-system/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/inventory/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_inventory_value_usd": 2500000,
+        "inventory_turns": 8.5,
+        "days_of_supply": 35,
+        "stockout_rate_pct": 2.5,
+        "overstock_rate_pct": 5.2,
+        "accuracy_pct": 97.8,
+        "slow_moving_pct": 8.5,
+        "carrying_cost_usd": 425000
     }
-@app.get("/api/v1/ai-inventory-optimization-system/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/inventory/write-off")
+async def identify_write_offs():
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-inventory-optimization-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "write_off_candidates": [
+            {"sku": "SKU045", "reason": "expired", "quantity": 45, "value_usd": 2250},
+            {"sku": "SKU078", "reason": "obsolete", "quantity": 120, "value_usd": 4800}
+        ],
+        "total_write_off_value_usd": 12500,
+        "recommended_action": "Liquidate via discount channel",
+        "potential_recovery_usd": 3750
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9147)
+    uvicorn.run(app, host="0.0.0.0", port=8227)

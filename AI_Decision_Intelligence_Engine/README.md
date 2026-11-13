@@ -1,19 +1,15 @@
-﻿# AI Decision Intelligence Engine
+# AI Decision Intelligence Engine (ADIE)
 
-## Description
-AI-powered Decision platform for advanced reasoning, computation, and decision intelligence
+A decision intelligence platform that combines AI reasoning, predictive analytics, simulation, and optimization to help organizations make better decisions. Features decision modeling, what-if analysis, risk assessment, and automated decision execution with guardrails.
 
 ## Architecture
 
-The AI Decision Intelligence Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-decision-intelligence-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Decision Modeler** — Structure and model any decision problem
+- **Predictive Analytics** — ML-based outcome prediction
+- **Simulation Engine** — Monte Carlo and scenario-based simulation
+- **Risk Assessor** — Quantify and manage decision risk
+- **Optimization Core** — Find optimal decisions under constraints
+- **Decision Automator** — Automate routine decisions with guardrails
 
 
 ## Unified Tech Stack
@@ -41,16 +37,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-decision-intelligence-engine/process | Process input data and return results |
-| POST | /api/v1/ai-decision-intelligence-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-decision-intelligence-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-decision-intelligence-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-decision-intelligence-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-decision-intelligence-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-decision-intelligence-engine/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/adie/decisions/model` — Model a decision problem
+- `POST /api/v1/adie/decisions/{id}/evaluate` — Evaluate decision options
+- `POST /api/v1/adie/decisions/{id}/simulate` — Run decision simulation
+- `POST /api/v1/adie/decisions/{id}/optimize` — Optimize decision
+- `GET /api/v1/adie/decisions/{id}/risk` — Get risk assessment
+- `GET /api/v1/adie/analytics` — Decision analytics dashboard
+- `POST /api/v1/adie/rules/create` — Create automated decision rule
 
 ## Real-Time AI Integration
 

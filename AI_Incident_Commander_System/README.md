@@ -1,19 +1,14 @@
-﻿# AI Incident Commander System
+# AI Incident Commander System
 
 ## Description
-AI-powered Incident Commander platform for intelligent monitoring, control, and automated operations
+An AI-powered incident command system that orchestrates response to major incidents. Automatically assembles response teams, manages communication bridges, tracks action items, and generates incident timelines and post-mortems.
 
 ## Architecture
-
-The AI Incident Commander System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-incident-commander-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Incident Router**: Intelligent classification and team routing
+- **Commander Agent**: AI incident commander that manages the response lifecycle
+- **Communication Bridge**: Multi-channel coordination (Slack, Zoom, PagerDuty)
+- **Timeline Tracker**: Automated incident timeline generation
+- **Post-Mortem Generator**: AI-driven incident analysis and improvement recommendations
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-incident-commander-system/process | Process input data and return results |
-| POST | /api/v1/ai-incident-commander-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-incident-commander-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-incident-commander-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-incident-commander-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-incident-commander-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-incident-commander-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/incident/declare` | Declare a new incident |
+| POST | `/api/v1/incident/respond` | Assign response resources |
+| POST | `/api/v1/incident/update` | Update incident status and details |
+| POST | `/api/v1/incident/resolve` | Resolve an active incident |
+| POST | `/api/v1/incident/timeline` | Get incident timeline |
+| POST | `/api/v1/incident/postmortem` | Generate post-mortem report |
+| POST | `/api/v1/incident/action-items` | Track and manage action items |
+| POST | `/api/v1/incident/comm-bridge` | Manage communication bridges |
 
 ## Real-Time AI Integration
 

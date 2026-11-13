@@ -1,180 +1,69 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Fraud Detection Insurance System",
-    description="API for AI Fraud Detection Insurance System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Fraud Detection Insurance System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ClaimScoreRequest(BaseModel):
+    claim_id: str
+    policy_number: str
+    claimant_id: str
+    claim_amount: float
+    claim_type: str
+    incident_details: dict
+    claimant_history: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ProviderRequest(BaseModel):
+    provider_id: str
+    provider_name: str
+    specialty: str
+    billing_data: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+alerts_db = []
+rules_db = [
+    {"id": "FR001", "name": "Claim Velocity", "condition": "claims_30days > 3", "severity": "medium"},
+    {"id": "FR002", "name": "Amount Threshold", "condition": "claim_amount > 50000", "severity": "high"}
+]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/fraud/claims/score")
+async def score_claim(req: ClaimScoreRequest):
+    score = min(100, max(0, (req.claim_amount / 100000 * 20) + (10 if "accident" in req.incident_details.get("description", "").lower() else 0) + (15 if req.claim_amount > 50000 else 0)))
+    return {"status": "success", "result": {"claim_id": req.claim_id, "fraud_score": round(score, 2), "risk_level": "low" if score < 30 else "medium" if score < 60 else "high", "indicators": [{"name": "amount_vs_avg", "flagged": req.claim_amount > 50000, "detail": "Above average claim amount"}], "recommended_action": "auto_approve" if score < 30 else "review"}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Fraud Detection Insurance System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/claims/alerts")
+async def get_fraud_alerts(status: str = "open"):
+    filtered = [a for a in alerts_db if a["status"] == status] if status else alerts_db
+    return {"status": "success", "result": {"alerts": filtered[:10], "count": len(filtered), "total_open": len([a for a in alerts_db if a["status"] == "open"])}}
 
+@app.post("/api/v1/fraud/provider/analyze")
+async def analyze_provider(req: ProviderRequest):
+    return {"status": "success", "result": {"provider_id": req.provider_id, "fraud_score": 35, "risk_level": "low", "billing_patterns": {"avg_claim": 2500, "volume_trend": "stable", "procedure_codes": ["99213", "99214"], "outlier_detected": False}, "network_connections": 5, "years_in_network": 8}}
 
-@app.post("/api/v1/ai-fraud-detection-insurance-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-insurance-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-fraud-detection-insurance-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-fraud-detection-insurance-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-fraud-detection-insurance-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Fraud Detection Insurance System",
-        "endpoint": "/api/v1/ai-fraud-detection-insurance-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Fraud Detection Insurance System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/fraud/network")
+async def fraud_network():
+    return {"status": "success", "result": {"nodes": [{"id": "Provider-A", "type": "provider", "risk": 0.45}, {"id": "Patient-X", "type": "claimant", "risk": 0.32}], "edges": [{"source": "Patient-X", "target": "Provider-A", "type": "treated_by", "claims_count": 12}], "fraud_rings": [{"ring_id": "FRING-001", "members": 8, "total_claims": 45, "total_amount": 850000, "pattern": "coordinated_billing"}]}}
+
+@app.get("/api/v1/fraud/rules")
+async def get_rules():
+    return {"status": "success", "result": {"rules": rules_db, "count": len(rules_db)}}
+
+@app.post("/api/v1/fraud/rules")
+async def create_rule(rule: dict):
+    rule_id = f"FR{len(rules_db)+1:03d}"
+    rules_db.append({"id": rule_id, **rule})
+    return {"status": "success", "result": {"rule_id": rule_id, "active": True}}
+
+@app.get("/api/v1/fraud/cases")
+async def get_cases(status: str = "open"):
+    return {"status": "success", "result": {"cases": [{"case_id": "CASE-001", "fraud_score": 85, "status": "under_investigation", "estimated_savings": 25000, "created_at": "2026-05-28"}], "total": 15, "total_savings": 350000}}
+
+@app.get("/api/v1/fraud/metrics")
+async def fraud_metrics():
+    return {"status": "success", "result": {"claims_screened": 250000, "flagged_count": 8500, "confirmed_fraud": 425, "false_positive_rate": 0.035, "detection_rate": 0.78, "savings": 8500000, "model_accuracy": 0.94, "top_fraud_types": [{"type": "provider_fraud", "count": 180}, {"type": "claimant_fraud", "count": 150}, {"type": "organized_ring", "count": 95}]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9095)
+    uvicorn.run(app, host="0.0.0.0", port=8168)

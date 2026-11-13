@@ -1,180 +1,71 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Insurance Brain Platform",
-    description="API for AI Insurance Brain Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Insurance Brain Platform", version="1.0.0")
 app.include_router(tech_router)
 
 class QueryRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    context: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    entity_type: str
+    entity_id: str
+    analysis_type: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PredictRequest(BaseModel):
+    model: str
+    features: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class RecommendRequest(BaseModel):
+    customer_id: str
+    segment: str
+    coverage_needs: Optional[list] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Brain Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+decision_log = []
 
+@app.post("/api/v1/brain/query")
+async def brain_query(req: QueryRequest):
+    response = {"answer": f"Analysis of '{req.query}' completed. Key findings: policy retention rate is 89% with main lapse drivers being price sensitivity and life events.", "confidence": 0.91, "sources": ["policy_database", "claims_history", "customer_surveys"]}
+    decision_log.append({"action": "query", "input": req.query, "output": response, "timestamp": datetime.now().isoformat()})
+    return {"status": "success", "result": response}
 
-@app.post("/api/v1/ai-insurance-brain-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "endpoint": "/api/v1/ai-insurance-brain-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Brain Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-brain-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "endpoint": "/api/v1/ai-insurance-brain-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Brain Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-brain-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-insurance-brain-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-brain-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "endpoint": "/api/v1/ai-insurance-brain-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Brain Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-brain-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-insurance-brain-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Brain Platform",
-        "endpoint": "/api/v1/ai-insurance-brain-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Brain Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/brain/analyze")
+async def brain_analyze(req: AnalyzeRequest):
+    return {"status": "success", "result": {"entity_id": req.entity_id, "analysis_type": req.analysis_type, "findings": {"claims_trend": "declining", "avg_claim_cost": 12500, "frequency": 0.08, "severity": 0.15, "seasonal_pattern": "Q4 peak"}, "confidence": 0.87}}
+
+@app.post("/api/v1/brain/predict")
+async def brain_predict(req: PredictRequest):
+    predictions = {
+        "lapse": {"probability": 0.15, "risk_level": "low", "key_factors": ["policy_tenure", "payment_method"]},
+        "claim": {"probability": 0.08, "expected_cost": 15000, "claim_type": "property"},
+        "renewal": {"probability": 0.85, "recommended_action": "early_renewal_incentive"}
+    }.get(req.model, {"message": "Unknown model"})
+    return {"status": "success", "result": {"model": req.model, "prediction": predictions, "confidence": 0.84}}
+
+@app.post("/api/v1/brain/recommend")
+async def brain_recommend(req: RecommendRequest):
+    return {"status": "success", "result": {"customer_id": req.customer_id, "recommendations": [{"product": "Comprehensive Auto Plus", "match_score": 92, "reason": "Current auto policy + home bundling opportunity"}, {"product": "Term Life 20", "match_score": 85, "reason": "Life stage - young family detected"}, {"product": "Umbrella Insurance", "match_score": 72, "reason": "High net worth profile"}]}}
+
+@app.get("/api/v1/brain/decisions")
+async def brain_decisions(limit: int = 10):
+    return {"status": "success", "result": {"decisions": decision_log[-limit:], "total_logged": len(decision_log)}}
+
+@app.post("/api/v1/brain/report")
+async def brain_report(req: QueryRequest):
+    return {"status": "success", "result": {"report_type": req.query, "generated_at": datetime.now().isoformat(), "key_metrics": {"policies_in_force": 450000, "avg_premium": 1800, "loss_ratio": 0.65, "expense_ratio": 0.28, "combined_ratio": 0.93}, "trends": ["Increasing property claims in coastal regions", "Health insurance utilization up 12%"]}}
+
+@app.get("/api/v1/brain/anomalies")
+async def brain_anomalies():
+    return {"status": "success", "result": {"anomalies": [{"type": "claims_spike", "severity": "high", "region": "Southeast", "details": "Unusual 40% increase in auto claims"}, {"type": "underwriting_deviation", "severity": "medium", "details": "Policy issuance rate dropped 15% in last week"}], "count": 2}}
+
+@app.post("/api/v1/brain/knowledge")
+async def brain_knowledge(req: QueryRequest):
+    return {"status": "success", "result": {"query": req.query, "entities": ["Policy: POL-12345", "Claim: CLM-67890", "Customer: John Smith"], "relationships": [{"from": "John Smith", "to": "POL-12345", "type": "policyholder"}, {"from": "CLM-67890", "to": "POL-12345", "type": "claim_against"}]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9093)
+    uvicorn.run(app, host="0.0.0.0", port=8166)

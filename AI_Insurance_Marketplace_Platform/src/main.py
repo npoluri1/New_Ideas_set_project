@@ -1,180 +1,63 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Insurance Marketplace Platform",
-    description="API for AI Insurance Marketplace Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Insurance Marketplace Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SearchRequest(BaseModel):
+    product_type: str
+    coverage_amount: float
+    zip_code: str
+    customer_info: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CompareRequest(BaseModel):
+    product_type: str
+    coverage_amount: float
+    customer_info: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PurchaseRequest(BaseModel):
+    quote_id: str
+    customer_info: dict
+    payment_info: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+quotes_db = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Insurance Marketplace Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/search")
+async def search_products(req: SearchRequest):
+    return {"status": "success", "result": {"products_found": 15, "carriers": 5, "quotes": [{"carrier": "Progressive", "premium": 1650, "coverage": req.coverage_amount, "rating": "A+"}, {"carrier": "Geico", "premium": 1580, "coverage": req.coverage_amount, "rating": "A++"}, {"carrier": "Allstate", "premium": 1820, "coverage": req.coverage_amount, "rating": "A"}], "avg_premium": 1683, "lowest_premium": 1580, "price_range": {"min": 1580, "max": 2100}}}
 
+@app.post("/api/v1/marketplace/compare")
+async def compare_quotes(req: CompareRequest):
+    return {"status": "success", "result": {"comparison": [{"carrier": "Geico", "monthly_premium": 132, "annual_premium": 1580, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A++", "features": ["Accident forgiveness", "Roadside assistance"]}, {"carrier": "Progressive", "monthly_premium": 138, "annual_premium": 1650, "deductible": 500, "coverage_details": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "rating": "A+", "features": ["Name your price", "Snapshot discount"]}], "recommended": "Geico", "savings": 70}}
 
-@app.post("/api/v1/ai-insurance-marketplace-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-marketplace-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-insurance-marketplace-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-insurance-marketplace-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-insurance-marketplace-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Insurance Marketplace Platform",
-        "endpoint": "/api/v1/ai-insurance-marketplace-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Insurance Marketplace Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/marketplace/recommend")
+async def recommend_products(customer_profile: dict):
+    return {"status": "success", "result": {"recommendations": [{"product": "Auto Insurance - Liability Plus", "match_score": 95, "reason": "Matched to driving profile"}, {"product": "Renters Insurance", "match_score": 78, "reason": "Living in rental property"}, {"product": "Umbrella Policy", "match_score": 62, "reason": "Asset protection need"}], "bundling_savings": 180}}
+
+@app.get("/api/v1/marketplace/quotes/{quote_id}")
+async def get_quote(quote_id: str):
+    return {"status": "success", "result": {"quote_id": quote_id, "carrier": "Geico", "product": "Auto Insurance", "premium": 1580, "coverage": {"liability": "100/300", "collision": 500, "comprehensive": 500}, "valid_until": "2026-07-30", "discounts": ["Safe driver - 15%", "Multi-policy - 10%"]}}
+
+@app.post("/api/v1/marketplace/purchase")
+async def purchase_policy(req: PurchaseRequest):
+    policy_id = f"POL-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"policy_id": policy_id, "quote_id": req.quote_id, "status": "active", "effective_date": datetime.now().isoformat(), "expiration_date": "2027-05-30", "payment_schedule": "monthly", "next_payment": req.customer_info.get("payment_info", {}).get("amount", 132)}}
+
+@app.get("/api/v1/marketplace/carriers")
+async def list_carriers():
+    return {"status": "success", "result": {"carriers": [{"name": "Geico", "rating": "A++", "products": ["auto", "home", "renters"], "market_share": 0.14}, {"name": "Progressive", "rating": "A+", "products": ["auto", "home", "boat"], "market_share": 0.12}, {"name": "Allstate", "rating": "A", "products": ["auto", "home", "life"], "market_share": 0.10}], "count": 3}}
+
+@app.get("/api/v1/marketplace/reviews")
+async def carrier_reviews(carrier: str = None):
+    return {"status": "success", "result": {"reviews": [{"carrier": "Geico", "avg_rating": 4.2, "reviews_count": 12500, "topics": {"claims": 4.0, "customer_service": 4.3, "pricing": 4.5}}]}}
+
+@app.get("/api/v1/marketplace/analytics")
+async def marketplace_analytics():
+    return {"status": "success", "result": {"total_searches": 85000, "total_quotes": 45000, "conversion_rate": 0.12, "avg_premium": 1680, "top_carrier": "Geico", "carrier_market_share": [{"carrier": "Geico", "share": 0.28}, {"carrier": "Progressive", "share": 0.24}, {"carrier": "Allstate", "share": 0.18}], "customer_satisfaction": 4.3}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9099)
+    uvicorn.run(app, host="0.0.0.0", port=8172)

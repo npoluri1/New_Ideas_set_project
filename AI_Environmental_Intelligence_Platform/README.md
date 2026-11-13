@@ -1,19 +1,14 @@
-﻿# AI Environmental Intelligence Platform
+# AI Environmental Intelligence Platform
 
 ## Description
-AI-powered Environmental platform providing scalable infrastructure and orchestration services
+Comprehensive environmental monitoring and intelligence platform that tracks air quality, biodiversity, deforestation, and pollution. Uses AI to analyze satellite imagery, sensor networks, and environmental data for actionable insights.
 
 ## Architecture
-
-The AI Environmental Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-environmental-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + geospatial analysis
+- **AI**: Computer vision (satellite) + ML models
+- **Database**: PostgreSQL (PostGIS) + Time-series
+- **Data Sources**: Satellite (Sentinel, MODIS), IoT sensors
+- **Visualization**: Mapbox, Kepler.gl
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-environmental-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-environmental-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-environmental-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-environmental-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-environmental-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-environmental-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-environmental-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/environment/air-quality | Get air quality data |
+| POST | /api/v1/environment/satellite | Analyze satellite imagery |
+| GET | /api/v1/environment/biodiversity | Get biodiversity index |
+| POST | /api/v1/environment/pollution | Track pollution sources |
+| GET | /api/v1/environment/deforestation | Get deforestation alerts |
+| POST | /api/v1/environment/forecast | Forecast environmental conditions |
+| GET | /api/v1/environment/hotspots | Get environmental hotspots |
+| POST | /api/v1/environment/report | Generate environmental report |
 
 ## Real-Time AI Integration
 

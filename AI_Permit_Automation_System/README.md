@@ -1,19 +1,14 @@
-﻿# AI Permit Automation System
+# AI Permit Automation System
 
 ## Description
-AI-powered Permit Automation platform for intelligent monitoring, control, and automated operations
+Automated permit and license processing system using AI document analysis and intelligent workflow routing. Reduces processing time from days to minutes for building permits, business licenses, and regulatory approvals.
 
 ## Architecture
-
-The AI Permit Automation System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-permit-automation-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React dashboard + document upload
+- **Backend**: FastAPI with OCR pipeline
+- **AI**: Document classification + extraction + validation
+- **Database**: PostgreSQL + document store (S3)
+- **Integration**: Government agency APIs, payment gateway
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-permit-automation-system/process | Process input data and return results |
-| POST | /api/v1/ai-permit-automation-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-permit-automation-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-permit-automation-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-permit-automation-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-permit-automation-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-permit-automation-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/permit/apply | Submit permit application |
+| GET | /api/v1/permit/status | Check application status |
+| POST | /api/v1/permit/document/upload | Upload supporting documents |
+| POST | /api/v1/permit/validate | Validate application data |
+| GET | /api/v1/permit/template | Get permit templates |
+| POST | /api/v1/permit/review | Review application |
+| GET | /api/v1/permit/requirements | Get permit requirements |
+| POST | /api/v1/permit/payment | Process permit payment |
 
 ## Real-Time AI Integration
 

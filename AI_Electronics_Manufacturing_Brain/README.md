@@ -1,19 +1,13 @@
-﻿# AI Electronics Manufacturing Brain
+# AI Electronics Manufacturing Brain
 
 ## Description
-AI-powered Electronics Manufacturing platform for advanced reasoning, computation, and decision intelligence
+Centralized AI platform for electronics manufacturing intelligence, combining SMT, PCB assembly, and final assembly optimization.
 
 ## Architecture
-
-The AI Electronics Manufacturing Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-electronics-manufacturing-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI Models: Computer vision, predictive analytics
+- Data Pipeline: Real-time manufacturing data
+- Storage: TimescaleDB + S3
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-electronics-manufacturing-brain/process | Process input data and return results |
-| POST | /api/v1/ai-electronics-manufacturing-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-electronics-manufacturing-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-electronics-manufacturing-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-electronics-manufacturing-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-electronics-manufacturing-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-electronics-manufacturing-brain/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/manufacturing/process` - Submit manufacturing process
+- `GET /api/v1/manufacturing/quality/{line_id}` - Get quality metrics
+- `POST /api/v1/manufacturing/optimize` - Optimize assembly line
+- `GET /api/v1/manufacturing/pcb-inspect/{id}` - PCB inspection results
+- `POST /api/v1/manufacturing/setup` - Configure line setup
+- `GET /api/v1/manufacturing/oee` - Get OEE metrics
+- `POST /api/v1/manufacturing/schedule` - Schedule production
+- `GET /api/v1/manufacturing/dashboard` - Manufacturing dashboard
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,13 @@
-﻿# AI EDA Automation Platform
+# AI EDA Automation Platform
 
 ## Description
-AI-powered EDA Automation platform providing scalable infrastructure and orchestration services
+AI-driven platform for Electronic Design Automation (EDA) flow automation, from synthesis to tape-out, with intelligent optimization at every stage.
 
 ## Architecture
-
-The AI EDA Automation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-eda-automation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery task queue
+- AI Engine: ML models for each EDA stage
+- Integration: Industry EDA tool APIs
+- Storage: PostgreSQL + design database
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-eda-automation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-eda-automation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-eda-automation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-eda-automation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-eda-automation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-eda-automation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-eda-automation-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/eda/flow` - Define and run EDA flow
+- `GET /api/v1/eda/flow/status/{flow_id}` - Get flow status
+- `POST /api/v1/eda/synthesis` - Run AI-guided synthesis
+- `POST /api/v1/eda/optimize-ppa` - Optimize PPA trade-offs
+- `GET /api/v1/eda/results/{flow_id}` - Get flow results
+- `POST /api/v1/eda/script` - Generate EDA scripts
+- `POST /api/v1/eda/analyze` - Analyze design quality
+- `GET /api/v1/eda/reports/{flow_id}` - Generate reports
 
 ## Real-Time AI Integration
 

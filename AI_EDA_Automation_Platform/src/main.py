@@ -1,180 +1,152 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI EDA Automation Platform",
-    description="API for AI EDA Automation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI EDA Automation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FlowRequest(BaseModel):
+    design_name: str
+    flow_type: Optional[str] = "rtl_to_gds"
+    technology_node_nm: Optional[int] = 7
+    steps: Optional[List[str]] = None
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SynthesisRequest(BaseModel):
+    design_id: str
+    rtl_files: Optional[List[str]] = None
+    constraints: Optional[dict] = None
+    optimization_effort: Optional[str] = "high"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PPARequest(BaseModel):
+    design_id: str
+    priorities: Optional[dict] = {"power": 1, "performance": 1, "area": 1}
+    constraints: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ScriptRequest(BaseModel):
+    tool: str
+    flow_step: str
+    parameters: dict
+
+flows = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-eda-automation"}
+
+@app.post("/api/v1/eda/flow")
+async def define_flow(req: FlowRequest):
+    flow_id = str(uuid.uuid4())
+    flows[flow_id] = {"status": "running", "progress": 0}
     return {
-        "status": "healthy",
-        "service": "AI EDA Automation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "flow_id": flow_id,
+        "flow_steps": req.steps or ["synthesis", "floorplan", "placement", "cts", "routing", "signoff"],
+        "estimated_hours": 24.5,
+        "technology": f"{req.technology_node_nm}nm"
     }
 
+@app.get("/api/v1/eda/flow/status/{flow_id}")
+async def get_flow_status(flow_id: str):
+    if flow_id not in flows:
+        raise HTTPException(status_code=404, detail="Flow not found")
+    return {
+        "status": "success",
+        "flow_id": flow_id,
+        "current_step": "placement",
+        "progress_pct": 45.0,
+        "elapsed_hours": 11.2,
+        "estimated_remaining_hours": 13.3,
+        "warnings": ["Congestion hotspot detected in core_0"]
+    }
 
-@app.post("/api/v1/ai-eda-automation-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/eda/synthesis")
+async def run_synthesis(req: SynthesisRequest):
+    syn_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "endpoint": "/api/v1/ai-eda-automation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "synthesis_id": syn_id,
+        "results": {
+            "gate_count": 1250000,
+            "cell_area_um2": 485000,
+            "worst_slack_ns": 0.085,
+            "dynamic_power_mw": 425.0,
+            "static_power_mw": 85.0,
+            "max_freq_mhz": 3200,
+            "synthesis_quality": 0.91
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI EDA Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "suggestions": ["Consider multi-Vt libraries for leakage reduction"]
     }
-@app.post("/api/v1/ai-eda-automation-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/eda/optimize-ppa")
+async def optimize_ppa(req: PPARequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "endpoint": "/api/v1/ai-eda-automation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI EDA Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "optimization_id": opt_id,
+        "pareto_front": [
+            {"power_mw": 425, "perf_mhz": 3200, "area_mm2": 3.45, "score": 0.92},
+            {"power_mw": 380, "perf_mhz": 3000, "area_mm2": 3.20, "score": 0.88},
+            {"power_mw": 450, "perf_mhz": 3400, "area_mm2": 3.80, "score": 0.85}
+        ],
+        "recommended_config": {"power_mw": 425, "perf_mhz": 3200, "area_mm2": 3.45}
     }
-@app.get("/api/v1/ai-eda-automation-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/eda/results/{flow_id}")
+async def get_flow_results(flow_id: str):
+    if flow_id not in flows:
+        raise HTTPException(status_code=404, detail="Flow not found")
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "flow_id": flow_id,
+        "results": {
+            "synthesis": {"gate_count": 1250000, "timing_met": True},
+            "floorplan": {"die_size": "3.5x3.5mm", "utilization": 0.72},
+            "placement": {"overflow": 0.02, "wire_length_mm": 125.4},
+            "cts": {"skew_ps": 15.2, "insertion_delay_ns": 0.85},
+            "routing": {"completion": 100.0, "drc_clean": True},
+            "signoff": {"irt_drop_mv": 28.4, "electromigration": "pass"}
         }
     }
-@app.put("/api/v1/ai-eda-automation-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/eda/script")
+async def generate_script(req: ScriptRequest):
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "script_content": "# Generated by AI EDA Platform\nset target_library \"typical_7nm.db\"\nset link_library \"* typical_7nm.db\"\nread_verilog design.v\nsource constraints.tcl\ncompile_ultra -gate_clock -retime\nwrite_file -format ddc -output synth.ddc\n",
+        "tool": req.tool,
+        "language": "tcl",
+        "lines": 42
     }
-@app.post("/api/v1/ai-eda-automation-platform/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/eda/analyze")
+async def analyze_design(req: SynthesisRequest):
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "endpoint": "/api/v1/ai-eda-automation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI EDA Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-eda-automation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI EDA Automation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "analysis": {
+            "design_quality_score": 0.89,
+            "issues": [
+                {"severity": "medium", "category": "congestion", "location": "core_0_center"},
+                {"severity": "low", "category": "fanout", "location": "net_1245", "value": 42}
+            ],
+            "recommendations": ["Increase core_0 size by 5%", "Insert buffers on high-fanout nets"]
         }
     }
-@app.post("/api/v1/ai-eda-automation-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/eda/reports/{flow_id}")
+async def generate_report(flow_id: str):
+    if flow_id not in flows:
+        raise HTTPException(status_code=404, detail="Flow not found")
     return {
         "status": "success",
-        "service": "AI EDA Automation Platform",
-        "endpoint": "/api/v1/ai-eda-automation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI EDA Automation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "report_url": f"/reports/{flow_id}_summary.pdf",
+        "summary": "Flow completed successfully. All signoff criteria met.",
+        "key_metrics": {"power_mw": 425, "freq_mhz": 3200, "area_mm2": 3.45, "yield_pct": 97.2}
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9130)
+    uvicorn.run(app, host="0.0.0.0", port=8210)

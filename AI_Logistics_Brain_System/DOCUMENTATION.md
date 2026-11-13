@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Logistics Brain System
 
 > **Project Directory:** `AI_Logistics_Brain_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.264261
+> **Last Generated:** 2026-05-30T19:57:20.494855
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Logistics Brain System
+Centralized AI intelligence platform for end-to-end logistics operations, providing real-time visibility, predictive analytics, and automated decision-making.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 169 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 90 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,252 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-logistics-brain-system/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/logistics/optimize` | optimize_logistics |
+| `GET` | `/api/v1/logistics/track/{shipment_id}` | track_shipment |
+| `POST` | `/api/v1/logistics/predict-eta` | predict_eta |
+| `POST` | `/api/v1/logistics/plan` | create_plan |
+| `GET` | `/api/v1/logistics/performance` | get_performance |
+| `POST` | `/api/v1/logistics/carrier-select` | select_carrier |
+| `GET` | `/api/v1/logistics/costs` | get_costs |
+| `GET` | `/api/v1/logistics/dashboard` | get_dashboard |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Logistics Brain System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-logistics-brain"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-logistics-brain-system/optimize</code></summary>
+<summary><b>optimize_logistics</b> — <code>/api/v1/logistics/optimize</code></summary>
 
 ```python
-@app.post("/api/v1/ai-logistics-brain-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/logistics/optimize")
+async def optimize_logistics(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "endpoint": "/api/v1/ai-logistics-brain-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Logistics Brain System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "optimization_id": opt_id,
+        "savings_usd": 45000,
+        "efficiency_gain_pct": 15.2,
+        "recommendations": [
+            {"area": "route_optimization", "savings_usd": 25000, "detail": "Consolidate west coast routes"},
+            {"area": "carrier_mix", "savings_usd": 12000, "detail": "Shift 20% volume to regional carriers"},
+            {"area": "mode_shift", "savings_usd": 8000, "detail": "Convert air to expedited ground where possible"}
+        ]
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>track_shipment</b> — <code>/api/v1/logistics/track/{shipment_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/logistics/track/{shipment_id}")
+async def track_shipment(shipment_id: str):
+    return {
+        "status": "success",
+        "shipment_id": shipment_id,
+        "current_status": "in_transit",
+        "location": {"lat": 34.0522, "lng": -118.2437, "name": "Los Angeles, CA"},
+        "eta": "2026-05-31T14:00:00Z",
+        "progress_pct": 65.0,
+        "events": [
+            {"timestamp": "2026-05-30T08:00:00Z", "event": "picked_up", "location": "San Francisco, CA"},
+            {"timestamp": "2026-05-30T12:00:00Z", "event": "in_transit", "location": "Los Angeles, CA"}
+        ],
+        "carrier": "carrier_a",
+        "estimated_delivery_window": "2026-05-31 14:00-16:00"
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (169 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Logistics Brain System",
-    description="API for AI Logistics Brain System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Logistics Brain System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    operation_type: str
+    parameters: Optional[dict] = None
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TrackRequest(BaseModel):
+    shipment_id: str
+    carrier: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ETAPredictRequest(BaseModel):
+    origin: str
+    destination: str
+    departure_time: Optional[str] = None
+    transport_mode: Optional[str] = "truck"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class PlanRequest(BaseModel):
+    shipments: List[dict]
+    optimization_criteria: Optional[List[str]] = ["cost", "time"]
+
+class CarrierSelectRequest(BaseModel):
+    origin: str
+    destination: str
+    weight_kg: float
+    dimensions_cm: Optional[dict] = None
+    required_service: Optional[str] = "standard"
+
+shipments = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-logistics-brain"}
+
+@app.post("/api/v1/logistics/optimize")
+async def optimize_logistics(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Logistics Brain System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "optimization_id": opt_id,
+        "savings_usd": 45000,
+        "efficiency_gain_pct": 15.2,
+        "recommendations": [
+            {"area": "route_optimization", "savings_usd": 25000, "detail": "Consolidate west coast routes"},
+            {"area": "carrier_mix", "savings_usd": 12000, "detail": "Shift 20% volume to regional carriers"},
+            {"area": "mode_shift", "savings_usd": 8000, "detail": "Convert air to expedited ground where possible"}
+        ]
     }
 
+@app.get("/api/v1/logistics/track/{shipment_id}")
+async def track_shipment(shipment_id: str):
+    return {
+        "status": "success",
+        "shipment_id": shipment_id,
+        "current_status": "in_transit",
+        "location": {"lat": 34.0522, "lng": -118.2437, "name": "Los Angeles, CA"},
+        "eta": "2026-05-31T14:00:00Z",
+        "progress_pct": 65.0,
+        "events": [
+            {"timestamp": "2026-05-30T08:00:00Z", "event": "picked_up", "location": "San Francisco, CA"},
+            {"timestamp": "2026-05-30T12:00:00Z", "event": "in_transit", "location": "Los Angeles, CA"}
+        ],
+        "carrier": "carrier_a",
+        "estimated_delivery_window": "2026-05-31 14:00-16:00"
+    }
 
-@app.post("/api/v1/ai-logistics-brain-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/logistics/predict-eta")
+async def predict_eta(req: ETAPredictRequest):
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "endpoint": "/api/v1/ai-logistics-brain-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Logistics Brain System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "origin": req.origin,
+        "destination": req.destination,
+        "predicted_eta": "2026-05-31T14:30:00Z",
+        "confidence_interval": {"earliest": "2026-05-31T13:00:00Z", "latest": "2026-05-31T16:00:00Z"},
+        "confidence": 0.88,
+        "distance_km": 550,
+        "estimated_duration_hours": 5.5,
+        "factors": ["current_traffic_moderate", "no_weather_delays"]
     }
-@app.post("/api/v1/ai-logistics-brain-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/logistics/plan")
+async def create_plan(req: PlanRequest):
+    plan_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "endpoint": "/api/v1/ai-logistics-brain-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Logistics Brain System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "plan_id": plan_id,
+        "routes": [
+            {"origin": "Warehouse_A", "destination": "Customer_01", "mode": "truck", "eta": "2026-06-01"},
+            {"origin": "Warehouse_A", "destination": "Customer_02", "mode": "truck", "eta": "2026-06-01"}
+        ],
+        "total_cost_usd": 12500,
+        "total_distance_km": 1250,
+        "carrier_assignments": [
+            {"carrier": "carrier_a", "shipments": 5, "cost_usd": 7500},
+            {"carrier": "carrier_b", "shipments": 3, "cost_usd": 5000}
+        ]
     }
-@app.get("/api/v1/ai-logistics-brain-system/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/logistics/performance")
+async def get_performance():
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "on_time_delivery_pct": 94.5,
+        "average_transit_days": 2.5,
+        "cost_per_shipment_usd": 45.50,
+        "damage_rate_pct": 0.5,
+        "carrier_performance": [
+            {"carrier": "carrier_a", "on_time_pct": 96.2, "cost_per_shipment": 42.00},
+            {"carrier": "carrier_b", "on_time_pct": 92.5, "cost_per_shipment": 38.50}
+        ]
     }
-@app.put("/api/v1/ai-logistics-brain-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/logistics/carrier-select")
+async def select_carrier(req: CarrierSelectRequest):
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "recommended_carrier": "carrier_a",
+        "alternatives": [
+            {"carrier": "carrier_b", "cost_usd": 38.50, "transit_days": 3, "score": 0.82},
+            {"carrier": "carrier_c", "cost_usd": 52.00, "transit_days": 2, "score": 0.78}
+        ],
+        "selected_service": "ground_standard",
+        "cost_usd": 42.00,
+        "estimated_transit_days": 2.5,
+        "selection_reasoning": "Best balance of cost, speed, and reliability"
     }
-@app.post("/api/v1/ai-logistics-brain-system/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/logistics/costs")
+async def get_costs():
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "endpoint": "/api/v1/ai-logistics-brain-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "total_logistics_cost_usd": 125000,
+        "cost_breakdown": {
+            "transportation": 75000,
+            "warehousing": 30000,
+            "last_mile": 15000,
+            "returns": 5000
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Logistics Brain System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "cost_per_unit_usd": 4.25,
+        "cost_vs_budget_pct": -5.2,
+        "savings_identified_usd": 45000
     }
-@app.get("/api/v1/ai-logistics-brain-system/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/logistics/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Logistics Brain System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-logistics-brain-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Logistics Brain System",
-        "endpoint": "/api/v1/ai-logistics-brain-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Logistics Brain System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "active_shipments": 450,
+        "in_transit": 320,
+        "delivered_today": 85,
+        "delayed": 12,
+        "on_time_rate_pct": 94.5,
+        "avg_transit_days": 2.5,
+        "cost_per_km_usd": 1.25,
+        "carrier_utilization_pct": 78.5
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9153)
+    uvicorn.run(app, host="0.0.0.0", port=8233)
 
 ```
 
@@ -1167,8 +1176,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1187,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Logistics Brain System
+# AI Logistics Brain System
 
 ## Description
-AI-powered Logistics platform for intelligent monitoring, control, and automated operations
+Centralized AI intelligence platform for end-to-end logistics operations, providing real-time visibility, predictive analytics, and automated decision-making.
 
 ## Architecture
-
-The AI Logistics Brain System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-logistics-brain-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: ML for route optimization, demand prediction
+- Integration: TMS, WMS, carrier APIs
+- Storage: PostgreSQL + TimescaleDB
 
 
 ## Unified Tech Stack
@@ -1222,16 +1224,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-logistics-brain-system/process | Process input data and return results |
-| POST | /api/v1/ai-logistics-brain-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-logistics-brain-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-logistics-brain-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-logistics-brain-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-logistics-brain-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-logistics-brain-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/logistics/optimize` - Optimize logistics operations
+- `GET /api/v1/logistics/track/{shipment_id}` - Track shipment
+- `POST /api/v1/logistics/predict-eta` - Predict delivery ETA
+- `POST /api/v1/logistics/plan` - Create logistics plan
+- `GET /api/v1/logistics/performance` - Get logistics KPIs
+- `POST /api/v1/logistics/carrier-select` - Select optimal carrier
+- `GET /api/v1/logistics/costs` - Get cost analysis
+- `GET /api/v1/logistics/dashboard` - Logistics dashboard
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1337,23 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Logistics Brain System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Logistics platform for intelligent monitoring, control, and automated operations.
+You are an AI logistics brain specialist. Your role is to optimize end-to-end logistics operations.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Optimize logistics network and operations
+- Track shipments in real-time across carriers
+- Predict delivery ETAs with high accuracy
+- Create optimal logistics plans
+- Select best carriers for each shipment
+- Analyze logistics costs and identify savings
+- Monitor logistics KPIs and performance
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9153/api/v1/ai-logistics-brain-system/
+## Constraints
+- Carrier capacity and service levels vary
+- ETA predictions depend on real-time traffic data
+- Cost optimization vs service level trade-off
+- Regulatory constraints for cross-border shipments
+- Weather and external factors affect logistics
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1468,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1480,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-logistics-brain-system/optimize`
+#### `POST /api/v1/logistics/optimize`
 
-**Description:** optimize
+**Description:** optimize_logistics
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-logistics-brain-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/logistics/optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_logistics"}'
+```
+
+#### `GET /api/v1/logistics/track/{shipment_id}`
+
+**Description:** track_shipment
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/logistics/track/{shipment_id}
+
+
+```
+
+#### `POST /api/v1/logistics/predict-eta`
+
+**Description:** predict_eta
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/logistics/predict-eta \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_eta"}'
+```
+
+#### `POST /api/v1/logistics/plan`
+
+**Description:** create_plan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/logistics/plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_plan"}'
+```
+
+#### `GET /api/v1/logistics/performance`
+
+**Description:** get_performance
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/logistics/performance
+
+
+```
+
+#### `POST /api/v1/logistics/carrier-select`
+
+**Description:** select_carrier
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/logistics/carrier-select \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for select_carrier"}'
+```
+
+#### `GET /api/v1/logistics/costs`
+
+**Description:** get_costs
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/logistics/costs
+
+
+```
+
+#### `GET /api/v1/logistics/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/logistics/dashboard
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1658,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Logistics Brain System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai logistics brain system
 
 ### Logging
@@ -1648,13 +1717,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:25:00.568975 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.644899 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.442796 |
-| `README.md` | 6977 bytes | 2026-05-30T19:56:35.645911 |
-| `prompts/system-prompt.md` | 4648 bytes | 2026-05-30T19:56:35.646923 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.646923 |
+| `src/main.py` | 5802 bytes | 2026-05-30T16:24:59.559462 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.530507 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:27.606077 |
+| `README.md` | 6194 bytes | 2026-05-30T19:56:35.530507 |
+| `prompts/system-prompt.md` | 4439 bytes | 2026-05-30T19:56:35.532533 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.532533 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Logistics Brain System — part of the 507-project AI catalog.*

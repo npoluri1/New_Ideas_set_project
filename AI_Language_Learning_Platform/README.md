@@ -1,19 +1,14 @@
-﻿# AI Language Learning Platform
+# AI Language Learning Platform
 
 ## Description
-AI-powered Language Learning platform providing scalable infrastructure and orchestration services
+AI-powered language learning platform supporting English, Chinese, Malay, and Tamil. Uses speech recognition, natural language processing, and adaptive spaced repetition for effective language acquisition.
 
 ## Architecture
-
-The AI Language Learning Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-language-learning-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + mobile (Flutter)
+- **Backend**: FastAPI + WebSocket (real-time)
+- **AI**: ASR (speech recognition) + NLP + TTS
+- **Database**: PostgreSQL + Redis (cache)
+- **Audio**: WebRTC for speech processing
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-language-learning-platform/process | Process input data and return results |
-| POST | /api/v1/ai-language-learning-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-language-learning-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-language-learning-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-language-learning-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-language-learning-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-language-learning-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/language/assess | Assess language level |
+| POST | /api/v1/language/practice | Create practice session |
+| POST | /api/v1/language/speech | Process speech input |
+| GET | /api/v1/language/translate | Translate text |
+| POST | /api/v1/language/vocabulary | Manage vocabulary |
+| GET | /api/v1/language/exercise | Get exercises |
+| POST | /api/v1/language/pronounce | Pronunciation check |
+| GET | /api/v1/language/progress | Get language progress |
 
 ## Real-Time AI Integration
 

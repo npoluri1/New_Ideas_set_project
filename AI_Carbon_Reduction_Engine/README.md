@@ -1,19 +1,14 @@
-﻿# AI Carbon Reduction Engine
+# AI Carbon Reduction Engine
 
 ## Description
-AI-powered Carbon Reduction platform for advanced reasoning, computation, and decision intelligence
+Enterprise carbon management platform that tracks, analyzes, and optimizes carbon emissions across operations. Provides actionable recommendations for achieving net-zero targets through AI-driven insights.
 
 ## Architecture
-
-The AI Carbon Reduction Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-carbon-reduction-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML models
+- **AI**: Emission prediction + optimization
+- **Database**: PostgreSQL + InfluxDB
+- **Integration**: IoT sensors, ERP systems
+- **Reporting**: ESG standards compliant
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-carbon-reduction-engine/process | Process input data and return results |
-| POST | /api/v1/ai-carbon-reduction-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-carbon-reduction-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-carbon-reduction-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-carbon-reduction-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-carbon-reduction-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-carbon-reduction-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/carbon/footprint | Calculate carbon footprint |
+| GET | /api/v1/carbon/trends | Get emission trends |
+| POST | /api/v1/carbon/reduce | Get reduction recommendations |
+| GET | /api/v1/carbon/offset | Get offset options |
+| POST | /api/v1/carbon/target | Set reduction targets |
+| GET | /api/v1/carbon/report | Generate carbon report |
+| POST | /api/v1/carbon/audit | Audit emission data |
+| GET | /api/v1/carbon/benchmark | Industry benchmarks |
 
 ## Real-Time AI Integration
 

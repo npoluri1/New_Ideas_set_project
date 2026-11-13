@@ -1,19 +1,14 @@
-﻿# AI Insurance Risk Engine
+# AI Insurance Risk Engine
 
 ## Description
-AI-powered Insurance Risk platform for advanced reasoning, computation, and decision intelligence
+AI-powered insurance risk assessment engine for underwriting, pricing, reserving, and catastrophe modeling across life, health, property, and casualty lines.
 
 ## Architecture
-
-The AI Insurance Risk Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-insurance-risk-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Risk Modeler**: ML-based risk scoring for various insurance products
+- **Pricing Engine**: Dynamic pricing with granular risk segmentation
+- **Reserving Module**: Loss reserving using chain ladder, Bornhuetter-Ferguson, and ML
+- **Catastrophe Modeler**: Natural disaster and climate risk modeling
+- **Reinsurance Optimizer**: Optimal reinsurance structure recommendations
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-insurance-risk-engine/process | Process input data and return results |
-| POST | /api/v1/ai-insurance-risk-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-insurance-risk-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-insurance-risk-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-insurance-risk-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-insurance-risk-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-insurance-risk-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/insurance/risk/assess` | POST | Assess risk for insurance application |
+| `/api/v1/insurance/risk/price` | POST | Calculate risk-based premium |
+| `/api/v1/insurance/risk/reserve` | POST | Calculate loss reserves |
+| `/api/v1/insurance/risk/catastrophe` | POST | Run catastrophe model |
+| `/api/v1/insurance/risk/portfolio` | GET | Get portfolio risk metrics |
+| `/api/v1/insurance/risk/segregation` | POST | Risk segmentation analysis |
+| `/api/v1/insurance/risk/reinsurance` | POST | Recommend reinsurance structure |
+| `/api/v1/insurance/risk/report` | GET | Generate risk report |
 
 ## Real-Time AI Integration
 

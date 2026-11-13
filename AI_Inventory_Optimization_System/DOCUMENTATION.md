@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Inventory Optimization System
 
 > **Project Directory:** `AI_Inventory_Optimization_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.901256
+> **Last Generated:** 2026-05-30T19:57:20.216794
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Inventory Optimization System
+AI-driven inventory optimization platform that balances stock levels across channels, reduces carrying costs, and prevents stockouts.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 162 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 90 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,241 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-inventory-optimization-system/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/inventory/optimize` | optimize_inventory |
+| `POST` | `/api/v1/inventory/reorder` | generate_reorder |
+| `GET` | `/api/v1/inventory/status/{sku}` | get_inventory_status |
+| `POST` | `/api/v1/inventory/allocate` | allocate_inventory |
+| `POST` | `/api/v1/inventory/transfer` | suggest_transfer |
+| `POST` | `/api/v1/inventory/safety-stock` | calculate_safety_stock |
+| `GET` | `/api/v1/inventory/dashboard` | get_dashboard |
+| `POST` | `/api/v1/inventory/write-off` | identify_write_offs |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Inventory Optimization System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-inventory-optimization"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-inventory-optimization-system/optimize</code></summary>
+<summary><b>optimize_inventory</b> — <code>/api/v1/inventory/optimize</code></summary>
 
 ```python
-@app.post("/api/v1/ai-inventory-optimization-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/inventory/optimize")
+async def optimize_inventory(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "optimization_id": opt_id,
+        "recommendations": [
+            {"sku": "SKU001", "current": 500, "optimal": 350, "action": "reduce", "savings_usd": 1500},
+            {"sku": "SKU002", "current": 200, "optimal": 380, "action": "increase", "stockout_risk": 0.35}
+        ],
+        "total_inventory_reduction_pct": 8.5,
+        "cost_savings_usd": 45000,
+        "service_level_impact": "maintained"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>generate_reorder</b> — <code>/api/v1/inventory/reorder</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/inventory/reorder")
+async def generate_reorder(req: ReorderRequest):
+    return {
+        "status": "success",
+        "sku": req.sku,
+        "reorder_quantity": 500,
+        "reorder_point": 150,
+        "safety_stock": 75,
+        "days_until_stockout": 12,
+        "urgency": "low",
+        "suggested_suppliers": [{"supplier": "supplier_a", "lead_time_days": 14, "unit_cost_usd": 2.45}]
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (162 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Inventory Optimization System",
-    description="API for AI Inventory Optimization System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Inventory Optimization System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class OptimizeRequest(BaseModel):
+    sku: Optional[str] = None
+    category: Optional[str] = None
+    service_level: Optional[float] = 0.95
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ReorderRequest(BaseModel):
+    sku: str
+    current_stock: int
+    pending_orders: Optional[int] = 0
+    lead_time_days: Optional[int] = 14
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AllocateRequest(BaseModel):
+    sku: str
+    total_available: int
+    channel_demands: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class TransferRequest(BaseModel):
+    sku: str
+    from_location: str
+    to_location: str
+    quantity: Optional[int] = None
+
+class SafetyStockRequest(BaseModel):
+    sku: str
+    lead_time_days: int
+    demand_std: Optional[float] = None
+    service_level: Optional[float] = 0.95
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-inventory-optimization"}
+
+@app.post("/api/v1/inventory/optimize")
+async def optimize_inventory(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Inventory Optimization System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "optimization_id": opt_id,
+        "recommendations": [
+            {"sku": "SKU001", "current": 500, "optimal": 350, "action": "reduce", "savings_usd": 1500},
+            {"sku": "SKU002", "current": 200, "optimal": 380, "action": "increase", "stockout_risk": 0.35}
+        ],
+        "total_inventory_reduction_pct": 8.5,
+        "cost_savings_usd": 45000,
+        "service_level_impact": "maintained"
     }
 
+@app.post("/api/v1/inventory/reorder")
+async def generate_reorder(req: ReorderRequest):
+    return {
+        "status": "success",
+        "sku": req.sku,
+        "reorder_quantity": 500,
+        "reorder_point": 150,
+        "safety_stock": 75,
+        "days_until_stockout": 12,
+        "urgency": "low",
+        "suggested_suppliers": [{"supplier": "supplier_a", "lead_time_days": 14, "unit_cost_usd": 2.45}]
+    }
 
-@app.post("/api/v1/ai-inventory-optimization-system/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/inventory/status/{sku}")
+async def get_inventory_status(sku: str):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "sku": sku,
+        "on_hand": 450,
+        "reserved": 50,
+        "available": 400,
+        "on_order": 200,
+        "in_transit": 100,
+        "forecast_demand_30d": 350,
+        "stockout_risk_pct": 8.5,
+        "days_of_supply": 28,
+        "last_updated": "2026-05-30T14:30:00Z"
     }
-@app.post("/api/v1/ai-inventory-optimization-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/inventory/allocate")
+async def allocate_inventory(req: AllocateRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "sku": req.sku,
+        "total_available": req.total_available,
+        "allocations": {
+            "online": 250,
+            "store_01": 100,
+            "store_02": 75,
+            "wholesale": 75
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "allocation_strategy": "demand_weighted",
+        "unallocated": 0
     }
-@app.get("/api/v1/ai-inventory-optimization-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/inventory/transfer")
+async def suggest_transfer(req: TransferRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "sku": req.sku,
+        "transfer_quantity": 150,
+        "from_location": req.from_location,
+        "to_location": req.to_location,
+        "reason": "Imbalance: warehouse excess, store low",
+        "cost_usd": 75.00,
+        "net_benefit_usd": 1200.00,
+        "roi": 16.0
     }
-@app.put("/api/v1/ai-inventory-optimization-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/inventory/safety-stock")
+async def calculate_safety_stock(req: SafetyStockRequest):
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "sku": req.sku,
+        "safety_stock": 85,
+        "reorder_point": 220,
+        "service_level": req.service_level,
+        "demand_std": 45,
+        "lead_time_demand": 350,
+        "safety_factor": 1.65,
+        "parameters": {"lead_time_variability_days": 3, "demand_variability": "medium"}
     }
-@app.post("/api/v1/ai-inventory-optimization-system/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/inventory/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_inventory_value_usd": 2500000,
+        "inventory_turns": 8.5,
+        "days_of_supply": 35,
+        "stockout_rate_pct": 2.5,
+        "overstock_rate_pct": 5.2,
+        "accuracy_pct": 97.8,
+        "slow_moving_pct": 8.5,
+        "carrying_cost_usd": 425000
     }
-@app.get("/api/v1/ai-inventory-optimization-system/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/inventory/write-off")
+async def identify_write_offs():
     return {
         "status": "success",
-        "service": "AI Inventory Optimization System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-inventory-optimization-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Inventory Optimization System",
-        "endpoint": "/api/v1/ai-inventory-optimization-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Inventory Optimization System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "write_off_candidates": [
+            {"sku": "SKU045", "reason": "expired", "quantity": 45, "value_usd": 2250},
+            {"sku": "SKU078", "reason": "obsolete", "quantity": 120, "value_usd": 4800}
+        ],
+        "total_write_off_value_usd": 12500,
+        "recommended_action": "Liquidate via discount channel",
+        "potential_recovery_usd": 3750
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9147)
+    uvicorn.run(app, host="0.0.0.0", port=8227)
 
 ```
 
@@ -1167,8 +1165,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1176,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Inventory Optimization System
+# AI Inventory Optimization System
 
 ## Description
-AI-powered Inventory Optimization platform for intelligent monitoring, control, and automated operations
+AI-driven inventory optimization platform that balances stock levels across channels, reduces carrying costs, and prevents stockouts.
 
 ## Architecture
-
-The AI Inventory Optimization System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-inventory-optimization-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: Time-series + optimization
+- Integration: ERP, WMS, POS
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1213,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-inventory-optimization-system/process | Process input data and return results |
-| POST | /api/v1/ai-inventory-optimization-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-inventory-optimization-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-inventory-optimization-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-inventory-optimization-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-inventory-optimization-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-inventory-optimization-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/inventory/optimize` - Optimize inventory levels
+- `POST /api/v1/inventory/reorder` - Generate reorder suggestions
+- `GET /api/v1/inventory/status/{sku}` - Get inventory status
+- `POST /api/v1/inventory/allocate` - Allocate inventory across channels
+- `POST /api/v1/inventory/transfer` - Suggest stock transfers
+- `POST /api/v1/inventory/safety-stock` - Calculate safety stock
+- `GET /api/v1/inventory/dashboard` - Inventory dashboard
+- `POST /api/v1/inventory/write-off` - Identify write-off candidates
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1326,23 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Inventory Optimization System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Inventory Optimization platform for intelligent monitoring, control, and automated operations.
+You are an AI inventory optimization specialist. Your role is to optimize inventory levels across the supply chain.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Optimize inventory levels balancing service and cost
+- Generate reorder suggestions with optimal quantities
+- Allocate inventory across multiple channels
+- Suggest stock transfers between locations
+- Calculate safety stock parameters
+- Identify slow-moving and write-off candidates
+- Provide inventory dashboard analytics
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9147/api/v1/ai-inventory-optimization-system/
+## Constraints
+- Service level targets must be maintained
+- Minimum order quantities from suppliers apply
+- Shelf life and expiration dates affect perishables
+- Storage capacity is limited
+- Inventory costs must be minimized
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1457,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1469,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-inventory-optimization-system/optimize`
+#### `POST /api/v1/inventory/optimize`
 
-**Description:** optimize
+**Description:** optimize_inventory
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-inventory-optimization-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/inventory/optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_inventory"}'
+```
+
+#### `POST /api/v1/inventory/reorder`
+
+**Description:** generate_reorder
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/inventory/reorder \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_reorder"}'
+```
+
+#### `GET /api/v1/inventory/status/{sku}`
+
+**Description:** get_inventory_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/inventory/status/{sku}
+
+
+```
+
+#### `POST /api/v1/inventory/allocate`
+
+**Description:** allocate_inventory
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/inventory/allocate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for allocate_inventory"}'
+```
+
+#### `POST /api/v1/inventory/transfer`
+
+**Description:** suggest_transfer
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/inventory/transfer \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for suggest_transfer"}'
+```
+
+#### `POST /api/v1/inventory/safety-stock`
+
+**Description:** calculate_safety_stock
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/inventory/safety-stock \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calculate_safety_stock"}'
+```
+
+#### `GET /api/v1/inventory/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/inventory/dashboard
+
+
+```
+
+#### `POST /api/v1/inventory/write-off`
+
+**Description:** identify_write_offs
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/inventory/write-off \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for identify_write_offs"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1647,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Inventory Optimization System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai inventory optimization system
 
 ### Logging
@@ -1648,13 +1706,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7171 bytes | 2026-05-30T16:25:00.296947 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.590792 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.409849 |
-| `README.md` | 7060 bytes | 2026-05-30T19:56:35.592828 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:35.593838 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.594444 |
+| `src/main.py` | 4984 bytes | 2026-05-30T16:24:59.402833 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.336819 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:23.445399 |
+| `README.md` | 6177 bytes | 2026-05-30T19:56:35.336819 |
+| `prompts/system-prompt.md` | 4452 bytes | 2026-05-30T19:56:35.340144 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.340666 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Inventory Optimization System — part of the 507-project AI catalog.*

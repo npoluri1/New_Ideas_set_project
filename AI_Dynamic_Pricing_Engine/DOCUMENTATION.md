@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Dynamic Pricing Engine
 
 > **Project Directory:** `AI_Dynamic_Pricing_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.530492
+> **Last Generated:** 2026-05-30T19:57:19.246532
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Dynamic Pricing Engine
+AI-powered dynamic pricing platform that optimizes prices in real-time based on demand, competition, inventory, and customer behavior.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 156 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,238 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-dynamic-pricing-engine/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/pricing/optimize` | optimize_price |
+| `POST` | `/api/v1/pricing/batch` | batch_optimize |
+| `GET` | `/api/v1/pricing/elasticity/{product_id}` | get_elasticity |
+| `POST` | `/api/v1/pricing/rules` | set_pricing_rules |
+| `GET` | `/api/v1/pricing/history/{product_id}` | get_price_history |
+| `POST` | `/api/v1/pricing/promotion` | optimize_promotion |
+| `GET` | `/api/v1/pricing/impact` | get_pricing_impact |
+| `POST` | `/api/v1/pricing/competitor` | track_competitor |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Dynamic Pricing Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-dynamic-pricing"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-dynamic-pricing-engine/optimize</code></summary>
+<summary><b>optimize_price</b> — <code>/api/v1/pricing/optimize</code></summary>
 
 ```python
-@app.post("/api/v1/ai-dynamic-pricing-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/pricing/optimize")
+async def optimize_price(req: PriceOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "endpoint": "/api/v1/ai-dynamic-pricing-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "product_id": req.product_id,
+        "current_price_usd": req.current_price_usd,
+        "recommended_price_usd": 47.99,
+        "expected_impact": {
+            "revenue_change_pct": 8.5,
+            "volume_change_pct": -3.2,
+            "margin_change_pct": 5.8
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dynamic Pricing Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "confidence": 0.85,
+        "elasticity": -1.8,
+        "strategy": "demand_based",
+        "factors": ["competitor_price_49.99", "high_demand", "low_inventory"]
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>batch_optimize</b> — <code>/api/v1/pricing/batch</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/pricing/batch")
+async def batch_optimize(req: BatchPriceRequest):
+    batch_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "batch_id": batch_id,
+        "results": [
+            {"product_id": req.products[0].product_id, "current": 49.99, "recommended": 47.99, "change_pct": -4.0, "confidence": 0.85},
+            {"product_id": req.products[1].product_id, "current": 29.99, "recommended": 32.99, "change_pct": 10.0, "confidence": 0.82}
+        ],
+        "expected_total_revenue_impact_pct": 5.2
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (156 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Dynamic Pricing Engine",
-    description="API for AI Dynamic Pricing Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Dynamic Pricing Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PriceOptimizeRequest(BaseModel):
+    product_id: str
+    current_price_usd: float
+    inventory: Optional[int] = None
+    target: Optional[str] = "revenue"
+    constraints: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class BatchPriceRequest(BaseModel):
+    products: List[PriceOptimizeRequest]
+    strategy: Optional[str] = "individual"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PricingRulesRequest(BaseModel):
+    product_id: Optional[str] = None
+    category: Optional[str] = None
+    min_price_usd: float
+    max_price_usd: float
+    rules: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class PromotionRequest(BaseModel):
+    product_id: str
+    base_price_usd: float
+    budget_usd: Optional[float] = None
+    duration_days: Optional[int] = 7
+    target_roas: Optional[float] = 5.0
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-dynamic-pricing"}
+
+@app.post("/api/v1/pricing/optimize")
+async def optimize_price(req: PriceOptimizeRequest):
     return {
-        "status": "healthy",
-        "service": "AI Dynamic Pricing Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "product_id": req.product_id,
+        "current_price_usd": req.current_price_usd,
+        "recommended_price_usd": 47.99,
+        "expected_impact": {
+            "revenue_change_pct": 8.5,
+            "volume_change_pct": -3.2,
+            "margin_change_pct": 5.8
+        },
+        "confidence": 0.85,
+        "elasticity": -1.8,
+        "strategy": "demand_based",
+        "factors": ["competitor_price_49.99", "high_demand", "low_inventory"]
     }
 
+@app.post("/api/v1/pricing/batch")
+async def batch_optimize(req: BatchPriceRequest):
+    batch_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "batch_id": batch_id,
+        "results": [
+            {"product_id": req.products[0].product_id, "current": 49.99, "recommended": 47.99, "change_pct": -4.0, "confidence": 0.85},
+            {"product_id": req.products[1].product_id, "current": 29.99, "recommended": 32.99, "change_pct": 10.0, "confidence": 0.82}
+        ],
+        "expected_total_revenue_impact_pct": 5.2
+    }
 
-@app.post("/api/v1/ai-dynamic-pricing-engine/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/pricing/elasticity/{product_id}")
+async def get_elasticity(product_id: str):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "endpoint": "/api/v1/ai-dynamic-pricing-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dynamic Pricing Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "product_id": product_id,
+        "price_elasticity": -1.8,
+        "elasticity_curve": [
+            {"price_usd": 39.99, "demand": 1200},
+            {"price_usd": 44.99, "demand": 1000},
+            {"price_usd": 49.99, "demand": 800},
+            {"price_usd": 54.99, "demand": 550}
+        ],
+        "revenue_maximizing_price": 47.99,
+        "profit_maximizing_price": 52.99,
+        "confidence": 0.88
     }
-@app.post("/api/v1/ai-dynamic-pricing-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/pricing/rules")
+async def set_pricing_rules(req: PricingRulesRequest):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "endpoint": "/api/v1/ai-dynamic-pricing-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dynamic Pricing Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "rules_id": str(uuid.uuid4()),
+        "product_id": req.product_id,
+        "price_bounds": {"min": req.min_price_usd, "max": req.max_price_usd},
+        "rules_applied": ["no_discount_below_cost", "max_change_15pct_daily"],
+        "active": True
     }
-@app.get("/api/v1/ai-dynamic-pricing-engine/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/pricing/history/{product_id}")
+async def get_price_history(product_id: str):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "product_id": product_id,
+        "price_history": [
+            {"date": "2026-05-25", "price_usd": 49.99, "action": "ai_optimized"},
+            {"date": "2026-05-20", "price_usd": 54.99, "action": "manual"},
+            {"date": "2026-05-15", "price_usd": 49.99, "action": "promotion_end"}
+        ],
+        "average_price_usd": 51.25,
+        "price_volatility_pct": 5.2
     }
-@app.put("/api/v1/ai-dynamic-pricing-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/pricing/promotion")
+async def optimize_promotion(req: PromotionRequest):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "product_id": req.product_id,
+        "recommended_promo_price_usd": 39.99,
+        "discount_pct": 20.0,
+        "expected_volume_uplift_pct": 45.0,
+        "expected_revenue_usd": 48000,
+        "roas_estimate": 6.5,
+        "cannibalization_risk": "low"
     }
-@app.post("/api/v1/ai-dynamic-pricing-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/pricing/impact")
+async def get_pricing_impact():
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "endpoint": "/api/v1/ai-dynamic-pricing-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dynamic Pricing Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "price_changes_today": 125,
+        "revenue_impact_pct": 3.2,
+        "margin_impact_pct": -0.5,
+        "volume_impact_pct": 5.8,
+        "win_rate_pct": 52.3,
+        "price_competitiveness_score": 0.78
     }
-@app.get("/api/v1/ai-dynamic-pricing-engine/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/pricing/competitor")
+async def track_competitor(req: PriceOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-dynamic-pricing-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Dynamic Pricing Engine",
-        "endpoint": "/api/v1/ai-dynamic-pricing-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Dynamic Pricing Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "product_id": req.product_id,
+        "our_price_usd": req.current_price_usd,
+        "competitor_prices": [
+            {"competitor": "Comp_A", "price_usd": 49.99, "in_stock": True},
+            {"competitor": "Comp_B", "price_usd": 54.99, "in_stock": True},
+            {"competitor": "Comp_C", "price_usd": 44.99, "in_stock": False}
+        ],
+        "price_position": "mid_range",
+        "recommendation": "Maintain current price - good competitive position"
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9145)
+    uvicorn.run(app, host="0.0.0.0", port=8225)
 
 ```
 
@@ -1167,8 +1162,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1173,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Dynamic Pricing Engine
+# AI Dynamic Pricing Engine
 
 ## Description
-AI-powered Dynamic Pricing platform for advanced reasoning, computation, and decision intelligence
+AI-powered dynamic pricing platform that optimizes prices in real-time based on demand, competition, inventory, and customer behavior.
 
 ## Architecture
-
-The AI Dynamic Pricing Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-dynamic-pricing-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: Price elasticity models, RL
+- Data: Market data, competitor feeds
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1210,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-dynamic-pricing-engine/process | Process input data and return results |
-| POST | /api/v1/ai-dynamic-pricing-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-dynamic-pricing-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-dynamic-pricing-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-dynamic-pricing-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-dynamic-pricing-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-dynamic-pricing-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/pricing/optimize` - Get optimized price
+- `POST /api/v1/pricing/batch` - Batch price optimization
+- `GET /api/v1/pricing/elasticity/{product_id}` - Get price elasticity
+- `POST /api/v1/pricing/rules` - Set pricing rules
+- `GET /api/v1/pricing/history/{product_id}` - Get price history
+- `POST /api/v1/pricing/promotion` - Optimize promotion pricing
+- `GET /api/v1/pricing/impact` - Get pricing impact analysis
+- `POST /api/v1/pricing/competitor` - Competitor price tracking
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1323,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Dynamic Pricing Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Dynamic Pricing platform for advanced reasoning, computation, and decision intelligence.
+You are an AI dynamic pricing specialist. Your role is to optimize product pricing in real-time to maximize revenue and profit.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Optimize individual product prices for revenue
+- Batch optimize prices across product categories
+- Calculate and model price elasticity
+- Configure and enforce pricing rules
+- Track competitor pricing and respond
+- Optimize promotional pricing and discounts
+- Analyze pricing impact on sales and margins
+- Generate price recommendations with confidence
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9145/api/v1/ai-dynamic-pricing-engine/
+## Constraints
+- Prices must stay within configured min/max bounds
+- Competitor matching may affect margins
+- Promotional pricing requires budget allocation
+- Price changes should consider customer perception
+- Regulatory requirements for pricing transparency
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1455,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1467,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-dynamic-pricing-engine/optimize`
+#### `POST /api/v1/pricing/optimize`
 
-**Description:** optimize
+**Description:** optimize_price
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-dynamic-pricing-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/pricing/optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_price"}'
+```
+
+#### `POST /api/v1/pricing/batch`
+
+**Description:** batch_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/pricing/batch \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for batch_optimize"}'
+```
+
+#### `GET /api/v1/pricing/elasticity/{product_id}`
+
+**Description:** get_elasticity
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/pricing/elasticity/{product_id}
+
+
+```
+
+#### `POST /api/v1/pricing/rules`
+
+**Description:** set_pricing_rules
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/pricing/rules \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for set_pricing_rules"}'
+```
+
+#### `GET /api/v1/pricing/history/{product_id}`
+
+**Description:** get_price_history
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/pricing/history/{product_id}
+
+
+```
+
+#### `POST /api/v1/pricing/promotion`
+
+**Description:** optimize_promotion
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/pricing/promotion \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_promotion"}'
+```
+
+#### `GET /api/v1/pricing/impact`
+
+**Description:** get_pricing_impact
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/pricing/impact
+
+
+```
+
+#### `POST /api/v1/pricing/competitor`
+
+**Description:** track_competitor
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/pricing/competitor \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for track_competitor"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1645,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Dynamic Pricing Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai dynamic pricing engine
 
 ### Logging
@@ -1648,13 +1704,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:24:59.359584 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.048102 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.235793 |
-| `README.md` | 6984 bytes | 2026-05-30T19:56:35.058152 |
-| `prompts/system-prompt.md` | 4655 bytes | 2026-05-30T19:56:35.059695 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.059695 |
+| `src/main.py` | 5326 bytes | 2026-05-30T16:24:58.620029 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.890038 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:22.795001 |
+| `README.md` | 6152 bytes | 2026-05-30T19:56:34.896230 |
+| `prompts/system-prompt.md` | 4531 bytes | 2026-05-30T19:56:34.896230 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.897249 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Dynamic Pricing Engine — part of the 507-project AI catalog.*

@@ -1,19 +1,14 @@
-﻿# AI Corporate Decision System
+# AI Corporate Decision System
 
 ## Description
-AI-powered Corporate Decision platform for intelligent monitoring, control, and automated operations
+An AI-powered decision support system for corporate decision-making. Aggregates data, evaluates options, assesses risks, and provides evidence-based recommendations for strategic, operational, and financial decisions.
 
 ## Architecture
-
-The AI Corporate Decision System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-corporate-decision-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Decision Framework**: Applies structured decision-making frameworks
+- **Data Aggregator**: Gathers and analyzes relevant decision data
+- **Option Evaluator**: Evaluates decision options against multiple criteria
+- **Risk Analyzer**: Identifies and quantifies decision risks
+- **Recommendation Engine**: Provides ranked recommendations with reasoning
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-corporate-decision-system/process | Process input data and return results |
-| POST | /api/v1/ai-corporate-decision-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-corporate-decision-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-corporate-decision-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-corporate-decision-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-corporate-decision-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-corporate-decision-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/decision/analyze` | Analyze a corporate decision |
+| POST | `/api/v1/decision/evaluate` | Evaluate decision options |
+| POST | `/api/v1/decision/risk` | Assess decision risks |
+| POST | `/api/v1/decision/recommend` | Get decision recommendations |
+| POST | `/api/v1/decision/framework` | Apply decision framework |
+| POST | `/api/v1/decision/stakeholder` | Analyze stakeholder impact |
+| POST | `/api/v1/decision/history` | Review similar past decisions |
+| POST | `/api/v1/decision/track` | Track decision outcomes |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Code Migration Engine
+# AI Code Migration Engine
 
 ## Description
-AI-powered Code Migration platform for advanced reasoning, computation, and decision intelligence
+An AI engine that automates code migration between programming languages, frameworks, and platforms. Handles syntax translation, API mapping, library adaptation, and behavioral equivalence verification across technology stacks.
 
 ## Architecture
-
-The AI Code Migration Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-code-migration-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Source Parser**: Language-specific AST parsing and semantic analysis
+- **Translation Engine**: AI-powered code transformation with context awareness
+- **API Mapper**: Maps source APIs and libraries to target equivalents
+- **Equivalence Verifier**: Validates behavioral equivalence post-migration
+- **Migration Report**: Generates detailed migration documentation
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-code-migration-engine/process | Process input data and return results |
-| POST | /api/v1/ai-code-migration-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-code-migration-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-code-migration-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-code-migration-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-code-migration-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-code-migration-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/migrate/translate` | Translate code between languages |
+| POST | `/api/v1/migrate/analyze` | Analyze migration complexity |
+| POST | `/api/v1/migrate/api-map` | Map source to target APIs |
+| POST | `/api/v1/migrate/verify` | Verify migration correctness |
+| POST | `/api/v1/migrate/batch` | Execute batch migration |
+| POST | `/api/v1/migrate/plan` | Create migration plan |
+| POST | `/api/v1/migrate/dependencies` | Analyze migration dependencies |
+| POST | `/api/v1/migrate/report` | Generate migration report |
 
 ## Real-Time AI Integration
 

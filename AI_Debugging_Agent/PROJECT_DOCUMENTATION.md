@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: debug_diagnose, debug_locate, create_user, debug_fix, create_user, debug_analyze_stack, debug_similar, debug_regression_check, debug_explain, debug_step_through, process_request
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

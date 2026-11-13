@@ -1,19 +1,14 @@
-﻿# AI Insurance Brain Platform
+# AI Insurance Brain Platform
 
 ## Description
-AI-powered Insurance platform providing scalable infrastructure and orchestration services
+Centralized AI intelligence platform for insurance operations providing real-time analytics, predictive modeling, claims intelligence, and automated decision-making across the insurance lifecycle.
 
 ## Architecture
-
-The AI Insurance Brain Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-insurance-brain-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **AI Core**: Multi-agent LLM system for insurance reasoning
+- **Data Lake**: Unified data repository for policies, claims, and customer data
+- **Analytics Engine**: Real-time and batch analytics pipelines
+- **Decision Platform**: Automated underwriting, claims, and pricing decisions
+- **Integration Hub**: Connects to legacy systems via API/message bus
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-insurance-brain-platform/process | Process input data and return results |
-| POST | /api/v1/ai-insurance-brain-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-insurance-brain-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-insurance-brain-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-insurance-brain-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-insurance-brain-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-insurance-brain-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/brain/query` | POST | Natural language query |
+| `/api/v1/brain/analyze` | POST | Analyze insurance data |
+| `/api/v1/brain/predict` | POST | Predict insurance outcomes |
+| `/api/v1/brain/recommend` | POST | Get product recommendations |
+| `/api/v1/brain/decisions` | GET | View AI decision log |
+| `/api/v1/brain/report` | POST | Generate intelligence report |
+| `/api/v1/brain/anomalies` | GET | Detect operational anomalies |
+| `/api/v1/brain/knowledge` | POST | Query knowledge graph |
 
 ## Real-Time AI Integration
 

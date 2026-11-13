@@ -1,19 +1,14 @@
-﻿# AI API Builder Platform
+# AI API Builder Platform
 
 ## Description
-AI-powered API Builder platform providing scalable infrastructure and orchestration services
+An AI-powered API development platform that designs, builds, documents, and tests APIs from natural language descriptions. Generates OpenAPI specifications, server stubs, client SDKs, and comprehensive API documentation.
 
 ## Architecture
-
-The AI API Builder Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-api-builder-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Spec Designer**: Converts descriptions to OpenAPI specs
+- **Server Generator**: Creates server implementations in multiple frameworks
+- **Client Generator**: Generates client SDKs for various languages
+- **Documentation Builder**: Auto-generates interactive API docs
+- **Test Suite Builder**: Creates comprehensive API test suites
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-api-builder-platform/process | Process input data and return results |
-| POST | /api/v1/ai-api-builder-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-api-builder-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-api-builder-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-api-builder-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-api-builder-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-api-builder-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/api/design` | Design API from description |
+| POST | `/api/v1/api/generate-server` | Generate server implementation |
+| POST | `/api/v1/api/generate-client` | Generate client SDK |
+| POST | `/api/v1/api/document` | Generate API documentation |
+| POST | `/api/v1/api/generate-tests` | Generate API test suite |
+| POST | `/api/v1/api/validate` | Validate OpenAPI specification |
+| POST | `/api/v1/api/version` | Version and evolve API |
+| POST | `/api/v1/api/mock` | Generate mock API server |
 
 ## Real-Time AI Integration
 

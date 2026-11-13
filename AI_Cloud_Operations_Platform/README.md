@@ -1,19 +1,14 @@
-﻿# AI Cloud Operations Platform
+# AI Cloud Operations Platform
 
 ## Description
-AI-powered Operations platform providing scalable infrastructure and orchestration services
+A multi-cloud operations platform that uses AI to manage, optimize, and govern cloud infrastructure across AWS, Azure, and GCP. Automates cost optimization, security compliance, resource provisioning, and performance management.
 
 ## Architecture
-
-The AI Cloud Operations Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cloud-operations-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cloud Orchestrator**: Unified multi-cloud resource management
+- **Cost Optimizer**: AI-driven cost analysis and optimization recommendations
+- **Compliance Engine**: Automated policy enforcement across cloud providers
+- **Performance Manager**: Cross-cloud performance monitoring and tuning
+- **Security Scanner**: Automated cloud security posture assessment
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-cloud-operations-platform/process | Process input data and return results |
-| POST | /api/v1/ai-cloud-operations-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cloud-operations-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cloud-operations-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cloud-operations-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cloud-operations-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cloud-operations-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/cloud/provision` | Provision cloud resources |
+| POST | `/api/v1/cloud/cost-analyze` | Analyze cloud spending |
+| POST | `/api/v1/cloud/optimize` | Get optimization recommendations |
+| POST | `/api/v1/cloud/compliance` | Run compliance checks |
+| POST | `/api/v1/cloud/security-scan` | Scan cloud security posture |
+| POST | `/api/v1/cloud/inventory` | Get cloud resource inventory |
+| POST | `/api/v1/cloud/rightsize` | Get rightsizing recommendations |
+| POST | `/api/v1/cloud/cost-forecast` | Forecast cloud costs |
 
 ## Real-Time AI Integration
 

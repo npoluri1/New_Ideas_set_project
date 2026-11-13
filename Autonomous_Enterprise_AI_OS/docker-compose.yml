@@ -1,0 +1,140 @@
+version: "3.9"
+
+networks:
+  aios-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  kafka-data:
+  qdrant-data:
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks: [aios-net]
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on: [zookeeper]
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks: [aios-net]
+    volumes: [kafka-data:/var/lib/kafka/data]
+
+  postgres:
+    image: postgres:16-alpine
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_MULTIPLE_DBS: aios,aios_identity,aios_workflow,aios_billing,aios_tenant
+      POSTGRES_USER: aios
+      POSTGRES_PASSWORD: aiospass
+    networks: [aios-net]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    networks: [aios-net]
+    volumes: [redis-data:/data]
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    networks: [aios-net]
+    volumes: [qdrant-data:/storage]
+
+  ai-os-core:
+    build: ./ai-os-core
+    ports: ["8000:8000"]
+    depends_on: [kafka, redis, qdrant, postgres]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_URL: postgresql+asyncpg://aios:aiospass@postgres:5432/aios
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    networks: [aios-net]
+
+  identity-service:
+    build: ./enterprise-services/identity-service
+    ports: ["8081:8080"]
+    depends_on: [kafka, postgres]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/aios_identity
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    networks: [aios-net]
+
+  workflow-service:
+    build: ./enterprise-services/workflow-service
+    ports: ["8082:8080"]
+    depends_on: [kafka, postgres]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/aios_workflow
+    networks: [aios-net]
+
+  billing-service:
+    build: ./enterprise-services/billing-service
+    ports: ["8083:8080"]
+    depends_on: [postgres]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/aios_billing
+    networks: [aios-net]
+
+  tenant-service:
+    build: ./enterprise-services/tenant-service
+    ports: ["8084:8080"]
+    depends_on: [postgres]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/aios_tenant
+    networks: [aios-net]
+
+  integration-service:
+    build: ./enterprise-services/integration-service
+    ports: ["8005:8000"]
+    depends_on: [kafka]
+    networks: [aios-net]
+
+  api-gateway:
+    build: ./enterprise-services/api-gateway
+    ports: ["8080:8080"]
+    depends_on: [ai-os-core, identity-service]
+    networks: [aios-net]
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes: [./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml]
+    networks: [aios-net]
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./observability/grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./observability/grafana/dashboards:/etc/grafana/provisioning/dashboards
+    networks: [aios-net]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    ports: ["4317:4317", "4318:4318"]
+    volumes: [./observability/otel-collector/otel-config.yml:/etc/otelcol/config.yml]
+    networks: [aios-net]
+
+  tempo:
+    image: grafana/tempo:latest
+    ports: ["3200:3200", "4317"]
+    command: ["-config.file=/etc/tempo/config.yml"]
+    volumes: [./observability/tempo/tempo.yml:/etc/tempo/config.yml]
+    networks: [aios-net]

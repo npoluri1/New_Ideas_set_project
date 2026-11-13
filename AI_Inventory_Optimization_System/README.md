@@ -1,19 +1,13 @@
-﻿# AI Inventory Optimization System
+# AI Inventory Optimization System
 
 ## Description
-AI-powered Inventory Optimization platform for intelligent monitoring, control, and automated operations
+AI-driven inventory optimization platform that balances stock levels across channels, reduces carrying costs, and prevents stockouts.
 
 ## Architecture
-
-The AI Inventory Optimization System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-inventory-optimization-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: Time-series + optimization
+- Integration: ERP, WMS, POS
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-inventory-optimization-system/process | Process input data and return results |
-| POST | /api/v1/ai-inventory-optimization-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-inventory-optimization-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-inventory-optimization-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-inventory-optimization-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-inventory-optimization-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-inventory-optimization-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/inventory/optimize` - Optimize inventory levels
+- `POST /api/v1/inventory/reorder` - Generate reorder suggestions
+- `GET /api/v1/inventory/status/{sku}` - Get inventory status
+- `POST /api/v1/inventory/allocate` - Allocate inventory across channels
+- `POST /api/v1/inventory/transfer` - Suggest stock transfers
+- `POST /api/v1/inventory/safety-stock` - Calculate safety stock
+- `GET /api/v1/inventory/dashboard` - Inventory dashboard
+- `POST /api/v1/inventory/write-off` - Identify write-off candidates
 
 ## Real-Time AI Integration
 

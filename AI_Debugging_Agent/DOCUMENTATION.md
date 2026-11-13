@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Debugging Agent
 
 > **Project Directory:** `AI_Debugging_Agent`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.054634
+> **Last Generated:** 2026-05-30T19:57:18.863436
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Debugging Agent
+An intelligent debugging agent that automatically identifies, diagnoses, and fixes software bugs. Combines static analysis, dynamic tracing, and AI-powered reasoning to understand code behavior and locate defects.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 158 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,243 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-debugging-agent/optimize` | optimize |
+| `POST` | `/api/v1/debug/diagnose` | debug_diagnose |
+| `POST` | `/api/v1/debug/locate` | debug_locate |
+| `POST` | `/api/v1/debug/fix` | debug_fix |
+| `POST` | `/api/v1/debug/analyze-stack` | debug_analyze_stack |
+| `POST` | `/api/v1/debug/similar` | debug_similar |
+| `POST` | `/api/v1/debug/regression-check` | debug_regression_check |
+| `POST` | `/api/v1/debug/explain` | debug_explain |
+| `POST` | `/api/v1/debug/step-through` | debug_step_through |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>debug_diagnose</b> — <code>/api/v1/debug/diagnose</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Debugging Agent",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-debugging-agent/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-debugging-agent/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/debug/diagnose")
+async def debug_diagnose(req: DiagnoseRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "root_cause": "Null pointer exception when user.email is not set during registration",
+            "confidence": 0.93,
+            "affected_file": "app/services/user_service.py:45",
+            "symptoms": ["KeyError: 'email'", "Registration fails for OAuth users"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>debug_locate</b> — <code>/api/v1/debug/locate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/debug/locate")
+async def debug_locate(req: LocateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "location": "app/services/user_service.py:45",
+            "issue_type": "KeyError",
+            "code_context": "def create_user(data):\n    return User(email=data['email'], ...)  # Line 45 - email missing for OAuth",
+            "confidence": 0.95
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>debug_fix</b> — <code>/api/v1/debug/fix</code></summary>
+
+```python
+@app.post("/api/v1/debug/fix")
+async def debug_fix(req: FixRequest):
+    return {
+        "status": "success",
+        "result": {
+            "bug_id": req.bug_id,
+            "fix": "def create_user(data):\n    email = data.get('email') or generate_default_email(data)\n    return User(email=email, ...)",
+            "change_type": "defensive_programming",
+            "explanation": "Added fallback for missing email using data.get() with default",
+            "testing_note": "Test with OAuth user data without email field"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (158 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Debugging Agent",
-    description="API for AI Debugging Agent - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Debugging Agent", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DiagnoseRequest(BaseModel):
+    description: str
+    code: Optional[str] = None
+    error_message: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class LocateRequest(BaseModel):
+    bug_description: str
+    code: str
+    language: str = "python"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class FixRequest(BaseModel):
+    bug_id: str
+    code: str
+    language: str = "python"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class AnalyzeStackRequest(BaseModel):
+    stack_trace: str
+    code_context: Optional[str] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Debugging Agent",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class SimilarRequest(BaseModel):
+    description: str
+    max_results: int = 5
 
+class RegressionCheckRequest(BaseModel):
+    code: str
+    fix: str
+    test_suite: Optional[List[str]] = None
 
-@app.post("/api/v1/ai-debugging-agent/process")
-async def process(req: QueryRequest):
+class ExplainRequest(BaseModel):
+    code: str
+    language: str = "python"
+
+class StepThroughRequest(BaseModel):
+    code: str
+    line: int = 0
+
+@app.post("/api/v1/debug/diagnose")
+async def debug_diagnose(req: DiagnoseRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-debugging-agent/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-debugging-agent/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "root_cause": "Null pointer exception when user.email is not set during registration",
+            "confidence": 0.93,
+            "affected_file": "app/services/user_service.py:45",
+            "symptoms": ["KeyError: 'email'", "Registration fails for OAuth users"]
         }
     }
-@app.put("/api/v1/ai-debugging-agent/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/debug/locate")
+async def debug_locate(req: LocateRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-debugging-agent/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-debugging-agent/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Debugging Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "bug_id": f"bug-{datetime.now().timestamp():.0f}",
+            "location": "app/services/user_service.py:45",
+            "issue_type": "KeyError",
+            "code_context": "def create_user(data):\n    return User(email=data['email'], ...)  # Line 45 - email missing for OAuth",
+            "confidence": 0.95
         }
     }
-@app.post("/api/v1/ai-debugging-agent/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/debug/fix")
+async def debug_fix(req: FixRequest):
     return {
         "status": "success",
-        "service": "AI Debugging Agent",
-        "endpoint": "/api/v1/ai-debugging-agent/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "bug_id": req.bug_id,
+            "fix": "def create_user(data):\n    email = data.get('email') or generate_default_email(data)\n    return User(email=email, ...)",
+            "change_type": "defensive_programming",
+            "explanation": "Added fallback for missing email using data.get() with default",
+            "testing_note": "Test with OAuth user data without email field"
+        }
+    }
+
+@app.post("/api/v1/debug/analyze-stack")
+async def debug_analyze_stack(req: AnalyzeStackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "error_type": "ValueError",
+            "message": "invalid literal for int() with base 10: 'abc'",
+            "stack_frames": [
+                {"file": "app/views.py", "line": 23, "function": "process_input"},
+                {"file": "app/services.py", "line": 89, "function": "parse_id"}
+            ],
+            "root_cause": "Non-numeric string passed to int() conversion",
+            "suggested_fix": "Validate input before conversion or use try/except"
+        }
+    }
+
+@app.post("/api/v1/debug/similar")
+async def debug_similar(req: SimilarRequest):
+    return {
+        "status": "success",
+        "result": {
+            "similar_bugs": [
+                {"id": "bug-042", "description": "KeyError on missing email field", "fix": "Use .get() with default", "similarity": 0.91},
+                {"id": "bug-107", "description": "AttributeError on None user object", "fix": "Add null check", "similarity": 0.72}
+            ],
+            "query": req.description
+        }
+    }
+
+@app.post("/api/v1/debug/regression-check")
+async def debug_regression_check(req: RegressionCheckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "risk_score": 0.12,
+            "regression_risk": "low",
+            "affected_tests": ["test_user_creation", "test_oauth_registration"],
+            "recommendation": "Safe to merge. Run full test suite to confirm."
+        }
+    }
+
+@app.post("/api/v1/debug/explain")
+async def debug_explain(req: ExplainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "explanation": "This function queries the database for user records with pagination. It uses SQLAlchemy ORM to filter, order, and limit results. The function handles edge cases like empty results and invalid page numbers.",
+            "complexity": "medium",
+            "key_lines": [
+                {"line": 5, "purpose": "Build base query"},
+                {"line": 10, "purpose": "Apply pagination offset"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Debugging Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/debug/step-through")
+async def debug_step_through(req: StepThroughRequest):
+    return {
+        "status": "success",
+        "result": {
+            "state": {"variables": {"data": {"key": "value"}, "result": None}, "line": req.line},
+            "next_steps": [
+                {"line": req.line + 1, "action": "validate_input(data)"},
+                {"line": req.line + 2, "action": "transform(validated)"}
+            ],
+            "current_line_content": "def process_request(data):"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9056)
+    uvicorn.run(app, host="0.0.0.0", port=8124)
 
 ```
 
@@ -1167,8 +1167,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1178,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Debugging Agent
+# AI Debugging Agent
 
 ## Description
-AI-powered Debugging platform for autonomous agent execution and orchestration
+An intelligent debugging agent that automatically identifies, diagnoses, and fixes software bugs. Combines static analysis, dynamic tracing, and AI-powered reasoning to understand code behavior and locate defects.
 
 ## Architecture
-
-The AI Debugging Agent follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-debugging-agent/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Bug Reporter**: Accepts and categorizes bug reports
+- **Code Analyzer**: Static and dynamic analysis of code paths
+- **Root Cause Locator**: AI-powered isolation of bug root causes
+- **Fix Generator**: Suggests or applies code fixes
+- **Regression Checker**: Verifies fix doesn't introduce new issues
 
 
 ## Unified Tech Stack
@@ -1222,16 +1216,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-debugging-agent/process | Process input data and return results |
-| POST | /api/v1/ai-debugging-agent/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-debugging-agent/status | Get system status and health metrics |
-| PUT | /api/v1/ai-debugging-agent/configure | Update system configuration parameters |
-| POST | /api/v1/ai-debugging-agent/predict | Generate predictions based on input |
-| GET | /api/v1/ai-debugging-agent/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-debugging-agent/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/debug/diagnose` | Diagnose a bug from description |
+| POST | `/api/v1/debug/locate` | Locate root cause in code |
+| POST | `/api/v1/debug/fix` | Generate fix for identified bug |
+| POST | `/api/v1/debug/analyze-stack` | Analyze stack trace |
+| POST | `/api/v1/debug/similar` | Find similar bugs and fixes |
+| POST | `/api/v1/debug/regression-check` | Check for regressions |
+| POST | `/api/v1/debug/explain` | Explain bug in detail |
+| POST | `/api/v1/debug/step-through` | Step through code logic |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1332,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Debugging Agent, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Debugging platform for autonomous agent execution and orchestration.
+You are the AI Debugging Agent — an intelligent AI that automatically identifies, diagnoses, and fixes software bugs using static analysis, dynamic tracing, and AI reasoning.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Diagnose bugs from descriptions and symptoms
+- Locate root causes in source code
+- Generate fixes for identified bugs
+- Analyze stack traces for error source
+- Find similar bugs and their fixes
+- Check for potential regressions
+- Explain bugs in detail
+- Step through code logic for analysis
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9056/api/v1/ai-debugging-agent/
+Be thorough and methodical in debugging. Consider multiple possible causes before concluding. Validate fixes and check for regressions before finalizing.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1459,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/debug/diagnose`
 
-**Description:** health_check
+**Description:** debug_diagnose
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/debug/diagnose \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_diagnose"}'
 ```
 
-#### `POST /api/v1/ai-debugging-agent/optimize`
+#### `POST /api/v1/debug/locate`
 
-**Description:** optimize
+**Description:** debug_locate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-debugging-agent/optimize \
+curl -X POST http://localhost:PORT/api/v1/debug/locate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for debug_locate"}'
+```
+
+#### `POST /api/v1/debug/fix`
+
+**Description:** debug_fix
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/fix \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_fix"}'
+```
+
+#### `POST /api/v1/debug/analyze-stack`
+
+**Description:** debug_analyze_stack
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/analyze-stack \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_analyze_stack"}'
+```
+
+#### `POST /api/v1/debug/similar`
+
+**Description:** debug_similar
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/similar \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_similar"}'
+```
+
+#### `POST /api/v1/debug/regression-check`
+
+**Description:** debug_regression_check
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/regression-check \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_regression_check"}'
+```
+
+#### `POST /api/v1/debug/explain`
+
+**Description:** debug_explain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/explain \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_explain"}'
+```
+
+#### `POST /api/v1/debug/step-through`
+
+**Description:** debug_step_through
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/debug/step-through \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for debug_step_through"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1639,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Debugging Agent** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai debugging agent
 
 ### Logging
@@ -1648,13 +1698,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6821 bytes | 2026-05-30T16:24:58.809923 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.908448 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.171164 |
-| `README.md` | 6894 bytes | 2026-05-30T19:56:34.909469 |
-| `prompts/system-prompt.md` | 4621 bytes | 2026-05-30T19:56:34.909469 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.910991 |
+| `src/main.py` | 5534 bytes | 2026-05-30T16:24:58.397061 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.701496 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:05.882186 |
+| `README.md` | 6499 bytes | 2026-05-30T19:56:34.730646 |
+| `prompts/system-prompt.md` | 4406 bytes | 2026-05-30T19:56:34.730646 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.732707 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Debugging Agent — part of the 507-project AI catalog.*

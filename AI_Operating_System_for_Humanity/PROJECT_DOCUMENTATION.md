@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Operating System for Humanity**
+**AI Operating System for Humanity (AOSH)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -76,14 +76,14 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8128)
+    run_app(app, host="0.0.0.0", port=8127)
 ```
 
 ---
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, optimize_resources, predict_crisis, coordinate, civilization_health, simulate_policy, deploy_education, sustainability, governance_decide
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

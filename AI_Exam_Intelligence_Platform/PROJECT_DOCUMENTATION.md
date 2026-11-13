@@ -31,16 +31,18 @@
 
 | Technology | Functionality |
 |-----------|---------------|
-| LangGraph | Stateful multi-step agent workflows |
-| React | UI component library |
 | ChromaDB | Lightweight vector database |
-| Qdrant | Vector similarity search |
-| MQTT | IoT device telemetry |
-| Python | Core application logic and API development |
-| LangChain | LLM orchestration and chain composition |
 | MCP | Model Context Protocol for tool execution |
-| Neo4j | Graph database for relationships |
 | FastAPI | High-performance Python API framework |
+| MQTT | IoT device telemetry |
+| React | UI component library |
+| LangChain | LLM orchestration and chain composition |
+| LangGraph | Stateful multi-step agent workflows |
+| Qdrant | Vector similarity search |
+| Elasticsearch | Search and log analytics |
+| Python | Core application logic and API development |
+| PostgreSQL | Relational data persistence |
+| Neo4j | Graph database for relationships |
 | PyTorch | Deep learning framework |
 
 
@@ -83,7 +85,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: generate_exam, submit_exam, get_result, analyze_exam, check_plagiarism, schedule_exam, get_statistics, review_exam
 
 **domain_routes.py**: personalize_learning, generate_curriculum, assess_knowledge, generate_questions, predict_performance, list_features
 

@@ -1,19 +1,14 @@
-﻿# AI Government Decision Engine
+# AI Government Decision Engine
 
 ## Description
-AI-powered Government Decision platform for advanced reasoning, computation, and decision intelligence
+AI-powered decision support system for government leaders providing data-driven recommendations, risk analysis, and impact assessment for policy and operational decisions.
 
 ## Architecture
-
-The AI Government Decision Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-government-decision-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML inference
+- **AI**: Ensemble models + LLM reasoning
+- **Database**: PostgreSQL + Vector DB
+- **Integration**: Agency data feeds
+- **Security**: RBAC, audit logging, encryption
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-government-decision-engine/process | Process input data and return results |
-| POST | /api/v1/ai-government-decision-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-government-decision-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-government-decision-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-government-decision-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-government-decision-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-government-decision-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/decision/analyze | Analyze decision scenario |
+| POST | /api/v1/decision/recommend | Get recommendations |
+| GET | /api/v1/decision/history | Get decision history |
+| POST | /api/v1/decision/impact | Assess decision impact |
+| GET | /api/v1/decision/risk | Get risk assessment |
+| POST | /api/v1/decision/track | Track decision outcome |
+| GET | /api/v1/decision/insights | Get decision insights |
+| POST | /api/v1/decision/approve | Approve/approve decision |
 
 ## Real-Time AI Integration
 

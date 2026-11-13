@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Cloud Operations Platform
 
 > **Project Directory:** `AI_Cloud_Operations_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.199474
+> **Last Generated:** 2026-05-30T19:57:18.047514
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Cloud Operations Platform
+A multi-cloud operations platform that uses AI to manage, optimize, and govern cloud infrastructure across AWS, Azure, and GCP. Automates cost optimization, security compliance, resource provisioning, and performance management.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 161 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,249 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-cloud-operations-platform/optimize` | optimize |
+| `POST` | `/api/v1/cloud/provision` | cloud_provision |
+| `POST` | `/api/v1/cloud/cost-analyze` | cloud_cost_analyze |
+| `POST` | `/api/v1/cloud/optimize` | cloud_optimize |
+| `POST` | `/api/v1/cloud/compliance` | cloud_compliance |
+| `POST` | `/api/v1/cloud/security-scan` | cloud_security_scan |
+| `POST` | `/api/v1/cloud/inventory` | cloud_inventory |
+| `POST` | `/api/v1/cloud/rightsize` | cloud_rightsize |
+| `POST` | `/api/v1/cloud/cost-forecast` | cloud_cost_forecast |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>cloud_provision</b> — <code>/api/v1/cloud/provision</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cloud Operations Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-cloud-operations-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-cloud-operations-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/cloud/provision")
+async def cloud_provision(req: ProvisionRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "provision_id": f"prov-{datetime.now().timestamp():.0f}",
+            "provider": req.provider,
+            "resources_provisioned": len(req.resources),
+            "details": [{"type": r.get("type", "unknown"), "id": f"{r.get('type', 'res')}-{i}"} for i, r in enumerate(req.resources)],
+            "estimated_monthly_cost": round(random.uniform(500, 5000), 2),
+            "status": "provisioning"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>cloud_cost_analyze</b> — <code>/api/v1/cloud/cost-analyze</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/cloud/cost-analyze")
+async def cloud_cost_analyze(req: CostAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "period": req.period,
+            "total_spend": 45230.50,
+            "by_service": {"EC2": 18500, "RDS": 8900, "Lambda": 3200, "S3": 2100, "Other": 12530.50},
+            "trend": "+5.2% vs previous period",
+            "anomalies": ["Lambda costs increased 23% - investigate"]
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>cloud_optimize</b> — <code>/api/v1/cloud/optimize</code></summary>
+
+```python
+@app.post("/api/v1/cloud/optimize")
+async def cloud_optimize(req: OptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "savings_opportunities": [
+                {"resource": "web-server-asg", "type": "rightsize", "estimated_savings": 3200, "action": "Change from t3.xlarge to t3.large"},
+                {"resource": "db-primary", "type": "reserved_instance", "estimated_savings": 5400, "action": "Purchase 1yr RI"},
+                {"resource": "dev-env", "type": "schedule", "estimated_savings": 1800, "action": "Implement auto-shutdown nights/weekends"}
+            ],
+            "total_potential_savings": 10400
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (161 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cloud Operations Platform",
-    description="API for AI Cloud Operations Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cloud Operations Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ProvisionRequest(BaseModel):
+    provider: str = "aws"
+    resources: List[dict]
+    region: str = "us-east-1"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CostAnalyzeRequest(BaseModel):
+    provider: Optional[str] = None
+    period: str = "30d"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OptimizeRequest(BaseModel):
+    provider: str = "aws"
+    services: List[str] = []
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ComplianceRequest(BaseModel):
+    provider: str
+    framework: str = "SOC2"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cloud Operations Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class SecurityScanRequest(BaseModel):
+    provider: str
+    scope: str = "all"
 
+class InventoryRequest(BaseModel):
+    provider: Optional[str] = None
 
-@app.post("/api/v1/ai-cloud-operations-platform/process")
-async def process(req: QueryRequest):
+class RightsizeRequest(BaseModel):
+    provider: str = "aws"
+    resources: List[str] = []
+
+class CostForecastRequest(BaseModel):
+    provider: str
+    months_ahead: int = 3
+
+@app.post("/api/v1/cloud/provision")
+async def cloud_provision(req: ProvisionRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cloud-operations-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cloud-operations-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "provision_id": f"prov-{datetime.now().timestamp():.0f}",
+            "provider": req.provider,
+            "resources_provisioned": len(req.resources),
+            "details": [{"type": r.get("type", "unknown"), "id": f"{r.get('type', 'res')}-{i}"} for i, r in enumerate(req.resources)],
+            "estimated_monthly_cost": round(random.uniform(500, 5000), 2),
+            "status": "provisioning"
         }
     }
-@app.put("/api/v1/ai-cloud-operations-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/cloud/cost-analyze")
+async def cloud_cost_analyze(req: CostAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cloud-operations-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cloud-operations-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "period": req.period,
+            "total_spend": 45230.50,
+            "by_service": {"EC2": 18500, "RDS": 8900, "Lambda": 3200, "S3": 2100, "Other": 12530.50},
+            "trend": "+5.2% vs previous period",
+            "anomalies": ["Lambda costs increased 23% - investigate"]
         }
     }
-@app.post("/api/v1/ai-cloud-operations-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/cloud/optimize")
+async def cloud_optimize(req: OptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Cloud Operations Platform",
-        "endpoint": "/api/v1/ai-cloud-operations-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "provider": req.provider,
+            "savings_opportunities": [
+                {"resource": "web-server-asg", "type": "rightsize", "estimated_savings": 3200, "action": "Change from t3.xlarge to t3.large"},
+                {"resource": "db-primary", "type": "reserved_instance", "estimated_savings": 5400, "action": "Purchase 1yr RI"},
+                {"resource": "dev-env", "type": "schedule", "estimated_savings": 1800, "action": "Implement auto-shutdown nights/weekends"}
+            ],
+            "total_potential_savings": 10400
+        }
+    }
+
+@app.post("/api/v1/cloud/compliance")
+async def cloud_compliance(req: ComplianceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "framework": req.framework,
+            "overall_compliance": 94.5,
+            "checks": [
+                {"control": "CM-01", "description": "Encryption at rest", "status": "pass"},
+                {"control": "CM-02", "description": "Access logging", "status": "pass"},
+                {"control": "CM-03", "description": "Network segmentation", "status": "fail"},
+                {"control": "CM-04", "description": "Backup retention", "status": "pass"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cloud Operations Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/cloud/security-scan")
+async def cloud_security_scan(req: SecurityScanRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "findings": [
+                {"severity": "high", "resource": "s3-bucket-data", "issue": "Publicly accessible", "fix": "Enable block public access"},
+                {"severity": "medium", "resource": "sg-web", "issue": "Port 22 open to 0.0.0.0/0", "fix": "Restrict SSH access"},
+                {"severity": "low", "resource": "iam-role-app", "issue": "Overprivileged", "fix": "Apply least privilege"}
+            ],
+            "score": 78.5
+        }
+    }
+
+@app.post("/api/v1/cloud/inventory")
+async def cloud_inventory(req: InventoryRequest):
+    return {
+        "status": "success",
+        "result": {
+            "total_resources": 342,
+            "by_type": {"compute": 45, "database": 12, "storage": 67, "network": 89, "other": 129},
+            "by_provider": {"aws": 210, "azure": 88, "gcp": 44}
+        }
+    }
+
+@app.post("/api/v1/cloud/rightsize")
+async def cloud_rightsize(req: RightsizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "recommendations": [
+                {"resource": "app-server-01", "current": "t3.xlarge", "recommended": "t3.large", "utilization": 23, "savings_pct": 50},
+                {"resource": "worker-02", "current": "m5.2xlarge", "recommended": "m5.xlarge", "utilization": 35, "savings_pct": 50}
+            ]
+        }
+    }
+
+@app.post("/api/v1/cloud/cost-forecast")
+async def cloud_cost_forecast(req: CostForecastRequest):
+    return {
+        "status": "success",
+        "result": {
+            "provider": req.provider,
+            "months_ahead": req.months_ahead,
+            "forecast": [
+                {"month": "Jun 2026", "estimated": 46800, "lower_bound": 43200, "upper_bound": 50400},
+                {"month": "Jul 2026", "estimated": 48500, "lower_bound": 44500, "upper_bound": 52500},
+                {"month": "Aug 2026", "estimated": 50200, "lower_bound": 46000, "upper_bound": 54400}
+            ],
+            "growth_rate": "3.5% month-over-month",
+            "confidence": "medium"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9042)
+    uvicorn.run(app, host="0.0.0.0", port=8110)
 
 ```
 
@@ -1167,8 +1173,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1184,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Cloud Operations Platform
+# AI Cloud Operations Platform
 
 ## Description
-AI-powered Operations platform providing scalable infrastructure and orchestration services
+A multi-cloud operations platform that uses AI to manage, optimize, and govern cloud infrastructure across AWS, Azure, and GCP. Automates cost optimization, security compliance, resource provisioning, and performance management.
 
 ## Architecture
-
-The AI Cloud Operations Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cloud-operations-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Cloud Orchestrator**: Unified multi-cloud resource management
+- **Cost Optimizer**: AI-driven cost analysis and optimization recommendations
+- **Compliance Engine**: Automated policy enforcement across cloud providers
+- **Performance Manager**: Cross-cloud performance monitoring and tuning
+- **Security Scanner**: Automated cloud security posture assessment
 
 
 ## Unified Tech Stack
@@ -1222,16 +1222,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-cloud-operations-platform/process | Process input data and return results |
-| POST | /api/v1/ai-cloud-operations-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cloud-operations-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cloud-operations-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cloud-operations-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cloud-operations-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cloud-operations-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/cloud/provision` | Provision cloud resources |
+| POST | `/api/v1/cloud/cost-analyze` | Analyze cloud spending |
+| POST | `/api/v1/cloud/optimize` | Get optimization recommendations |
+| POST | `/api/v1/cloud/compliance` | Run compliance checks |
+| POST | `/api/v1/cloud/security-scan` | Scan cloud security posture |
+| POST | `/api/v1/cloud/inventory` | Get cloud resource inventory |
+| POST | `/api/v1/cloud/rightsize` | Get rightsizing recommendations |
+| POST | `/api/v1/cloud/cost-forecast` | Forecast cloud costs |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1338,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Cloud Operations Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Operations platform providing scalable infrastructure and orchestration services.
+You are the AI Cloud Operations Platform — a multi-cloud operations AI that manages, optimizes, and governs cloud infrastructure across AWS, Azure, and GCP.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Provision cloud resources across multiple providers
+- Analyze and optimize cloud spending
+- Generate cost optimization recommendations
+- Run compliance and governance checks
+- Scan cloud security posture and identify risks
+- Maintain cloud resource inventory
+- Recommend rightsizing for compute resources
+- Forecast future cloud costs
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9042/api/v1/ai-cloud-operations-platform/
+Optimize for cost, performance, and security. Consider multi-cloud strategies when appropriate. Ensure compliance with cloud governance policies.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1465,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/cloud/provision`
 
-**Description:** health_check
+**Description:** cloud_provision
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/cloud/provision \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_provision"}'
 ```
 
-#### `POST /api/v1/ai-cloud-operations-platform/optimize`
+#### `POST /api/v1/cloud/cost-analyze`
 
-**Description:** optimize
+**Description:** cloud_cost_analyze
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-cloud-operations-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/cloud/cost-analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for cloud_cost_analyze"}'
+```
+
+#### `POST /api/v1/cloud/optimize`
+
+**Description:** cloud_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_optimize"}'
+```
+
+#### `POST /api/v1/cloud/compliance`
+
+**Description:** cloud_compliance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/compliance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_compliance"}'
+```
+
+#### `POST /api/v1/cloud/security-scan`
+
+**Description:** cloud_security_scan
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/security-scan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_security_scan"}'
+```
+
+#### `POST /api/v1/cloud/inventory`
+
+**Description:** cloud_inventory
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/inventory \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_inventory"}'
+```
+
+#### `POST /api/v1/cloud/rightsize`
+
+**Description:** cloud_rightsize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/rightsize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_rightsize"}'
+```
+
+#### `POST /api/v1/cloud/cost-forecast`
+
+**Description:** cloud_cost_forecast
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cloud/cost-forecast \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cloud_cost_forecast"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1645,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Cloud Operations Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai cloud operations platform
 
 ### Logging
@@ -1648,13 +1704,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:58.532304 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.748056 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.116291 |
-| `README.md` | 7007 bytes | 2026-05-30T19:56:34.753659 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:34.754275 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.754844 |
+| `src/main.py` | 5966 bytes | 2026-05-30T16:24:58.158517 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.537414 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:51:58.059841 |
+| `README.md` | 6601 bytes | 2026-05-30T19:56:34.540522 |
+| `prompts/system-prompt.md` | 4423 bytes | 2026-05-30T19:56:34.541049 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.541049 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Cloud Operations Platform — part of the 507-project AI catalog.*

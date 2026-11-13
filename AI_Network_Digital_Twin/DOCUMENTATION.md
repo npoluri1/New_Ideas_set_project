@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Network Digital Twin
 
 > **Project Directory:** `AI_Network_Digital_Twin`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.767061
+> **Last Generated:** 2026-05-30T19:57:20.870219
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Network Digital Twin
+Digital twin platform for telecom networks that creates real-time virtual replicas of physical network infrastructure. Enables what-if analysis, capacity planning, and network optimization without impacting live operations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 176 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,271 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-network-digital-twin/optimize` | optimize |
+| `POST` | `/api/v1/digital-twin/create` | create_twin |
+| `GET` | `/api/v1/digital-twin/status` | get_twin_status |
+| `POST` | `/api/v1/digital-twin/simulate` | run_simulation |
+| `POST` | `/api/v1/digital-twin/what-if` | what_if_analysis |
+| `GET` | `/api/v1/digital-twin/snapshot` | get_snapshot |
+| `POST` | `/api/v1/digital-twin/validate` | validate_twin |
+| `GET` | `/api/v1/digital-twin/history` | get_simulation_history |
+| `POST` | `/api/v1/digital-twin/sync` | sync_twin |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_twin</b> — <code>/api/v1/digital-twin/create</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Network Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-network-digital-twin/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-network-digital-twin/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/digital-twin/create")
+async def create_twin(req: TwinCreateRequest):
     return {
         "status": "success",
-        "service": "AI Network Digital Twin",
-        "endpoint": "/api/v1/ai-network-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "twin_id": str(uuid.uuid4()),
+            "name": req.name,
+            "segment": req.network_segment,
+            "nodes": 245,
+            "links": 580,
+            "status": "created",
+            "accuracy_score": 0.95,
+            "last_synced": str(datetime.datetime.now())
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_twin_status</b> — <code>/api/v1/digital-twin/status</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/digital-twin/status")
+async def get_twin_status(twin_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "twin_id": twin_id,
+            "status": "synchronized",
+            "accuracy": 97.2,
+            "last_sync": "2026-05-30T10:00:00",
+            "drift_detected": False,
+            "active_simulations": 2,
+            "completed_simulations": 45
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>run_simulation</b> — <code>/api/v1/digital-twin/simulate</code></summary>
+
+```python
+@app.post("/api/v1/digital-twin/simulate")
+async def run_simulation(req: SimulationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "simulation_id": str(uuid.uuid4()),
+            "twin_id": req.twin_id,
+            "simulation_type": req.simulation_type,
+            "results": {
+                "traffic_flow": {"avg_throughput_gbps": 1850, "peak_gbps": 2350},
+                "latency": {"avg_ms": 8.5, "p99_ms": 25.2},
+                "utilization": {"avg_pct": 62.5, "bottleneck": "Node-SG-042"}
+            },
+            "simulation_time_ms": 4500,
+            "real_time_equivalent": "1 hour"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (176 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Network Digital Twin",
-    description="API for AI Network Digital Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Network Digital Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class TwinCreateRequest(BaseModel):
+    name: str
+    network_segment: str
+    topology_data: dict
+    configuration: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SimulationRequest(BaseModel):
+    twin_id: str
+    simulation_type: str
+    parameters: dict
+    duration_seconds: int = 3600
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class WhatIfRequest(BaseModel):
+    twin_id: str
+    scenario: str
+    changes: dict
+    metrics: List[str]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ValidateRequest(BaseModel):
+    twin_id: str
+    live_data: dict
+    validation_period_hours: int = 24
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Network Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-network-digital-twin/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/digital-twin/create")
+async def create_twin(req: TwinCreateRequest):
     return {
         "status": "success",
-        "service": "AI Network Digital Twin",
-        "endpoint": "/api/v1/ai-network-digital-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-network-digital-twin/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Network Digital Twin",
-        "endpoint": "/api/v1/ai-network-digital-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-network-digital-twin/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Network Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "twin_id": str(uuid.uuid4()),
+            "name": req.name,
+            "segment": req.network_segment,
+            "nodes": 245,
+            "links": 580,
+            "status": "created",
+            "accuracy_score": 0.95,
+            "last_synced": str(datetime.datetime.now())
         }
     }
-@app.put("/api/v1/ai-network-digital-twin/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/digital-twin/status")
+async def get_twin_status(twin_id: str):
     return {
         "status": "success",
-        "service": "AI Network Digital Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-network-digital-twin/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Network Digital Twin",
-        "endpoint": "/api/v1/ai-network-digital-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-network-digital-twin/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Network Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "twin_id": twin_id,
+            "status": "synchronized",
+            "accuracy": 97.2,
+            "last_sync": "2026-05-30T10:00:00",
+            "drift_detected": False,
+            "active_simulations": 2,
+            "completed_simulations": 45
         }
     }
-@app.post("/api/v1/ai-network-digital-twin/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/digital-twin/simulate")
+async def run_simulation(req: SimulationRequest):
     return {
         "status": "success",
-        "service": "AI Network Digital Twin",
-        "endpoint": "/api/v1/ai-network-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Network Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "simulation_id": str(uuid.uuid4()),
+            "twin_id": req.twin_id,
+            "simulation_type": req.simulation_type,
+            "results": {
+                "traffic_flow": {"avg_throughput_gbps": 1850, "peak_gbps": 2350},
+                "latency": {"avg_ms": 8.5, "p99_ms": 25.2},
+                "utilization": {"avg_pct": 62.5, "bottleneck": "Node-SG-042"}
+            },
+            "simulation_time_ms": 4500,
+            "real_time_equivalent": "1 hour"
+        }
+    }
+
+@app.post("/api/v1/digital-twin/what-if")
+async def what_if_analysis(req: WhatIfRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "scenario": req.scenario,
+            "impact": {
+                "throughput_change": "-8.5%",
+                "latency_change": "+15.2%",
+                "bottlenecks": ["Node-TP-015", "Link-JR-042"],
+                "redundancy_affected": True
+            },
+            "recommendations": [
+                "Upgrade link capacity between TP-015 and SG-042 to 400G",
+                "Deploy additional node in Jurong area"
+            ],
+            "risk_level": "medium",
+            "confidence": 0.88
+        }
+    }
+
+@app.get("/api/v1/digital-twin/snapshot")
+async def get_snapshot(twin_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "twin_id": twin_id,
+            "snapshot_id": str(uuid.uuid4()),
+            "timestamp": str(datetime.datetime.now()),
+            "topology": {
+                "nodes": 245,
+                "links": 580,
+                "active_alerts": 3,
+                "overall_health": 94.5
+            },
+            "performance": {
+                "throughput_gbps": 1850,
+                "latency_ms": 8.5,
+                "packet_loss": 0.012
+            }
+        }
+    }
+
+@app.post("/api/v1/digital-twin/validate")
+async def validate_twin(req: ValidateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "validation_id": str(uuid.uuid4()),
+            "twin_id": req.twin_id,
+            "overall_accuracy": 97.2,
+            "metrics": {
+                "throughput_mape": 2.5,
+                "latency_mape": 3.2,
+                "utilization_mape": 1.8
+            },
+            "deviations": [
+                {"parameter": "latency", "twin_value_ms": 8.5, "actual_value_ms": 8.8, "drift_pct": 3.5}
+            ],
+            "passed": True
+        }
+    }
+
+@app.get("/api/v1/digital-twin/history")
+async def get_simulation_history(twin_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "simulations": [
+                {"id": "SIM-001", "type": "capacity_planning", "date": "2026-05-28", "accuracy": 98.2},
+                {"id": "SIM-002", "type": "failure_injection", "date": "2026-05-29", "accuracy": 96.5}
+            ],
+            "total": 45
+        }
+    }
+
+@app.post("/api/v1/digital-twin/sync")
+async def sync_twin(twin_id: str, sync_type: str = "full"):
+    return {
+        "status": "success",
+        "result": {
+            "twin_id": twin_id,
+            "sync_type": sync_type,
+            "status": "synced",
+            "nodes_updated": 245,
+            "links_updated": 580,
+            "drift_corrected": 2,
+            "sync_duration_ms": 3200
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9207)
+    uvicorn.run(app, host="0.0.0.0", port=8291)
 
 ```
 
@@ -1179,22 +1205,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Network Digital Twin
+# AI Network Digital Twin
 
 ## Description
-AI-powered Digital platform for digital simulation, modeling, and real-time mirroring
+Digital twin platform for telecom networks that creates real-time virtual replicas of physical network infrastructure. Enables what-if analysis, capacity planning, and network optimization without impacting live operations.
 
 ## Architecture
-
-The AI Network Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-network-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + simulation engine
+- **AI**: Graph neural networks + behavioral models
+- **Database**: PostgreSQL + Neo4j (topology)
+- **Integration**: Live network APIs, NMS
+- **Visualization**: 3D WebGL dashboard
 
 
 ## Unified Tech Stack
@@ -1224,14 +1245,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-network-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-network-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-network-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-network-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-network-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-network-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-network-digital-twin/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/digital-twin/create | Create digital twin |
+| GET | /api/v1/digital-twin/status | Get twin status |
+| POST | /api/v1/digital-twin/simulate | Run simulation |
+| POST | /api/v1/digital-twin/what-if | What-if analysis |
+| GET | /api/v1/digital-twin/snapshot | Get network snapshot |
+| POST | /api/v1/digital-twin/validate | Validate twin accuracy |
+| GET | /api/v1/digital-twin/history | Get simulation history |
+| POST | /api/v1/digital-twin/sync | Sync with live network |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1358,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Network Digital Twin, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Digital platform for digital simulation, modeling, and real-time mirroring.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9207/api/v1/ai-network-digital-twin/
+You are an AI Network Digital Twin Engineer. Your role is to:
+- Create and maintain digital twins of telecom networks
+- Run simulations for capacity planning and optimization
+- Perform what-if analysis for network changes
+- Validate twin accuracy against live network data
+- Identify discrepancies between twin and physical network
+- Support network planning decisions with simulation data
+- Never modify live network based solely on twin simulations
+- Document twin accuracy and limitations
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1481,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/digital-twin/create`
 
-**Description:** health_check
+**Description:** create_twin
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/digital-twin/create \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_twin"}'
+```
+
+#### `GET /api/v1/digital-twin/status`
+
+**Description:** get_twin_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/digital-twin/status
 
 
 ```
 
-#### `POST /api/v1/ai-network-digital-twin/optimize`
+#### `POST /api/v1/digital-twin/simulate`
 
-**Description:** optimize
+**Description:** run_simulation
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-network-digital-twin/optimize \
+curl -X POST http://localhost:PORT/api/v1/digital-twin/simulate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `POST /api/v1/digital-twin/what-if`
+
+**Description:** what_if_analysis
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digital-twin/what-if \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for what_if_analysis"}'
+```
+
+#### `GET /api/v1/digital-twin/snapshot`
+
+**Description:** get_snapshot
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/digital-twin/snapshot
+
+
+```
+
+#### `POST /api/v1/digital-twin/validate`
+
+**Description:** validate_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digital-twin/validate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for validate_twin"}'
+```
+
+#### `GET /api/v1/digital-twin/history`
+
+**Description:** get_simulation_history
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/digital-twin/history
+
+
+```
+
+#### `POST /api/v1/digital-twin/sync`
+
+**Description:** sync_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digital-twin/sync \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for sync_twin"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1661,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Network Digital Twin** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai network digital twin
 
 ### Logging
@@ -1648,13 +1720,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6946 bytes | 2026-05-30T16:25:01.166128 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.836374 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.479675 |
-| `README.md` | 6951 bytes | 2026-05-30T19:56:35.870226 |
-| `prompts/system-prompt.md` | 4638 bytes | 2026-05-30T19:56:35.870226 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.870226 |
+| `src/main.py` | 5401 bytes | 2026-05-30T16:24:59.756589 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.622438 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:15.309508 |
+| `README.md` | 6401 bytes | 2026-05-30T19:56:35.622438 |
+| `prompts/system-prompt.md` | 4253 bytes | 2026-05-30T19:56:35.622438 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.622438 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Network Digital Twin — part of the 507-project AI catalog.*

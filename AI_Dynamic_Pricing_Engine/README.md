@@ -1,19 +1,13 @@
-﻿# AI Dynamic Pricing Engine
+# AI Dynamic Pricing Engine
 
 ## Description
-AI-powered Dynamic Pricing platform for advanced reasoning, computation, and decision intelligence
+AI-powered dynamic pricing platform that optimizes prices in real-time based on demand, competition, inventory, and customer behavior.
 
 ## Architecture
-
-The AI Dynamic Pricing Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-dynamic-pricing-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: Price elasticity models, RL
+- Data: Market data, competitor feeds
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-dynamic-pricing-engine/process | Process input data and return results |
-| POST | /api/v1/ai-dynamic-pricing-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-dynamic-pricing-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-dynamic-pricing-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-dynamic-pricing-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-dynamic-pricing-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-dynamic-pricing-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/pricing/optimize` - Get optimized price
+- `POST /api/v1/pricing/batch` - Batch price optimization
+- `GET /api/v1/pricing/elasticity/{product_id}` - Get price elasticity
+- `POST /api/v1/pricing/rules` - Set pricing rules
+- `GET /api/v1/pricing/history/{product_id}` - Get price history
+- `POST /api/v1/pricing/promotion` - Optimize promotion pricing
+- `GET /api/v1/pricing/impact` - Get pricing impact analysis
+- `POST /api/v1/pricing/competitor` - Competitor price tracking
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Insurance Marketplace Platform
+# AI Insurance Marketplace Platform
 
 ## Description
-AI-powered Insurance platform providing scalable infrastructure and orchestration services
+AI-powered insurance marketplace connecting consumers with multiple carriers, providing comparison shopping, personalized recommendations, and seamless policy purchasing.
 
 ## Architecture
-
-The AI Insurance Marketplace Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-insurance-marketplace-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Marketplace Core**: Multi-carrier quote aggregation and comparison
+- **Recommendation Engine**: Personalized product matching using ML
+- **Quote Aggregator**: API integrations with carrier systems
+- **Policy Manager**: Policy issuance, endorsements, and renewals
+- **Analytics**: Marketplace performance and carrier analytics
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-insurance-marketplace-platform/process | Process input data and return results |
-| POST | /api/v1/ai-insurance-marketplace-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-insurance-marketplace-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-insurance-marketplace-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-insurance-marketplace-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-insurance-marketplace-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-insurance-marketplace-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/marketplace/search` | POST | Search insurance products |
+| `/api/v1/marketplace/compare` | POST | Compare quotes from carriers |
+| `/api/v1/marketplace/recommend` | POST | Get personalized recommendations |
+| `/api/v1/marketplace/quotes/{id}` | GET | Get quote details |
+| `/api/v1/marketplace/purchase` | POST | Purchase policy |
+| `/api/v1/marketplace/carriers` | GET | List available carriers |
+| `/api/v1/marketplace/reviews` | GET | Get carrier reviews |
+| `/api/v1/marketplace/analytics` | GET | Get marketplace analytics |
 
 ## Real-Time AI Integration
 

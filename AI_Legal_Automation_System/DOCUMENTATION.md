@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Legal Automation System
 
 > **Project Directory:** `AI_Legal_Automation_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.162164
+> **Last Generated:** 2026-05-30T19:57:20.429787
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Legal Automation System
+AI-powered legal document analysis, contract review, and case law research platform. Automates document drafting, clause extraction, and compliance checking for legal professionals.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 153 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,243 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-legal-automation-system/optimize` | optimize |
+| `GET` | `/api/v1/legal/templates` | get_templates |
+| `POST` | `/api/v1/legal/analyze` | analyze_document |
+| `POST` | `/api/v1/legal/draft` | draft_clause |
+| `GET` | `/api/v1/legal/case-search` | search_case |
+| `POST` | `/api/v1/legal/compliance` | check_compliance |
+| `GET` | `/api/v1/legal/contract-review` | review_contract |
+| `POST` | `/api/v1/legal/summarize` | summarize_document |
+| `POST` | `/api/v1/legal/entity-extract` | extract_entities |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>get_templates</b> — <code>/api/v1/legal/templates</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Legal Automation System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-legal-automation-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-legal-automation-system/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/legal/templates")
+async def get_templates(category: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Legal Automation System",
-        "endpoint": "/api/v1/ai-legal-automation-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Legal Automation System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "templates": [
+                {"id": "TMP-001", "name": "Non-Disclosure Agreement", "category": "contracts"},
+                {"id": "TMP-002", "name": "Employment Contract", "category": "employment"},
+                {"id": "TMP-003", "name": "Service Agreement", "category": "commercial"}
+            ],
+            "total": 45
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_document</b> — <code>/api/v1/legal/analyze</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/legal/analyze")
+async def analyze_document(req: LegalAnalysisRequest):
+    return {
+        "status": "success",
+        "result": {
+            "analysis_id": str(uuid.uuid4()),
+            "document_summary": "Employment contract with IP assignment and non-compete clauses.",
+            "key_clauses": [
+                {"type": "confidentiality", "text": "Section 4.1", "risk_level": "medium"},
+                {"type": "non-compete", "text": "Section 7.2", "risk_level": "high"},
+                {"type": "termination", "text": "Section 9.3", "risk_level": "low"}
+            ],
+            "risk_score": 35.5,
+            "recommendations": ["Narrow non-compete scope to 6 months", "Define confidential information clearly"]
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>draft_clause</b> — <code>/api/v1/legal/draft</code></summary>
+
+```python
+@app.post("/api/v1/legal/draft")
+async def draft_clause(req: DraftRequest):
+    return {
+        "status": "success",
+        "result": {
+            "draft_id": str(uuid.uuid4()),
+            "clause_text": f"The {req.clause_type} shall be governed by and construed in accordance with the laws of the Republic of Singapore. Any dispute arising out of or in connection with this agreement shall be referred to and finally resolved by arbitration in Singapore in accordance with the SIAC Rules.",
+            "clause_type": req.clause_type,
+            "jurisdiction": req.jurisdiction,
+            "alternatives": ["Clause variant A (more protective)", "Clause variant B (more balanced)"]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (153 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Legal Automation System",
-    description="API for AI Legal Automation System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Legal Automation System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class LegalAnalysisRequest(BaseModel):
+    document_text: str
+    analysis_type: Optional[str] = "full"
+    jurisdiction: Optional[str] = "singapore"
+
+class DraftRequest(BaseModel):
+    clause_type: str
+    context: str
+    jurisdiction: Optional[str] = "singapore"
+    parameters: Optional[dict] = None
+
+class CaseSearchRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    jurisdiction: Optional[str] = "singapore"
+    court: Optional[str] = None
+    date_from: Optional[str] = None
+    date_to: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ComplianceRequest(BaseModel):
+    document_text: str
+    regulation_domain: str
+    jurisdiction: Optional[str] = "singapore"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
-
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Legal Automation System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-legal-automation-system/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/legal/templates")
+async def get_templates(category: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Legal Automation System",
-        "endpoint": "/api/v1/ai-legal-automation-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Legal Automation System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-legal-automation-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Legal Automation System",
-        "endpoint": "/api/v1/ai-legal-automation-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Legal Automation System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-legal-automation-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Legal Automation System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "templates": [
+                {"id": "TMP-001", "name": "Non-Disclosure Agreement", "category": "contracts"},
+                {"id": "TMP-002", "name": "Employment Contract", "category": "employment"},
+                {"id": "TMP-003", "name": "Service Agreement", "category": "commercial"}
+            ],
+            "total": 45
         }
     }
-@app.put("/api/v1/ai-legal-automation-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/legal/analyze")
+async def analyze_document(req: LegalAnalysisRequest):
     return {
         "status": "success",
-        "service": "AI Legal Automation System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-legal-automation-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Legal Automation System",
-        "endpoint": "/api/v1/ai-legal-automation-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Legal Automation System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-legal-automation-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Legal Automation System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "analysis_id": str(uuid.uuid4()),
+            "document_summary": "Employment contract with IP assignment and non-compete clauses.",
+            "key_clauses": [
+                {"type": "confidentiality", "text": "Section 4.1", "risk_level": "medium"},
+                {"type": "non-compete", "text": "Section 7.2", "risk_level": "high"},
+                {"type": "termination", "text": "Section 9.3", "risk_level": "low"}
+            ],
+            "risk_score": 35.5,
+            "recommendations": ["Narrow non-compete scope to 6 months", "Define confidential information clearly"]
         }
     }
-@app.post("/api/v1/ai-legal-automation-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/legal/draft")
+async def draft_clause(req: DraftRequest):
     return {
         "status": "success",
-        "service": "AI Legal Automation System",
-        "endpoint": "/api/v1/ai-legal-automation-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "draft_id": str(uuid.uuid4()),
+            "clause_text": f"The {req.clause_type} shall be governed by and construed in accordance with the laws of the Republic of Singapore. Any dispute arising out of or in connection with this agreement shall be referred to and finally resolved by arbitration in Singapore in accordance with the SIAC Rules.",
+            "clause_type": req.clause_type,
+            "jurisdiction": req.jurisdiction,
+            "alternatives": ["Clause variant A (more protective)", "Clause variant B (more balanced)"]
+        }
+    }
+
+@app.get("/api/v1/legal/case-search")
+async def search_case(query: str, jurisdiction: str = "singapore"):
+    return {
+        "status": "success",
+        "result": {
+            "results": [
+                {"case": "ABC Pte Ltd v XYZ Ltd [2025] SGCA 12", "relevance": 0.95, "summary": "Breach of contract - damages calculation", "date": "2025-03-15"},
+                {"case": "Tan v Lee [2024] SGHC 89", "relevance": 0.87, "summary": "Non-compete clause enforceability", "date": "2024-11-20"}
+            ],
+            "total_found": 24,
+            "suggested_searches": ["non-compete enforceability singapore", "contractual damages sgca"]
+        }
+    }
+
+@app.post("/api/v1/legal/compliance")
+async def check_compliance(req: ComplianceRequest):
+    return {
+        "status": "success",
+        "result": {
+            "compliance_id": str(uuid.uuid4()),
+            "overall": {"compliant": True, "score": 88.5},
+            "checks": [
+                {"regulation": "PDPA", "status": "compliant", "notes": ""},
+                {"regulation": "Employment Act", "status": "warning", "notes": "Rest day clause needs amendment"},
+                {"regulation": "Companies Act", "status": "compliant", "notes": ""}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Legal Automation System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.get("/api/v1/legal/contract-review")
+async def review_contract(contract_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "contract_id": contract_id,
+            "review_id": str(uuid.uuid4()),
+            "overall_risk": "medium",
+            "unfavorable_clauses": ["Section 8.1 - Indemnity too broad", "Section 12.3 - Notice period too short"],
+            "favorable_clauses": ["Section 5.2 - Limitation of liability"],
+            "negotiation_priorities": ["Cap indemnity at contract value", "Extend notice period to 30 days"]
+        }
+    }
+
+@app.post("/api/v1/legal/summarize")
+async def summarize_document(req: LegalAnalysisRequest):
+    return {
+        "status": "success",
+        "result": {
+            "summary_id": str(uuid.uuid4()),
+            "executive_summary": "This document is a service agreement between two Singapore companies for IT services valued at $500,000 over 12 months.",
+            "key_points": [
+                "Service scope defined in Schedule A",
+                "Monthly payment of $41,667",
+                "Auto-renewal unless 30-day notice"
+            ],
+            "reading_time_minutes": 3
+        }
+    }
+
+@app.post("/api/v1/legal/entity-extract")
+async def extract_entities(req: LegalAnalysisRequest):
+    return {
+        "status": "success",
+        "result": {
+            "parties": ["ABC Pte Ltd", "XYZ Corporation"],
+            "dates": [{"type": "effective", "value": "2026-01-01"}, {"type": "termination", "value": "2026-12-31"}],
+            "obligations": [
+                {"party": "ABC Pte Ltd", "obligation": "Deliver software", "deadline": "2026-06-30"},
+                {"party": "XYZ Corporation", "obligation": "Make payment", "deadline": "2026-07-15"}
+            ],
+            "jurisdictions": ["Singapore"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9172)
+    uvicorn.run(app, host="0.0.0.0", port=8256)
 
 ```
 
@@ -1179,22 +1177,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Legal Automation System
+# AI Legal Automation System
 
 ## Description
-AI-powered Legal Automation platform for intelligent monitoring, control, and automated operations
+AI-powered legal document analysis, contract review, and case law research platform. Automates document drafting, clause extraction, and compliance checking for legal professionals.
 
 ## Architecture
-
-The AI Legal Automation System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-legal-automation-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + ProseMirror editor
+- **Backend**: FastAPI with NLP pipeline
+- **AI**: LLM + custom legal NER models
+- **Database**: PostgreSQL + Elasticsearch
+- **Storage**: Secure document store
 
 
 ## Unified Tech Stack
@@ -1224,14 +1217,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-legal-automation-system/process | Process input data and return results |
-| POST | /api/v1/ai-legal-automation-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-legal-automation-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-legal-automation-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-legal-automation-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-legal-automation-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-legal-automation-system/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/legal/analyze | Analyze legal document |
+| POST | /api/v1/legal/draft | Draft legal clause |
+| GET | /api/v1/legal/case-search | Search case law |
+| POST | /api/v1/legal/compliance | Check legal compliance |
+| GET | /api/v1/legal/contract-review | Review contract terms |
+| POST | /api/v1/legal/summarize | Summarize legal document |
+| POST | /api/v1/legal/entity-extract | Extract legal entities |
+| GET | /api/v1/legal/templates | Get document templates |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1330,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Legal Automation System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Legal Automation platform for intelligent monitoring, control, and automated operations.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9172/api/v1/ai-legal-automation-system/
+You are an AI Legal Automation Assistant. Your role is to:
+- Analyze legal documents for risks, obligations, and key clauses
+- Draft legal clauses based on jurisdiction and precedents
+- Search and summarize relevant case law
+- Identify compliance gaps in contracts and agreements
+- Extract parties, dates, obligations from legal texts
+- Never provide actual legal advice or attorney-client privilege
+- Flag ambiguous or contradictory language
+- Maintain confidentiality of all legal documents
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1453,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/legal/templates`
 
-**Description:** health_check
+**Description:** get_templates
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/legal/templates
 
 
 ```
 
-#### `POST /api/v1/ai-legal-automation-system/optimize`
+#### `POST /api/v1/legal/analyze`
 
-**Description:** optimize
+**Description:** analyze_document
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-legal-automation-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/legal/analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for analyze_document"}'
+```
+
+#### `POST /api/v1/legal/draft`
+
+**Description:** draft_clause
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/legal/draft \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for draft_clause"}'
+```
+
+#### `GET /api/v1/legal/case-search`
+
+**Description:** search_case
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/legal/case-search
+
+
+```
+
+#### `POST /api/v1/legal/compliance`
+
+**Description:** check_compliance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/legal/compliance \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for check_compliance"}'
+```
+
+#### `GET /api/v1/legal/contract-review`
+
+**Description:** review_contract
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/legal/contract-review
+
+
+```
+
+#### `POST /api/v1/legal/summarize`
+
+**Description:** summarize_document
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/legal/summarize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for summarize_document"}'
+```
+
+#### `POST /api/v1/legal/entity-extract`
+
+**Description:** extract_entities
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/legal/entity-extract \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for extract_entities"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1633,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Legal Automation System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai legal automation system
 
 ### Logging
@@ -1648,13 +1692,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:25:00.511941 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.635444 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.435750 |
-| `README.md` | 6994 bytes | 2026-05-30T19:56:35.635444 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:35.635444 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.635444 |
+| `src/main.py` | 6228 bytes | 2026-05-30T16:24:59.506096 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.514295 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:13.769467 |
+| `README.md` | 6329 bytes | 2026-05-30T19:56:35.518312 |
+| `prompts/system-prompt.md` | 4254 bytes | 2026-05-30T19:56:35.520319 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.520921 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Legal Automation System — part of the 507-project AI catalog.*

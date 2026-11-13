@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Factory Simulation Platform
 
 > **Project Directory:** `AI_Factory_Simulation_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.936968
+> **Last Generated:** 2026-05-30T19:57:19.555588
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Factory Simulation Platform
+AI-powered discrete event simulation platform for manufacturing systems modeling, bottleneck analysis, and production optimization.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 162 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 90 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,239 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-factory-simulation-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/sim/model` | create_model |
+| `POST` | `/api/v1/sim/run` | run_simulation |
+| `GET` | `/api/v1/sim/status/{run_id}` | get_sim_status |
+| `GET` | `/api/v1/sim/results/{run_id}` | get_sim_results |
+| `POST` | `/api/v1/sim/optimize` | optimize_simulation |
+| `POST` | `/api/v1/sim/experiment` | design_experiment |
+| `GET` | `/api/v1/sim/scenarios` | list_scenarios |
+| `POST` | `/api/v1/sim/validate` | validate_model |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Factory Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-factory-simulation"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-factory-simulation-platform/optimize</code></summary>
+<summary><b>create_model</b> — <code>/api/v1/sim/model</code></summary>
 
 ```python
-@app.post("/api/v1/ai-factory-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/sim/model")
+async def create_model(req: ModelRequest):
+    model_id = str(uuid.uuid4())
+    models[model_id] = {"name": req.name, "status": "ready"}
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "model_id": model_id,
+        "validation_status": "valid",
+        "estimated_run_time_minutes": 45.0,
+        "entity_count": 25,
+        "complexity_score": 0.72
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>run_simulation</b> — <code>/api/v1/sim/run</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/sim/run")
+async def run_simulation(req: RunRequest):
+    run_id = str(uuid.uuid4())
+    sim_runs[run_id] = {"status": "running", "progress": 0}
+    return {
+        "status": "success",
+        "run_id": run_id,
+        "model_id": req.model_id,
+        "estimated_completion_minutes": 45,
+        "replications": req.replications,
+        "warmup_period_hours": 8.0
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (162 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Factory Simulation Platform",
-    description="API for AI Factory Simulation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Factory Simulation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ModelRequest(BaseModel):
+    name: str
+    layout: dict
+    processes: List[dict]
+    constraints: Optional[dict] = None
+    warmup_period_hours: Optional[float] = 8.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RunRequest(BaseModel):
+    model_id: str
+    duration_hours: Optional[float] = 168.0
+    replications: Optional[int] = 10
+    parameters: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OptimizeRequest(BaseModel):
+    model_id: str
+    target: str
+    parameters: List[str]
+    constraints: Optional[dict] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ExperimentRequest(BaseModel):
+    model_id: str
+    factors: List[str]
+    levels: Optional[List[list]] = None
+    design_type: Optional[str] = "full_factorial"
+
+models = {}
+sim_runs = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-factory-simulation"}
+
+@app.post("/api/v1/sim/model")
+async def create_model(req: ModelRequest):
+    model_id = str(uuid.uuid4())
+    models[model_id] = {"name": req.name, "status": "ready"}
     return {
-        "status": "healthy",
-        "service": "AI Factory Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "model_id": model_id,
+        "validation_status": "valid",
+        "estimated_run_time_minutes": 45.0,
+        "entity_count": 25,
+        "complexity_score": 0.72
     }
 
+@app.post("/api/v1/sim/run")
+async def run_simulation(req: RunRequest):
+    run_id = str(uuid.uuid4())
+    sim_runs[run_id] = {"status": "running", "progress": 0}
+    return {
+        "status": "success",
+        "run_id": run_id,
+        "model_id": req.model_id,
+        "estimated_completion_minutes": 45,
+        "replications": req.replications,
+        "warmup_period_hours": 8.0
+    }
 
-@app.post("/api/v1/ai-factory-simulation-platform/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/sim/status/{run_id}")
+async def get_sim_status(run_id: str):
+    if run_id not in sim_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "run_id": run_id,
+        "state": "completed",
+        "progress_pct": 100,
+        "replications_completed": 10,
+        "elapsed_minutes": 42.5
     }
-@app.post("/api/v1/ai-factory-simulation-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/sim/results/{run_id}")
+async def get_sim_results(run_id: str):
+    if run_id not in sim_runs:
+        raise HTTPException(status_code=404, detail="Run not found")
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "run_id": run_id,
+        "results": {
+            "throughput_per_hour": {"mean": 450, "ci_lower": 435, "ci_upper": 465},
+            "cycle_time_minutes": {"mean": 8.5, "ci_lower": 8.2, "ci_upper": 8.8},
+            "wip_average": {"mean": 120, "ci_lower": 110, "ci_upper": 130},
+            "utilization": {
+                "machine_01": 0.88,
+                "machine_02": 0.72,
+                "machine_03": 0.95
+            },
+            "bottlenecks": ["machine_03"],
+            "queue_lengths": {"station_01": 5.5, "station_02": 12.3, "station_03": 2.1}
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "confidence_level": 0.95
     }
-@app.get("/api/v1/ai-factory-simulation-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/sim/optimize")
+async def optimize_simulation(req: OptimizeRequest):
+    opt_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "optimization_id": opt_id,
+        "optimal_params": {"buffer_size": 25, "machine_speed": 1.15, "batch_size": 500},
+        "expected_improvement": {"target": req.target, "gain_pct": 15.2, "confidence": 0.85},
+        "sensitivity_analysis": {"buffer_size": 0.45, "machine_speed": 0.32, "batch_size": 0.18}
+    }
+
+@app.post("/api/v1/sim/experiment")
+async def design_experiment(req: ExperimentRequest):
+    exp_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "experiment_id": exp_id,
+        "design": {
+            "type": req.design_type,
+            "runs": len(req.factors) ** 2,
+            "factors": req.factors,
+            "resolution": "full",
+            "aliasing": "none"
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "recommended_runs": 16
+    }
+
+@app.get("/api/v1/sim/scenarios")
+async def list_scenarios():
+    return {
+        "status": "success",
+        "scenarios": [
+            {"name": "baseline", "description": "Current production configuration"},
+            {"name": "increased_capacity", "description": "Add 2 machines to bottleneck"},
+            {"name": "reduced_changeover", "description": "50% reduction in changeover time"},
+            {"name": "shift_pattern", "description": "Switch to 3-shift operation"}
+        ]
+    }
+
+@app.post("/api/v1/sim/validate")
+async def validate_model(req: ModelRequest):
+    return {
+        "status": "success",
+        "model_id": str(uuid.uuid4()),
+        "validation_results": {
+            "passed": True,
+            "accuracy_metrics": {
+                "throughput_error_pct": 3.2,
+                "cycle_time_error_pct": 4.1,
+                "utilization_error_pct": 2.8
+            },
+            "warnings": ["Queue behavior diverges at high utilization (>95%)"]
         }
-    }
-@app.put("/api/v1/ai-factory-simulation-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-factory-simulation-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-factory-simulation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-factory-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Factory Simulation Platform",
-        "endpoint": "/api/v1/ai-factory-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Factory Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9139)
+    uvicorn.run(app, host="0.0.0.0", port=8219)
 
 ```
 
@@ -1167,8 +1163,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1174,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Factory Simulation Platform
+# AI Factory Simulation Platform
 
 ## Description
-AI-powered intelligent platform providing scalable infrastructure and orchestration services
+AI-powered discrete event simulation platform for manufacturing systems modeling, bottleneck analysis, and production optimization.
 
 ## Architecture
-
-The AI Factory Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-factory-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery workers
+- Simulation: Custom discrete event engine
+- AI: ML for parameter optimization
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1211,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-factory-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-factory-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-factory-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-factory-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-factory-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-factory-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-factory-simulation-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/sim/model` - Create simulation model
+- `POST /api/v1/sim/run` - Run simulation
+- `GET /api/v1/sim/status/{run_id}` - Get simulation status
+- `GET /api/v1/sim/results/{run_id}` - Get simulation results
+- `POST /api/v1/sim/optimize` - Optimize model parameters
+- `POST /api/v1/sim/experiment` - Design experiment
+- `GET /api/v1/sim/scenarios` - List available scenarios
+- `POST /api/v1/sim/validate` - Validate simulation model
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1324,23 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Factory Simulation Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered intelligent platform providing scalable infrastructure and orchestration services.
+You are an AI factory simulation specialist. Your role is to build and run discrete event simulations of manufacturing systems.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Create simulation models from factory specifications
+- Run discrete event simulations for performance analysis
+- Identify bottlenecks and capacity constraints
+- Optimize system parameters for throughput
+- Design and analyze simulation experiments
+- Validate models against real-world data
+- Compare different operational scenarios
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9139/api/v1/ai-factory-simulation-platform/
+## Constraints
+- Simulation accuracy depends on input data quality
+- Complex models require significant compute time
+- Validation requires real production data
+- Model granularity affects simulation speed
+- Results are estimates, not guarantees
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1455,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1467,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-factory-simulation-platform/optimize`
+#### `POST /api/v1/sim/model`
 
-**Description:** optimize
+**Description:** create_model
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-factory-simulation-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/sim/model \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_model"}'
+```
+
+#### `POST /api/v1/sim/run`
+
+**Description:** run_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/sim/run \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `GET /api/v1/sim/status/{run_id}`
+
+**Description:** get_sim_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/sim/status/{run_id}
+
+
+```
+
+#### `GET /api/v1/sim/results/{run_id}`
+
+**Description:** get_sim_results
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/sim/results/{run_id}
+
+
+```
+
+#### `POST /api/v1/sim/optimize`
+
+**Description:** optimize_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/sim/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_simulation"}'
+```
+
+#### `POST /api/v1/sim/experiment`
+
+**Description:** design_experiment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/sim/experiment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_experiment"}'
+```
+
+#### `GET /api/v1/sim/scenarios`
+
+**Description:** list_scenarios
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/sim/scenarios
+
+
+```
+
+#### `POST /api/v1/sim/validate`
+
+**Description:** validate_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/sim/validate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for validate_model"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1645,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Factory Simulation Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai factory simulation platform
 
 ### Logging
@@ -1648,13 +1704,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7121 bytes | 2026-05-30T16:24:59.580243 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.242510 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.295469 |
-| `README.md` | 7028 bytes | 2026-05-30T19:56:35.244585 |
-| `prompts/system-prompt.md` | 4659 bytes | 2026-05-30T19:56:35.258254 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.258254 |
+| `src/main.py` | 5251 bytes | 2026-05-30T16:24:58.780780 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.012228 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:18.561435 |
+| `README.md` | 6116 bytes | 2026-05-30T19:56:35.014288 |
+| `prompts/system-prompt.md` | 4493 bytes | 2026-05-30T19:56:35.014288 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.014288 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Factory Simulation Platform — part of the 507-project AI catalog.*

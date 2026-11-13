@@ -1,19 +1,15 @@
-﻿# AI Mental Health Platform
+# AI Mental Health Platform
 
 ## Description
-AI-powered Mental Health platform providing scalable infrastructure and orchestration services
+AI-powered mental health platform providing therapy support, mood tracking, crisis detection, personalized interventions, and therapist-assisted care using NLP and behavioral analysis.
 
 ## Architecture
-
-The AI Mental Health Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-mental-health-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Conversational Therapy**: CBT-based AI therapy conversations
+- **Mood Analyzer**: Sentiment and emotion tracking from text/voice
+- **Crisis Detection**: Suicide risk and mental health crisis identification
+- **Intervention Engine**: Personalized therapeutic recommendations
+- **Progress Tracking**: Symptom tracking and outcome measurement
+- **Therapist Dashboard**: Clinical decision support for therapists
 
 
 ## Unified Tech Stack
@@ -41,16 +37,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-mental-health-platform/process | Process input data and return results |
-| POST | /api/v1/ai-mental-health-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-mental-health-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-mental-health-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-mental-health-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-mental-health-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-mental-health-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/mental/check-in` | POST | Daily mood check-in |
+| `/api/v1/mental/therapy` | POST | Therapy conversation |
+| `/api/v1/mental/crisis` | POST | Crisis assessment |
+| `/api/v1/mental/intervention` | POST | Recommend intervention |
+| `/api/v1/mental/progress` | GET | Get therapy progress |
+| `/api/v1/mental/exercise` | POST | Get therapeutic exercise |
+| `/api/v1/mental/therapist-note` | POST | Generate therapist note |
+| `/api/v1/mental/report` | GET | Generate mental health report |
 
 ## Real-Time AI Integration
 

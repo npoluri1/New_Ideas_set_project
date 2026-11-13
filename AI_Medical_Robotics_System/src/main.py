@@ -1,180 +1,122 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Medical Robotics System",
-    description="API for AI Medical Robotics System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Medical Robotics System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SurgeryPlan(BaseModel):
+    patient_id: str
+    procedure: str
+    preop_scan: dict
+    surgeon_notes: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RobotArmCommand(BaseModel):
+    arm_id: str
+    target_position: dict
+    speed: float = 0.5
+    force_limit_n: float = 5.0
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class VitalSigns(BaseModel):
+    patient_id: str
+    heart_rate: int
+    blood_pressure: str
+    oxygen_saturation: float
+    temperature: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/surgery/plan")
+async def plan_surgery(plan: SurgeryPlan):
     return {
-        "status": "healthy",
-        "service": "AI Medical Robotics System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "plan_id": str(uuid.uuid4()),
+        "patient_id": plan.patient_id,
+        "procedure": plan.procedure,
+        "robot_model": "DaVinci-AI-2",
+        "incision_points": [
+            {"id": "P1", "position": {"x": 12.5, "y": 8.3, "z": -5.0}, "size_mm": 8},
+            {"id": "P2", "position": {"x": 14.2, "y": 9.1, "z": -5.0}, "size_mm": 8}
+        ],
+        "critical_structures_nearby": ["Aorta", "Vena Cava"],
+        "estimated_duration_minutes": 90,
+        "risk_assessment": {"complication_probability": 0.03, "blood_loss_estimate_ml": 200}
     }
 
+@app.post("/api/v1/surgery/arm-command")
+async def control_arm(cmd: RobotArmCommand):
+    return {
+        "status": "success",
+        "arm_id": cmd.arm_id,
+        "commanded_position": cmd.target_position,
+        "achieved_position": cmd.target_position,
+        "position_error_mm": 0.02,
+        "force_feedback_n": cmd.force_limit_n,
+        "stability": "STABLE",
+        "instrument": "SCALPEL",
+        "executed_at": datetime.utcnow().isoformat()
+    }
 
-@app.post("/api/v1/ai-medical-robotics-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/patient/vitals")
+async def record_vitals(vitals: VitalSigns):
     return {
         "status": "success",
-        "service": "AI Medical Robotics System",
-        "endpoint": "/api/v1/ai-medical-robotics-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "patient_id": vitals.patient_id,
+        "vitals": {
+            "heart_rate": vitals.heart_rate,
+            "blood_pressure": vitals.blood_pressure,
+            "oxygen_saturation": vitals.oxygen_saturation,
+            "temperature": vitals.temperature
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Robotics System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "assessment": "STABLE",
+        "alerts": [] if 60 <= vitals.heart_rate <= 100 else ["Heart rate out of normal range"],
+        "recorded_at": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-medical-robotics-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/rehabilitation/plan")
+async def rehab_plan(patient_id: str, condition: str):
     return {
         "status": "success",
-        "service": "AI Medical Robotics System",
-        "endpoint": "/api/v1/ai-medical-robotics-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Robotics System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "patient_id": patient_id,
+        "condition": condition,
+        "robot_assigned": "REHAB-EXO-01",
+        "exercises": [
+            {"name": "Knee Extension", "reps": 10, "sets": 3, "resistance": "LOW"},
+            {"name": "Ankle Mobility", "reps": 15, "sets": 2, "resistance": "NONE"},
+            {"name": "Balance Training", "duration_minutes": 10, "difficulty": "BEGINNER"}
+        ],
+        "estimated_recovery_weeks": 8,
+        "progress_milestones": [
+            {"week": 2, "goal": "Full weight bearing", "criteria": "Pain < 3/10"},
+            {"week": 6, "goal": "Normal gait pattern", "criteria": "Symmetry > 90%"}
+        ]
     }
-@app.get("/api/v1/ai-medical-robotics-system/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/surgery/status")
+async def get_surgery_status():
     return {
         "status": "success",
-        "service": "AI Medical Robotics System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "active_surgeries": 3,
+        "robots_in_use": 4,
+        "average_surgery_time_today_minutes": 78,
+        "complication_rate": 0.012,
+        "robot_uptime_hours": 10000,
+        "calibration_status": "ALL_CALIBRATED"
     }
-@app.put("/api/v1/ai-medical-robotics-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/telemedicine/consult")
+async def telemedicine_consult(patient_id: str, symptoms: List[str]):
     return {
         "status": "success",
-        "service": "AI Medical Robotics System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-medical-robotics-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Robotics System",
-        "endpoint": "/api/v1/ai-medical-robotics-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Robotics System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-medical-robotics-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Medical Robotics System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-medical-robotics-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Robotics System",
-        "endpoint": "/api/v1/ai-medical-robotics-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Robotics System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "consult_id": str(uuid.uuid4()),
+        "patient_id": patient_id,
+        "symptoms": symptoms,
+        "ai_triage": {"urgency": "NON_URGENT", "recommended_action": "Schedule outpatient visit"},
+        "robot_available": True,
+        "vitals_check_required": True
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9229)
+    uvicorn.run(app, host="0.0.0.0", port=8319)

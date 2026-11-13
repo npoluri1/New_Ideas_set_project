@@ -1,0 +1,61 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: ai-os-kernel
+          uri: http://ai-os-core:8000
+          predicates:
+            - Path=/api/v1/os/**,/health,/kernel/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: kernelCB
+                fallbackUri: forward:/fallback/kernel
+
+        - id: identity-service
+          uri: http://identity-service:8080
+          predicates:
+            - Path=/api/v1/auth/**,/api/v1/users/**,/api/v1/tenants/**
+
+        - id: workflow-service
+          uri: http://workflow-service:8080
+          predicates:
+            - Path=/api/v1/workflows/**
+
+        - id: billing-service
+          uri: http://billing-service:8080
+          predicates:
+            - Path=/api/v1/billing/**
+
+        - id: tenant-service
+          uri: http://tenant-service:8080
+          predicates:
+            - Path=/api/v1/admin/tenants/**
+
+        - id: integration-service
+          uri: http://integration-service:8000
+          predicates:
+            - Path=/api/v1/integrations/**
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter:
+              replenishRate: 100
+              burstCapacity: 200
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://identity-service:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,gateway

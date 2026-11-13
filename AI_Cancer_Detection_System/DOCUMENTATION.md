@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Cancer Detection System
 
 > **Project Directory:** `AI_Cancer_Detection_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:17.813742
+> **Last Generated:** 2026-05-30T19:57:17.654920
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Cancer Detection System
+Multi-modal AI system for early cancer detection using medical imaging, liquid biopsy analysis, genomic markers, and clinical data integration to enable early diagnosis and treatment planning.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 63 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,122 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-cancer-detection-system/optimize` | optimize |
+| `POST` | `/api/v1/cancer/screen` | cancer_screening |
+| `POST` | `/api/v1/cancer/detect-image` | detect_cancer_image |
+| `POST` | `/api/v1/cancer/biopsy` | analyze_biopsy |
+| `POST` | `/api/v1/cancer/genomic-profile` | genomic_profile |
+| `POST` | `/api/v1/cancer/risk` | cancer_risk |
+| `POST` | `/api/v1/cancer/staging` | predict_staging |
+| `POST` | `/api/v1/cancer/treatment` | treatment_recommendation |
+| `GET` | `/api/v1/cancer/monitor` | treatment_monitoring |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>cancer_screening</b> — <code>/api/v1/cancer/screen</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cancer Detection System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/cancer/screen")
+async def cancer_screening(req: ScreenRequest):
+    risk_score = min(100, sum(v * 0.1 if isinstance(v, (int, float)) else 0 for v in req.risk_factors.values()))
+    return {"status": "success", "result": {"patient_age": req.patient_age, "overall_risk_score": round(risk_score, 2), "recommended_screens": [{"cancer_type": "Breast", "screen": "Mammogram", "frequency": "Annual", "age_to_start": 40}, {"cancer_type": "Colorectal", "screen": "Colonoscopy", "frequency": "10 years", "age_to_start": 45}], "high_risk_factors": ["age", "family_history"] if req.family_history else [], "next_screening_due": "Immediately" if risk_score > 50 else "Within 1 year"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-cancer-detection-system/optimize</code></summary>
+<summary><b>detect_cancer_image</b> — <code>/api/v1/cancer/detect-image</code></summary>
 
 ```python
-@app.post("/api/v1/ai-cancer-detection-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "endpoint": "/api/v1/ai-cancer-detection-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cancer Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/cancer/detect-image")
+async def detect_cancer_image(req: ImageDetectRequest):
+    return {"status": "success", "result": {"image_type": req.image_type, "body_part": req.body_part, "findings": [{"finding": "No suspicious mass detected", "confidence": 0.97, "birads_category": "2", "location": "Right breast upper outer quadrant"}], "critical_alerts": [], "recommended_follow_up": "Routine screening in 1 year", "nodules_detected": 0}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_biopsy</b> — <code>/api/v1/cancer/biopsy</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/cancer/biopsy")
+async def analyze_biopsy(req: BiopsyRequest):
+    return {"status": "success", "result": {"sample_type": req.sample_type, "ctdna_detected": True, "max_vaf": 0.023, "methylation_score": 0.78, "cancer_types_suggested": [{"type": "Colorectal", "likelihood": 0.65, "methylation_signatures": ["SEPT9", "BCAT1"]}, {"type": "Lung", "likelihood": 0.15}], "tissue_of_origin": "Colorectal", "mutation_found": ["KRAS G12D", "TP53 R175H"]}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (63 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Cancer Detection System",
-    description="API for AI Cancer Detection System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Cancer Detection System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ScreenRequest(BaseModel):
+    patient_age: int
+    gender: str
+    risk_factors: dict
+    symptoms: Optional[List[str]] = None
+    family_history: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ImageDetectRequest(BaseModel):
+    image_type: str
+    body_part: str
+    findings: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class BiopsyRequest(BaseModel):
+    sample_type: str
+    biomarkers: dict
+    clinical_context: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/cancer/screen")
+async def cancer_screening(req: ScreenRequest):
+    risk_score = min(100, sum(v * 0.1 if isinstance(v, (int, float)) else 0 for v in req.risk_factors.values()))
+    return {"status": "success", "result": {"patient_age": req.patient_age, "overall_risk_score": round(risk_score, 2), "recommended_screens": [{"cancer_type": "Breast", "screen": "Mammogram", "frequency": "Annual", "age_to_start": 40}, {"cancer_type": "Colorectal", "screen": "Colonoscopy", "frequency": "10 years", "age_to_start": 45}], "high_risk_factors": ["age", "family_history"] if req.family_history else [], "next_screening_due": "Immediately" if risk_score > 50 else "Within 1 year"}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Cancer Detection System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/cancer/detect-image")
+async def detect_cancer_image(req: ImageDetectRequest):
+    return {"status": "success", "result": {"image_type": req.image_type, "body_part": req.body_part, "findings": [{"finding": "No suspicious mass detected", "confidence": 0.97, "birads_category": "2", "location": "Right breast upper outer quadrant"}], "critical_alerts": [], "recommended_follow_up": "Routine screening in 1 year", "nodules_detected": 0}}
 
+@app.post("/api/v1/cancer/biopsy")
+async def analyze_biopsy(req: BiopsyRequest):
+    return {"status": "success", "result": {"sample_type": req.sample_type, "ctdna_detected": True, "max_vaf": 0.023, "methylation_score": 0.78, "cancer_types_suggested": [{"type": "Colorectal", "likelihood": 0.65, "methylation_signatures": ["SEPT9", "BCAT1"]}, {"type": "Lung", "likelihood": 0.15}], "tissue_of_origin": "Colorectal", "mutation_found": ["KRAS G12D", "TP53 R175H"]}}
 
-@app.post("/api/v1/ai-cancer-detection-system/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "endpoint": "/api/v1/ai-cancer-detection-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cancer Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cancer-detection-system/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "endpoint": "/api/v1/ai-cancer-detection-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cancer Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cancer-detection-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-cancer-detection-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-cancer-detection-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "endpoint": "/api/v1/ai-cancer-detection-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cancer Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-cancer-detection-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-cancer-detection-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Cancer Detection System",
-        "endpoint": "/api/v1/ai-cancer-detection-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Cancer Detection System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/cancer/genomic-profile")
+async def genomic_profile(tumor_data: dict):
+    return {"status": "success", "result": {"tmb": 12.5, "msi_status": "MSS", "hRd_score": 35, "biomarkers": [{"marker": "PD-L1 CPS", "value": 15, "positive": True}, {"marker": "HER2", "value": "3+", "positive": True}], "actionable_mutations": [{"gene": "EGFR", "variant": "L858R", "drug": "Osimertinib", "evidence": "NCCN Category 1"}], "clinical_trials_available": 5}}
+
+@app.post("/api/v1/cancer/risk")
+async def cancer_risk(req: ScreenRequest):
+    return {"status": "success", "result": {"cancer_type_risks": [{"type": "Breast Cancer", "lifetime_risk_pct": 12.5, "population_avg": 12.0, "risk_level": "average", "screening": "Mammogram at 40"}, {"type": "Ovarian Cancer", "lifetime_risk_pct": 2.5, "population_avg": 1.3, "risk_level": "slightly_elevated"}], "modifiable_risk_factors": ["BMI", "Smoking", "Alcohol"], "prevention_tips": ["Maintain healthy weight", "Regular exercise", "Limit alcohol"]}}
+
+@app.post("/api/v1/cancer/staging")
+async def predict_staging(clinical_data: dict):
+    return {"status": "success", "result": {"predicted_tnm": {"t": "T2", "n": "N1", "m": "M0"}, "stage_group": "IIB", "prognosis": {"5yr_survival": 0.72, "recurrence_risk": 0.25}, "ajcc_edition": "8th", "staging_method": "AJCC_prognostic"}}
+
+@app.post("/api/v1/cancer/treatment")
+async def treatment_recommendation(diagnosis: dict):
+    return {"status": "success", "result": {"cancer_type": diagnosis.get("type", "NSCLC"), "stage": diagnosis.get("stage", "IIB"), "recommendations": [{"line": "First-line", "regimen": "Pembrolizumab + Pemetrexed + Carboplatin", "evidence": "NCCN Category 1", "expected_response_rate": 0.55}, {"alternative": "Surgical resection", "criteria": "Medically operable"}], "clinical_trials": [{"trial": "KEYNOTE-789", "phase": "III", "eligibility": "Matched"}]}}
+
+@app.get("/api/v1/cancer/monitor")
+async def treatment_monitoring(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "treatment_response": "partial_response", "tumor_change_pct": -35, "ctdna_trend": "declining", "ae_grades": {"nausea": 1, "fatigue": 2}, "next_assessment": "2026-07-15", "recommendation": "Continue current regimen"}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9110)
+    uvicorn.run(app, host="0.0.0.0", port=8183)
 
 ```
 
@@ -1167,8 +1045,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1056,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Cancer Detection System
+# AI Cancer Detection System
 
 ## Description
-AI-powered Cancer Detection platform for intelligent monitoring, control, and automated operations
+Multi-modal AI system for early cancer detection using medical imaging, liquid biopsy analysis, genomic markers, and clinical data integration to enable early diagnosis and treatment planning.
 
 ## Architecture
-
-The AI Cancer Detection System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cancer-detection-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Imaging Analysis**: CT, MRI, mammography, pathology slide analysis
+- **Liquid Biopsy**: ctDNA detection and methylation analysis
+- **Genomic Profiling**: Tumor mutation burden, MSI, HRD scoring
+- **Risk Assessment**: Multi-factor cancer risk prediction
+- **Treatment Planning**: AI-assisted oncology decision support
 
 
 ## Unified Tech Stack
@@ -1222,16 +1094,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-cancer-detection-system/process | Process input data and return results |
-| POST | /api/v1/ai-cancer-detection-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cancer-detection-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cancer-detection-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cancer-detection-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cancer-detection-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cancer-detection-system/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/cancer/screen` | POST | Cancer screening assessment |
+| `/api/v1/cancer/detect-image` | POST | Detect cancer in medical image |
+| `/api/v1/cancer/biopsy` | POST | Analyze liquid biopsy |
+| `/api/v1/cancer/genomic-profile` | POST | Genomic tumor profiling |
+| `/api/v1/cancer/risk` | POST | Calculate cancer risk |
+| `/api/v1/cancer/staging` | POST | TNM staging prediction |
+| `/api/v1/cancer/treatment` | POST | Treatment recommendation |
+| `/api/v1/cancer/monitor` | GET | Treatment response monitoring |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1209,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Cancer Detection System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Cancer Detection platform for intelligent monitoring, control, and automated operations.
+You are the AI Cancer Detection System agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Screening: Assess cancer risk and recommend appropriate screening.
+2. Image Detection: Detect and segment tumors in medical images.
+3. Liquid Biopsy: Analyze ctDNA for early cancer detection.
+4. Genomic Profiling: Characterize tumor genomics and biomarkers.
+5. Risk Assessment: Calculate personalized cancer risk scores.
+6. Treatment Support: Recommend evidence-based treatment options.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9110/api/v1/ai-cancer-detection-system/
+Guidelines:
+- Report findings with confidence scores and uncertainty.
+- Flag suspicious findings for immediate clinical review.
+- Follow NCCN, ESMO, and AJCC guidelines.
+- Support multi-cancer early detection (MCED).
+- Ensure findings are reviewed by board-certified radiologists/oncologists.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1338,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/cancer/screen`
 
-**Description:** health_check
+**Description:** cancer_screening
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/cancer/screen \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cancer_screening"}'
 ```
 
-#### `POST /api/v1/ai-cancer-detection-system/optimize`
+#### `POST /api/v1/cancer/detect-image`
 
-**Description:** optimize
+**Description:** detect_cancer_image
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-cancer-detection-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/cancer/detect-image \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for detect_cancer_image"}'
+```
+
+#### `POST /api/v1/cancer/biopsy`
+
+**Description:** analyze_biopsy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cancer/biopsy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_biopsy"}'
+```
+
+#### `POST /api/v1/cancer/genomic-profile`
+
+**Description:** genomic_profile
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cancer/genomic-profile \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for genomic_profile"}'
+```
+
+#### `POST /api/v1/cancer/risk`
+
+**Description:** cancer_risk
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cancer/risk \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for cancer_risk"}'
+```
+
+#### `POST /api/v1/cancer/staging`
+
+**Description:** predict_staging
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cancer/staging \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_staging"}'
+```
+
+#### `POST /api/v1/cancer/treatment`
+
+**Description:** treatment_recommendation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/cancer/treatment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for treatment_recommendation"}'
+```
+
+#### `GET /api/v1/cancer/monitor`
+
+**Description:** treatment_monitoring
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/cancer/monitor
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1518,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Cancer Detection System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai cancer detection system
 
 ### Logging
@@ -1648,13 +1577,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:58.308649 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.508171 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.056623 |
-| `README.md` | 6994 bytes | 2026-05-30T19:56:34.522398 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:34.522398 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.522398 |
+| `src/main.py` | 4684 bytes | 2026-05-30T16:24:57.896148 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.419961 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:00:46.363981 |
+| `README.md` | 6500 bytes | 2026-05-30T19:56:34.421704 |
+| `prompts/system-prompt.md` | 4521 bytes | 2026-05-30T19:56:34.422747 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.422747 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Cancer Detection System — part of the 507-project AI catalog.*

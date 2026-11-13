@@ -1,19 +1,14 @@
-﻿# AI Policy Simulation Engine
+# AI Policy Simulation Engine
 
 ## Description
-AI-powered Policy platform for advanced reasoning, computation, and decision intelligence
+Advanced policy simulation platform that models the economic, social, and environmental impacts of proposed government policies before implementation. Uses agent-based modeling and system dynamics.
 
 ## Architecture
-
-The AI Policy Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-policy-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Compute**: Distributed simulation workers
+- **Backend**: FastAPI + Celery
+- **AI**: Agent-based models + ML forecasting
+- **Database**: PostgreSQL + Redis (cache)
+- **Visualization**: D3.js + Plotly
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-policy-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-policy-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-policy-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-policy-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-policy-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-policy-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-policy-simulation-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/simulation/create | Create simulation |
+| GET | /api/v1/simulation/status | Get simulation status |
+| GET | /api/v1/simulation/results | Get simulation results |
+| POST | /api/v1/simulation/compare | Compare scenarios |
+| GET | /api/v1/simulation/history | Get simulation history |
+| POST | /api/v1/simulation/calibrate | Calibrate model parameters |
+| GET | /api/v1/simulation/insights | Get policy insights |
+| POST | /api/v1/simulation/optimize | Optimize policy parameters |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,13 @@
-﻿# AI Fleet Management System
+# AI Fleet Management System
 
 ## Description
-AI-powered Fleet Management platform for intelligent monitoring, control, and automated operations
+AI-powered fleet management platform for real-time vehicle tracking, driver monitoring, fuel optimization, and predictive maintenance.
 
 ## Architecture
-
-The AI Fleet Management System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-fleet-management-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- AI: ML for route optimization, driver behavior
+- IoT: GPS, telematics integration
+- Storage: TimescaleDB + Redis
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-fleet-management-system/process | Process input data and return results |
-| POST | /api/v1/ai-fleet-management-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-fleet-management-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-fleet-management-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-fleet-management-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-fleet-management-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-fleet-management-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/fleet/vehicle` - Register vehicle
+- `GET /api/v1/fleet/vehicles` - List fleet vehicles
+- `POST /api/v1/fleet/route` - Optimize fleet routes
+- `GET /api/v1/fleet/track/{vehicle_id}` - Track vehicle
+- `POST /api/v1/fleet/maintenance` - Predict maintenance
+- `GET /api/v1/fleet/driver/{id}` - Get driver score
+- `GET /api/v1/fleet/metrics` - Fleet performance metrics
+- `POST /api/v1/fleet/geofence` - Configure geofence
 
 ## Real-Time AI Integration
 

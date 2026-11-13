@@ -1,180 +1,158 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Government Decision Engine",
-    description="API for AI Government Decision Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Government Decision Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DecisionAnalyzeRequest(BaseModel):
+    decision_title: str
+    context: str
+    options: List[str]
+    stakeholders: List[str]
+    constraints: Optional[List[str]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RecommendationRequest(BaseModel):
+    decision_id: str
+    criteria: List[str]
+    weights: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ImpactRequest(BaseModel):
+    decision_id: str
+    impact_categories: List[str]
+    time_horizon_years: int = 5
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class DecisionTrackRequest(BaseModel):
+    decision_id: str
+    outcome: str
+    actual_results: dict
+    lessons_learned: Optional[str] = None
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Government Decision Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-government-decision-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/decision/analyze")
+async def analyze_decision(req: DecisionAnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-government-decision-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-government-decision-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "analysis_id": str(uuid.uuid4()),
+            "decision_summary": f"Analysis of '{req.decision_title}' with {len(req.options)} options across {len(req.stakeholders)} stakeholders.",
+            "option_rankings": [
+                {"option": o, "score": round(85.0 - i*10.0, 1), "risk_level": "medium"} for i, o in enumerate(req.options)
+            ],
+            "stakeholder_impact": {
+                s: {"alignment": round(70.0 + i*5.0, 1)} for i, s in enumerate(req.stakeholders)
+            },
+            "key_trade_offs": ["Option A favors economic growth, Option B favors equity"]
         }
     }
-@app.put("/api/v1/ai-government-decision-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/decision/recommend")
+async def get_recommendation(req: RecommendationRequest):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-government-decision-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-government-decision-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Government Decision Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "recommendation_id": str(uuid.uuid4()),
+            "recommended_option": "Option B - Phased Implementation",
+            "confidence": 0.84,
+            "reasoning": "Option B offers best balance of economic impact and social equity with moderate implementation risk.",
+            "supporting_evidence": [
+                "Similar policy in Sweden showed 3.2% GDP improvement",
+                "Stakeholder alignment score: 82%"
+            ],
+            "alternative_considered": "Option C with modified timeline"
         }
     }
-@app.post("/api/v1/ai-government-decision-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/decision/history")
+async def get_history(domain: Optional[str] = None, status: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Government Decision Engine",
-        "endpoint": "/api/v1/ai-government-decision-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Government Decision Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "decisions": [
+                {"id": "DEC-001", "title": "Carbon Tax Rate Review", "status": "approved", "date": "2026-05-15"},
+                {"id": "DEC-002", "title": "Housing Grant Expansion", "status": "pending", "date": "2026-05-20"}
+            ],
+            "total": 156,
+            "accuracy_rate": 91.2
+        }
+    }
+
+@app.post("/api/v1/decision/impact")
+async def assess_impact(req: ImpactRequest):
+    return {
+        "status": "success",
+        "result": {
+            "impact_assessment_id": str(uuid.uuid4()),
+            "decision_id": req.decision_id,
+            "impact_categories": {
+                "economic": {"score": 72.5, "description": "Moderate positive GDP impact after 2 years"},
+                "social": {"score": 65.0, "description": "Mixed social outcomes, benefits lower-income groups"},
+                "environmental": {"score": 88.0, "description": "Significant positive environmental impact"}
+            },
+            "overall_impact_score": 75.2,
+            "timeline": {"short_term": "Disruption in transition", "long_term": "Sustainable growth"}
+        }
+    }
+
+@app.get("/api/v1/decision/risk")
+async def get_risk(decision_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "overall_risk_score": 35.5,
+            "risk_factors": [
+                {"category": "implementation", "probability": 0.45, "impact": "high", "mitigation": "Phased rollout"},
+                {"category": "legal", "probability": 0.15, "impact": "medium", "mitigation": "Legal review completed"},
+                {"category": "public_acceptance", "probability": 0.55, "impact": "medium", "mitigation": "Public consultation"}
+            ],
+            "risk_level": "moderate"
+        }
+    }
+
+@app.post("/api/v1/decision/track")
+async def track_outcome(req: DecisionTrackRequest):
+    return {
+        "status": "success",
+        "result": {
+            "tracking_id": str(uuid.uuid4()),
+            "decision_id": req.decision_id,
+            "recorded": True,
+            "model_update": "Decision model updated with new outcome data",
+            "accuracy_impact": "+2.1% improvement"
+        }
+    }
+
+@app.get("/api/v1/decision/insights")
+async def get_insights(decision_id: str):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "patterns": [
+                "Similar decisions in transport sector had 90% success rate",
+                "Optimal decision time: within 30 days of analysis"
+            ],
+            "bias_flags": [
+                {"type": "confirmation_bias", "severity": "low", "evidence": "Overweighting of positive precedents"}
+            ],
+            "suggested_improvements": ["Include broader stakeholder consultation"]
+        }
+    }
+
+@app.post("/api/v1/decision/approve")
+async def approve_decision(decision_id: str, approver: str, comments: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "decision_id": decision_id,
+            "approved_by": approver,
+            "status": "approved",
+            "approved_at": str(datetime.datetime.now()),
+            "reference_number": f"GOV-DEC-{uuid.uuid4().hex[:8].upper()}"
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9174)
+    uvicorn.run(app, host="0.0.0.0", port=8258)

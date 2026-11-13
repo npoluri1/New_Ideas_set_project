@@ -1,19 +1,14 @@
-﻿# AI Civic Intelligence Platform
+# AI Civic Intelligence Platform
 
 ## Description
-AI-powered Civic platform providing scalable infrastructure and orchestration services
+A comprehensive platform that gathers, analyzes, and acts on citizen feedback, public sentiment, and community data. Enables data-driven civic engagement and participatory governance.
 
 ## Architecture
-
-The AI Civic Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-civic-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React dashboard + mobile app
+- **Backend**: FastAPI microservices
+- **AI**: NLP sentiment + topic modeling + trend detection
+- **Database**: PostgreSQL + Elasticsearch
+- **Integration**: Social media APIs, government channels
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-civic-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-civic-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-civic-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-civic-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-civic-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-civic-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-civic-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/feedback/analyze | Analyze citizen feedback |
+| GET | /api/v1/sentiment/trends | Get sentiment trends |
+| GET | /api/v1/topics/emerging | Get emerging topics |
+| POST | /api/v1/consultation/create | Create public consultation |
+| GET | /api/v1/consultation/results | Get consultation results |
+| GET | /api/v1/civic/metrics | Get civic engagement KPIs |
+| POST | /api/v1/petition/analyze | Analyze petition data |
+| GET | /api/v1/community/pulse | Get community pulse |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Customer Network Intelligence
+# AI Customer Network Intelligence
 
 ## Description
-AI-powered Customer platform for enterprise digital transformation and intelligent automation
+AI platform for analyzing customer network experience, predicting churn, optimizing service quality, and providing personalized recommendations. Monitors customer experience metrics across the entire service lifecycle.
 
 ## Architecture
-
-The AI Customer Network Intelligence follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-customer-network-intelligence/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Churn prediction + experience analytics
+- **Database**: PostgreSQL + MongoDB
+- **Integration**: CRM, BSS, network probes
+- **Analytics**: Real-time dashboards
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-customer-network-intelligence/process | Process input data and return results |
-| POST | /api/v1/ai-customer-network-intelligence/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-customer-network-intelligence/status | Get system status and health metrics |
-| PUT | /api/v1/ai-customer-network-intelligence/configure | Update system configuration parameters |
-| POST | /api/v1/ai-customer-network-intelligence/predict | Generate predictions based on input |
-| GET | /api/v1/ai-customer-network-intelligence/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-customer-network-intelligence/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/customer/experience | Analyze customer experience |
+| GET | /api/v1/customer/churn-risk | Get churn risk scores |
+| POST | /api/v1/customer/recommend | Get recommendations |
+| GET | /api/v1/customer/segment | Get customer segments |
+| POST | /api/v1/customer/complaint | Analyze complaint |
+| GET | /api/v1/customer/lifetime-value | Get CLV predictions |
+| POST | /api/v1/customer/retain | Generate retention offer |
+| GET | /api/v1/customer/analytics | Get customer analytics |
 
 ## Real-Time AI Integration
 

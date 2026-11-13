@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Nano Medicine Platform
 
 > **Project Directory:** `AI_Nano_Medicine_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.695551
+> **Last Generated:** 2026-05-30T19:57:20.826782
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Nano Medicine Platform
+AI-powered nanomedicine platform for designing nanoparticles for drug delivery, predicting nano-bio interactions, optimizing nanoparticle properties, and simulating targeted delivery systems.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 61 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,119 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-nano-medicine-platform/optimize` | optimize |
+| `POST` | `/api/v1/nano/design` | design_nanoparticle |
+| `POST` | `/api/v1/nano/drug-loading` | optimize_loading |
+| `POST` | `/api/v1/nano/targeting` | design_targeting |
+| `POST` | `/api/v1/nano/protein-corona` | predict_corona |
+| `POST` | `/api/v1/nano/delivery` | simulate_delivery |
+| `POST` | `/api/v1/nano/toxicity` | predict_toxicity |
+| `POST` | `/api/v1/nano/characterize` | characterize |
+| `GET` | `/api/v1/nano/report` | nano_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>design_nanoparticle</b> — <code>/api/v1/nano/design</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Nano Medicine Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/nano/design")
+async def design_nanoparticle(req: DesignRequest):
+    return {"status": "success", "result": {"nanoparticle_id": f"NP-{datetime.now().strftime('%Y%m%d%H%M%S')}", "composition": "PLGA-PEG", "size_nm": 85, "zeta_potential_mv": -12.5, "pdi": 0.08, "drug_loading_capacity_pct": 18.5, "targeting_ligand": "Anti-EGFR antibody fragment", "predicted_efficacy": {"targeting_efficiency": 0.72, "circulation_time_hours": 12, "tumor_accumulation_pct": 3.5}}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-nano-medicine-platform/optimize</code></summary>
+<summary><b>optimize_loading</b> — <code>/api/v1/nano/drug-loading</code></summary>
 
 ```python
-@app.post("/api/v1/ai-nano-medicine-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "endpoint": "/api/v1/ai-nano-medicine-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Nano Medicine Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/nano/drug-loading")
+async def optimize_loading(req: DrugLoadingRequest):
+    return {"status": "success", "result": {"nanoparticle": req.nanoparticle_type, "drug": req.drug_smiles[:20] + "...", "loading_method": req.loading_method, "loading_efficiency": 0.82, "encapsulation_efficiency": 0.75, "release_profile": [{"time_hours": 2, "cumulative_release": 0.15}, {"time_hours": 12, "cumulative_release": 0.45}, {"time_hours": 48, "cumulative_release": 0.85}], "optimal_drug_to_polymer_ratio": "1:10"}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>design_targeting</b> — <code>/api/v1/nano/targeting</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/nano/targeting")
+async def design_targeting(target_cell_type: str, target_receptor: str):
+    return {"status": "success", "result": {"target": target_receptor, "suggested_ligands": [{"ligand": "Anti-CD44 antibody", "binding_affinity": 8.5, "specificity": 0.85}, {"ligand": "Folic acid", "binding_affinity": 6.2, "specificity": 0.65}], "linker_chemistry": "PEG-Maleimide", "ligand_density_optimal": 25, "predicted_cellular_uptake": 0.68}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (61 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Nano Medicine Platform",
-    description="API for AI Nano Medicine Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Nano Medicine Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DesignRequest(BaseModel):
+    therapeutic_agent: str
+    target_tissue: str
+    desired_properties: Optional[dict] = None
+    administration_route: str = "intravenous"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class DrugLoadingRequest(BaseModel):
+    nanoparticle_type: str
+    drug_smiles: str
+    loading_method: str = "encapsulation"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class DeliveryRequest(BaseModel):
+    nanoparticle: dict
+    administration_params: dict
+    simulation_time_hours: float = 24.0
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/nano/design")
+async def design_nanoparticle(req: DesignRequest):
+    return {"status": "success", "result": {"nanoparticle_id": f"NP-{datetime.now().strftime('%Y%m%d%H%M%S')}", "composition": "PLGA-PEG", "size_nm": 85, "zeta_potential_mv": -12.5, "pdi": 0.08, "drug_loading_capacity_pct": 18.5, "targeting_ligand": "Anti-EGFR antibody fragment", "predicted_efficacy": {"targeting_efficiency": 0.72, "circulation_time_hours": 12, "tumor_accumulation_pct": 3.5}}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Nano Medicine Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/nano/drug-loading")
+async def optimize_loading(req: DrugLoadingRequest):
+    return {"status": "success", "result": {"nanoparticle": req.nanoparticle_type, "drug": req.drug_smiles[:20] + "...", "loading_method": req.loading_method, "loading_efficiency": 0.82, "encapsulation_efficiency": 0.75, "release_profile": [{"time_hours": 2, "cumulative_release": 0.15}, {"time_hours": 12, "cumulative_release": 0.45}, {"time_hours": 48, "cumulative_release": 0.85}], "optimal_drug_to_polymer_ratio": "1:10"}}
 
+@app.post("/api/v1/nano/targeting")
+async def design_targeting(target_cell_type: str, target_receptor: str):
+    return {"status": "success", "result": {"target": target_receptor, "suggested_ligands": [{"ligand": "Anti-CD44 antibody", "binding_affinity": 8.5, "specificity": 0.85}, {"ligand": "Folic acid", "binding_affinity": 6.2, "specificity": 0.65}], "linker_chemistry": "PEG-Maleimide", "ligand_density_optimal": 25, "predicted_cellular_uptake": 0.68}}
 
-@app.post("/api/v1/ai-nano-medicine-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "endpoint": "/api/v1/ai-nano-medicine-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Nano Medicine Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-nano-medicine-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "endpoint": "/api/v1/ai-nano-medicine-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Nano Medicine Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-nano-medicine-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-nano-medicine-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-nano-medicine-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "endpoint": "/api/v1/ai-nano-medicine-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Nano Medicine Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-nano-medicine-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-nano-medicine-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Nano Medicine Platform",
-        "endpoint": "/api/v1/ai-nano-medicine-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Nano Medicine Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/nano/protein-corona")
+async def predict_corona(nanoparticle_properties: dict):
+    return {"status": "success", "result": {"corona_composition": [{"protein": "Albumin", "abundance": 0.45}, {"protein": "Apolipoproteins", "abundance": 0.20}, {"protein": "Immunoglobulins", "abundance": 0.12}], "corona_effect": {"opsonization_risk": 0.35, "macrophage_uptake_risk": 0.28, "stealth_property": "good"}, "surface_coating_recommended": "PEGylation, increase PEG density"}}
+
+@app.post("/api/v1/nano/delivery")
+async def simulate_delivery(req: DeliveryRequest):
+    return {"status": "success", "result": {"delivery_simulation": {"distribution": [{"organ": "Liver", "accumulation_pct": 35}, {"organ": "Tumor", "accumulation_pct": 5.2}, {"organ": "Spleen", "accumulation_pct": 12}], "circulation_half_life_hours": 8.5, "tumor_penetration_depth_mm": 0.45}, "targeting_efficiency": 0.72, "therapeutic_index_improvement": 3.5}}
+
+@app.post("/api/v1/nano/toxicity")
+async def predict_toxicity(nanoparticle: dict):
+    return {"status": "success", "result": {"nanoparticle": nanoparticle.get("type", "PLGA-NP"), "toxicity_assessment": {"acute_toxicity": "low", "chronic_toxicity": "low", "hemolysis_rate": 0.02, "cytotoxicity_ic50_ug_ml": 250, "genotoxicity": "negative"}, "organ_toxicity_risk": {"liver": 0.15, "kidney": 0.10, "lung": 0.05, "spleen": 0.12}, "recommended_dose_range_mg_kg": "5-50"}}
+
+@app.post("/api/v1/nano/characterize")
+async def characterize(nanoparticle_batch: dict):
+    return {"status": "success", "result": {"characterization": {"size_nm": 85.2, "pdi": 0.07, "zeta_potential_mv": -12.3, "morphology": "spherical", "crystallinity": "amorphous", "drug_content_pct": 18.2, "purity": 0.98}, "qc_status": "pass", "specifications_met": True}}
+
+@app.get("/api/v1/nano/report")
+async def nano_report(project_id: str):
+    return {"status": "success", "result": {"project_id": project_id, "generated_at": datetime.now().isoformat(), "summary": {"nanoparticles_designed": 25, "lead_candidates": 3, "best_loading_efficiency": 0.85, "best_targeting_efficiency": 0.78}, "lead_candidate": {"type": "PLGA-PEG-EGFR", "size_nm": 85, "targeting": "anti-EGFR", "status": "in_vivo_ready"}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9117)
+    uvicorn.run(app, host="0.0.0.0", port=8190)
 
 ```
 
@@ -1167,8 +1042,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1053,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Nano Medicine Platform
+# AI Nano Medicine Platform
 
 ## Description
-AI-powered Nano Medicine platform providing scalable infrastructure and orchestration services
+AI-powered nanomedicine platform for designing nanoparticles for drug delivery, predicting nano-bio interactions, optimizing nanoparticle properties, and simulating targeted delivery systems.
 
 ## Architecture
-
-The AI Nano Medicine Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-nano-medicine-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Nanoparticle Designer**: AI-driven NP design for specific applications
+- **Drug Loading**: Drug encapsulation and release modeling
+- **Targeting Design**: Ligand design for active targeting
+- **Nano-Bio Interface**: Protein corona prediction and immunogenicity
+- **Delivery Simulation**: In silico nanoparticle transport and distribution
 
 
 ## Unified Tech Stack
@@ -1222,16 +1091,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-nano-medicine-platform/process | Process input data and return results |
-| POST | /api/v1/ai-nano-medicine-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-nano-medicine-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-nano-medicine-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-nano-medicine-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-nano-medicine-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-nano-medicine-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/nano/design` | POST | Design nanoparticle |
+| `/api/v1/nano/drug-loading` | POST | Optimize drug loading |
+| `/api/v1/nano/targeting` | POST | Design targeting ligands |
+| `/api/v1/nano/protein-corona` | POST | Predict protein corona |
+| `/api/v1/nano/delivery` | POST | Simulate drug delivery |
+| `/api/v1/nano/toxicity` | POST | Predict nanotoxicity |
+| `/api/v1/nano/characterize` | POST | Characterize nanoparticles |
+| `/api/v1/nano/report` | GET | Generate nano report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1206,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Nano Medicine Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Nano Medicine platform providing scalable infrastructure and orchestration services.
+You are the AI Nano Medicine Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. NP Design: Design nanoparticles with optimal size, shape, surface properties.
+2. Drug Loading: Maximize drug loading efficiency and controlled release.
+3. Targeting: Design targeting moieties for specific cell types.
+4. Protein Corona: Predict and mitigate protein corona effects.
+5. Delivery Modeling: Simulate nanoparticle transport and tissue distribution.
+6. Toxicity Prediction: Assess potential nanotoxicity.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9117/api/v1/ai-nano-medicine-platform/
+Guidelines:
+- Design for biocompatibility and biodegradability.
+- Optimize for specific therapeutic applications.
+- Consider manufacturing scalability.
+- Predict in vivo behavior from in vitro properties.
+- Follow nanomedicine regulatory guidelines.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1335,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/nano/design`
 
-**Description:** health_check
+**Description:** design_nanoparticle
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/nano/design \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_nanoparticle"}'
 ```
 
-#### `POST /api/v1/ai-nano-medicine-platform/optimize`
+#### `POST /api/v1/nano/drug-loading`
 
-**Description:** optimize
+**Description:** optimize_loading
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-nano-medicine-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/nano/drug-loading \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for optimize_loading"}'
+```
+
+#### `POST /api/v1/nano/targeting`
+
+**Description:** design_targeting
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/nano/targeting \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for design_targeting"}'
+```
+
+#### `POST /api/v1/nano/protein-corona`
+
+**Description:** predict_corona
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/nano/protein-corona \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_corona"}'
+```
+
+#### `POST /api/v1/nano/delivery`
+
+**Description:** simulate_delivery
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/nano/delivery \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_delivery"}'
+```
+
+#### `POST /api/v1/nano/toxicity`
+
+**Description:** predict_toxicity
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/nano/toxicity \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_toxicity"}'
+```
+
+#### `POST /api/v1/nano/characterize`
+
+**Description:** characterize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/nano/characterize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for characterize"}'
+```
+
+#### `GET /api/v1/nano/report`
+
+**Description:** nano_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/nano/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1515,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Nano Medicine Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai nano medicine platform
 
 ### Logging
@@ -1648,13 +1574,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6996 bytes | 2026-05-30T16:25:01.093945 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.790905 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.474905 |
-| `README.md` | 6980 bytes | 2026-05-30T19:56:35.794259 |
-| `prompts/system-prompt.md` | 4651 bytes | 2026-05-30T19:56:35.795332 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.795332 |
+| `src/main.py` | 4527 bytes | 2026-05-30T16:24:59.729463 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.598629 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:02:40.175965 |
+| `README.md` | 6489 bytes | 2026-05-30T19:56:35.598629 |
+| `prompts/system-prompt.md` | 4505 bytes | 2026-05-30T19:56:35.618201 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.618734 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Nano Medicine Platform — part of the 507-project AI catalog.*

@@ -1,180 +1,161 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Marketplace Optimization Engine",
-    description="API for AI Marketplace Optimization Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Marketplace Optimization Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ListingRequest(BaseModel):
+    product_name: str
+    description: str
+    marketplace: str
+    category: str
+    price_usd: float
+    attributes: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class PriceOptimizeRequest(BaseModel):
+    product_id: str
+    marketplace: str
+    current_price_usd: float
+    strategy: Optional[str] = "competitive"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class AdOptimizeRequest(BaseModel):
+    campaign_id: Optional[str] = None
+    marketplace: str
+    daily_budget_usd: float
+    target_acos_pct: Optional[float] = 30.0
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class InventorySyncRequest(BaseModel):
+    product_id: str
+    quantity: int
+    marketplaces: List[str]
+
+class ReviewRequest(BaseModel):
+    product_id: str
+    marketplace: str
+    reviews: Optional[List[str]] = None
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-marketplace-optimization"}
+
+@app.post("/api/v1/marketplace/list")
+async def optimize_listing(req: ListingRequest):
+    listing_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Marketplace Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "listing_id": listing_id,
+        "optimized_title": "Premium Wireless Bluetooth Headphones - Noise Cancelling, 30hr Battery",
+        "optimized_description": "Experience premium sound quality with our wireless headphones featuring active noise cancellation, 30-hour battery life, and comfortable over-ear design.",
+        "search_score_improvement": 0.25,
+        "recommended_keywords": ["wireless headphones", "noise cancelling", "bluetooth 5.0"],
+        "category_path": "Electronics > Headphones > Wireless"
     }
 
+@app.post("/api/v1/marketplace/price")
+async def optimize_price(req: PriceOptimizeRequest):
+    return {
+        "status": "success",
+        "product_id": req.product_id,
+        "marketplace": req.marketplace,
+        "current_price_usd": req.current_price_usd,
+        "recommended_price_usd": 49.99,
+        "buy_box_win_probability": 0.75,
+        "competitor_pricing": [
+            {"seller": "seller_a", "price_usd": 49.99, "buy_box": True},
+            {"seller": "seller_b", "price_usd": 54.99, "buy_box": False}
+        ],
+        "price_elasticity": -1.5
+    }
 
-@app.post("/api/v1/ai-marketplace-optimization-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/marketplace/ad")
+async def optimize_advertising(req: AdOptimizeRequest):
+    campaign_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "campaign_id": campaign_id,
+        "recommended_bids": [
+            {"keyword": "wireless headphones", "bid_usd": 0.85, "estimated_clicks": 450},
+            {"keyword": "bluetooth headphones", "bid_usd": 0.65, "estimated_clicks": 320}
+        ],
+        "estimated_impressions": 12500,
+        "estimated_clicks": 850,
+        "estimated_acos_pct": 28.5,
+        "budget_allocation": {"auto_targeting": 40, "manual_targeting": 60}
     }
-@app.post("/api/v1/ai-marketplace-optimization-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/marketplace/performance")
+async def get_performance():
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_revenue_usd": 125000,
+        "total_orders": 1850,
+        "average_selling_price_usd": 67.57,
+        "buy_box_win_rate_pct": 72.5,
+        "advertising_acos_pct": 28.5,
+        "inventory_turns": 12.5,
+        "top_marketplaces": [
+            {"name": "amazon", "revenue_usd": 75000, "share_pct": 60.0},
+            {"name": "ebay", "revenue_usd": 30000, "share_pct": 24.0}
+        ]
     }
-@app.get("/api/v1/ai-marketplace-optimization-engine/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/marketplace/inventory")
+async def sync_inventory(req: InventorySyncRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "product_id": req.product_id,
+        "total_quantity": req.quantity,
+        "allocations": {
+            "amazon": 200,
+            "ebay": 150,
+            "shopify": 150
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "over_sold_risk": False,
+        "sync_status": "synced"
     }
-@app.put("/api/v1/ai-marketplace-optimization-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/marketplace/reviews")
+async def analyze_reviews(req: ReviewRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "product_id": req.product_id,
+        "average_rating": 4.2,
+        "total_reviews": 1250,
+        "sentiment_breakdown": {"positive": 0.75, "neutral": 0.15, "negative": 0.10},
+        "common_praises": ["sound quality", "battery life", "comfort"],
+        "common_complaints": ["bluetooth range", "charging case"],
+        "recommended_actions": ["Improve bluetooth range documentation", "Include USB-C cable"]
     }
-@app.post("/api/v1/ai-marketplace-optimization-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.get("/api/v1/marketplace/competitor")
+async def get_competitor_analysis():
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "competitors": [
+            {"name": "Competitor A", "market_share": 0.25, "avg_price_usd": 59.99, "rating": 4.3},
+            {"name": "Competitor B", "market_share": 0.18, "avg_price_usd": 44.99, "rating": 4.0}
+        ],
+        "market_position": "mid_premium",
+        "opportunity_gaps": ["Better warranty offering", "Faster shipping"]
     }
-@app.get("/api/v1/ai-marketplace-optimization-engine/report")
-async def report(query: Optional[str] = None):
+
+@app.post("/api/v1/marketplace/keywords")
+async def optimize_keywords(req: ListingRequest):
     return {
         "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-marketplace-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Marketplace Optimization Engine",
-        "endpoint": "/api/v1/ai-marketplace-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Marketplace Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "product_id": str(uuid.uuid4()),
+        "keywords": [
+            {"keyword": "wireless headphones", "volume": 45000, "competition": "high", "recommended": True},
+            {"keyword": "bluetooth earphones", "volume": 22000, "competition": "medium", "recommended": True},
+            {"keyword": "noise cancelling headphones", "volume": 18000, "competition": "high", "recommended": True}
+        ],
+        "estimated_traffic_gain_pct": 35.0
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9151)
+    uvicorn.run(app, host="0.0.0.0", port=8231)

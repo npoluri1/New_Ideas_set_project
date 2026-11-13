@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Clinical Trial Optimization Engine
 
 > **Project Directory:** `AI_Clinical_Trial_Optimization_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.164385
+> **Last Generated:** 2026-05-30T19:57:18.013313
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Clinical Trial Optimization Engine
+AI-powered clinical trial optimization platform for patient recruitment, site selection, protocol optimization, real-world evidence analysis, and trial outcome prediction to accelerate drug development.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 62 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,121 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-clinical-trial-optimization-engine/optimize` | optimize |
+| `POST` | `/api/v1/trial/match-patients` | match_patients |
+| `POST` | `/api/v1/trial/sites` | recommend_sites |
+| `POST` | `/api/v1/trial/optimize-protocol` | optimize_protocol |
+| `POST` | `/api/v1/trial/predict-outcome` | predict_outcome |
+| `POST` | `/api/v1/trial/monitor` | monitor_safety |
+| `POST` | `/api/v1/trial/real-world-evidence` | real_world_evidence |
+| `GET` | `/api/v1/trial/enrollment` | enrollment_dashboard |
+| `GET` | `/api/v1/trial/report` | trial_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>match_patients</b> — <code>/api/v1/trial/match-patients</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Clinical Trial Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/trial/match-patients")
+async def match_patients(req: MatchRequest):
+    matched = int(req.patient_pool_size * 0.08)
+    return {"status": "success", "result": {"trial_criteria": req.trial_criteria, "total_patients_screened": req.patient_pool_size, "matched_patients": matched, "match_rate": 0.08, "demographics": {"avg_age": 58, "gender_split": {"male": 0.48, "female": 0.52}, "top_comorbidities": ["Hypertension", "Diabetes"]}, "top_sites_by_patient_count": [{"site": "Mayo Clinic", "patients": 450}, {"site": "Cleveland Clinic", "patients": 380}]}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-clinical-trial-optimization-engine/optimize</code></summary>
+<summary><b>recommend_sites</b> — <code>/api/v1/trial/sites</code></summary>
 
 ```python
-@app.post("/api/v1/ai-clinical-trial-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "endpoint": "/api/v1/ai-clinical-trial-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Clinical Trial Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/trial/sites")
+async def recommend_sites(req: SiteRequest):
+    return {"status": "success", "result": {"recommended_sites": [{"site": "Mayo Clinic - Rochester", "score": 92, "patient_pool": 1250, "previous_trial_performance": "excellent", "investigator_experience": "high"}, {"site": "MD Anderson", "score": 88, "patient_pool": 980, "previous_trial_performance": "good"}, {"site": "Johns Hopkins", "score": 85, "patient_pool": 850}], "recommended_site_count": 15, "estimated_enrollment_rate": 2.5, "projected_enrollment_months": 12}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>optimize_protocol</b> — <code>/api/v1/trial/optimize-protocol</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/trial/optimize-protocol")
+async def optimize_protocol(req: ProtocolRequest):
+    return {"status": "success", "result": {"optimization_id": f"OPT-{datetime.now().strftime('%Y%m%d%H%M%S')}", "suggested_changes": [{"element": "Exclusion criteria", "current": "Prior chemotherapy", "suggested": "Prior chemotherapy within 6 months", "impact": "+15% eligible patients", "risk": "minimal"}, {"element": "Primary endpoint", "current": "Overall survival", "suggested": "PFS at 12 months", "impact": "Shorter trial duration"}], "projected_impact": {"enrollment_increase": 0.25, "trial_duration_reduction_months": 6, "cost_savings": 5000000}}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (62 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Clinical Trial Optimization Engine",
-    description="API for AI Clinical Trial Optimization Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Clinical Trial Optimization Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MatchRequest(BaseModel):
+    trial_criteria: dict
+    patient_pool_size: int = 100000
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SiteRequest(BaseModel):
+    trial_phase: str
+    therapeutic_area: str
+    patient_criteria: dict
+    regions: List[str]
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ProtocolRequest(BaseModel):
+    therapeutic_area: str
+    phase: str
+    current_criteria: dict
+    endpoints: List[dict]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/trial/match-patients")
+async def match_patients(req: MatchRequest):
+    matched = int(req.patient_pool_size * 0.08)
+    return {"status": "success", "result": {"trial_criteria": req.trial_criteria, "total_patients_screened": req.patient_pool_size, "matched_patients": matched, "match_rate": 0.08, "demographics": {"avg_age": 58, "gender_split": {"male": 0.48, "female": 0.52}, "top_comorbidities": ["Hypertension", "Diabetes"]}, "top_sites_by_patient_count": [{"site": "Mayo Clinic", "patients": 450}, {"site": "Cleveland Clinic", "patients": 380}]}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Clinical Trial Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/trial/sites")
+async def recommend_sites(req: SiteRequest):
+    return {"status": "success", "result": {"recommended_sites": [{"site": "Mayo Clinic - Rochester", "score": 92, "patient_pool": 1250, "previous_trial_performance": "excellent", "investigator_experience": "high"}, {"site": "MD Anderson", "score": 88, "patient_pool": 980, "previous_trial_performance": "good"}, {"site": "Johns Hopkins", "score": 85, "patient_pool": 850}], "recommended_site_count": 15, "estimated_enrollment_rate": 2.5, "projected_enrollment_months": 12}}
 
+@app.post("/api/v1/trial/optimize-protocol")
+async def optimize_protocol(req: ProtocolRequest):
+    return {"status": "success", "result": {"optimization_id": f"OPT-{datetime.now().strftime('%Y%m%d%H%M%S')}", "suggested_changes": [{"element": "Exclusion criteria", "current": "Prior chemotherapy", "suggested": "Prior chemotherapy within 6 months", "impact": "+15% eligible patients", "risk": "minimal"}, {"element": "Primary endpoint", "current": "Overall survival", "suggested": "PFS at 12 months", "impact": "Shorter trial duration"}], "projected_impact": {"enrollment_increase": 0.25, "trial_duration_reduction_months": 6, "cost_savings": 5000000}}}
 
-@app.post("/api/v1/ai-clinical-trial-optimization-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "endpoint": "/api/v1/ai-clinical-trial-optimization-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Clinical Trial Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-clinical-trial-optimization-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "endpoint": "/api/v1/ai-clinical-trial-optimization-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Clinical Trial Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-clinical-trial-optimization-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-clinical-trial-optimization-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-clinical-trial-optimization-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "endpoint": "/api/v1/ai-clinical-trial-optimization-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Clinical Trial Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-clinical-trial-optimization-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-clinical-trial-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Clinical Trial Optimization Engine",
-        "endpoint": "/api/v1/ai-clinical-trial-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Clinical Trial Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/trial/predict-outcome")
+async def predict_outcome(trial_design: dict):
+    return {"status": "success", "result": {"predicted_success_probability": 0.42, "phase_2_probability": 0.55, "phase_3_probability": 0.32, "approval_probability": 0.18, "key_risk_factors": ["Competitive landscape", "Target novelty"], "similar_trials_benchmark": {"success_rate": 0.35, "median_duration_months": 36}, "recommendations": ["Strengthen inclusion criteria", "Consider biomarker enrichment"]}}
+
+@app.post("/api/v1/trial/monitor")
+async def monitor_safety(safety_data: dict):
+    return {"status": "success", "result": {"safety_summary": {"total_patients": 250, "serious_ae": 12, "ae_grade_3_plus": 8, "sae_rate": 0.048}, "signals_detected": [{"signal": "Hepatotoxicity", "patients_affected": 3, "severity": "moderate", "recommended_action": "Increase monitoring"}], "dsmb_recommendation": "Continue as planned", "stopping_boundaries": {"not_exceeded": True}}}
+
+@app.post("/api/v1/trial/real-world-evidence")
+async def real_world_evidence(condition: str, treatment: str, data_source: str = "claims"):
+    return {"status": "success", "result": {"condition": condition, "treatment": treatment, "patient_count": 45000, "effectiveness_analysis": {"hazard_ratio": 0.72, "ci_95": [0.65, 0.80], "p_value": 0.001}, "safety_analysis": {"ae_rate": 0.15, "comparator_ae_rate": 0.22}, "subgroup_effects": [{"subgroup": "Age > 65", "effect_size": 0.68}], "data_quality": "high"}}
+
+@app.get("/api/v1/trial/enrollment")
+async def enrollment_dashboard(trial_id: str = "default"):
+    return {"status": "success", "result": {"trial_id": trial_id, "target_enrollment": 500, "actual_enrolled": 312, "enrollment_pct": 0.624, "sites_active": 25, "sites_initiated": 30, "enrollment_rate_per_month": 42, "projected_completion": "2026-12", "sites_underperforming": [{"site": "Site 012", "enrolled": 5, "target": 25}]}}
+
+@app.get("/api/v1/trial/report")
+async def trial_report(trial_id: str = "default"):
+    return {"status": "success", "result": {"trial_id": trial_id, "generated_at": datetime.now().isoformat(), "status": "ongoing", "phase": "Phase III", "patients_randomized": 312, "primary_completion_date": "2027-03", "data_cutoff_date": "2026-05-01", "efficacy_summary": {"interim_analysis": {"p_value": 0.035, "effect_size": 0.45, "futility_stopped": False}}, "safety_summary": {"sae_rate": 0.048, "discontinuation_rate": 0.08}}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9113)
+    uvicorn.run(app, host="0.0.0.0", port=8186)
 
 ```
 
@@ -1167,8 +1044,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1055,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Clinical Trial Optimization Engine
+# AI Clinical Trial Optimization Engine
 
 ## Description
-AI-powered Clinical Trial Optimization platform for advanced reasoning, computation, and decision intelligence
+AI-powered clinical trial optimization platform for patient recruitment, site selection, protocol optimization, real-world evidence analysis, and trial outcome prediction to accelerate drug development.
 
 ## Architecture
-
-The AI Clinical Trial Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-clinical-trial-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Patient Matching**: AI-driven patient-trial matching using EHR data
+- **Site Selection**: Optimal trial site identification and feasibility
+- **Protocol Optimizer**: Trial design optimization and simulation
+- **Monitoring System**: Real-time trial data quality and safety monitoring
+- **Outcome Predictor**: ML-based trial outcome prediction
+- **RWE Integration**: Real-world evidence analysis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1094,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-clinical-trial-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-clinical-trial-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-clinical-trial-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-clinical-trial-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-clinical-trial-optimization-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/trial/match-patients` | POST | Match patients to trials |
+| `/api/v1/trial/sites` | POST | Recommend trial sites |
+| `/api/v1/trial/optimize-protocol` | POST | Optimize trial protocol |
+| `/api/v1/trial/predict-outcome` | POST | Predict trial outcome |
+| `/api/v1/trial/monitor` | POST | Monitor trial safety |
+| `/api/v1/trial/real-world-evidence` | POST | Analyze real-world data |
+| `/api/v1/trial/enrollment` | GET | Enrollment dashboard |
+| `/api/v1/trial/report` | GET | Generate trial report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1209,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Clinical Trial Optimization Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Clinical Trial Optimization platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Clinical Trial Optimization Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Patient Recruitment: Identify eligible patients from EHR and claims data.
+2. Site Selection: Recommend optimal sites based on patient population and capabilities.
+3. Protocol Design: Optimize inclusion/exclusion criteria, endpoints, and sample size.
+4. Outcome Prediction: Predict Phase II/III trial success probability.
+5. Safety Monitoring: Detect safety signals in real-time trial data.
+6. Real-World Evidence: Generate RWE from observational data.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9113/api/v1/ai-clinical-trial-optimization-engine/
+Guidelines:
+- Follow ICH-GCP guidelines and regulatory requirements.
+- Ensure patient privacy and informed consent.
+- Use historical trial data for benchmark comparisons.
+- Support adaptive trial designs.
+- Monitor enrollment targets and timelines.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1338,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/trial/match-patients`
 
-**Description:** health_check
+**Description:** match_patients
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/trial/match-patients \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for match_patients"}'
+```
+
+#### `POST /api/v1/trial/sites`
+
+**Description:** recommend_sites
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trial/sites \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for recommend_sites"}'
+```
+
+#### `POST /api/v1/trial/optimize-protocol`
+
+**Description:** optimize_protocol
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trial/optimize-protocol \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_protocol"}'
+```
+
+#### `POST /api/v1/trial/predict-outcome`
+
+**Description:** predict_outcome
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trial/predict-outcome \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_outcome"}'
+```
+
+#### `POST /api/v1/trial/monitor`
+
+**Description:** monitor_safety
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trial/monitor \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for monitor_safety"}'
+```
+
+#### `POST /api/v1/trial/real-world-evidence`
+
+**Description:** real_world_evidence
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/trial/real-world-evidence \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for real_world_evidence"}'
+```
+
+#### `GET /api/v1/trial/enrollment`
+
+**Description:** enrollment_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/trial/enrollment
 
 
 ```
 
-#### `POST /api/v1/ai-clinical-trial-optimization-engine/optimize`
+#### `GET /api/v1/trial/report`
 
-**Description:** optimize
+**Description:** trial_report
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-clinical-trial-optimization-engine/optimize \
-  -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+curl -X GET http://localhost:PORT/api/v1/trial/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1518,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Clinical Trial Optimization Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai clinical trial optimization engine
 
 ### Logging
@@ -1648,13 +1577,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7296 bytes | 2026-05-30T16:24:58.516513 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.748056 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.112159 |
-| `README.md` | 7116 bytes | 2026-05-30T19:56:34.748056 |
-| `prompts/system-prompt.md` | 4691 bytes | 2026-05-30T19:56:34.748056 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.748056 |
+| `src/main.py` | 4991 bytes | 2026-05-30T16:24:58.146107 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.522398 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:01:32.414387 |
+| `README.md` | 6593 bytes | 2026-05-30T19:56:34.522398 |
+| `prompts/system-prompt.md` | 4553 bytes | 2026-05-30T19:56:34.537414 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.537414 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Clinical Trial Optimization Engine — part of the 507-project AI catalog.*

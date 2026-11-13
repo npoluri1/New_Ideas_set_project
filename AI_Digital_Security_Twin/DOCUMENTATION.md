@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Digital Security Twin
 
 > **Project Directory:** `AI_Digital_Security_Twin`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.292217
+> **Last Generated:** 2026-05-30T19:57:19.054628
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Digital Security Twin
+Creates real-time digital twins of your security infrastructure for simulation, testing, and continuous security validation without impacting production.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 126 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 94 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,218 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-digital-security-twin/optimize` | optimize |
+| `POST` | `/api/v1/twin/create` | create_twin |
+| `POST` | `/api/v1/twin/sync-state` | sync_state |
+| `POST` | `/api/v1/twin/simulate-attack` | simulate_attack |
+| `GET` | `/api/v1/twin/{twin_id}` | get_twin |
+| `GET` | `/api/v1/twin/{twin_id}/history` | get_twin_history |
+| `POST` | `/api/v1/twin/remediate` | remediate_twin |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_twin</b> — <code>/api/v1/twin/create</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Digital Security Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-digital-security-twin/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-digital-security-twin/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/twin/create")
+async def create_twin(asset: AssetModel):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": str(uuid.uuid4()),
+        "asset_id": str(uuid.uuid4()),
+        "name": asset.name,
+        "asset_type": asset.asset_type,
+        "state": "ACTIVE",
+        "created_at": datetime.utcnow().isoformat(),
+        "digital_twin": {
+            "virtualized": True,
+            "network_segment": "SIMULATED_DMZ",
+            "software_stack": asset.software,
+            "vulnerability_profile": "SIMULATED"
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>sync_state</b> — <code>/api/v1/twin/sync-state</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/twin/sync-state")
+async def sync_state(state: SecurityState):
+    return {
+        "status": "success",
+        "twin_id": state.twin_id,
+        "state_type": state.state_type,
+        "state_hash": uuid.uuid4().hex[:16],
+        "synced_at": datetime.utcnow().isoformat(),
+        "delta_detected": False
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>simulate_attack</b> — <code>/api/v1/twin/simulate-attack</code></summary>
+
+```python
+@app.post("/api/v1/twin/simulate-attack")
+async def simulate_attack(scenario: SimulationScenario):
+    return {
+        "status": "success",
+        "simulation_id": str(uuid.uuid4()),
+        "scenario": scenario.name,
+        "attack_type": scenario.attack_type,
+        "target": scenario.target_asset,
+        "results": {
+            "breach_successful": True,
+            "time_to_compromise_seconds": 34,
+            "detection_probability": 0.45,
+            "blast_radius": ["asset-1", "asset-2", "db-primary"],
+            "indicators": ["Suspicious process", "Registry modification", "Network connection to C2"]
+        },
+        "twin_state_after": "COMPROMISED",
+        "recommended_patches": ["KB-2026-05-SECURITY", "FW-RULE-042"]
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (126 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Digital Security Twin",
-    description="API for AI Digital Security Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Digital Security Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AssetModel(BaseModel):
+    asset_id: Optional[str] = None
+    name: str
+    asset_type: str
+    ip_address: str
+    os: str
+    software: List[str] = []
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SecurityState(BaseModel):
+    twin_id: str
+    state_type: str
+    data: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SimulationScenario(BaseModel):
+    name: str
+    attack_type: str
+    target_asset: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Digital Security Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-digital-security-twin/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/twin/create")
+async def create_twin(asset: AssetModel):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-digital-security-twin/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-digital-security-twin/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "twin_id": str(uuid.uuid4()),
+        "asset_id": str(uuid.uuid4()),
+        "name": asset.name,
+        "asset_type": asset.asset_type,
+        "state": "ACTIVE",
+        "created_at": datetime.utcnow().isoformat(),
+        "digital_twin": {
+            "virtualized": True,
+            "network_segment": "SIMULATED_DMZ",
+            "software_stack": asset.software,
+            "vulnerability_profile": "SIMULATED"
         }
     }
-@app.put("/api/v1/ai-digital-security-twin/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/twin/sync-state")
+async def sync_state(state: SecurityState):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "twin_id": state.twin_id,
+        "state_type": state.state_type,
+        "state_hash": uuid.uuid4().hex[:16],
+        "synced_at": datetime.utcnow().isoformat(),
+        "delta_detected": False
     }
-@app.post("/api/v1/ai-digital-security-twin/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/twin/simulate-attack")
+async def simulate_attack(scenario: SimulationScenario):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": str(uuid.uuid4()),
+        "scenario": scenario.name,
+        "attack_type": scenario.attack_type,
+        "target": scenario.target_asset,
+        "results": {
+            "breach_successful": True,
+            "time_to_compromise_seconds": 34,
+            "detection_probability": 0.45,
+            "blast_radius": ["asset-1", "asset-2", "db-primary"],
+            "indicators": ["Suspicious process", "Registry modification", "Network connection to C2"]
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_state_after": "COMPROMISED",
+        "recommended_patches": ["KB-2026-05-SECURITY", "FW-RULE-042"]
     }
-@app.get("/api/v1/ai-digital-security-twin/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/twin/{twin_id}")
+async def get_twin(twin_id: str):
     return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "twin_id": twin_id,
+        "name": "WebServer-Prod-Twin",
+        "asset_type": "SERVER",
+        "status": "ACTIVE",
+        "current_state": {
+            "os": "Ubuntu 24.04",
+            "services_running": ["nginx", "postgresql", "ssh"],
+            "open_ports": [22, 80, 443, 5432],
+            "connected_assets": ["db-primary", "cache-redis-01"],
+            "active_connections": 234
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "security_state": {
+            "patch_level": "UP_TO_DATE",
+            "firewall_rules": 12,
+            "ids_alerts": 0,
+            "vulnerabilities": 2
+        },
+        "last_synced": "2026-05-30T10:00:00Z"
     }
-@app.post("/api/v1/ai-digital-security-twin/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/twin/{twin_id}/history")
+async def get_twin_history(twin_id: str):
+    return {
+        "twin_id": twin_id,
+        "events": [
+            {"timestamp": "2026-05-30T09:00:00Z", "event": "Configuration change", "details": "Port 8080 opened"},
+            {"timestamp": "2026-05-30T08:30:00Z", "event": "Patch applied", "details": "KB-2026-05 installed"},
+            {"timestamp": "2026-05-30T07:00:00Z", "event": "Anomaly detected", "details": "Unusual outbound traffic"}
+        ],
+        "total_events": 3
+    }
+
+@app.post("/api/v1/twin/remediate")
+async def remediate_twin(twin_id: str, remediation_action: str):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "action": remediation_action,
+        "simulated_outcome": "VULNERABILITY_PATCHED",
+        "risk_reduction": 0.85,
+        "estimated_time_minutes": 5
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9218)
+    uvicorn.run(app, host="0.0.0.0", port=8308)
 
 ```
 
@@ -1167,8 +1142,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1153,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Digital Security Twin
+# AI Digital Security Twin
 
-## Description
-AI-powered Digital Security platform for digital simulation, modeling, and real-time mirroring
+Creates real-time digital twins of your security infrastructure for simulation, testing, and continuous security validation without impacting production.
 
 ## Architecture
 
-The AI Digital Security Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-digital-security-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Production Assets] -> [Twin Sync Engine] -> [Digital Twin Store] -> [Simulation Engine] -> [Security Insights]
+                            |
+                     [ML Model / Graph DB]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1191,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-digital-security-twin/process | Process input data and return results |
-| POST | /api/v1/ai-digital-security-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-digital-security-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-digital-security-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-digital-security-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-digital-security-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-digital-security-twin/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/twin/create` | Create digital twin |
+| POST | `/api/v1/twin/sync-state` | Sync twin state |
+| POST | `/api/v1/twin/simulate-attack` | Simulate attack on twin |
+| GET | `/api/v1/twin/{id}` | Get twin details |
+| GET | `/api/v1/twin/{id}/history` | Get twin event history |
+| POST | `/api/v1/twin/remediate` | Test remediation on twin |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1305,27 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Digital Security Twin, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Digital Security platform for digital simulation, modeling, and real-time mirroring.
+You are an AI Digital Security Twin Agent. You maintain virtual replicas of production assets for security simulation and testing.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Functions
+1. **Twin Creation**: Build accurate digital replicas of infrastructure assets
+2. **State Synchronization**: Keep twins in sync with production state
+3. **Attack Simulation**: Test attack scenarios on twins without production impact
+4. **Remediation Testing**: Validate security fixes before production deployment
+5. **Continuous Validation**: Proactively identify security gaps
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Twin Components
+- Network configuration and topology
+- Software stack and versions
+- Security controls and policies
+- Current state (connections, processes, open ports)
+- Historical state changes
 
-## Endpoints
-Base URL: http://localhost:9218/api/v1/ai-digital-security-twin/
+## Simulation Safety
+- All simulations run in isolated environment
+- No production traffic routed through twins
+- Twin state snapshots allow rollback
+- All actions are logged for audit
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1440,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `POST /api/v1/twin/create`
 
-**Description:** health_check
+**Description:** create_twin
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/twin/create \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_twin"}'
+```
+
+#### `POST /api/v1/twin/sync-state`
+
+**Description:** sync_state
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/sync-state \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for sync_state"}'
+```
+
+#### `POST /api/v1/twin/simulate-attack`
+
+**Description:** simulate_attack
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/simulate-attack \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_attack"}'
+```
+
+#### `GET /api/v1/twin/{twin_id}`
+
+**Description:** get_twin
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/twin/{twin_id}
 
 
 ```
 
-#### `POST /api/v1/ai-digital-security-twin/optimize`
+#### `GET /api/v1/twin/{twin_id}/history`
 
-**Description:** optimize
+**Description:** get_twin_history
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-digital-security-twin/optimize \
+curl -X GET http://localhost:PORT/api/v1/twin/{twin_id}/history
+
+
+```
+
+#### `POST /api/v1/twin/remediate`
+
+**Description:** remediate_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/remediate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for remediate_twin"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1600,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Digital Security Twin** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai digital security twin
 
 ### Logging
@@ -1648,13 +1659,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6971 bytes | 2026-05-30T16:24:59.084236 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.005580 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.197925 |
-| `README.md` | 6970 bytes | 2026-05-30T19:56:35.008030 |
-| `prompts/system-prompt.md` | 4649 bytes | 2026-05-30T19:56:35.009551 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.009551 |
+| `src/main.py` | 4094 bytes | 2026-05-30T16:24:58.498328 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.803530 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:24.516270 |
+| `README.md` | 6152 bytes | 2026-05-30T19:56:34.820194 |
+| `prompts/system-prompt.md` | 4688 bytes | 2026-05-30T19:56:34.821217 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.821217 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Digital Security Twin — part of the 507-project AI catalog.*

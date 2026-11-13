@@ -1,180 +1,164 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Incident Commander System",
-    description="API for AI Incident Commander System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Incident Commander System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DeclareIncidentRequest(BaseModel):
+    title: str
+    severity: str = "major"
+    description: str
+    service: str
+    channel: str = "slack"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class RespondRequest(BaseModel):
+    incident_id: str
+    team: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class UpdateIncidentRequest(BaseModel):
+    incident_id: str
+    status: str
+    details: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class ResolveIncidentRequest(BaseModel):
+    incident_id: str
+    resolution_notes: str = ""
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Incident Commander System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class TimelineRequest(BaseModel):
+    incident_id: str
 
+class PostmortemRequest(BaseModel):
+    incident_id: str
 
-@app.post("/api/v1/ai-incident-commander-system/process")
-async def process(req: QueryRequest):
+class ActionItemsRequest(BaseModel):
+    incident_id: str
+
+class CommBridgeRequest(BaseModel):
+    incident_id: str
+    action: str = "create"
+
+@app.post("/api/v1/incident/declare")
+async def declare_incident(req: DeclareIncidentRequest):
+    incident_id = f"inc-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "incident_id": incident_id,
+            "title": req.title,
+            "severity": req.severity,
+            "status": "declared",
+            "commander": "AI_Commander",
+            "response_channel": f"#{req.service}-incident",
+            "timestamp": datetime.now().isoformat()
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": f"Incident {incident_id} declared"
     }
-@app.post("/api/v1/ai-incident-commander-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/incident/respond")
+async def respond_incident(req: RespondRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-incident-commander-system/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": req.incident_id,
+            "assigned_team": req.team or "SRE",
+            "responders": ["sre-lead", "backend-dev", "db-admin"],
+            "bridge_info": {"slack": f"#inc-{req.incident_id}", "zoom": "https://zoom.us/j/incident"},
+            "status": "responding"
         }
     }
-@app.put("/api/v1/ai-incident-commander-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/incident/update")
+async def update_incident(req: UpdateIncidentRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-incident-commander-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-incident-commander-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Incident Commander System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "incident_id": req.incident_id,
+            "status": req.status,
+            "updated_at": datetime.now().isoformat(),
+            "timeline_entries": 12,
+            "current_phase": "mitigation"
         }
     }
-@app.post("/api/v1/ai-incident-commander-system/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/incident/resolve")
+async def resolve_incident(req: ResolveIncidentRequest):
     return {
         "status": "success",
-        "service": "AI Incident Commander System",
-        "endpoint": "/api/v1/ai-incident-commander-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "incident_id": req.incident_id,
+            "status": "resolved",
+            "duration_minutes": random.randint(15, 180),
+            "resolution_notes": req.resolution_notes or "Auto-remediation applied",
+            "resolved_at": datetime.now().isoformat()
+        },
+        "message": f"Incident {req.incident_id} resolved"
+    }
+
+@app.post("/api/v1/incident/timeline")
+async def incident_timeline(req: TimelineRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "timeline": [
+                {"time": "2026-05-30T10:00:00Z", "event": "Incident declared", "actor": "AI_Detector"},
+                {"time": "2026-05-30T10:02:00Z", "event": "Team paged", "actor": "AI_Commander"},
+                {"time": "2026-05-30T10:05:00Z", "event": "Root cause identified", "actor": "RCA_Engine"},
+                {"time": "2026-05-30T10:10:00Z", "event": "Fix deployed", "actor": "Remediation_Bot"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Incident Commander System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
+    }
+
+@app.post("/api/v1/incident/postmortem")
+async def incident_postmortem(req: PostmortemRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "title": "Post-mortem: Database connection pool exhaustion",
+            "summary": "The payment service experienced connection pool exhaustion due to a slow query regression",
+            "root_cause": "Unoptimized JOIN query introduced in v2.3.1",
+            "impact": "12,500 users affected, 47 minutes downtime",
+            "action_items": [
+                {"item": "Add connection pool monitoring", "owner": "SRE", "due": "2026-06-06"},
+                {"item": "Review query performance in CI", "owner": "Backend", "due": "2026-06-13"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/incident/action-items")
+async def action_items(req: ActionItemsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "items": [
+                {"id": "ai-001", "description": "Add connection pool alerts", "status": "open", "assignee": "sre-team", "due": "2026-06-06"},
+                {"id": "ai-002", "description": "Fix slow query in payment service", "status": "in_progress", "assignee": "backend-team", "due": "2026-06-13"},
+                {"id": "ai-003", "description": "Add load test for payment flow", "status": "open", "assignee": "qa-team", "due": "2026-06-20"}
+            ]
+        }
+    }
+
+@app.post("/api/v1/incident/comm-bridge")
+async def comm_bridge(req: CommBridgeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "incident_id": req.incident_id,
+            "action": req.action,
+            "bridges": {
+                "slack": f"#inc-{req.incident_id}",
+                "zoom": f"https://zoom.us/j/inc-{req.incident_id}",
+                "jira": f"INC-{random.randint(1000, 9999)}"
+            }
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9037)
+    uvicorn.run(app, host="0.0.0.0", port=8105)

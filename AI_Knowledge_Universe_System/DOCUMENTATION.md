@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Knowledge Universe System (AKUS)
 
 > **Project Directory:** `AI_Knowledge_Universe_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.998725
+> **Last Generated:** 2026-05-30T19:57:20.281593
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Knowledge Universe System
+A universal knowledge management system that ingests, organizes, connects, and surfaces knowledge from any source. Features a knowledge graph, vector search, multi-modal understanding, automatic ontology building, and intelligent knowledge discovery.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 132 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 140 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 74 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,22 +54,42 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-knowledge-universe-system/optimize` | optimize |
+| `GET` | `/api/v1/akus/health` | health |
+| `POST` | `/api/v1/akus/knowledge/ingest` | ingest_knowledge |
+| `GET` | `/api/v1/akus/knowledge/search` | search_knowledge |
+| `POST` | `/api/v1/akus/knowledge/connect` | connect_knowledge |
+| `GET` | `/api/v1/akus/knowledge/graph` | get_knowledge_graph |
+| `POST` | `/api/v1/akus/ontology/build` | build_ontology |
+| `GET` | `/api/v1/akus/discover` | discover_insights |
+| `POST` | `/api/v1/akus/knowledge/subscribe` | subscribe_knowledge |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/akus/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
+@app.get("/api/v1/akus/health")
+async def health():
+    return {"status": "operational", "service": "AKUS", "knowledge_entries": 2450000}
+
+```
+
+</details>
+
+<details>
+<summary><b>ingest_knowledge</b> — <code>/api/v1/akus/knowledge/ingest</code></summary>
+
+```python
+@app.post("/api/v1/akus/knowledge/ingest")
+async def ingest_knowledge(req: IngestRequest):
+    ingestion_id = f"ingest-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Knowledge Universe System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "ingestion_id": ingestion_id,
+        "source_type": req.source_type, "source_uri": req.source_uri,
+        "entries_extracted": 1250, "entities_identified": 340,
+        "relationships_discovered": 890, "status": "completed",
+        "completed_at": datetime.utcnow().isoformat()
     }
 
 ```
@@ -76,221 +97,162 @@ async def health_check():
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-knowledge-universe-system/optimize</code></summary>
+<summary><b>search_knowledge</b> — <code>/api/v1/akus/knowledge/search</code></summary>
 
 ```python
-@app.post("/api/v1/ai-knowledge-universe-system/optimize")
-async def optimize(req: QueryRequest):
+@app.get("/api/v1/akus/knowledge/search")
+async def search_knowledge(query: str, search_type: str = "hybrid", max_results: int = 10, domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Knowledge Universe System",
-        "endpoint": "/api/v1/ai-knowledge-universe-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Universe System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "results": [
+            {"id": "k-001", "title": "Knowledge Entry 1", "relevance": 0.95, "domain": "technology", "snippet": "..."},
+            {"id": "k-002", "title": "Knowledge Entry 2", "relevance": 0.87, "domain": "science", "snippet": "..."},
+            {"id": "k-003", "title": "Knowledge Entry 3", "relevance": 0.72, "domain": "business", "snippet": "..."}
+        ],
+        "total_results": 3, "search_type": search_type, "search_time_ms": 45
     }
 
 ```
 
 </details>
 
+_5 more endpoint(s) — see full source in `src/main.py`._
 
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>📄 Full src/main.py (132 lines)</b></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Knowledge Universe System",
-    description="API for AI Knowledge Universe System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Knowledge Universe System (AKUS)", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class IngestRequest(BaseModel):
+    source_type: str
+    source_uri: str
+    format: str = "auto"
+    config: Optional[Dict[str, Any]] = None
+
+class SearchRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    search_type: str = "hybrid"
+    max_results: int = 10
+    domain: Optional[str] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ConnectRequest(BaseModel):
+    source_entity_id: str
+    target_entity_id: str
+    relationship_type: str
+    properties: Optional[Dict[str, Any]] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OntologyBuildRequest(BaseModel):
+    domain: str
+    seed_entities: Optional[List[str]] = None
+    depth: int = 3
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SubscribeRequest(BaseModel):
+    topics: List[str]
+    webhook_url: Optional[str] = None
+    frequency: str = "realtime"
 
-@app.get("/health")
-async def health_check():
+@app.get("/api/v1/akus/health")
+async def health():
+    return {"status": "operational", "service": "AKUS", "knowledge_entries": 2450000}
+
+@app.post("/api/v1/akus/knowledge/ingest")
+async def ingest_knowledge(req: IngestRequest):
+    ingestion_id = f"ingest-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "healthy",
-        "service": "AI Knowledge Universe System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "ingestion_id": ingestion_id,
+        "source_type": req.source_type, "source_uri": req.source_uri,
+        "entries_extracted": 1250, "entities_identified": 340,
+        "relationships_discovered": 890, "status": "completed",
+        "completed_at": datetime.utcnow().isoformat()
     }
 
-
-@app.post("/api/v1/ai-knowledge-universe-system/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/akus/knowledge/search")
+async def search_knowledge(query: str, search_type: str = "hybrid", max_results: int = 10, domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Knowledge Universe System",
-        "endpoint": "/api/v1/ai-knowledge-universe-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+        "results": [
+            {"id": "k-001", "title": "Knowledge Entry 1", "relevance": 0.95, "domain": "technology", "snippet": "..."},
+            {"id": "k-002", "title": "Knowledge Entry 2", "relevance": 0.87, "domain": "science", "snippet": "..."},
+            {"id": "k-003", "title": "Knowledge Entry 3", "relevance": 0.72, "domain": "business", "snippet": "..."}
+        ],
+        "total_results": 3, "search_type": search_type, "search_time_ms": 45
+    }
+
+@app.post("/api/v1/akus/knowledge/connect")
+async def connect_knowledge(req: ConnectRequest):
+    connection_id = f"conn-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "connection_id": connection_id,
+        "source": req.source_entity_id, "target": req.target_entity_id,
+        "relationship": req.relationship_type,
+        "graph_updated": True,
+        "connected_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/akus/knowledge/graph")
+async def get_knowledge_graph(domain: str = "general", depth: int = 2):
+    return {
+        "status": "success",
+        "graph": {
+            "nodes": [
+                {"id": "ent-001", "label": "Artificial Intelligence", "type": "concept", "importance": 1.0},
+                {"id": "ent-002", "label": "Machine Learning", "type": "concept", "importance": 0.9},
+                {"id": "ent-003", "label": "Neural Networks", "type": "concept", "importance": 0.85}
+            ],
+            "edges": [
+                {"source": "ent-001", "target": "ent-002", "relationship": "has_subfield"},
+                {"source": "ent-002", "target": "ent-003", "relationship": "includes"}
             ]
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Universe System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "domain": domain, "node_count": 3, "edge_count": 2
     }
-@app.post("/api/v1/ai-knowledge-universe-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/akus/ontology/build")
+async def build_ontology(req: OntologyBuildRequest):
+    ontology_id = f"onto-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success", "ontology_id": ontology_id,
+        "domain": req.domain, "concepts_identified": 156,
+        "relationships_mapped": 423, "hierarchy_levels": 5,
+        "ontology_coverage": 0.88,
+        "built_at": datetime.utcnow().isoformat()
+    }
+
+@app.get("/api/v1/akus/discover")
+async def discover_insights(domain: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Knowledge Universe System",
-        "endpoint": "/api/v1/ai-knowledge-universe-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Universe System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "discoveries": [
+            {"type": "hidden_connection", "description": "Connection between entities A and B discovered", "strength": 0.87},
+            {"type": "emerging_trend", "description": "Rising interest in quantum AI in financial sector", "strength": 0.76},
+            {"type": "knowledge_gap", "description": "Missing relationships in renewable energy domain", "severity": "medium"}
+        ],
+        "generated_at": datetime.utcnow().isoformat()
     }
-@app.get("/api/v1/ai-knowledge-universe-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/akus/knowledge/subscribe")
+async def subscribe_knowledge(req: SubscribeRequest):
+    subscription_id = f"ksub-{uuid.uuid4().hex[:8]}"
     return {
-        "status": "success",
-        "service": "AI Knowledge Universe System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-knowledge-universe-system/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Universe System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-knowledge-universe-system/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Universe System",
-        "endpoint": "/api/v1/ai-knowledge-universe-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Universe System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-knowledge-universe-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Universe System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-knowledge-universe-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Universe System",
-        "endpoint": "/api/v1/ai-knowledge-universe-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Universe System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "status": "success", "subscription_id": subscription_id,
+        "topics": req.topics, "frequency": req.frequency,
+        "notification_method": req.webhook_url or "polling",
+        "status": "active",
+        "created_at": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9029)
+    uvicorn.run(app, host="0.0.0.0", port=8352)
 
 ```
 
@@ -1167,8 +1129,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1140,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Knowledge Universe System
+# AI Knowledge Universe System (AKUS)
 
-## Description
-AI-powered Knowledge Universe platform for intelligent monitoring, control, and automated operations
+A universal knowledge management system that ingests, organizes, connects, and surfaces knowledge from any source. Features a knowledge graph, vector search, multi-modal understanding, automatic ontology building, and intelligent knowledge discovery.
 
 ## Architecture
 
-The AI Knowledge Universe System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-knowledge-universe-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Knowledge Ingestion Engine** — Ingest from documents, APIs, databases, web
+- **Knowledge Graph** — Entity-relationship knowledge representation
+- **Vector Knowledge Base** — Semantic search and similarity matching
+- **Ontology Builder** — Auto-generate domain ontologies
+- **Discovery Engine** — Uncover hidden connections and insights
+- **Knowledge API** — Query, retrieve, and subscribe to knowledge
 
 
 ## Unified Tech Stack
@@ -1222,16 +1179,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-knowledge-universe-system/process | Process input data and return results |
-| POST | /api/v1/ai-knowledge-universe-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-knowledge-universe-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-knowledge-universe-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-knowledge-universe-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-knowledge-universe-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-knowledge-universe-system/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/akus/knowledge/ingest` — Ingest knowledge from source
+- `GET /api/v1/akus/knowledge/search` — Semantic knowledge search
+- `POST /api/v1/akus/knowledge/connect` — Create knowledge connections
+- `GET /api/v1/akus/knowledge/graph` — Get knowledge graph for domain
+- `POST /api/v1/akus/ontology/build` — Build domain ontology
+- `GET /api/v1/akus/discover` — Discover knowledge insights
+- `POST /api/v1/akus/knowledge/subscribe` — Subscribe to knowledge updates
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1292,7 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Knowledge Universe System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Knowledge Universe platform for intelligent monitoring, control, and automated operations.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9029/api/v1/ai-knowledge-universe-system/
+You are AI Knowledge Universe System (AKUS) — a universal knowledge management platform that ingests, organizes, connects, and surfaces knowledge from any source using knowledge graphs and vector search.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1407,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `GET /api/v1/akus/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/akus/health
 
 
 ```
 
-#### `POST /api/v1/ai-knowledge-universe-system/optimize`
+#### `POST /api/v1/akus/knowledge/ingest`
 
-**Description:** optimize
+**Description:** ingest_knowledge
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-knowledge-universe-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/akus/knowledge/ingest \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for ingest_knowledge"}'
+```
+
+#### `GET /api/v1/akus/knowledge/search`
+
+**Description:** search_knowledge
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/akus/knowledge/search
+
+
+```
+
+#### `POST /api/v1/akus/knowledge/connect`
+
+**Description:** connect_knowledge
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/akus/knowledge/connect \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for connect_knowledge"}'
+```
+
+#### `GET /api/v1/akus/knowledge/graph`
+
+**Description:** get_knowledge_graph
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/akus/knowledge/graph
+
+
+```
+
+#### `POST /api/v1/akus/ontology/build`
+
+**Description:** build_ontology
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/akus/ontology/build \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for build_ontology"}'
+```
+
+#### `GET /api/v1/akus/discover`
+
+**Description:** discover_insights
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/akus/discover
+
+
+```
+
+#### `POST /api/v1/akus/knowledge/subscribe`
+
+**Description:** subscribe_knowledge
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/akus/knowledge/subscribe \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for subscribe_knowledge"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1587,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Knowledge Universe System (AKUS)** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai knowledge universe system
 
 ### Logging
@@ -1648,13 +1646,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:25:00.390142 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.619438 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.421019 |
-| `README.md` | 7016 bytes | 2026-05-30T19:56:35.620854 |
-| `prompts/system-prompt.md` | 4663 bytes | 2026-05-30T19:56:35.620854 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.620854 |
+| `src/main.py` | 5240 bytes | 2026-05-30T16:24:59.443251 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.391026 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:18:14.511894 |
+| `README.md` | 6547 bytes | 2026-05-30T19:56:35.395450 |
+| `prompts/system-prompt.md` | 3959 bytes | 2026-05-30T19:56:35.397022 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.397022 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Knowledge Universe System (AKUS) — part of the 507-project AI catalog.*

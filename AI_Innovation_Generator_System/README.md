@@ -1,19 +1,14 @@
-﻿# AI Innovation Generator System
+# AI Innovation Generator System
 
-## Description
-AI-powered Innovation Generator platform for intelligent monitoring, control, and automated operations
+AGI-powered innovation engine that generates novel concepts, patents, technology combinations, and trend predictions across all domains.
 
 ## Architecture
 
-The AI Innovation Generator System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-innovation-generator-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Problem] -> [Cross-Domain Analogy] -> [Concept Generation] -> [Patent Drafting] -> [Evaluation]
+                   |
+            [Knowledge Graph / Prior Art]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-innovation-generator-system/process | Process input data and return results |
-| POST | /api/v1/ai-innovation-generator-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-innovation-generator-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-innovation-generator-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-innovation-generator-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-innovation-generator-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-innovation-generator-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/innovation/generate` | Generate innovation |
+| POST | `/api/v1/innovation/patent` | Generate patent |
+| POST | `/api/v1/innovation/combine` | Combine technologies |
+| POST | `/api/v1/innovation/predict-trend` | Predict trends |
+| POST | `/api/v1/innovation/evaluate` | Evaluate concept |
 
 ## Real-Time AI Integration
 

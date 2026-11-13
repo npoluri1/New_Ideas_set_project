@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Infrastructure Self Healing System**
+**AI Infrastructure Self-Healing System**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: infra_health, infra_diagnose, infra_remediate, infra_verify, infra_self_heal, infra_history, infra_predict, infra_config
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

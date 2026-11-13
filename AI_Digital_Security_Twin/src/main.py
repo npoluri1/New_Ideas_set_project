@@ -1,180 +1,125 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Digital Security Twin",
-    description="API for AI Digital Security Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Digital Security Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AssetModel(BaseModel):
+    asset_id: Optional[str] = None
+    name: str
+    asset_type: str
+    ip_address: str
+    os: str
+    software: List[str] = []
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SecurityState(BaseModel):
+    twin_id: str
+    state_type: str
+    data: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SimulationScenario(BaseModel):
+    name: str
+    attack_type: str
+    target_asset: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Digital Security Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-digital-security-twin/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/twin/create")
+async def create_twin(asset: AssetModel):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-digital-security-twin/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-digital-security-twin/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "twin_id": str(uuid.uuid4()),
+        "asset_id": str(uuid.uuid4()),
+        "name": asset.name,
+        "asset_type": asset.asset_type,
+        "state": "ACTIVE",
+        "created_at": datetime.utcnow().isoformat(),
+        "digital_twin": {
+            "virtualized": True,
+            "network_segment": "SIMULATED_DMZ",
+            "software_stack": asset.software,
+            "vulnerability_profile": "SIMULATED"
         }
     }
-@app.put("/api/v1/ai-digital-security-twin/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/twin/sync-state")
+async def sync_state(state: SecurityState):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "twin_id": state.twin_id,
+        "state_type": state.state_type,
+        "state_hash": uuid.uuid4().hex[:16],
+        "synced_at": datetime.utcnow().isoformat(),
+        "delta_detected": False
     }
-@app.post("/api/v1/ai-digital-security-twin/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/twin/simulate-attack")
+async def simulate_attack(scenario: SimulationScenario):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": str(uuid.uuid4()),
+        "scenario": scenario.name,
+        "attack_type": scenario.attack_type,
+        "target": scenario.target_asset,
+        "results": {
+            "breach_successful": True,
+            "time_to_compromise_seconds": 34,
+            "detection_probability": 0.45,
+            "blast_radius": ["asset-1", "asset-2", "db-primary"],
+            "indicators": ["Suspicious process", "Registry modification", "Network connection to C2"]
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_state_after": "COMPROMISED",
+        "recommended_patches": ["KB-2026-05-SECURITY", "FW-RULE-042"]
     }
-@app.get("/api/v1/ai-digital-security-twin/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/twin/{twin_id}")
+async def get_twin(twin_id: str):
     return {
-        "status": "success",
-        "service": "AI Digital Security Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
+        "twin_id": twin_id,
+        "name": "WebServer-Prod-Twin",
+        "asset_type": "SERVER",
+        "status": "ACTIVE",
+        "current_state": {
+            "os": "Ubuntu 24.04",
+            "services_running": ["nginx", "postgresql", "ssh"],
+            "open_ports": [22, 80, 443, 5432],
+            "connected_assets": ["db-primary", "cache-redis-01"],
+            "active_connections": 234
         },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "security_state": {
+            "patch_level": "UP_TO_DATE",
+            "firewall_rules": 12,
+            "ids_alerts": 0,
+            "vulnerabilities": 2
+        },
+        "last_synced": "2026-05-30T10:00:00Z"
     }
-@app.post("/api/v1/ai-digital-security-twin/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/twin/{twin_id}/history")
+async def get_twin_history(twin_id: str):
+    return {
+        "twin_id": twin_id,
+        "events": [
+            {"timestamp": "2026-05-30T09:00:00Z", "event": "Configuration change", "details": "Port 8080 opened"},
+            {"timestamp": "2026-05-30T08:30:00Z", "event": "Patch applied", "details": "KB-2026-05 installed"},
+            {"timestamp": "2026-05-30T07:00:00Z", "event": "Anomaly detected", "details": "Unusual outbound traffic"}
+        ],
+        "total_events": 3
+    }
+
+@app.post("/api/v1/twin/remediate")
+async def remediate_twin(twin_id: str, remediation_action: str):
     return {
         "status": "success",
-        "service": "AI Digital Security Twin",
-        "endpoint": "/api/v1/ai-digital-security-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Digital Security Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "action": remediation_action,
+        "simulated_outcome": "VULNERABILITY_PATCHED",
+        "risk_reduction": 0.85,
+        "estimated_time_minutes": 5
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9218)
+    uvicorn.run(app, host="0.0.0.0", port=8308)

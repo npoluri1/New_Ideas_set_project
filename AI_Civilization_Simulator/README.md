@@ -1,19 +1,14 @@
-﻿# AI Civilization Simulator
+# AI Civilization Simulator
 
-## Description
-AI-powered Simulator platform for enterprise digital transformation and intelligent automation
+Simulates entire civilizations over centuries using AI agents, policy modeling, and complex systems dynamics to explore societal development paths.
 
 ## Architecture
 
-The AI Civilization Simulator follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-civilization-simulator/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Config] -> [Civilization Engine] -> [Agent Simulation] -> [Policy Impact] -> [Outcome Analysis]
+                  |
+           [Multi-Agent System]
+```
 
 
 ## Unified Tech Stack
@@ -41,16 +36,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-civilization-simulator/process | Process input data and return results |
-| POST | /api/v1/ai-civilization-simulator/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-civilization-simulator/status | Get system status and health metrics |
-| PUT | /api/v1/ai-civilization-simulator/configure | Update system configuration parameters |
-| POST | /api/v1/ai-civilization-simulator/predict | Generate predictions based on input |
-| GET | /api/v1/ai-civilization-simulator/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-civilization-simulator/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/civ-sim/initialize` | Initialize civilization |
+| POST | `/api/v1/civ-sim/tick` | Advance simulation |
+| POST | `/api/v1/civ-sim/policy` | Apply policy decision |
+| POST | `/api/v1/civ-sim/what-if` | What-if scenario |
+| GET | `/api/v1/civ-sim/history/{id}` | Civilization history |
 
 ## Real-Time AI Integration
 

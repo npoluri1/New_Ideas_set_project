@@ -1,19 +1,14 @@
-﻿# AI 5G Optimization Platform
+# AI 5G Optimization Platform
 
 ## Description
-AI-powered 5G Optimization platform providing scalable infrastructure and orchestration services
+AI-powered 5G network optimization platform for beamforming, MIMO configuration, spectrum efficiency, and quality of service optimization. Maximizes 5G network performance while minimizing operational costs.
 
 ## Architecture
-
-The AI 5G Optimization Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-5g-optimization-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + ML pipeline
+- **AI**: Deep reinforcement learning for beamforming
+- **Database**: Time-series + PostgreSQL
+- **Integration**: RAN controllers, OSS
+- **Messaging**: Kafka, MQTT
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-5g-optimization-platform/process | Process input data and return results |
-| POST | /api/v1/ai-5g-optimization-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-5g-optimization-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-5g-optimization-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-5g-optimization-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-5g-optimization-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-5g-optimization-platform/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/5g/performance | Get 5G performance |
+| POST | /api/v1/5g/optimize-beam | Optimize beamforming |
+| POST | /api/v1/5g/optimize-mimo | Optimize MIMO config |
+| GET | /api/v1/5g/spectrum | Get spectrum efficiency |
+| POST | /api/v1/5g/qos | Configure QoS policies |
+| GET | /api/v1/5g/slicing | Get network slice status |
+| POST | /api/v1/5g/energy | Optimize energy saving |
+| GET | /api/v1/5g/coverage | Get coverage analysis |
 
 ## Real-Time AI Integration
 

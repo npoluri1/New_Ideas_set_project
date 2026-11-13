@@ -2,7 +2,7 @@
 
 ## 1. Project Overview & Business Goal
 
-**AI Execution Cloud**
+**AI Execution Cloud (AEC)**
 
 **Business Goal:** AI-powered platform providing intelligent automation and processing using 19 integrated AI/ML technologies.
 
@@ -35,6 +35,7 @@
 | React | UI component library |
 | ChromaDB | Lightweight vector database |
 | Qdrant | Vector similarity search |
+| Kafka | Event streaming and message bus |
 | MQTT | IoT device telemetry |
 | Python | Core application logic and API development |
 | LangChain | LLM orchestration and chain composition |
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: health, deploy_agent, run_workflow, get_agent_logs, register_tool, get_usage, store_memory
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

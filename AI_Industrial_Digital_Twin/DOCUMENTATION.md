@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Industrial Digital Twin
 
 > **Project Directory:** `AI_Industrial_Digital_Twin`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.629591
+> **Last Generated:** 2026-05-30T19:57:19.977917
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Industrial Digital Twin
+AI-powered digital twin platform for manufacturing that creates virtual replicas of physical systems for simulation, monitoring, and optimization.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 151 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 90 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,235 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-industrial-digital-twin/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/twin/create` | create_twin |
+| `GET` | `/api/v1/twin/{twin_id}` | get_twin_state |
+| `POST` | `/api/v1/twin/simulate` | run_simulation |
+| `POST` | `/api/v1/twin/sync` | sync_twin |
+| `POST` | `/api/v1/twin/calibrate` | calibrate_twin |
+| `GET` | `/api/v1/twin/comparison/{twin_id}` | compare_physical_digital |
+| `POST` | `/api/v1/twin/what-if` | what_if_scenario |
+| `GET` | `/api/v1/twin/visualization/{twin_id}` | get_visualization |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Industrial Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-industrial-digital-twin"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-industrial-digital-twin/optimize</code></summary>
+<summary><b>create_twin</b> — <code>/api/v1/twin/create</code></summary>
 
 ```python
-@app.post("/api/v1/ai-industrial-digital-twin/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/twin/create")
+async def create_twin(req: TwinCreateRequest):
+    twin_id = str(uuid.uuid4())
+    twins[twin_id] = {"status": "active", "simulation_running": False}
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "model_quality_score": 0.92,
+        "estimated_accuracy_pct": 95.2,
+        "recommended_sensor_count": len(req.sensors or []),
+        "calibration_required": True
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_twin_state</b> — <code>/api/v1/twin/{twin_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/twin/{twin_id}")
+async def get_twin_state(twin_id: str):
+    if twin_id not in twins:
+        raise HTTPException(status_code=404, detail="Twin not found")
+    return {
+        "status": "success",
+        "twin_id": twin_id,
+        "state": {
+            "temperature_c": 72.5,
+            "pressure_bar": 2.3,
+            "speed_rpm": 1450,
+            "vibration_mm_s": 0.85,
+            "power_kw": 45.2
+        },
+        "health_score": 0.94,
+        "last_sync": "2026-05-30T14:30:00Z",
+        "sync_lag_ms": 45,
+        "simulation_running": False
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (151 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Industrial Digital Twin",
-    description="API for AI Industrial Digital Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Industrial Digital Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class TwinCreateRequest(BaseModel):
+    asset_type: str
+    specifications: dict
+    sensors: Optional[List[str]] = None
+    simulation_fidelity: Optional[str] = "high"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SimulateRequest(BaseModel):
+    twin_id: str
+    scenario: dict
+    duration_seconds: Optional[int] = 3600
+    output_frequency_hz: Optional[int] = 10
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SyncRequest(BaseModel):
+    twin_id: str
+    sensor_readings: List[dict]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CalibrateRequest(BaseModel):
+    twin_id: str
+    calibration_data: Optional[dict] = None
+
+twins = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-industrial-digital-twin"}
+
+@app.post("/api/v1/twin/create")
+async def create_twin(req: TwinCreateRequest):
+    twin_id = str(uuid.uuid4())
+    twins[twin_id] = {"status": "active", "simulation_running": False}
     return {
-        "status": "healthy",
-        "service": "AI Industrial Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "twin_id": twin_id,
+        "model_quality_score": 0.92,
+        "estimated_accuracy_pct": 95.2,
+        "recommended_sensor_count": len(req.sensors or []),
+        "calibration_required": True
     }
 
+@app.get("/api/v1/twin/{twin_id}")
+async def get_twin_state(twin_id: str):
+    if twin_id not in twins:
+        raise HTTPException(status_code=404, detail="Twin not found")
+    return {
+        "status": "success",
+        "twin_id": twin_id,
+        "state": {
+            "temperature_c": 72.5,
+            "pressure_bar": 2.3,
+            "speed_rpm": 1450,
+            "vibration_mm_s": 0.85,
+            "power_kw": 45.2
+        },
+        "health_score": 0.94,
+        "last_sync": "2026-05-30T14:30:00Z",
+        "sync_lag_ms": 45,
+        "simulation_running": False
+    }
 
-@app.post("/api/v1/ai-industrial-digital-twin/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/twin/simulate")
+async def run_simulation(req: SimulateRequest):
+    sim_id = str(uuid.uuid4())
+    twins[req.twin_id] = {"status": "active", "simulation_running": True, "sim_id": sim_id}
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": sim_id,
+        "twin_id": req.twin_id,
+        "predicted_outputs": {
+            "temperature_trace": [{"time": 0, "value": 72.5}, {"time": 600, "value": 74.2}, {"time": 3600, "value": 73.8}],
+            "energy_consumption_kwh": 12.5,
+            "peak_load_kw": 48.2,
+            "thermal_cycles": 2
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "anomalies_detected": 0,
+        "simulation_quality": 0.95
     }
-@app.post("/api/v1/ai-industrial-digital-twin/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/twin/sync")
+async def sync_twin(req: SyncRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": req.twin_id,
+        "sync_status": "synchronized",
+        "drift_pct": 0.8,
+        "sensors_synced": len(req.sensor_readings),
+        "corrections_applied": 3,
+        "data_quality": 0.97
     }
-@app.get("/api/v1/ai-industrial-digital-twin/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/twin/calibrate")
+async def calibrate_twin(req: CalibrateRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "twin_id": req.twin_id,
+        "calibration_status": "completed",
+        "accuracy_before_pct": 92.5,
+        "accuracy_after_pct": 97.8,
+        "calibration_params": {"friction_coeff": 0.12, "thermal_capacity": 4500, "damping": 0.85}
     }
-@app.put("/api/v1/ai-industrial-digital-twin/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/twin/comparison/{twin_id}")
+async def compare_physical_digital(twin_id: str):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "comparison": {
+            "temperature": {"physical": 72.5, "digital": 72.8, "error_pct": 0.4},
+            "pressure": {"physical": 2.30, "digital": 2.28, "error_pct": 0.9},
+            "vibration": {"physical": 0.85, "digital": 0.87, "error_pct": 2.4}
+        },
+        "overall_accuracy_pct": 97.8
     }
-@app.post("/api/v1/ai-industrial-digital-twin/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/twin/what-if")
+async def what_if_scenario(req: SimulateRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "scenario": req.scenario,
+        "results": {
+            "impact_on_throughput_pct": -5.2,
+            "energy_change_pct": 12.3,
+            "quality_impact_pct": -0.5,
+            "bottleneck_identified": "cooling_system"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "recommendation": "Reject scenario - throughput decrease unacceptable"
     }
-@app.get("/api/v1/ai-industrial-digital-twin/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/twin/visualization/{twin_id}")
+async def get_visualization(twin_id: str):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-industrial-digital-twin/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "model_url": f"/models/{twin_id}.glb",
+        "annotation_data": {"hotspots": [{"x": 1.2, "y": 2.5, "z": 0.0, "label": "bearing_temp_high"}]},
+        "overlay_metrics": {"temperature": 72.5, "vibration": 0.85}
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9137)
+    uvicorn.run(app, host="0.0.0.0", port=8217)
 
 ```
 
@@ -1167,8 +1159,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1170,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Industrial Digital Twin
+# AI Industrial Digital Twin
 
 ## Description
-AI-powered Industrial Digital platform for digital simulation, modeling, and real-time mirroring
+AI-powered digital twin platform for manufacturing that creates virtual replicas of physical systems for simulation, monitoring, and optimization.
 
 ## Architecture
-
-The AI Industrial Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-industrial-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + WebSocket
+- Simulation: 3D physics engine
+- AI: ML for behavior modeling
+- Storage: TimescaleDB + S3
 
 
 ## Unified Tech Stack
@@ -1222,16 +1207,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-industrial-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-industrial-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-industrial-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-industrial-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-industrial-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-industrial-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-industrial-digital-twin/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/twin/create` - Create digital twin
+- `GET /api/v1/twin/{twin_id}` - Get twin state
+- `POST /api/v1/twin/simulate` - Run simulation
+- `POST /api/v1/twin/sync` - Synchronize with physical asset
+- `POST /api/v1/twin/calibrate` - Calibrate twin model
+- `GET /api/v1/twin/comparison/{twin_id}` - Compare physical vs digital
+- `POST /api/v1/twin/what-if` - What-if scenario on twin
+- `GET /api/v1/twin/visualization/{twin_id}` - Get visualization data
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1320,23 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Industrial Digital Twin, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Industrial Digital platform for digital simulation, modeling, and real-time mirroring.
+You are an AI digital twin specialist. Your role is to create and manage virtual replicas of physical manufacturing systems.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Create digital twins from asset specifications
+- Simulate manufacturing processes in virtual environment
+- Synchronize digital twin with physical asset in real-time
+- Calibrate models for accuracy
+- Run what-if scenarios without impacting production
+- Compare digital predictions with physical measurements
+- Provide visualization data for 3D rendering
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9137/api/v1/ai-industrial-digital-twin/
+## Constraints
+- Twin accuracy depends on sensor data quality
+- Real-time sync requires low-latency connectivity
+- Simulations are approximations of physical behavior
+- Calibration requires steady-state operation data
+- Critical decisions should not rely solely on simulation
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1451,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1463,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-industrial-digital-twin/optimize`
+#### `POST /api/v1/twin/create`
 
-**Description:** optimize
+**Description:** create_twin
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-industrial-digital-twin/optimize \
+curl -X POST http://localhost:PORT/api/v1/twin/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_twin"}'
+```
+
+#### `GET /api/v1/twin/{twin_id}`
+
+**Description:** get_twin_state
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/twin/{twin_id}
+
+
+```
+
+#### `POST /api/v1/twin/simulate`
+
+**Description:** run_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `POST /api/v1/twin/sync`
+
+**Description:** sync_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/sync \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for sync_twin"}'
+```
+
+#### `POST /api/v1/twin/calibrate`
+
+**Description:** calibrate_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/calibrate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calibrate_twin"}'
+```
+
+#### `GET /api/v1/twin/comparison/{twin_id}`
+
+**Description:** compare_physical_digital
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/twin/comparison/{twin_id}
+
+
+```
+
+#### `POST /api/v1/twin/what-if`
+
+**Description:** what_if_scenario
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/twin/what-if \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for what_if_scenario"}'
+```
+
+#### `GET /api/v1/twin/visualization/{twin_id}`
+
+**Description:** get_visualization
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/twin/visualization/{twin_id}
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1641,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Industrial Digital Twin** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai industrial digital twin
 
 ### Logging
@@ -1648,13 +1700,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.992795 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.528481 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.384610 |
-| `README.md` | 6992 bytes | 2026-05-30T19:56:35.530507 |
-| `prompts/system-prompt.md` | 4655 bytes | 2026-05-30T19:56:35.530507 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.532533 |
+| `src/main.py` | 4872 bytes | 2026-05-30T16:24:59.273525 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.236720 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:17.922084 |
+| `README.md` | 6124 bytes | 2026-05-30T19:56:35.239297 |
+| `prompts/system-prompt.md` | 4543 bytes | 2026-05-30T19:56:35.240868 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.240868 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Industrial Digital Twin — part of the 507-project AI catalog.*

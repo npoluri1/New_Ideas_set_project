@@ -1,19 +1,14 @@
-﻿# AI Knowledge Graph Learning Engine
+# AI Knowledge Graph Learning Engine
 
 ## Description
-AI-powered Knowledge Graph Learning platform for advanced reasoning, computation, and decision intelligence
+Advanced learning platform powered by knowledge graphs that maps concepts, relationships, and prerequisites. Enables personalized learning paths, intelligent content recommendations, and adaptive assessments.
 
 ## Architecture
-
-The AI Knowledge Graph Learning Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-knowledge-graph-learning-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + Graph ML
+- **AI**: Graph neural networks + embedding models
+- **Database**: Neo4j (graph) + PostgreSQL
+- **Vector**: Embedding store for semantic search
+- **Pipeline**: Spark for graph processing
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-knowledge-graph-learning-engine/process | Process input data and return results |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-knowledge-graph-learning-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-knowledge-graph-learning-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-knowledge-graph-learning-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/kg/concept | Add concept to graph |
+| GET | /api/v1/kg/relationships | Get concept relationships |
+| GET | /api/v1/kg/path | Find learning path |
+| POST | /api/v1/kg/reason | Reason over graph |
+| GET | /api/v1/kg/recommend | Recommend related concepts |
+| POST | /api/v1/kg/query | Query knowledge graph |
+| GET | /api/v1/kg/metrics | Get graph metrics |
+| POST | /api/v1/kg/embed | Generate concept embeddings |
 
 ## Real-Time AI Integration
 

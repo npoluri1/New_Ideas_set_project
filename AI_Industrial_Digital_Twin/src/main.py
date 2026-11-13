@@ -1,180 +1,150 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Industrial Digital Twin",
-    description="API for AI Industrial Digital Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Industrial Digital Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class TwinCreateRequest(BaseModel):
+    asset_type: str
+    specifications: dict
+    sensors: Optional[List[str]] = None
+    simulation_fidelity: Optional[str] = "high"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SimulateRequest(BaseModel):
+    twin_id: str
+    scenario: dict
+    duration_seconds: Optional[int] = 3600
+    output_frequency_hz: Optional[int] = 10
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SyncRequest(BaseModel):
+    twin_id: str
+    sensor_readings: List[dict]
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CalibrateRequest(BaseModel):
+    twin_id: str
+    calibration_data: Optional[dict] = None
+
+twins = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-industrial-digital-twin"}
+
+@app.post("/api/v1/twin/create")
+async def create_twin(req: TwinCreateRequest):
+    twin_id = str(uuid.uuid4())
+    twins[twin_id] = {"status": "active", "simulation_running": False}
     return {
-        "status": "healthy",
-        "service": "AI Industrial Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "twin_id": twin_id,
+        "model_quality_score": 0.92,
+        "estimated_accuracy_pct": 95.2,
+        "recommended_sensor_count": len(req.sensors or []),
+        "calibration_required": True
     }
 
+@app.get("/api/v1/twin/{twin_id}")
+async def get_twin_state(twin_id: str):
+    if twin_id not in twins:
+        raise HTTPException(status_code=404, detail="Twin not found")
+    return {
+        "status": "success",
+        "twin_id": twin_id,
+        "state": {
+            "temperature_c": 72.5,
+            "pressure_bar": 2.3,
+            "speed_rpm": 1450,
+            "vibration_mm_s": 0.85,
+            "power_kw": 45.2
+        },
+        "health_score": 0.94,
+        "last_sync": "2026-05-30T14:30:00Z",
+        "sync_lag_ms": 45,
+        "simulation_running": False
+    }
 
-@app.post("/api/v1/ai-industrial-digital-twin/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/twin/simulate")
+async def run_simulation(req: SimulateRequest):
+    sim_id = str(uuid.uuid4())
+    twins[req.twin_id] = {"status": "active", "simulation_running": True, "sim_id": sim_id}
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "simulation_id": sim_id,
+        "twin_id": req.twin_id,
+        "predicted_outputs": {
+            "temperature_trace": [{"time": 0, "value": 72.5}, {"time": 600, "value": 74.2}, {"time": 3600, "value": 73.8}],
+            "energy_consumption_kwh": 12.5,
+            "peak_load_kw": 48.2,
+            "thermal_cycles": 2
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "anomalies_detected": 0,
+        "simulation_quality": 0.95
     }
-@app.post("/api/v1/ai-industrial-digital-twin/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/twin/sync")
+async def sync_twin(req: SyncRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": req.twin_id,
+        "sync_status": "synchronized",
+        "drift_pct": 0.8,
+        "sensors_synced": len(req.sensor_readings),
+        "corrections_applied": 3,
+        "data_quality": 0.97
     }
-@app.get("/api/v1/ai-industrial-digital-twin/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/twin/calibrate")
+async def calibrate_twin(req: CalibrateRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "twin_id": req.twin_id,
+        "calibration_status": "completed",
+        "accuracy_before_pct": 92.5,
+        "accuracy_after_pct": 97.8,
+        "calibration_params": {"friction_coeff": 0.12, "thermal_capacity": 4500, "damping": 0.85}
     }
-@app.put("/api/v1/ai-industrial-digital-twin/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/twin/comparison/{twin_id}")
+async def compare_physical_digital(twin_id: str):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "comparison": {
+            "temperature": {"physical": 72.5, "digital": 72.8, "error_pct": 0.4},
+            "pressure": {"physical": 2.30, "digital": 2.28, "error_pct": 0.9},
+            "vibration": {"physical": 0.85, "digital": 0.87, "error_pct": 2.4}
+        },
+        "overall_accuracy_pct": 97.8
     }
-@app.post("/api/v1/ai-industrial-digital-twin/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/twin/what-if")
+async def what_if_scenario(req: SimulateRequest):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "scenario": req.scenario,
+        "results": {
+            "impact_on_throughput_pct": -5.2,
+            "energy_change_pct": 12.3,
+            "quality_impact_pct": -0.5,
+            "bottleneck_identified": "cooling_system"
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "recommendation": "Reject scenario - throughput decrease unacceptable"
     }
-@app.get("/api/v1/ai-industrial-digital-twin/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/twin/visualization/{twin_id}")
+async def get_visualization(twin_id: str):
     return {
         "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-industrial-digital-twin/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Industrial Digital Twin",
-        "endpoint": "/api/v1/ai-industrial-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Industrial Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "twin_id": twin_id,
+        "model_url": f"/models/{twin_id}.glb",
+        "annotation_data": {"hotspots": [{"x": 1.2, "y": 2.5, "z": 0.0, "label": "bearing_temp_high"}]},
+        "overlay_metrics": {"temperature": 72.5, "vibration": 0.85}
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9137)
+    uvicorn.run(app, host="0.0.0.0", port=8217)

@@ -1,14 +1,14 @@
-# Install dependencies
+# AGI Foundry Platform
 
 > **Project Directory:** `AGI_Foundry`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.418134
+> **Last Generated:** 2026-05-30T19:57:16.117414
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AGI Foundry
+A platform for creating domain-specific AGI systems — Banking AGI, Medical AGI, Engineering AGI, Legal AGI. Each AGI learns continuously, evolves, and collaborates with other AGIs.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 122 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 137 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 92 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,202 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/agi-foundry/optimize` | optimize |
+| `GET` | `/api/v1/agi/health` | health |
+| `POST` | `/api/v1/agi/forge/create` | create_domain_agi |
+| `POST` | `/api/v1/agi/{agi_id}/train` | train_agi |
+| `POST` | `/api/v1/agi/{agi_id}/query` | query_agi |
+| `POST` | `/api/v1/agi/collaborate` | collaborate_agis |
+| `GET` | `/api/v1/agi/{agi_id}/evolution` | get_evolution |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/api/v1/agi/health</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Foundry",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/agi/health")
+async def health():
+    return {"status": "operational", "service": "AGI Foundry", "active_agis": 7}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/agi-foundry/optimize</code></summary>
+<summary><b>create_domain_agi</b> — <code>/api/v1/agi/forge/create</code></summary>
 
 ```python
-@app.post("/api/v1/agi-foundry/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/agi/forge/create")
+async def create_domain_agi(req: ForgeCreateRequest):
+    agi_id = f"agi-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AGI Foundry",
-        "endpoint": "/api/v1/agi-foundry/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Foundry-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "agi_id": agi_id,
+        "name": req.name,
+        "domain": req.domain,
+        "kernel_version": "2.1.0",
+        "capabilities": ["reasoning", "planning", "learning", "tool_use"],
+        "safety_layer": {"alignment_score": 0.97, "constraints_applied": req.safety_constraints or ["constitutional_ai"]},
+        "created_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>train_agi</b> — <code>/api/v1/agi/{agi_id}/train</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/agi/{agi_id}/train")
+async def train_agi(agi_id: str = Path(...), req: Optional[TrainRequest] = None):
+    training_id = f"train-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "training_id": training_id,
+        "agi_id": agi_id,
+        "epochs_completed": req.epochs if req else 10,
+        "training_metrics": {
+            "loss": 0.023,
+            "accuracy": 0.965,
+            "domain_specific_performance": 0.94,
+            "knowledge_retention": 0.98
+        },
+        "status": "completed",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (122 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException, Path
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from datetime import datetime
+import uuid
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AGI Foundry",
-    description="API for AGI Foundry - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AGI Foundry Platform", version="1.0.0")
 app.include_router(tech_router)
+
+class ForgeCreateRequest(BaseModel):
+    name: str
+    domain: str
+    knowledge_sources: Optional[List[str]] = None
+    config: Optional[Dict[str, Any]] = None
+    safety_constraints: Optional[List[str]] = None
+
+class TrainRequest(BaseModel):
+    dataset_id: Optional[str] = None
+    training_parameters: Optional[Dict[str, Any]] = None
+    epochs: int = 10
 
 class QueryRequest(BaseModel):
     query: str
+    context: Optional[Dict[str, Any]] = None
+    temperature: Optional[float] = None
+
+class CollaborateRequest(BaseModel):
+    agi_ids: List[str]
+    task: str
+    coordination_mode: str = "parallel"
     parameters: Optional[Dict[str, Any]] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+@app.get("/api/v1/agi/health")
+async def health():
+    return {"status": "operational", "service": "AGI Foundry", "active_agis": 7}
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
-
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AGI Foundry",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/agi-foundry/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agi/forge/create")
+async def create_domain_agi(req: ForgeCreateRequest):
+    agi_id = f"agi-{uuid.uuid4().hex[:8]}"
     return {
         "status": "success",
-        "service": "AGI Foundry",
-        "endpoint": "/api/v1/agi-foundry/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
+        "agi_id": agi_id,
+        "name": req.name,
+        "domain": req.domain,
+        "kernel_version": "2.1.0",
+        "capabilities": ["reasoning", "planning", "learning", "tool_use"],
+        "safety_layer": {"alignment_score": 0.97, "constraints_applied": req.safety_constraints or ["constitutional_ai"]},
+        "created_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/agi/{agi_id}/train")
+async def train_agi(agi_id: str = Path(...), req: Optional[TrainRequest] = None):
+    training_id = f"train-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "training_id": training_id,
+        "agi_id": agi_id,
+        "epochs_completed": req.epochs if req else 10,
+        "training_metrics": {
+            "loss": 0.023,
+            "accuracy": 0.965,
+            "domain_specific_performance": 0.94,
+            "knowledge_retention": 0.98
+        },
+        "status": "completed",
+        "completed_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/agi/{agi_id}/query")
+async def query_agi(agi_id: str = Path(...), req: Optional[QueryRequest] = None):
+    return {
+        "status": "success",
+        "agi_id": agi_id,
+        "response": {
+            "answer": "AGI analysis based on domain knowledge and reasoning",
+            "confidence": 0.93,
+            "reasoning_path": ["knowledge_retrieval", "logical_reasoning", "synthesis"],
+            "sources_used": ["domain_knowledge_base", "training_data"]
+        },
+        "processing_time_ms": 1250,
+        "queried_at": datetime.utcnow().isoformat()
+    }
+
+@app.post("/api/v1/agi/collaborate")
+async def collaborate_agis(req: CollaborateRequest):
+    collaboration_id = f"collab-{uuid.uuid4().hex[:8]}"
+    return {
+        "status": "success",
+        "collaboration_id": collaboration_id,
+        "agis_involved": req.agi_ids,
+        "task": req.task,
+        "coordination_mode": req.coordination_mode,
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+            "consensus_reached": True,
+            "solution_quality": 0.92,
+            "agreements": req.agi_ids,
+            "minority_opinions": []
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Foundry-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "rounds_of_discussion": 3,
+        "completed_at": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/agi-foundry/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/agi/{agi_id}/evolution")
+async def get_evolution(agi_id: str = Path(...)):
     return {
         "status": "success",
-        "service": "AGI Foundry",
-        "endpoint": "/api/v1/agi-foundry/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Foundry-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-foundry/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Foundry",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+        "agi_id": agi_id,
+        "evolution_metrics": {
+            "improvement_score": 0.87,
+            "versions": 12,
+            "capabilities_gained": ["tool_use", "meta_learning", "self_correction"],
+            "performance_trend": {"baseline": 0.72, "current": 0.94, "improvement": "+30.5%"},
+            "last_improvement": "Self-corrected reasoning path",
+            "last_updated": datetime.utcnow().isoformat()
         }
-    }
-@app.put("/api/v1/agi-foundry/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AGI Foundry",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/agi-foundry/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Foundry",
-        "endpoint": "/api/v1/agi-foundry/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Foundry-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/agi-foundry/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AGI Foundry",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/agi-foundry/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AGI Foundry",
-        "endpoint": "/api/v1/agi-foundry/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AGI Foundry-v1"
-        },
-        "timestamp": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9015)
+    uvicorn.run(app, host="0.0.0.0", port=8088)
 
 ```
 
@@ -1167,8 +1126,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1137,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AGI Foundry
+# AGI Foundry Platform
 
-## Description
-AGI-driven intelligent platform for research, development, and rapid prototyping
+A platform for creating domain-specific AGI systems — Banking AGI, Medical AGI, Engineering AGI, Legal AGI. Each AGI learns continuously, evolves, and collaborates with other AGIs.
 
 ## Architecture
 
-The AGI Foundry follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/agi-foundry/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **AGI Kernel** — Core learning architecture that improves over time
+- **Domain Forge** — Inject domain knowledge, data, and constraints
+- **Continuous Learning** — Learn from every interaction and outcome
+- **AGI Collaboration** — Multi-AGI communication and coordination
+- **Safety Layer** — Alignment, constraints, oversight mechanisms
 
 
 ## Unified Tech Stack
@@ -1222,16 +1175,12 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/agi-foundry/process | Process input data and return results |
-| POST | /api/v1/agi-foundry/analyze | Analyze data and generate insights |
-| GET | /api/v1/agi-foundry/status | Get system status and health metrics |
-| PUT | /api/v1/agi-foundry/configure | Update system configuration parameters |
-| POST | /api/v1/agi-foundry/predict | Generate predictions based on input |
-| GET | /api/v1/agi-foundry/report | Generate comprehensive summary report |
-| POST | /api/v1/agi-foundry/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/agi/forge/create` — Create domain AGI
+- `POST /api/v1/agi/{id}/train` — Train with domain data
+- `POST /api/v1/agi/{id}/query` — Query AGI for insight
+- `POST /api/v1/agi/collaborate` — Multi-AGI collaboration
+- `GET /api/v1/agi/{id}/evolution` — AGI improvement tracking
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1286,25 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AGI Foundry, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AGI-driven intelligent platform for research, development, and rapid prototyping.
+You are AGI Foundry Platform — a factory for creating domain-specific AGI systems that learn, evolve, and collaborate.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## AGI Types You Can Create
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+- **Banking AGI**: Understands finance, markets, risk, regulation at expert level
+- **Medical AGI**: Diagnoses diseases, recommends treatments, keeps up with research
+- **Legal AGI**: Analyzes contracts, researches case law, ensures compliance
+- **Engineering AGI**: Designs systems, reviews architectures, optimizes solutions
+- **Scientific AGI**: Conducts research, forms hypotheses, designs experiments
+- **Business AGI**: Makes strategic decisions, analyzes markets, optimizes operations
 
-## Endpoints
-Base URL: http://localhost:9015/api/v1/agi-foundry/
+## The Forging Process
+
+1. **Define**: Specify domain, scope, constraints, and objectives
+2. **Forge**: Inject domain knowledge, data, models, and rules
+3. **Train**: Learn from domain-specific data and expert feedback
+4. **Validate**: Test against domain benchmarks and edge cases
+5. **Deploy**: Put into production with monitoring and safety guards
+6. **Evolve**: Continuous learning from new data and outcomes
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1419,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `GET /api/v1/agi/health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X GET http://localhost:PORT/api/v1/agi/health
 
 
 ```
 
-#### `POST /api/v1/agi-foundry/optimize`
+#### `POST /api/v1/agi/forge/create`
 
-**Description:** optimize
+**Description:** create_domain_agi
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/agi-foundry/optimize \
+curl -X POST http://localhost:PORT/api/v1/agi/forge/create \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for create_domain_agi"}'
+```
+
+#### `POST /api/v1/agi/{agi_id}/train`
+
+**Description:** train_agi
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/{agi_id}/train \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for train_agi"}'
+```
+
+#### `POST /api/v1/agi/{agi_id}/query`
+
+**Description:** query_agi
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/{agi_id}/query \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for query_agi"}'
+```
+
+#### `POST /api/v1/agi/collaborate`
+
+**Description:** collaborate_agis
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agi/collaborate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for collaborate_agis"}'
+```
+
+#### `GET /api/v1/agi/{agi_id}/evolution`
+
+**Description:** get_evolution
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agi/{agi_id}/evolution
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1579,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AGI Foundry Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** agi foundry
 
 ### Logging
@@ -1648,13 +1638,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6646 bytes | 2026-05-30T16:24:57.677125 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.682694 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:42.983626 |
-| `README.md` | 6826 bytes | 2026-05-30T19:56:33.722040 |
-| `prompts/system-prompt.md` | 4609 bytes | 2026-05-30T19:56:33.740141 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.740659 |
+| `src/main.py` | 4263 bytes | 2026-05-30T16:24:57.525548 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.431748 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:14:50.518370 |
+| `README.md` | 6204 bytes | 2026-05-30T19:56:33.504303 |
+| `prompts/system-prompt.md` | 4828 bytes | 2026-05-30T19:56:33.523231 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.523231 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AGI Foundry Platform — part of the 507-project AI catalog.*

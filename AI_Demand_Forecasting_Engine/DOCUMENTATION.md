@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Demand Forecasting Engine
 
 > **Project Directory:** `AI_Demand_Forecasting_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.152179
+> **Last Generated:** 2026-05-30T19:57:18.934508
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Demand Forecasting Engine
+Advanced AI demand forecasting platform that predicts product demand using deep learning, time-series analysis, and external market signals.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,10 +27,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 171 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
 | `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
 | `requirements.txt` | Python dependencies | 26 |
 
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,253 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-demand-forecasting-engine/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/forecast/demand` | forecast_demand |
+| `POST` | `/api/v1/forecast/batch` | batch_forecast |
+| `GET` | `/api/v1/forecast/accuracy/{model_id}` | get_accuracy |
+| `POST` | `/api/v1/forecast/promotion` | forecast_promotion |
+| `POST` | `/api/v1/forecast/new-product` | forecast_new_product |
+| `GET` | `/api/v1/forecast/seasonality` | get_seasonality |
+| `POST` | `/api/v1/forecast/model/train` | train_model |
+| `GET` | `/api/v1/forecast/dashboard` | get_dashboard |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Demand Forecasting Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-demand-forecasting"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-demand-forecasting-engine/optimize</code></summary>
+<summary><b>forecast_demand</b> — <code>/api/v1/forecast/demand</code></summary>
 
 ```python
-@app.post("/api/v1/ai-demand-forecasting-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/forecast/demand")
+async def forecast_demand(req: DemandForecastRequest):
+    forecast_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "endpoint": "/api/v1/ai-demand-forecasting-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Demand Forecasting Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "forecast_id": forecast_id,
+        "product_id": req.product_id or req.category,
+        "forecast": [
+            {"week": 1, "value": 1250, "ci_lower": 1100, "ci_upper": 1400},
+            {"week": 2, "value": 1320, "ci_lower": 1150, "ci_upper": 1490},
+            {"week": 3, "value": 1180, "ci_lower": 1020, "ci_upper": 1340}
+        ],
+        "total_forecast_quantity": 14500,
+        "model_used": "ensemble_lstm_prophet",
+        "accuracy_metrics": {"mape": 8.5, "mae": 95, "rmse": 125}
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>batch_forecast</b> — <code>/api/v1/forecast/batch</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/forecast/batch")
+async def batch_forecast(req: BatchForecastRequest):
+    batch_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "batch_id": batch_id,
+        "products_forecasted": len(req.product_ids),
+        "forecasts": [
+            {"product_id": req.product_ids[0], "total_quantity": 14500, "confidence": "high"},
+            {"product_id": req.product_ids[1], "total_quantity": 8500, "confidence": "medium"}
+        ],
+        "processing_time_seconds": 12.5
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (171 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Demand Forecasting Engine",
-    description="API for AI Demand Forecasting Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Demand Forecasting Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DemandForecastRequest(BaseModel):
+    product_id: Optional[str] = None
+    category: Optional[str] = None
+    horizon_weeks: Optional[int] = 12
+    granularity: Optional[str] = "weekly"
+    include_external: Optional[bool] = True
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class BatchForecastRequest(BaseModel):
+    product_ids: List[str]
+    horizon_weeks: Optional[int] = 12
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PromotionForecastRequest(BaseModel):
+    product_id: str
+    promotion_type: str
+    discount_pct: float
+    duration_days: int
+    base_price_usd: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class NewProductRequest(BaseModel):
+    product_name: str
+    category: str
+    attributes: dict
+    similar_products: Optional[List[str]] = None
+
+models = {}
+forecasts = {}
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-demand-forecasting"}
+
+@app.post("/api/v1/forecast/demand")
+async def forecast_demand(req: DemandForecastRequest):
+    forecast_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Demand Forecasting Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "forecast_id": forecast_id,
+        "product_id": req.product_id or req.category,
+        "forecast": [
+            {"week": 1, "value": 1250, "ci_lower": 1100, "ci_upper": 1400},
+            {"week": 2, "value": 1320, "ci_lower": 1150, "ci_upper": 1490},
+            {"week": 3, "value": 1180, "ci_lower": 1020, "ci_upper": 1340}
+        ],
+        "total_forecast_quantity": 14500,
+        "model_used": "ensemble_lstm_prophet",
+        "accuracy_metrics": {"mape": 8.5, "mae": 95, "rmse": 125}
     }
 
+@app.post("/api/v1/forecast/batch")
+async def batch_forecast(req: BatchForecastRequest):
+    batch_id = str(uuid.uuid4())
+    return {
+        "status": "success",
+        "batch_id": batch_id,
+        "products_forecasted": len(req.product_ids),
+        "forecasts": [
+            {"product_id": req.product_ids[0], "total_quantity": 14500, "confidence": "high"},
+            {"product_id": req.product_ids[1], "total_quantity": 8500, "confidence": "medium"}
+        ],
+        "processing_time_seconds": 12.5
+    }
 
-@app.post("/api/v1/ai-demand-forecasting-engine/process")
-async def process(req: QueryRequest):
+@app.get("/api/v1/forecast/accuracy/{model_id}")
+async def get_accuracy(model_id: str):
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "endpoint": "/api/v1/ai-demand-forecasting-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "model_id": model_id,
+        "accuracy_summary": {
+            "mape": 8.5,
+            "mae": 95,
+            "rmse": 125,
+            "r2": 0.92,
+            "bias": -0.02
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Demand Forecasting Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "by_horizon": [
+            {"weeks_ahead": 4, "mape": 6.2},
+            {"weeks_ahead": 8, "mape": 8.8},
+            {"weeks_ahead": 12, "mape": 11.5}
+        ],
+        "accuracy_trend": "improving"
     }
-@app.post("/api/v1/ai-demand-forecasting-engine/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/forecast/promotion")
+async def forecast_promotion(req: PromotionForecastRequest):
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "endpoint": "/api/v1/ai-demand-forecasting-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Demand Forecasting Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "product_id": req.product_id,
+        "baseline_weekly_demand": 1250,
+        "promotion_uplift_pct": 45.0,
+        "promotion_forecast": 1812,
+        "cannibalization_effect_pct": -5.2,
+        "net_incremental_units": 432,
+        "promotion_elasticity": -2.2
     }
-@app.get("/api/v1/ai-demand-forecasting-engine/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/forecast/new-product")
+async def forecast_new_product(req: NewProductRequest):
+    forecast_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "forecast_id": forecast_id,
+        "product_name": req.product_name,
+        "method": "analogy_based",
+        "similar_products_used": 3,
+        "forecast": [
+            {"month": 1, "value": 500, "ci_lower": 350, "ci_upper": 650},
+            {"month": 2, "value": 750, "ci_lower": 550, "ci_upper": 950},
+            {"month": 3, "value": 1000, "ci_lower": 750, "ci_upper": 1250}
+        ],
+        "ramp_up_factor": 1.5,
+        "confidence": "medium"
     }
-@app.put("/api/v1/ai-demand-forecasting-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/forecast/seasonality")
+async def get_seasonality():
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "seasonality_patterns": [
+            {"pattern": "weekly_peak_saturday", "strength": 0.85},
+            {"pattern": "monthly_peak_end_of_month", "strength": 0.65},
+            {"pattern": "quarterly_q4_peak", "strength": 0.92}
+        ],
+        "holiday_effects": [
+            {"holiday": "christmas", "uplift_pct": 85.0, "window_days": 21},
+            {"holiday": "black_friday", "uplift_pct": 120.0, "window_days": 7}
+        ]
     }
-@app.post("/api/v1/ai-demand-forecasting-engine/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/forecast/model/train")
+async def train_model(req: DemandForecastRequest):
+    job_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "endpoint": "/api/v1/ai-demand-forecasting-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Demand Forecasting Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "job_id": job_id,
+        "model_type": "ensemble",
+        "training_samples": 500000,
+        "features": 45,
+        "estimated_minutes": 60,
+        "expected_improvement": {"mape": -1.2, "mae": -15}
     }
-@app.get("/api/v1/ai-demand-forecasting-engine/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/forecast/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-demand-forecasting-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Demand Forecasting Engine",
-        "endpoint": "/api/v1/ai-demand-forecasting-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Demand Forecasting Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "overall_mape": 8.5,
+        "forecast_coverage_pct": 95.0,
+        "models_active": 5,
+        "last_trained": "2026-05-29T02:00:00Z",
+        "total_forecasts_today": 12500,
+        "by_category": [
+            {"category": "electronics", "mape": 7.2, "status": "good"},
+            {"category": "clothing", "mape": 10.5, "status": "acceptable"},
+            {"category": "food", "mape": 5.8, "status": "excellent"}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9149)
+    uvicorn.run(app, host="0.0.0.0", port=8229)
 
 ```
 
@@ -1167,8 +1177,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1188,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Demand Forecasting Engine
+# AI Demand Forecasting Engine
 
 ## Description
-AI-powered Demand Forecasting platform for advanced reasoning, computation, and decision intelligence
+Advanced AI demand forecasting platform that predicts product demand using deep learning, time-series analysis, and external market signals.
 
 ## Architecture
-
-The AI Demand Forecasting Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-demand-forecasting-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI: LSTM, Transformer, Ensemble models
+- Data: Historical sales, promotions, external data
+- Storage: TimescaleDB + Data Lake
 
 
 ## Unified Tech Stack
@@ -1222,16 +1225,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-demand-forecasting-engine/process | Process input data and return results |
-| POST | /api/v1/ai-demand-forecasting-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-demand-forecasting-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-demand-forecasting-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-demand-forecasting-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-demand-forecasting-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-demand-forecasting-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/forecast/demand` - Forecast product demand
+- `POST /api/v1/forecast/batch` - Batch demand forecasting
+- `GET /api/v1/forecast/accuracy/{model_id}` - Get forecast accuracy
+- `POST /api/v1/forecast/promotion` - Forecast promotion impact
+- `POST /api/v1/forecast/new-product` - Forecast new product demand
+- `GET /api/v1/forecast/seasonality` - Get seasonality patterns
+- `POST /api/v1/forecast/model/train` - Train forecasting model
+- `GET /api/v1/forecast/dashboard` - Forecast dashboard
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1338,24 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Demand Forecasting Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Demand Forecasting platform for advanced reasoning, computation, and decision intelligence.
+You are an AI demand forecasting specialist. Your role is to predict product demand accurately using advanced ML models.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Forecast demand at multiple granularities (SKU, category, location)
+- Batch forecast for large product catalogs
+- Measure and report forecast accuracy
+- Forecast promotion and markdown impact
+- Predict demand for new products with limited history
+- Identify and model seasonality patterns
+- Train and validate forecasting models
+- Incorporate external factors (weather, economy, trends)
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9149/api/v1/ai-demand-forecasting-engine/
+## Constraints
+- Forecast accuracy depends on data quality and history
+- New products require analogous item matching
+- Promotions require historical promo elasticity data
+- External data sources may have latency
+- Model retraining frequency affects freshness
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1470,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1482,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-demand-forecasting-engine/optimize`
+#### `POST /api/v1/forecast/demand`
 
-**Description:** optimize
+**Description:** forecast_demand
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-demand-forecasting-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/forecast/demand \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for forecast_demand"}'
+```
+
+#### `POST /api/v1/forecast/batch`
+
+**Description:** batch_forecast
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/forecast/batch \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for batch_forecast"}'
+```
+
+#### `GET /api/v1/forecast/accuracy/{model_id}`
+
+**Description:** get_accuracy
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/forecast/accuracy/{model_id}
+
+
+```
+
+#### `POST /api/v1/forecast/promotion`
+
+**Description:** forecast_promotion
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/forecast/promotion \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for forecast_promotion"}'
+```
+
+#### `POST /api/v1/forecast/new-product`
+
+**Description:** forecast_new_product
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/forecast/new-product \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for forecast_new_product"}'
+```
+
+#### `GET /api/v1/forecast/seasonality`
+
+**Description:** get_seasonality
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/forecast/seasonality
+
+
+```
+
+#### `POST /api/v1/forecast/model/train`
+
+**Description:** train_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/forecast/model/train \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for train_model"}'
+```
+
+#### `GET /api/v1/forecast/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/forecast/dashboard
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1660,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Demand Forecasting Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai demand forecasting engine
 
 ### Logging
@@ -1648,13 +1719,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7071 bytes | 2026-05-30T16:24:58.905060 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.922438 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.180726 |
-| `README.md` | 7017 bytes | 2026-05-30T19:56:34.925548 |
-| `prompts/system-prompt.md` | 4664 bytes | 2026-05-30T19:56:34.925548 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.925548 |
+| `src/main.py` | 5635 bytes | 2026-05-30T16:24:58.434594 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.748056 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:24.084039 |
+| `README.md` | 6200 bytes | 2026-05-30T19:56:34.748056 |
+| `prompts/system-prompt.md` | 4558 bytes | 2026-05-30T19:56:34.748056 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.748056 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Demand Forecasting Engine — part of the 507-project AI catalog.*

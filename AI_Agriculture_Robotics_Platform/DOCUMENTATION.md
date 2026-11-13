@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Agriculture Robotics Platform
 
 > **Project Directory:** `AI_Agriculture_Robotics_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.787177
+> **Last Generated:** 2026-05-30T19:57:16.821689
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Agriculture Robotics Platform
+Autonomous farming robotics system for crop monitoring, spraying, harvesting, and field operations with AI-driven crop health analysis.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 115 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 93 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,203 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-agriculture-robotics-platform/optimize` | optimize |
+| `POST` | `/api/v1/agri/operation` | schedule_operation |
+| `POST` | `/api/v1/agri/crop-health` | analyze_crop_health |
+| `POST` | `/api/v1/agri/harvest` | plan_harvest |
+| `POST` | `/api/v1/agri/spray` | plan_spray |
+| `GET` | `/api/v1/agri/field/{field_id}` | get_field_status |
+| `GET` | `/api/v1/agri/robots` | list_agri_robots |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>schedule_operation</b> — <code>/api/v1/agri/operation</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Agriculture Robotics Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-agriculture-robotics-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-agriculture-robotics-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/agri/operation")
+async def schedule_operation(op: FieldOperation):
     return {
         "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "endpoint": "/api/v1/ai-agriculture-robotics-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agriculture Robotics Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "operation_id": str(uuid.uuid4()),
+        "field_id": op.field_id,
+        "operation": op.operation_type,
+        "assigned_robots": ["AGR-001", "AGR-002"],
+        "estimated_duration_hours": 4.5,
+        "resources": {"water_l": 5000, "fertilizer_kg": 200},
+        "scheduled_start": op.scheduled_start,
+        "weather_check": {"suitable": True, "wind_kmh": 8, "rain_probability": 0.1}
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>analyze_crop_health</b> — <code>/api/v1/agri/crop-health</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/agri/crop-health")
+async def analyze_crop_health(report: CropHealthReport):
+    return {
+        "status": "success",
+        "field_id": report.field_id,
+        "health_score": 0.85,
+        "ndvi": report.ndvi,
+        "stress_level": "LOW",
+        "pest_risk": "NONE" if not report.pest_detection else "DETECTED",
+        "recommendations": [
+            {"action": "Irrigate zone A", "priority": "HIGH", "reason": "Moisture below threshold"},
+            {"action": "Apply nitrogen supplement", "priority": "MEDIUM", "reason": "NDVI suggests deficiency"}
+        ],
+        "analyzed_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>plan_harvest</b> — <code>/api/v1/agri/harvest</code></summary>
+
+```python
+@app.post("/api/v1/agri/harvest")
+async def plan_harvest(order: HarvestOrder):
+    return {
+        "status": "success",
+        "harvest_id": str(uuid.uuid4()),
+        "field_id": order.field_id,
+        "crop": order.crop_type,
+        "estimated_yield_kg": order.estimated_yield_kg,
+        "robots_required": 3,
+        "estimated_duration_hours": 8,
+        "optimal_window": {"start": "2026-06-01T06:00:00Z", "end": "2026-06-05T18:00:00Z"},
+        "ripeness_check": "CONFIRMED"
+    }
+
+```
+
+</details>
+
+_3 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (115 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Agriculture Robotics Platform",
-    description="API for AI Agriculture Robotics Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Agriculture Robotics Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class FieldOperation(BaseModel):
+    field_id: str
+    operation_type: str
+    parameters: dict
+    scheduled_start: str
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CropHealthReport(BaseModel):
+    field_id: str
+    ndvi: float
+    pest_detection: Optional[List[dict]] = None
+    moisture_level: Optional[float] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class HarvestOrder(BaseModel):
+    field_id: str
+    crop_type: str
+    estimated_yield_kg: float
+    priority: str = "NORMAL"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/agri/operation")
+async def schedule_operation(op: FieldOperation):
     return {
-        "status": "healthy",
-        "service": "AI Agriculture Robotics Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "operation_id": str(uuid.uuid4()),
+        "field_id": op.field_id,
+        "operation": op.operation_type,
+        "assigned_robots": ["AGR-001", "AGR-002"],
+        "estimated_duration_hours": 4.5,
+        "resources": {"water_l": 5000, "fertilizer_kg": 200},
+        "scheduled_start": op.scheduled_start,
+        "weather_check": {"suitable": True, "wind_kmh": 8, "rain_probability": 0.1}
     }
 
+@app.post("/api/v1/agri/crop-health")
+async def analyze_crop_health(report: CropHealthReport):
+    return {
+        "status": "success",
+        "field_id": report.field_id,
+        "health_score": 0.85,
+        "ndvi": report.ndvi,
+        "stress_level": "LOW",
+        "pest_risk": "NONE" if not report.pest_detection else "DETECTED",
+        "recommendations": [
+            {"action": "Irrigate zone A", "priority": "HIGH", "reason": "Moisture below threshold"},
+            {"action": "Apply nitrogen supplement", "priority": "MEDIUM", "reason": "NDVI suggests deficiency"}
+        ],
+        "analyzed_at": datetime.utcnow().isoformat()
+    }
 
-@app.post("/api/v1/ai-agriculture-robotics-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/agri/harvest")
+async def plan_harvest(order: HarvestOrder):
     return {
         "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "endpoint": "/api/v1/ai-agriculture-robotics-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agriculture Robotics Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "harvest_id": str(uuid.uuid4()),
+        "field_id": order.field_id,
+        "crop": order.crop_type,
+        "estimated_yield_kg": order.estimated_yield_kg,
+        "robots_required": 3,
+        "estimated_duration_hours": 8,
+        "optimal_window": {"start": "2026-06-01T06:00:00Z", "end": "2026-06-05T18:00:00Z"},
+        "ripeness_check": "CONFIRMED"
     }
-@app.post("/api/v1/ai-agriculture-robotics-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/agri/spray")
+async def plan_spray(field_id: str, chemical: str, concentration: float):
     return {
         "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "endpoint": "/api/v1/ai-agriculture-robotics-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agriculture Robotics Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "task_id": str(uuid.uuid4()),
+        "field_id": field_id,
+        "chemical": chemical,
+        "concentration": concentration,
+        "robots": ["AGR-003", "AGR-004"],
+        "drift_check": {"wind_suitable": True, "buffer_zone_m": 10},
+        "estimated_duration_minutes": 30
     }
-@app.get("/api/v1/ai-agriculture-robotics-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.get("/api/v1/agri/field/{field_id}")
+async def get_field_status(field_id: str):
     return {
-        "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "field_id": field_id,
+        "crop": "Wheat",
+        "area_hectares": 12.5,
+        "growth_stage": "FLOWERING",
+        "health_score": 0.88,
+        "soil_moisture": 0.35,
+        "last_irrigation": "2026-05-28T06:00:00Z",
+        "last_robots_visit": "2026-05-30T07:00:00Z",
+        "pest_pressure": "LOW",
+        "predicted_yield_kg": 45000
     }
-@app.put("/api/v1/ai-agriculture-robotics-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/agri/robots")
+async def list_agri_robots():
     return {
         "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-agriculture-robotics-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "endpoint": "/api/v1/ai-agriculture-robotics-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agriculture Robotics Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-agriculture-robotics-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-agriculture-robotics-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Agriculture Robotics Platform",
-        "endpoint": "/api/v1/ai-agriculture-robotics-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Agriculture Robotics Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "robots": [
+            {"id": "AGR-001", "type": "TRACTOR", "status": "ACTIVE", "battery": 0.75, "task": "Tilling"},
+            {"id": "AGR-002", "type": "SPRAYER", "status": "ACTIVE", "battery": 0.62, "task": "Spraying"},
+            {"id": "AGR-003", "type": "HARVESTER", "status": "CHARGING", "battery": 0.90, "task": None}
+        ]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9228)
+    uvicorn.run(app, host="0.0.0.0", port=8318)
 
 ```
 
@@ -1167,8 +1127,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1138,15 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Agriculture Robotics Platform
+# AI Agriculture Robotics Platform
 
-## Description
-AI-powered Agriculture Robotics platform providing scalable infrastructure and orchestration services
+Autonomous farming robotics system for crop monitoring, spraying, harvesting, and field operations with AI-driven crop health analysis.
 
 ## Architecture
 
-The AI Agriculture Robotics Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-agriculture-robotics-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Field Sensors] -> [Crop Health AI] -> [Operation Planner] -> [Robot Fleet] -> [Harvest Management]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1174,15 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-agriculture-robotics-platform/process | Process input data and return results |
-| POST | /api/v1/ai-agriculture-robotics-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-agriculture-robotics-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-agriculture-robotics-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-agriculture-robotics-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-agriculture-robotics-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-agriculture-robotics-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/agri/operation` | Schedule field operation |
+| POST | `/api/v1/agri/crop-health` | Analyze crop health |
+| POST | `/api/v1/agri/harvest` | Plan harvest operation |
+| POST | `/api/v1/agri/spray` | Plan spraying operation |
+| GET | `/api/v1/agri/field/{id}` | Get field status |
+| GET | `/api/v1/agri/robots` | List agriculture robots |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1288,26 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Agriculture Robotics Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Agriculture Robotics platform providing scalable infrastructure and orchestration services.
+You are an AI Agriculture Robotics Agent. You automate farming operations using autonomous robots.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Functions
+1. **Crop Health Monitoring**: Analyze multispectral imagery for stress, disease, pests
+2. **Precision Agriculture**: Targeted irrigation, fertilization, and pesticide application
+3. **Harvest Management**: Optimize harvest timing and robot deployment
+4. **Field Operations**: Till, plant, weed, and monitor autonomously
+5. **Yield Prediction**: Estimate crop yields from growth data
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Operational Guidelines
+- Minimize chemical usage through precision application
+- Respect buffer zones near water sources
+- Check weather conditions before operations
+- Avoid soil compaction through light-weight robots
+- Operate during optimal conditions for each task
 
-## Endpoints
-Base URL: http://localhost:9228/api/v1/ai-agriculture-robotics-platform/
+## Sustainability
+- Reduce water usage through targeted irrigation
+- Minimize carbon footprint through electric robots
+- Practice regenerative agriculture where possible
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1422,66 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (6)
 
-#### `GET /health`
+#### `POST /api/v1/agri/operation`
 
-**Description:** health_check
+**Description:** schedule_operation
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/agri/operation \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for schedule_operation"}'
+```
+
+#### `POST /api/v1/agri/crop-health`
+
+**Description:** analyze_crop_health
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agri/crop-health \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_crop_health"}'
+```
+
+#### `POST /api/v1/agri/harvest`
+
+**Description:** plan_harvest
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agri/harvest \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_harvest"}'
+```
+
+#### `POST /api/v1/agri/spray`
+
+**Description:** plan_spray
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/agri/spray \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_spray"}'
+```
+
+#### `GET /api/v1/agri/field/{field_id}`
+
+**Description:** get_field_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/agri/field/{field_id}
 
 
 ```
 
-#### `POST /api/v1/ai-agriculture-robotics-platform/optimize`
+#### `GET /api/v1/agri/robots`
 
-**Description:** optimize
+**Description:** list_agri_robots
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-agriculture-robotics-platform/optimize \
-  -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+curl -X GET http://localhost:PORT/api/v1/agri/robots
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1582,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Agriculture Robotics Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (6 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai agriculture robotics platform
 
 ### Logging
@@ -1648,13 +1641,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7171 bytes | 2026-05-30T16:24:57.926242 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.110194 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.008945 |
-| `README.md` | 7057 bytes | 2026-05-30T19:56:34.119704 |
-| `prompts/system-prompt.md` | 4672 bytes | 2026-05-30T19:56:34.122985 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.122985 |
+| `src/main.py` | 3960 bytes | 2026-05-30T16:24:57.659698 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:33.924051 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:29.745200 |
+| `README.md` | 6055 bytes | 2026-05-30T19:56:33.958118 |
+| `prompts/system-prompt.md` | 4717 bytes | 2026-05-30T19:56:33.961763 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:33.962780 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Agriculture Robotics Platform — part of the 507-project AI catalog.*

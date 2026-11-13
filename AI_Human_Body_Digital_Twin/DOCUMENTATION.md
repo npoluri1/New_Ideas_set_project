@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Human Body Digital Twin
 
 > **Project Directory:** `AI_Human_Body_Digital_Twin`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.423955
+> **Last Generated:** 2026-05-30T19:57:19.855654
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Human Body Digital Twin
+Personalized virtual replica of the human body integrating multi-omics data, medical imaging, wearable data, and physiological models for predictive health monitoring and personalized medicine.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 65 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,125 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-human-body-digital-twin/optimize` | optimize |
+| `POST` | `/api/v1/digitaltwin/create` | create_twin |
+| `POST` | `/api/v1/digitaltwin/update` | update_twin |
+| `POST` | `/api/v1/digitaltwin/heart` | heart_simulation |
+| `POST` | `/api/v1/digitaltwin/lungs` | lung_simulation |
+| `POST` | `/api/v1/digitaltwin/predict` | predict_health |
+| `POST` | `/api/v1/digitaltwin/treat` | test_treatment |
+| `GET` | `/api/v1/digitaltwin/monitor` | health_monitoring |
+| `GET` | `/api/v1/digitaltwin/report` | twin_health_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_twin</b> — <code>/api/v1/digitaltwin/create</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Human Body Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/create")
+async def create_twin(req: CreateTwinRequest):
+    twin_id = f"DT-{len(twins_db)+1:08d}"
+    twins_db[twin_id] = {"patient_id": req.patient_id, "created_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"twin_id": twin_id, "patient_id": req.patient_id, "data_sources_integrated": req.available_data, "completeness_score": 0.85, "organs_modeled": ["Heart", "Lungs", "Liver", "Kidneys", "Brain"], "simulation_ready": True}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-human-body-digital-twin/optimize</code></summary>
+<summary><b>update_twin</b> — <code>/api/v1/digitaltwin/update</code></summary>
 
 ```python
-@app.post("/api/v1/ai-human-body-digital-twin/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/update")
+async def update_twin(patient_id: str, new_data: dict):
+    return {"status": "success", "result": {"patient_id": patient_id, "updated_fields": list(new_data.keys()), "updated_at": datetime.now().isoformat(), "model_version": "v2.3", "recalibration_needed": True}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>heart_simulation</b> — <code>/api/v1/digitaltwin/heart</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/digitaltwin/heart")
+async def heart_simulation(req: OrganRequest):
+    return {"status": "success", "result": {"organ": "heart", "parameters": {"heart_rate": 72, "blood_pressure": "120/80", "ejection_fraction": 0.62, "cardiac_output": 5.2}, "simulation": {"hemodynamics": {"ao_pressure": 120, "lv_pressure": 125, "la_pressure": 8}, "electrophysiology": {"ecg": "normal_sinus", "qt_interval": 380, "risk_of_arrhythmia": 0.02}}, "age_predicted_risk": {"heart_failure_10yr": 0.03, "cad_risk": 0.08}}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (65 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Human Body Digital Twin",
-    description="API for AI Human Body Digital Twin - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Human Body Digital Twin", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CreateTwinRequest(BaseModel):
+    patient_id: str
+    demographics: dict
+    medical_history: Optional[List[str]] = None
+    available_data: List[str]
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class OrganRequest(BaseModel):
+    patient_id: str
+    organ: str
+    simulation_params: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PredictRequest(BaseModel):
+    patient_id: str
+    prediction_type: str
+    time_horizon_years: int
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+twins_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Human Body Digital Twin",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/create")
+async def create_twin(req: CreateTwinRequest):
+    twin_id = f"DT-{len(twins_db)+1:08d}"
+    twins_db[twin_id] = {"patient_id": req.patient_id, "created_at": datetime.now().isoformat()}
+    return {"status": "success", "result": {"twin_id": twin_id, "patient_id": req.patient_id, "data_sources_integrated": req.available_data, "completeness_score": 0.85, "organs_modeled": ["Heart", "Lungs", "Liver", "Kidneys", "Brain"], "simulation_ready": True}}
 
+@app.post("/api/v1/digitaltwin/update")
+async def update_twin(patient_id: str, new_data: dict):
+    return {"status": "success", "result": {"patient_id": patient_id, "updated_fields": list(new_data.keys()), "updated_at": datetime.now().isoformat(), "model_version": "v2.3", "recalibration_needed": True}}
 
-@app.post("/api/v1/ai-human-body-digital-twin/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-human-body-digital-twin/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-human-body-digital-twin/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-human-body-digital-twin/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-human-body-digital-twin/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Human Body Digital Twin",
-        "endpoint": "/api/v1/ai-human-body-digital-twin/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Human Body Digital Twin-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/digitaltwin/heart")
+async def heart_simulation(req: OrganRequest):
+    return {"status": "success", "result": {"organ": "heart", "parameters": {"heart_rate": 72, "blood_pressure": "120/80", "ejection_fraction": 0.62, "cardiac_output": 5.2}, "simulation": {"hemodynamics": {"ao_pressure": 120, "lv_pressure": 125, "la_pressure": 8}, "electrophysiology": {"ecg": "normal_sinus", "qt_interval": 380, "risk_of_arrhythmia": 0.02}}, "age_predicted_risk": {"heart_failure_10yr": 0.03, "cad_risk": 0.08}}}
+
+@app.post("/api/v1/digitaltwin/lungs")
+async def lung_simulation(req: OrganRequest):
+    return {"status": "success", "result": {"organ": "lungs", "parameters": {"fev1": 3.2, "fvc": 4.1, "ratio": 0.78, "dlco": 85}, "simulation": {"ventilation_perfusion": {"vq_match": 0.92}, "gas_exchange": {"pao2": 95, "paco2": 40, "spo2": 0.98}}, "risk_assessment": {"copd_risk": 0.05, "pulmonary_hypertension_risk": 0.01}}}
+
+@app.post("/api/v1/digitaltwin/predict")
+async def predict_health(req: PredictRequest):
+    return {"status": "success", "result": {"patient_id": req.patient_id, "prediction_type": req.prediction_type, "time_horizon": f"{req.time_horizon_years} years", "predicted_outcomes": [{"condition": "Type 2 Diabetes", "risk": 0.12, "preventive_actions": ["HbA1c monitoring", "Weight management"]}, {"condition": "Hypertension", "risk": 0.25}], "overall_health_score": 82, "health_score_trend": "stable"}}
+
+@app.post("/api/v1/digitaltwin/treat")
+async def test_treatment(patient_id: str, treatment_plan: dict):
+    return {"status": "success", "result": {"patient_id": patient_id, "treatment": treatment_plan.get("name"), "simulated_outcomes": {"efficacy": 0.75, "side_effects": [{"effect": "Nausea", "probability": 0.15, "severity": "mild"}], "projected_biomarker_response": ["LDL reduction of 35%", "HbA1c reduction of 1.2%"]}, "alternative_treatments": [{"name": "Alternative A", "efficacy": 0.68, "side_effect_profile": "better"}]}}
+
+@app.get("/api/v1/digitaltwin/monitor")
+async def health_monitoring(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "last_updated": datetime.now().isoformat(), "vital_signs": {"heart_rate": 72, "blood_pressure": "120/80", "spo2": 0.98, "glucose": 95}, "wearable_data": {"steps": 8500, "sleep_hours": 7.2, "hrv": 45}, "alerts": [], "trends": {"weight": "stable", "activity": "increasing"}}}
+
+@app.get("/api/v1/digitaltwin/report")
+async def twin_health_report(patient_id: str):
+    return {"status": "success", "result": {"patient_id": patient_id, "report_type": "digital_twin_health", "generated_at": datetime.now().isoformat(), "overall_health_score": 82, "organ_summary": [{"organ": "Heart", "health_score": 85, "risk": "low"}, {"organ": "Lungs", "health_score": 88, "risk": "low"}, {"organ": "Liver", "health_score": 78, "risk": "moderate"}], "predictive_insights": ["Diabetes risk stable", "Cardiovascular risk decreasing with activity"], "recommendations": ["Maintain current exercise regimen", "Increase fiber intake"]}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9116)
+    uvicorn.run(app, host="0.0.0.0", port=8189)
 
 ```
 
@@ -1167,8 +1048,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1059,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Human Body Digital Twin
+# AI Human Body Digital Twin
 
 ## Description
-AI-powered Human Body Digital platform for digital simulation, modeling, and real-time mirroring
+Personalized virtual replica of the human body integrating multi-omics data, medical imaging, wearable data, and physiological models for predictive health monitoring and personalized medicine.
 
 ## Architecture
-
-The AI Human Body Digital Twin follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-human-body-digital-twin/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Data Integration**: Multi-modal data fusion (genomics, proteomics, imaging, wearables)
+- **Organ Models**: Individual digital twins for heart, lungs, liver, kidneys, brain
+- **Physiological Simulation**: Whole-body physiology and pharmacokinetics
+- **Predictive Health**: Disease risk prediction and prevention
+- **Intervention Testing**: In silico treatment testing
 
 
 ## Unified Tech Stack
@@ -1222,16 +1097,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-human-body-digital-twin/process | Process input data and return results |
-| POST | /api/v1/ai-human-body-digital-twin/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-human-body-digital-twin/status | Get system status and health metrics |
-| PUT | /api/v1/ai-human-body-digital-twin/configure | Update system configuration parameters |
-| POST | /api/v1/ai-human-body-digital-twin/predict | Generate predictions based on input |
-| GET | /api/v1/ai-human-body-digital-twin/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-human-body-digital-twin/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/digitaltwin/create` | POST | Create digital twin |
+| `/api/v1/digitaltwin/update` | POST | Update with new data |
+| `/api/v1/digitaltwin/heart` | POST | Heart model simulation |
+| `/api/v1/digitaltwin/lungs` | POST | Lung model simulation |
+| `/api/v1/digitaltwin/predict` | POST | Predict health outcome |
+| `/api/v1/digitaltwin/treat` | POST | In silico treatment test |
+| `/api/v1/digitaltwin/monitor` | GET | Health monitoring summary |
+| `/api/v1/digitaltwin/report` | GET | Digital twin health report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1212,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Human Body Digital Twin, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Human Body Digital platform for digital simulation, modeling, and real-time mirroring.
+You are the AI Human Body Digital Twin agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Twin Creation: Build personalized virtual patient from multi-modal data.
+2. Organ Simulation: Run real-time simulations of individual organs.
+3. Health Prediction: Forecast disease risk and health trajectories.
+4. Treatment Testing: Simulate interventions before real-world application.
+5. Continuous Monitoring: Integrate wearable data for real-time updates.
+6. Preventive Health: Recommend personalized preventive measures.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9116/api/v1/ai-human-body-digital-twin/
+Guidelines:
+- Incorporate all available data for maximum accuracy.
+- Update models continuously with new data streams.
+- Provide uncertainty quantification for all predictions.
+- Ensure data privacy and HIPAA compliance.
+- Support FDA/regulatory standards for in silico trials.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1341,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/digitaltwin/create`
 
-**Description:** health_check
+**Description:** create_twin
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/create \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_twin"}'
+```
+
+#### `POST /api/v1/digitaltwin/update`
+
+**Description:** update_twin
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/update \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for update_twin"}'
+```
+
+#### `POST /api/v1/digitaltwin/heart`
+
+**Description:** heart_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/heart \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for heart_simulation"}'
+```
+
+#### `POST /api/v1/digitaltwin/lungs`
+
+**Description:** lung_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/lungs \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for lung_simulation"}'
+```
+
+#### `POST /api/v1/digitaltwin/predict`
+
+**Description:** predict_health
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/predict \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for predict_health"}'
+```
+
+#### `POST /api/v1/digitaltwin/treat`
+
+**Description:** test_treatment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/digitaltwin/treat \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for test_treatment"}'
+```
+
+#### `GET /api/v1/digitaltwin/monitor`
+
+**Description:** health_monitoring
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/digitaltwin/monitor
 
 
 ```
 
-#### `POST /api/v1/ai-human-body-digital-twin/optimize`
+#### `GET /api/v1/digitaltwin/report`
 
-**Description:** optimize
+**Description:** twin_health_report
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-human-body-digital-twin/optimize \
-  -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+curl -X GET http://localhost:PORT/api/v1/digitaltwin/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1521,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Human Body Digital Twin** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai human body digital twin
 
 ### Logging
@@ -1648,13 +1580,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:59.870085 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.490719 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.371142 |
-| `README.md` | 6992 bytes | 2026-05-30T19:56:35.493983 |
-| `prompts/system-prompt.md` | 4655 bytes | 2026-05-30T19:56:35.495071 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.495581 |
+| `src/main.py` | 4651 bytes | 2026-05-30T16:24:59.132163 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.194634 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:02:25.236307 |
+| `README.md` | 6553 bytes | 2026-05-30T19:56:35.205180 |
+| `prompts/system-prompt.md` | 4545 bytes | 2026-05-30T19:56:35.205180 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.205180 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Human Body Digital Twin — part of the 507-project AI catalog.*

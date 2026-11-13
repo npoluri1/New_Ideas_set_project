@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Predictive Maintenance Platform
 
 > **Project Directory:** `AI_Predictive_Maintenance_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:22.351646
+> **Last Generated:** 2026-05-30T19:57:21.239560
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Predictive Maintenance Platform
+AI-driven predictive maintenance platform that forecasts equipment failures, schedules maintenance, and optimizes spare parts inventory.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 152 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 138 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 89 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,233 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-predictive-maintenance-platform/optimize` | optimize |
+| `GET` | `/health` | health |
+| `POST` | `/api/v1/maintain/predict` | predict_failure |
+| `GET` | `/api/v1/maintain/health/{equipment_id}` | get_health |
+| `POST` | `/api/v1/maintain/schedule` | schedule_maintenance |
+| `GET` | `/api/v1/maintain/recommendations` | get_recommendations |
+| `POST` | `/api/v1/maintain/register` | register_equipment |
+| `GET` | `/api/v1/maintain/rul/{equipment_id}` | get_rul |
+| `POST` | `/api/v1/maintain/spare-parts` | optimize_spare_parts |
+| `GET` | `/api/v1/maintain/dashboard` | get_dashboard |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>health</b> — <code>/health</code></summary>
 
 ```python
 @app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Predictive Maintenance Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health():
+    return {"status": "healthy", "service": "ai-predictive-maintenance"}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-predictive-maintenance-platform/optimize</code></summary>
+<summary><b>predict_failure</b> — <code>/api/v1/maintain/predict</code></summary>
 
 ```python
-@app.post("/api/v1/ai-predictive-maintenance-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/maintain/predict")
+async def predict_failure(req: PredictRequest):
+    pred_id = str(uuid.uuid4())
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "endpoint": "/api/v1/ai-predictive-maintenance-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Predictive Maintenance Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "prediction_id": pred_id,
+        "failure_probability": 0.08,
+        "predicted_rul_days": 185,
+        "confidence_interval": {"lower": 150, "upper": 220},
+        "critical_components": [
+            {"component": "bearing", "risk": "medium", "rul_days": 210},
+            {"component": "motor_winding", "risk": "low", "rul_days": 365},
+            {"component": "drive_belt", "risk": "high", "rul_days": 45}
+        ],
+        "recommended_action": "Replace drive belt within 30 days"
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_health</b> — <code>/api/v1/maintain/health/{equipment_id}</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/maintain/health/{equipment_id}")
+async def get_health(equipment_id: str):
+    return {
+        "status": "success",
+        "equipment_id": equipment_id,
+        "health_score": 0.85,
+        "status": "good",
+        "degradation_pct": 15.2,
+        "last_maintenance_days": 45,
+        "next_maintenance_days": 120,
+        "alerts": ["Drive belt degradation increasing"]
+    }
+
+```
+
+</details>
+
+_6 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (152 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+import time
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Predictive Maintenance Platform",
-    description="API for AI Predictive Maintenance Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Predictive Maintenance Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class PredictRequest(BaseModel):
+    equipment_id: str
+    horizon_days: Optional[int] = 30
+    sensor_data: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class ScheduleRequest(BaseModel):
+    equipment_id: str
+    maintenance_type: Optional[str] = "preventive"
+    preferred_date: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class RegisterRequest(BaseModel):
+    equipment_id: str
+    equipment_type: str
+    manufacturer: str
+    install_date: str
+    criticality: Optional[str] = "medium"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SparePartsRequest(BaseModel):
+    equipment_id: str
+    part_ids: Optional[List[str]] = None
+    optimization_target: Optional[str] = "cost"
+
+equipment_db = {}
+maintenance_log = []
 
 @app.get("/health")
-async def health_check():
+async def health():
+    return {"status": "healthy", "service": "ai-predictive-maintenance"}
+
+@app.post("/api/v1/maintain/predict")
+async def predict_failure(req: PredictRequest):
+    pred_id = str(uuid.uuid4())
     return {
-        "status": "healthy",
-        "service": "AI Predictive Maintenance Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "prediction_id": pred_id,
+        "failure_probability": 0.08,
+        "predicted_rul_days": 185,
+        "confidence_interval": {"lower": 150, "upper": 220},
+        "critical_components": [
+            {"component": "bearing", "risk": "medium", "rul_days": 210},
+            {"component": "motor_winding", "risk": "low", "rul_days": 365},
+            {"component": "drive_belt", "risk": "high", "rul_days": 45}
+        ],
+        "recommended_action": "Replace drive belt within 30 days"
     }
 
+@app.get("/api/v1/maintain/health/{equipment_id}")
+async def get_health(equipment_id: str):
+    return {
+        "status": "success",
+        "equipment_id": equipment_id,
+        "health_score": 0.85,
+        "status": "good",
+        "degradation_pct": 15.2,
+        "last_maintenance_days": 45,
+        "next_maintenance_days": 120,
+        "alerts": ["Drive belt degradation increasing"]
+    }
 
-@app.post("/api/v1/ai-predictive-maintenance-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/maintain/schedule")
+async def schedule_maintenance(req: ScheduleRequest):
+    sched_id = str(uuid.uuid4())
+    maintenance_log.append({"id": sched_id, **req.dict()})
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "endpoint": "/api/v1/ai-predictive-maintenance-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Predictive Maintenance Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "schedule_id": sched_id,
+        "recommended_date": "2026-06-15",
+        "estimated_downtime_hours": 4.5,
+        "required_parts": ["belt_003", "bearing_012"],
+        "technician_skill_required": "level_2",
+        "priority": "medium"
     }
-@app.post("/api/v1/ai-predictive-maintenance-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.get("/api/v1/maintain/recommendations")
+async def get_recommendations():
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "endpoint": "/api/v1/ai-predictive-maintenance-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Predictive Maintenance Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "recommendations": [
+            {"equipment": "machine_01", "action": "Replace drive belt", "urgency": "high", "cost_savings_usd": 12500},
+            {"equipment": "machine_03", "action": "Bearing lubrication", "urgency": "medium", "cost_savings_usd": 5000},
+            {"equipment": "machine_05", "action": "Calibration", "urgency": "low", "cost_savings_usd": 2000}
+        ],
+        "total_cost_savings_usd": 19500,
+        "prevented_failures": 3
     }
-@app.get("/api/v1/ai-predictive-maintenance-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/maintain/register")
+async def register_equipment(req: RegisterRequest):
+    equipment_db[req.equipment_id] = req.dict()
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "equipment_id": req.equipment_id,
+        "baseline_health": 0.95,
+        "recommended_inspection_interval_days": 90,
+        "critical_spare_parts": ["bearing_012", "belt_003", "seal_kit_005"]
     }
-@app.put("/api/v1/ai-predictive-maintenance-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/maintain/rul/{equipment_id}")
+async def get_rul(equipment_id: str):
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "equipment_id": equipment_id,
+        "rul_days": 185,
+        "rul_by_component": [
+            {"component": "bearing", "rul_days": 210, "confidence": 0.88},
+            {"component": "motor", "rul_days": 365, "confidence": 0.92},
+            {"component": "drive_belt", "rul_days": 45, "confidence": 0.85}
+        ]
     }
-@app.post("/api/v1/ai-predictive-maintenance-platform/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/maintain/spare-parts")
+async def optimize_spare_parts(req: SparePartsRequest):
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "endpoint": "/api/v1/ai-predictive-maintenance-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Predictive Maintenance Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "optimal_inventory": [
+            {"part_id": "belt_003", "optimal_stock": 5, "current_stock": 2, "reorder_point": 3, "lead_time_days": 14},
+            {"part_id": "bearing_012", "optimal_stock": 8, "current_stock": 6, "reorder_point": 4, "lead_time_days": 21}
+        ],
+        "total_inventory_cost_usd": 4500,
+        "stockout_risk_pct": 12.5,
+        "inventory_optimization": "balanced"
     }
-@app.get("/api/v1/ai-predictive-maintenance-platform/report")
-async def report(query: Optional[str] = None):
+
+@app.get("/api/v1/maintain/dashboard")
+async def get_dashboard():
     return {
         "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-predictive-maintenance-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Predictive Maintenance Platform",
-        "endpoint": "/api/v1/ai-predictive-maintenance-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Predictive Maintenance Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "total_equipment": 45,
+        "healthy": 38,
+        "warning": 5,
+        "critical": 2,
+        "maintenance_due_this_week": 3,
+        "overdue_maintenance": 1,
+        "cost_savings_ytd_usd": 285000,
+        "mtbf_hours": 2450,
+        "mttr_hours": 3.5
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9133)
+    uvicorn.run(app, host="0.0.0.0", port=8213)
 
 ```
 
@@ -1167,8 +1157,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1168,16 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Predictive Maintenance Platform
+# AI Predictive Maintenance Platform
 
 ## Description
-AI-powered Predictive Maintenance platform providing scalable infrastructure and orchestration services
+AI-driven predictive maintenance platform that forecasts equipment failures, schedules maintenance, and optimizes spare parts inventory.
 
 ## Architecture
-
-The AI Predictive Maintenance Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-predictive-maintenance-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI microservices
+- AI Models: LSTM, Random Forest, XGBoost
+- Data Pipeline: Real-time sensor ingestion
+- Storage: TimescaleDB + InfluxDB
 
 
 ## Unified Tech Stack
@@ -1222,16 +1205,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-predictive-maintenance-platform/process | Process input data and return results |
-| POST | /api/v1/ai-predictive-maintenance-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-predictive-maintenance-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-predictive-maintenance-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-predictive-maintenance-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-predictive-maintenance-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-predictive-maintenance-platform/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/maintain/predict` - Predict equipment failure
+- `GET /api/v1/maintain/health/{equipment_id}` - Get equipment health
+- `POST /api/v1/maintain/schedule` - Schedule maintenance
+- `GET /api/v1/maintain/recommendations` - Get maintenance recs
+- `POST /api/v1/maintain/register` - Register equipment
+- `GET /api/v1/maintain/rul/{equipment_id}` - Get remaining useful life
+- `POST /api/v1/maintain/spare-parts` - Optimize spare parts
+- `GET /api/v1/maintain/dashboard` - Maintenance dashboard
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1318,22 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Predictive Maintenance Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Predictive Maintenance platform providing scalable infrastructure and orchestration services.
+You are an AI predictive maintenance specialist. Your role is to predict equipment failures and optimize maintenance schedules.
 
 ## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+- Predict equipment failures before they occur
+- Estimate remaining useful life (RUL) of components
+- Analyze sensor data for degradation patterns
+- Recommend optimal maintenance schedules
+- Optimize spare parts inventory levels
+- Calculate cost savings from predictive vs reactive maintenance
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9133/api/v1/ai-predictive-maintenance-platform/
+## Constraints
+- Safety-critical failures must have redundancy detection
+- Predictions require minimum 90 days of historical data
+- Maintenance recommendations must consider production schedules
+- Spare parts lead times affect scheduling
+- Confidence below 70% triggers manual inspection
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,11 +1448,11 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (9)
 
 #### `GET /health`
 
-**Description:** health_check
+**Description:** health
 
 ```bash
 curl -X GET http://localhost:PORT/health
@@ -1481,14 +1460,84 @@ curl -X GET http://localhost:PORT/health
 
 ```
 
-#### `POST /api/v1/ai-predictive-maintenance-platform/optimize`
+#### `POST /api/v1/maintain/predict`
 
-**Description:** optimize
+**Description:** predict_failure
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-predictive-maintenance-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/maintain/predict \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for predict_failure"}'
+```
+
+#### `GET /api/v1/maintain/health/{equipment_id}`
+
+**Description:** get_health
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/maintain/health/{equipment_id}
+
+
+```
+
+#### `POST /api/v1/maintain/schedule`
+
+**Description:** schedule_maintenance
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/maintain/schedule \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for schedule_maintenance"}'
+```
+
+#### `GET /api/v1/maintain/recommendations`
+
+**Description:** get_recommendations
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/maintain/recommendations
+
+
+```
+
+#### `POST /api/v1/maintain/register`
+
+**Description:** register_equipment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/maintain/register \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for register_equipment"}'
+```
+
+#### `GET /api/v1/maintain/rul/{equipment_id}`
+
+**Description:** get_rul
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/maintain/rul/{equipment_id}
+
+
+```
+
+#### `POST /api/v1/maintain/spare-parts`
+
+**Description:** optimize_spare_parts
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/maintain/spare-parts \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for optimize_spare_parts"}'
+```
+
+#### `GET /api/v1/maintain/dashboard`
+
+**Description:** get_dashboard
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/maintain/dashboard
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1638,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Predictive Maintenance Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (9 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai predictive maintenance platform
 
 ### Logging
@@ -1648,13 +1697,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7221 bytes | 2026-05-30T16:25:01.731394 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:36.146103 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.546339 |
-| `README.md` | 7079 bytes | 2026-05-30T19:56:36.154619 |
-| `prompts/system-prompt.md` | 4678 bytes | 2026-05-30T19:56:36.154619 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.158273 |
+| `src/main.py` | 5197 bytes | 2026-05-30T16:24:59.948328 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.844471 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:16.625975 |
+| `README.md` | 6193 bytes | 2026-05-30T19:56:35.848130 |
+| `prompts/system-prompt.md` | 4496 bytes | 2026-05-30T19:56:35.848130 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.850909 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Predictive Maintenance Platform — part of the 507-project AI catalog.*

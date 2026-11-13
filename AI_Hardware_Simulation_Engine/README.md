@@ -1,19 +1,13 @@
-﻿# AI Hardware Simulation Engine
+# AI Hardware Simulation Engine
 
 ## Description
-AI-powered Hardware platform for advanced reasoning, computation, and decision intelligence
+High-performance AI-driven hardware simulation platform for pre-silicon validation, performance modeling, and architectural analysis.
 
 ## Architecture
-
-The AI Hardware Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-hardware-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery workers
+- Simulation Engine: Custom cycle-accurate simulator
+- AI Models: Performance prediction, workload characterization
+- Storage: PostgreSQL + Redis
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-hardware-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-hardware-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-hardware-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-hardware-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-hardware-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-hardware-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-hardware-simulation-engine/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/simulate/run` - Start simulation job
+- `GET /api/v1/simulate/status/{job_id}` - Get simulation status
+- `GET /api/v1/simulate/results/{job_id}` - Get simulation results
+- `POST /api/v1/simulate/workload` - Define workload profile
+- `POST /api/v1/simulate/compare` - Compare architecture configs
+- `GET /api/v1/simulate/performance` - Get performance predictions
+- `POST /api/v1/simulate/trace` - Upload instruction trace
+- `GET /api/v1/simulate/models` - List available simulation models
 
 ## Real-Time AI Integration
 

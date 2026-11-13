@@ -1,180 +1,168 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI IT Operations Brain",
-    description="API for AI IT Operations Brain - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI IT Operations Brain", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class BrainQueryRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    context: dict = {}
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class InsightsRequest(BaseModel):
+    domain: str = "all"
+    time_range: str = "24h"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class DecideRequest(BaseModel):
+    situation: str
+    options: List[dict]
+    constraints: dict = {}
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class WorkflowRunRequest(BaseModel):
+    workflow: str
+    parameters: dict = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI IT Operations Brain",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class KnowledgeSearchRequest(BaseModel):
+    query: str
+    entity_type: Optional[str] = None
 
+class ImpactAnalyzeRequest(BaseModel):
+    change: str
+    affected_entity: str
 
-@app.post("/api/v1/ai-it-operations-brain/process")
-async def process(req: QueryRequest):
+class TrendsRequest(BaseModel):
+    metric: str
+    time_range: str = "7d"
+
+class RecommendRequest(BaseModel):
+    domain: str
+    current_state: dict = {}
+
+@app.post("/api/v1/brain/query")
+async def brain_query(req: BrainQueryRequest):
     return {
         "status": "success",
-        "service": "AI IT Operations Brain",
-        "endpoint": "/api/v1/ai-it-operations-brain/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI IT Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-it-operations-brain/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI IT Operations Brain",
-        "endpoint": "/api/v1/ai-it-operations-brain/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI IT Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-it-operations-brain/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI IT Operations Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "answer": f"Based on analysis of {req.query}, I found that system performance is nominal with a few areas for improvement.",
+            "confidence": 0.91,
+            "sources": ["metrics_db", "incident_history", "config_store"],
+            "related_insights": ["Latency increased 5% in last hour", "3 pods restarted in last 24h"]
         }
     }
-@app.put("/api/v1/ai-it-operations-brain/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/brain/insights")
+async def brain_insights(req: InsightsRequest):
     return {
         "status": "success",
-        "service": "AI IT Operations Brain",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-it-operations-brain/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI IT Operations Brain",
-        "endpoint": "/api/v1/ai-it-operations-brain/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
+            "domain": req.domain,
             "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI IT Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-it-operations-brain/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI IT Operations Brain",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+                {"type": "anomaly", "message": "API gateway error rate increased 3x in last 15m", "severity": "warning", "auto_action": "investigating"},
+                {"type": "trend", "message": "Database connections growing 8% weekly", "severity": "info", "auto_action": "planned_capacity_review"},
+                {"type": "optimization", "message": "CI/CD pipeline can be optimized for 20% faster builds", "severity": "info"}
+            ],
+            "summary": "3 insights detected. 1 requires attention."
         }
     }
-@app.post("/api/v1/ai-it-operations-brain/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/brain/decide")
+async def brain_decide(req: DecideRequest):
+    scores = []
+    for opt in req.options:
+        scores.append({"option": opt.get("name", "unknown"), "score": round(random.uniform(0.3, 0.95), 2)})
+    scores.sort(key=lambda x: x["score"], reverse=True)
     return {
         "status": "success",
-        "service": "AI IT Operations Brain",
-        "endpoint": "/api/v1/ai-it-operations-brain/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "situation": req.situation,
+            "recommended_option": scores[0]["option"],
+            "options_ranked": scores,
+            "reasoning": f"Option '{scores[0]['option']}' chosen for optimal balance of risk and benefit",
+            "confidence": scores[0]["score"]
+        }
+    }
+
+@app.post("/api/v1/brain/workflow/run")
+async def brain_workflow_run(req: WorkflowRunRequest):
+    workflow_id = f"wf-{datetime.now().timestamp():.0f}"
+    return {
+        "status": "success",
+        "result": {
+            "workflow_id": workflow_id,
+            "workflow": req.workflow,
+            "status": "running",
+            "steps": [
+                {"name": "validate_inputs", "status": "completed"},
+                {"name": "execute_primary", "status": "running"},
+                {"name": "verify_outcome", "status": "pending"}
+            ],
+            "estimated_duration": "2m"
+        },
+        "message": f"Workflow '{req.workflow}' started (ID: {workflow_id})"
+    }
+
+@app.post("/api/v1/brain/knowledge/search")
+async def brain_knowledge_search(req: KnowledgeSearchRequest):
+    return {
+        "status": "success",
+        "result": {
+            "query": req.query,
+            "results": [
+                {"entity": "payment-service", "type": "service", "summary": "Handles payment processing", "connections": ["order-service", "fraud-service"]},
+                {"entity": "db-primary", "type": "database", "summary": "PostgreSQL 15 primary instance", "connections": ["payment-service", "user-service"]}
+            ],
+            "total": 2
+        }
+    }
+
+@app.post("/api/v1/brain/impact-analyze")
+async def brain_impact_analyze(req: ImpactAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "change": req.change,
+            "affected_entity": req.affected_entity,
+            "impact_radius": 3,
+            "impacted_entities": ["order-service", "notification-service", "api-gateway"],
+            "risk_level": "medium",
+            "recommended_window": "next maintenance window (2026-06-15 02:00 UTC)"
+        }
+    }
+
+@app.post("/api/v1/brain/trends")
+async def brain_trends(req: TrendsRequest):
+    return {
+        "status": "success",
+        "result": {
+            "metric": req.metric,
+            "time_range": req.time_range,
+            "trend": "increasing" if random.random() > 0.5 else "stable",
+            "avg_value": round(random.uniform(50, 90), 1),
+            "p50": round(random.uniform(45, 85), 1),
+            "p95": round(random.uniform(75, 99), 1),
+            "p99": round(random.uniform(85, 100), 1),
+            "change_pct": round(random.uniform(-5, 15), 1),
+            "forecast": "Expected to increase 3% next week"
+        }
+    }
+
+@app.post("/api/v1/brain/recommend")
+async def brain_recommend(req: RecommendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "domain": req.domain,
+            "recommendations": [
+                {"priority": "high", "area": "database", "action": "Schedule connection pool review", "impact": "Prevent capacity issues"},
+                {"priority": "medium", "area": "deployment", "action": "Implement canary deployments", "impact": "Reduce deploy risk"},
+                {"priority": "low", "area": "monitoring", "action": "Add PII detection alerts", "impact": "Compliance improvement"}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI IT Operations Brain-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9046)
+    uvicorn.run(app, host="0.0.0.0", port=8114)

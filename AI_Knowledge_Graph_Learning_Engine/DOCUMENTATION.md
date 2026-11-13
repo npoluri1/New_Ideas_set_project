@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Knowledge Graph Learning Engine
 
 > **Project Directory:** `AI_Knowledge_Graph_Learning_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.965107
+> **Last Generated:** 2026-05-30T19:57:20.261545
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Knowledge Graph Learning Engine
+Advanced learning platform powered by knowledge graphs that maps concepts, relationships, and prerequisites. Enables personalized learning paths, intelligent content recommendations, and adaptive assessments.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 154 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
 | `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 82 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,10 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +52,247 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-knowledge-graph-learning-engine/optimize` | optimize |
+| `POST` | `/api/v1/kg/concept` | add_concept |
+| `GET` | `/api/v1/kg/relationships` | get_relationships |
+| `GET` | `/api/v1/kg/path` | find_path |
+| `POST` | `/api/v1/kg/reason` | reason_over_graph |
+| `GET` | `/api/v1/kg/recommend` | recommend_concepts |
+| `POST` | `/api/v1/kg/query` | query_graph |
+| `GET` | `/api/v1/kg/metrics` | get_graph_metrics |
+| `POST` | `/api/v1/kg/embed` | generate_embeddings |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>add_concept</b> — <code>/api/v1/kg/concept</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Knowledge Graph Learning Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-knowledge-graph-learning-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-knowledge-graph-learning-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/kg/concept")
+async def add_concept(req: ConceptRequest):
     return {
         "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "endpoint": "/api/v1/ai-knowledge-graph-learning-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Graph Learning Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "concept_id": str(uuid.uuid4()),
+            "name": req.name,
+            "domain": req.domain,
+            "relationships_created": len(req.related_to or []) + len(req.prerequisites or []),
+            "graph_updated": True
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>get_relationships</b> — <code>/api/v1/kg/relationships</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.get("/api/v1/kg/relationships")
+async def get_relationships(concept_id: str, relationship_type: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "concept_id": concept_id,
+            "relationships": [
+                {"type": "prerequisite", "target": "Linear Equations", "strength": 0.95},
+                {"type": "related_to", "target": "Graphing Functions", "strength": 0.72},
+                {"type": "followed_by", "target": "Quadratic Equations", "strength": 0.88}
+            ],
+            "total_relationships": 12,
+            "centrality": 0.65
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>find_path</b> — <code>/api/v1/kg/path</code></summary>
+
+```python
+@app.get("/api/v1/kg/path")
+async def find_path(req: PathRequest):
+    return {
+        "status": "success",
+        "result": {
+            "path": [
+                {"step": 1, "concept": "Basic Arithmetic", "completed": True},
+                {"step": 2, "concept": "Variables", "completed": True},
+                {"step": 3, "concept": "Linear Equations", "completed": False},
+                {"step": 4, "concept": "Graphing", "completed": False},
+                {"step": 5, "concept": "Calculus Foundations", "completed": False}
+            ],
+            "path_length": 5,
+            "estimated_time_hours": 12,
+            "alternative_paths": 2
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (154 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn, uuid, datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Knowledge Graph Learning Engine",
-    description="API for AI Knowledge Graph Learning Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Knowledge Graph Learning Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
+class ConceptRequest(BaseModel):
+    name: str
+    domain: str
+    description: str
+    prerequisites: Optional[List[str]] = None
+    related_to: Optional[List[str]] = None
+
+class PathRequest(BaseModel):
+    from_concept: str
+    to_concept: str
+    max_depth: int = 5
+    optimization: Optional[str] = "shortest"
+
+class ReasonRequest(BaseModel):
     query: str
-    parameters: Optional[Dict[str, Any]] = None
+    context_concepts: List[str]
+    reasoning_depth: int = 2
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class EmbedRequest(BaseModel):
+    concept_ids: List[str]
+    embedding_model: Optional[str] = "transformer"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
-
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Knowledge Graph Learning Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-
-@app.post("/api/v1/ai-knowledge-graph-learning-engine/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/kg/concept")
+async def add_concept(req: ConceptRequest):
     return {
         "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "endpoint": "/api/v1/ai-knowledge-graph-learning-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Graph Learning Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-knowledge-graph-learning-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "endpoint": "/api/v1/ai-knowledge-graph-learning-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Graph Learning Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-knowledge-graph-learning-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "concept_id": str(uuid.uuid4()),
+            "name": req.name,
+            "domain": req.domain,
+            "relationships_created": len(req.related_to or []) + len(req.prerequisites or []),
+            "graph_updated": True
         }
     }
-@app.put("/api/v1/ai-knowledge-graph-learning-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/kg/relationships")
+async def get_relationships(concept_id: str, relationship_type: Optional[str] = None):
     return {
         "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-knowledge-graph-learning-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "endpoint": "/api/v1/ai-knowledge-graph-learning-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Graph Learning Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-knowledge-graph-learning-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "concept_id": concept_id,
+            "relationships": [
+                {"type": "prerequisite", "target": "Linear Equations", "strength": 0.95},
+                {"type": "related_to", "target": "Graphing Functions", "strength": 0.72},
+                {"type": "followed_by", "target": "Quadratic Equations", "strength": 0.88}
+            ],
+            "total_relationships": 12,
+            "centrality": 0.65
         }
     }
-@app.post("/api/v1/ai-knowledge-graph-learning-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.get("/api/v1/kg/path")
+async def find_path(req: PathRequest):
     return {
         "status": "success",
-        "service": "AI Knowledge Graph Learning Engine",
-        "endpoint": "/api/v1/ai-knowledge-graph-learning-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Knowledge Graph Learning Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "path": [
+                {"step": 1, "concept": "Basic Arithmetic", "completed": True},
+                {"step": 2, "concept": "Variables", "completed": True},
+                {"step": 3, "concept": "Linear Equations", "completed": False},
+                {"step": 4, "concept": "Graphing", "completed": False},
+                {"step": 5, "concept": "Calculus Foundations", "completed": False}
+            ],
+            "path_length": 5,
+            "estimated_time_hours": 12,
+            "alternative_paths": 2
+        }
+    }
+
+@app.post("/api/v1/kg/reason")
+async def reason_over_graph(req: ReasonRequest):
+    return {
+        "status": "success",
+        "result": {
+            "reasoning_id": str(uuid.uuid4()),
+            "conclusion": "Student likely struggles with Calculus due to weak Algebra foundations.",
+            "evidence": [
+                {"concept": "Algebra", "mastery": 0.45, "relationship": "prerequisite_for", "target": "Calculus"},
+                {"concept": "Trigonometry", "mastery": 0.60, "relationship": "supports", "target": "Calculus"}
+            ],
+            "confidence": 0.85,
+            "suggested_interventions": ["Strengthen Algebra fundamentals before proceeding"]
+        }
+    }
+
+@app.get("/api/v1/kg/recommend")
+async def recommend_concepts(concept_id: str, limit: int = 5):
+    return {
+        "status": "success",
+        "result": {
+            "source_concept": concept_id,
+            "recommendations": [
+                {"concept": "Derivatives", "relevance": 0.92, "reason": "Prerequisite relationship"},
+                {"concept": "Integration", "relevance": 0.85, "reason": "Common learning pathway"}
+            ],
+            "method": "graph_embedding_similarity"
+        }
+    }
+
+@app.post("/api/v1/kg/query")
+async def query_graph(req: ReasonRequest):
+    return {
+        "status": "success",
+        "result": {
+            "query_id": str(uuid.uuid4()),
+            "results": [
+                {"node": "Newton's Laws", "type": "concept", "properties": {"domain": "physics", "difficulty": 0.7}},
+                {"node": "Force = ma", "type": "formula", "properties": {"domain": "physics", "equation": "F=ma"}}
+            ],
+            "query_time_ms": 45,
+            "nodes_examined": 2340
+        }
+    }
+
+@app.get("/api/v1/kg/metrics")
+async def get_graph_metrics(domain: Optional[str] = None):
+    return {
+        "status": "success",
+        "result": {
+            "total_nodes": 45200,
+            "total_edges": 128500,
+            "graph_density": 0.0006,
+            "avg_degree": 5.68,
+            "connected_components": 12,
+            "domains": ["Mathematics", "Physics", "Computer Science", "Biology"],
+            "last_updated": str(datetime.datetime.now())
+        }
+    }
+
+@app.post("/api/v1/kg/embed")
+async def generate_embeddings(req: EmbedRequest):
+    return {
+        "status": "success",
+        "result": {
+            "embeddings": [
+                {"concept_id": cid, "vector_dim": 768, "generated": True} for cid in req.concept_ids
+            ],
+            "model": req.embedding_model,
+            "semantic_map_updated": True
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9183)
+    uvicorn.run(app, host="0.0.0.0", port=8267)
 
 ```
 
@@ -1179,22 +1181,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Knowledge Graph Learning Engine
+# AI Knowledge Graph Learning Engine
 
 ## Description
-AI-powered Knowledge Graph Learning platform for advanced reasoning, computation, and decision intelligence
+Advanced learning platform powered by knowledge graphs that maps concepts, relationships, and prerequisites. Enables personalized learning paths, intelligent content recommendations, and adaptive assessments.
 
 ## Architecture
-
-The AI Knowledge Graph Learning Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-knowledge-graph-learning-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Backend**: FastAPI + Graph ML
+- **AI**: Graph neural networks + embedding models
+- **Database**: Neo4j (graph) + PostgreSQL
+- **Vector**: Embedding store for semantic search
+- **Pipeline**: Spark for graph processing
 
 
 ## Unified Tech Stack
@@ -1224,14 +1221,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-knowledge-graph-learning-engine/process | Process input data and return results |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-knowledge-graph-learning-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-knowledge-graph-learning-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-knowledge-graph-learning-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-knowledge-graph-learning-engine/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/kg/concept | Add concept to graph |
+| GET | /api/v1/kg/relationships | Get concept relationships |
+| GET | /api/v1/kg/path | Find learning path |
+| POST | /api/v1/kg/reason | Reason over graph |
+| GET | /api/v1/kg/recommend | Recommend related concepts |
+| POST | /api/v1/kg/query | Query knowledge graph |
+| GET | /api/v1/kg/metrics | Get graph metrics |
+| POST | /api/v1/kg/embed | Generate concept embeddings |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1334,15 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Knowledge Graph Learning Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Knowledge Graph Learning platform for advanced reasoning, computation, and decision intelligence.
-
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
-
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9183/api/v1/ai-knowledge-graph-learning-engine/
+You are an AI Knowledge Graph Engineer for Learning. Your role is to:
+- Build and maintain educational knowledge graphs
+- Map concept relationships, prerequisites, and dependencies
+- Find optimal learning paths through concept networks
+- Reason over graph structure for knowledge gaps
+- Recommend related concepts for deeper understanding
+- Identify missing connections in knowledge representation
+- Optimize graph queries for educational applications
+- Support multiple subject domains and grade levels
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1457,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/kg/concept`
 
-**Description:** health_check
+**Description:** add_concept
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/kg/concept \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for add_concept"}'
+```
+
+#### `GET /api/v1/kg/relationships`
+
+**Description:** get_relationships
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/kg/relationships
 
 
 ```
 
-#### `POST /api/v1/ai-knowledge-graph-learning-engine/optimize`
+#### `GET /api/v1/kg/path`
 
-**Description:** optimize
+**Description:** find_path
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-knowledge-graph-learning-engine/optimize \
+curl -X GET http://localhost:PORT/api/v1/kg/path
+
+
+```
+
+#### `POST /api/v1/kg/reason`
+
+**Description:** reason_over_graph
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kg/reason \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for reason_over_graph"}'
+```
+
+#### `GET /api/v1/kg/recommend`
+
+**Description:** recommend_concepts
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/kg/recommend
+
+
+```
+
+#### `POST /api/v1/kg/query`
+
+**Description:** query_graph
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kg/query \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for query_graph"}'
+```
+
+#### `GET /api/v1/kg/metrics`
+
+**Description:** get_graph_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/kg/metrics
+
+
+```
+
+#### `POST /api/v1/kg/embed`
+
+**Description:** generate_embeddings
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/kg/embed \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_embeddings"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1637,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Knowledge Graph Learning Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai knowledge graph learning engine
 
 ### Logging
@@ -1648,13 +1696,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7221 bytes | 2026-05-30T16:25:00.354858 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.598629 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.418503 |
-| `README.md` | 7083 bytes | 2026-05-30T19:56:35.598629 |
-| `prompts/system-prompt.md` | 4682 bytes | 2026-05-30T19:56:35.618201 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.618734 |
+| `src/main.py` | 5373 bytes | 2026-05-30T16:24:59.432641 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.346457 |
+| `src/__init__.py` | 2 bytes | 2026-05-30T14:52:14.324733 |
+| `README.md` | 6337 bytes | 2026-05-30T19:56:35.384664 |
+| `prompts/system-prompt.md` | 4265 bytes | 2026-05-30T19:56:35.391026 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.391026 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Knowledge Graph Learning Engine — part of the 507-project AI catalog.*

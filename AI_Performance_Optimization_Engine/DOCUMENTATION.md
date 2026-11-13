@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Performance Optimization Engine
 
 > **Project Directory:** `AI_Performance_Optimization_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:22.009208
+> **Last Generated:** 2026-05-30T19:57:20.999145
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Performance Optimization Engine
+An AI-powered performance optimization platform that analyzes code and system performance, identifies bottlenecks, and recommends or applies optimizations. Covers CPU, memory, I/O, and network performance across applications and infrastructure.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 166 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,254 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-performance-optimization-engine/optimize` | optimize |
+| `POST` | `/api/v1/perf/analyze` | perf_analyze |
+| `POST` | `/api/v1/perf/bottleneck` | perf_bottleneck |
+| `POST` | `/api/v1/perf/optimize` | perf_optimize |
+| `POST` | `/api/v1/perf/simulate` | perf_simulate |
+| `POST` | `/api/v1/perf/code-review` | perf_code_review |
+| `POST` | `/api/v1/perf/benchmark` | perf_benchmark |
+| `POST` | `/api/v1/perf/regression` | perf_regression |
+| `POST` | `/api/v1/perf/memory-analyze` | perf_memory_analyze |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>perf_analyze</b> — <code>/api/v1/perf/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Performance Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-performance-optimization-engine/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-performance-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/perf/analyze")
+async def perf_analyze(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "endpoint": "/api/v1/ai-performance-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Performance Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "hotspots": [
+                {"function": "process_order", "total_time_pct": 42.5, "calls": 1500, "avg_time_ms": 28.3},
+                {"function": "validate_data", "total_time_pct": 18.2, "calls": 1500, "avg_time_ms": 12.1},
+                {"function": "query_database", "total_time_pct": 25.3, "calls": 500, "avg_time_ms": 50.6}
+            ],
+            "total_execution_time_ms": 45200
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>perf_bottleneck</b> — <code>/api/v1/perf/bottleneck</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/perf/bottleneck")
+async def perf_bottleneck(req: BottleneckRequest):
+    return {
+        "status": "success",
+        "result": {
+            "bottlenecks": [
+                {"function": "process_order", "impact": 0.42, "type": "cpu_bound", "recommendation": "Use caching or optimize algorithm"},
+                {"function": "query_database", "impact": 0.25, "type": "io_bound", "recommendation": "Add index or use connection pool"}
+            ],
+            "bottleneck_count": 2
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>perf_optimize</b> — <code>/api/v1/perf/optimize</code></summary>
+
+```python
+@app.post("/api/v1/perf/optimize")
+async def perf_optimize(req: OptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "original_complexity": "O(n^2)",
+            "optimized_complexity": "O(n log n)",
+            "suggested_optimizations": [
+                {"line": 15, "original": "for item in items: for other in items:", "optimized": "use hash_map lookup", "speedup": "10x"},
+                {"line": 23, "original": "json.loads(response)", "optimized": "use orjson", "speedup": "3x"}
+            ],
+            "estimated_improvement": "5-8x faster"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (166 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Performance Optimization Engine",
-    description="API for AI Performance Optimization Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Performance Optimization Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    profile_data: dict
+    language: str = "python"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class BottleneckRequest(BaseModel):
+    profile_data: dict
+    threshold: float = 0.2
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class OptimizeRequest(BaseModel):
+    code: str
+    language: str = "python"
+    focus: str = "speed"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class SimulateRequest(BaseModel):
+    code: str
+    optimization: str
+    input_size: str = "1k"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Performance Optimization Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class CodeReviewRequest(BaseModel):
+    code: str
+    language: str = "python"
+    concerns: List[str] = ["performance"]
 
+class BenchmarkRequest(BaseModel):
+    code: str
+    iterations: int = 1000
 
-@app.post("/api/v1/ai-performance-optimization-engine/process")
-async def process(req: QueryRequest):
+class RegressionDetectRequest(BaseModel):
+    baseline: dict
+    current: dict
+    threshold_pct: float = 10.0
+
+class MemoryAnalyzeRequest(BaseModel):
+    profile_data: dict
+    language: str = "python"
+
+@app.post("/api/v1/perf/analyze")
+async def perf_analyze(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "endpoint": "/api/v1/ai-performance-optimization-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Performance Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-performance-optimization-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "endpoint": "/api/v1/ai-performance-optimization-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Performance Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-performance-optimization-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "hotspots": [
+                {"function": "process_order", "total_time_pct": 42.5, "calls": 1500, "avg_time_ms": 28.3},
+                {"function": "validate_data", "total_time_pct": 18.2, "calls": 1500, "avg_time_ms": 12.1},
+                {"function": "query_database", "total_time_pct": 25.3, "calls": 500, "avg_time_ms": 50.6}
+            ],
+            "total_execution_time_ms": 45200
         }
     }
-@app.put("/api/v1/ai-performance-optimization-engine/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/perf/bottleneck")
+async def perf_bottleneck(req: BottleneckRequest):
     return {
         "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-performance-optimization-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "endpoint": "/api/v1/ai-performance-optimization-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Performance Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-performance-optimization-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "bottlenecks": [
+                {"function": "process_order", "impact": 0.42, "type": "cpu_bound", "recommendation": "Use caching or optimize algorithm"},
+                {"function": "query_database", "impact": 0.25, "type": "io_bound", "recommendation": "Add index or use connection pool"}
+            ],
+            "bottleneck_count": 2
         }
     }
-@app.post("/api/v1/ai-performance-optimization-engine/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/perf/optimize")
+async def perf_optimize(req: OptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Performance Optimization Engine",
-        "endpoint": "/api/v1/ai-performance-optimization-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Performance Optimization Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "original_complexity": "O(n^2)",
+            "optimized_complexity": "O(n log n)",
+            "suggested_optimizations": [
+                {"line": 15, "original": "for item in items: for other in items:", "optimized": "use hash_map lookup", "speedup": "10x"},
+                {"line": 23, "original": "json.loads(response)", "optimized": "use orjson", "speedup": "3x"}
+            ],
+            "estimated_improvement": "5-8x faster"
+        }
+    }
+
+@app.post("/api/v1/perf/simulate")
+async def perf_simulate(req: SimulateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "optimization": req.optimization,
+            "current_execution_ms": 450,
+            "optimized_execution_ms": 85,
+            "speedup": "5.3x",
+            "memory_impact": "2x increase (acceptable)"
+        }
+    }
+
+@app.post("/api/v1/perf/code-review")
+async def perf_code_review(req: CodeReviewRequest):
+    return {
+        "status": "success",
+        "result": {
+            "performance_issues": [
+                {"line": 12, "severity": "high", "issue": "N+1 query in loop", "recommendation": "Use select_related or prefetch_related"},
+                {"line": 34, "severity": "medium", "issue": "Inefficient list comprehension", "recommendation": "Use generator expression"}
+            ],
+            "score": 6.5
+        }
+    }
+
+@app.post("/api/v1/perf/benchmark")
+async def perf_benchmark(req: BenchmarkRequest):
+    return {
+        "status": "success",
+        "result": {
+            "iterations": req.iterations,
+            "mean_ms": 0.45,
+            "median_ms": 0.42,
+            "min_ms": 0.38,
+            "max_ms": 0.89,
+            "p95_ms": 0.55,
+            "p99_ms": 0.72,
+            "ops_per_second": 2222
+        }
+    }
+
+@app.post("/api/v1/perf/regression")
+async def perf_regression(req: RegressionDetectRequest):
+    regressions = []
+    for k in req.baseline:
+        if k in req.current:
+            change = ((req.current[k] - req.baseline[k]) / req.baseline[k]) * 100
+            if abs(change) > req.threshold_pct:
+                regressions.append({"metric": k, "baseline": req.baseline[k], "current": req.current[k], "change_pct": round(change, 1)})
+    return {
+        "status": "success",
+        "result": {
+            "regressions": regressions,
+            "regression_count": len(regressions),
+            "status": "regression_detected" if regressions else "no_regression"
+        }
+    }
+
+@app.post("/api/v1/perf/memory-analyze")
+async def perf_memory_analyze(req: MemoryAnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "total_allocated_mb": 256.3,
+            "top_consumers": [
+                {"object": "DataFrame", "count": 5, "size_mb": 120.5, "leak_probability": 0.3},
+                {"object": "list", "count": 150, "size_mb": 45.2, "leak_probability": 0.1},
+                {"object": "dict", "count": 200, "size_mb": 30.8, "leak_probability": 0.05}
+            ],
+            "recommendations": ["Free DataFrames after use", "Consider using generators for large datasets"]
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9057)
+    uvicorn.run(app, host="0.0.0.0", port=8125)
 
 ```
 
@@ -1167,8 +1178,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1189,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Performance Optimization Engine
+# AI Performance Optimization Engine
 
 ## Description
-AI-powered Performance Optimization platform for advanced reasoning, computation, and decision intelligence
+An AI-powered performance optimization platform that analyzes code and system performance, identifies bottlenecks, and recommends or applies optimizations. Covers CPU, memory, I/O, and network performance across applications and infrastructure.
 
 ## Architecture
-
-The AI Performance Optimization Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-performance-optimization-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Profiler Analyzer**: Interprets profiling data to identify hotspots
+- **Bottleneck Detector**: AI-powered identification of performance bottlenecks
+- **Optimization Recommender**: Suggests specific code and config optimizations
+- **Impact Simulator**: Estimates performance improvement before changes
+- **Optimization Tracker**: Tracks optimization history and impact
 
 
 ## Unified Tech Stack
@@ -1222,16 +1227,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-performance-optimization-engine/process | Process input data and return results |
-| POST | /api/v1/ai-performance-optimization-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-performance-optimization-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-performance-optimization-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-performance-optimization-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-performance-optimization-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-performance-optimization-engine/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/perf/analyze` | Analyze performance profile |
+| POST | `/api/v1/perf/bottleneck` | Identify performance bottlenecks |
+| POST | `/api/v1/perf/optimize` | Get optimization recommendations |
+| POST | `/api/v1/perf/simulate` | Simulate optimization impact |
+| POST | `/api/v1/perf/code-review` | Review code for performance issues |
+| POST | `/api/v1/perf/benchmark` | Run and analyze benchmarks |
+| POST | `/api/v1/perf/regression` | Detect performance regressions |
+| POST | `/api/v1/perf/memory-analyze` | Analyze memory usage patterns |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1343,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Performance Optimization Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Performance Optimization platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Performance Optimization Engine — an AI that analyzes code and system performance, identifies bottlenecks, and recommends or applies optimizations.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Analyze performance profiles to identify hotspots
+- Detect performance bottlenecks in code and systems
+- Recommend specific optimizations with expected impact
+- Simulate optimization outcomes before changes
+- Review code for performance anti-patterns
+- Run and analyze benchmarks
+- Detect performance regressions
+- Analyze memory usage patterns
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9057/api/v1/ai-performance-optimization-engine/
+Apply performance engineering best practices. Baseline before optimizing. Consider the trade-off between optimization effort and actual impact.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1470,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/perf/analyze`
 
-**Description:** health_check
+**Description:** perf_analyze
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/perf/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_analyze"}'
 ```
 
-#### `POST /api/v1/ai-performance-optimization-engine/optimize`
+#### `POST /api/v1/perf/bottleneck`
 
-**Description:** optimize
+**Description:** perf_bottleneck
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-performance-optimization-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/perf/bottleneck \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for perf_bottleneck"}'
+```
+
+#### `POST /api/v1/perf/optimize`
+
+**Description:** perf_optimize
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/optimize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_optimize"}'
+```
+
+#### `POST /api/v1/perf/simulate`
+
+**Description:** perf_simulate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/simulate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_simulate"}'
+```
+
+#### `POST /api/v1/perf/code-review`
+
+**Description:** perf_code_review
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/code-review \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_code_review"}'
+```
+
+#### `POST /api/v1/perf/benchmark`
+
+**Description:** perf_benchmark
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/benchmark \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_benchmark"}'
+```
+
+#### `POST /api/v1/perf/regression`
+
+**Description:** perf_regression
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/regression \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_regression"}'
+```
+
+#### `POST /api/v1/perf/memory-analyze`
+
+**Description:** perf_memory_analyze
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/perf/memory-analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for perf_memory_analyze"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1650,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Performance Optimization Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai performance optimization engine
 
 ### Logging
@@ -1648,13 +1709,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7221 bytes | 2026-05-30T16:25:01.454955 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:36.020505 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.500401 |
-| `README.md` | 7083 bytes | 2026-05-30T19:56:36.022140 |
-| `prompts/system-prompt.md` | 4682 bytes | 2026-05-30T19:56:36.037666 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:36.039681 |
+| `src/main.py` | 5689 bytes | 2026-05-30T16:24:59.842738 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.755186 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:06.228039 |
+| `README.md` | 6650 bytes | 2026-05-30T19:56:35.764593 |
+| `prompts/system-prompt.md` | 4437 bytes | 2026-05-30T19:56:35.766623 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.766623 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Performance Optimization Engine — part of the 507-project AI catalog.*

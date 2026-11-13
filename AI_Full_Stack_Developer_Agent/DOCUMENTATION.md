@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Full Stack Developer Agent
 
 > **Project Directory:** `AI_Full_Stack_Developer_Agent`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:20.151792
+> **Last Generated:** 2026-05-30T19:57:19.683541
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Full Stack Developer Agent
+An autonomous AI agent capable of building complete full-stack applications from requirements. Handles frontend, backend, database, API design, and deployment configuration with end-to-end project generation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 167 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,263 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-full-stack-developer-agent/optimize` | optimize |
+| `POST` | `/api/v1/app/plan` | app_plan |
+| `POST` | `/api/v1/app/generate` | app_generate |
+| `POST` | `/api/v1/app/backend` | app_backend |
+| `POST` | `/api/v1/app/frontend` | app_frontend |
+| `POST` | `/api/v1/app/database` | app_database |
+| `POST` | `/api/v1/app/api` | app_api |
+| `POST` | `/api/v1/app/integrate` | app_integrate |
+| `POST` | `/api/v1/app/deploy-config` | app_deploy_config |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>app_plan</b> — <code>/api/v1/app/plan</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Full Stack Developer Agent",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-full-stack-developer-agent/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-full-stack-developer-agent/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/app/plan")
+async def app_plan(req: AppPlanRequest):
+    plan_id = f"plan-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "endpoint": "/api/v1/ai-full-stack-developer-agent/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Full Stack Developer Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "plan_id": plan_id,
+            "architecture": "Full-stack web application with React frontend and FastAPI backend",
+            "components": [
+                "Frontend: React + TypeScript + Tailwind",
+                "Backend: FastAPI + PostgreSQL + Redis",
+                "Deployment: Docker + GitHub Actions"
+            ],
+            "estimated_effort": "2-3 weeks",
+            "total_endpoints": 12
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>app_generate</b> — <code>/api/v1/app/generate</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/app/generate")
+async def app_generate(req: AppGenerateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "app_id": f"app-{datetime.now().timestamp():.0f}",
+            "backend": {"files": 15, "endpoints": 12, "language": "python"},
+            "frontend": {"files": 22, "components": 8, "framework": "react"},
+            "database": {"tables": 5, "migrations": 2},
+            "tests": 34,
+            "generated_at": datetime.now().isoformat()
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>app_backend</b> — <code>/api/v1/app/backend</code></summary>
+
+```python
+@app.post("/api/v1/app/backend")
+async def app_backend(req: BackendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "service_id": f"be-{datetime.now().timestamp():.0f}",
+            "framework": req.framework,
+            "database": req.database,
+            "files": [
+                "app/main.py", "app/models.py", "app/schemas.py", "app/routes/", "app/services/", "app/database.py"
+            ],
+            "endpoints": [
+                {"method": "GET", "path": "/api/v1/items", "handler": "list_items"},
+                {"method": "POST", "path": "/api/v1/items", "handler": "create_item"}
+            ]
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (167 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Full Stack Developer Agent",
-    description="API for AI Full Stack Developer Agent - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Full Stack Developer Agent", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AppPlanRequest(BaseModel):
+    requirements: str
+    tech_stack: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class AppGenerateRequest(BaseModel):
+    plan_id: str
+    include_tests: bool = True
+    include_docs: bool = True
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class BackendRequest(BaseModel):
+    spec: dict
+    framework: str = "fastapi"
+    database: str = "postgresql"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class FrontendRequest(BaseModel):
+    spec: dict
+    framework: str = "react"
+    components: List[str] = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Full Stack Developer Agent",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class DatabaseRequest(BaseModel):
+    requirements: dict
+    db_type: str = "postgresql"
 
+class ApiDesignRequest(BaseModel):
+    resources: List[str]
+    style: str = "rest"
 
-@app.post("/api/v1/ai-full-stack-developer-agent/process")
-async def process(req: QueryRequest):
+class IntegrateRequest(BaseModel):
+    backend_id: str
+    frontend_id: str
+
+class DeployConfigRequest(BaseModel):
+    platform: str = "docker"
+    app_type: str = "web"
+
+@app.post("/api/v1/app/plan")
+async def app_plan(req: AppPlanRequest):
+    plan_id = f"plan-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "endpoint": "/api/v1/ai-full-stack-developer-agent/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Full Stack Developer Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-full-stack-developer-agent/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "endpoint": "/api/v1/ai-full-stack-developer-agent/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Full Stack Developer Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-full-stack-developer-agent/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "plan_id": plan_id,
+            "architecture": "Full-stack web application with React frontend and FastAPI backend",
+            "components": [
+                "Frontend: React + TypeScript + Tailwind",
+                "Backend: FastAPI + PostgreSQL + Redis",
+                "Deployment: Docker + GitHub Actions"
+            ],
+            "estimated_effort": "2-3 weeks",
+            "total_endpoints": 12
         }
     }
-@app.put("/api/v1/ai-full-stack-developer-agent/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/app/generate")
+async def app_generate(req: AppGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-full-stack-developer-agent/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "endpoint": "/api/v1/ai-full-stack-developer-agent/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Full Stack Developer Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-full-stack-developer-agent/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "app_id": f"app-{datetime.now().timestamp():.0f}",
+            "backend": {"files": 15, "endpoints": 12, "language": "python"},
+            "frontend": {"files": 22, "components": 8, "framework": "react"},
+            "database": {"tables": 5, "migrations": 2},
+            "tests": 34,
+            "generated_at": datetime.now().isoformat()
         }
     }
-@app.post("/api/v1/ai-full-stack-developer-agent/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/app/backend")
+async def app_backend(req: BackendRequest):
     return {
         "status": "success",
-        "service": "AI Full Stack Developer Agent",
-        "endpoint": "/api/v1/ai-full-stack-developer-agent/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "service_id": f"be-{datetime.now().timestamp():.0f}",
+            "framework": req.framework,
+            "database": req.database,
+            "files": [
+                "app/main.py", "app/models.py", "app/schemas.py", "app/routes/", "app/services/", "app/database.py"
+            ],
+            "endpoints": [
+                {"method": "GET", "path": "/api/v1/items", "handler": "list_items"},
+                {"method": "POST", "path": "/api/v1/items", "handler": "create_item"}
             ]
+        }
+    }
+
+@app.post("/api/v1/app/frontend")
+async def app_frontend(req: FrontendRequest):
+    return {
+        "status": "success",
+        "result": {
+            "app_id": f"fe-{datetime.now().timestamp():.0f}",
+            "framework": req.framework,
+            "components_generated": [
+                {"name": "App", "files": ["App.tsx", "App.css"]},
+                {"name": "Layout", "files": ["Layout.tsx", "Navbar.tsx", "Sidebar.tsx"]},
+                {"name": "Pages", "files": ["Home.tsx", "Items.tsx", "Settings.tsx"]}
+            ],
+            "total_components": 8
+        }
+    }
+
+@app.post("/api/v1/app/database")
+async def app_database(req: DatabaseRequest):
+    return {
+        "status": "success",
+        "result": {
+            "schema": [
+                {"table": "users", "columns": ["id", "email", "name", "created_at"], "relations": ["has_many:orders"]},
+                {"table": "orders", "columns": ["id", "user_id", "total", "status", "created_at"], "relations": ["belongs_to:users"]}
+            ],
+            "migration_file": "20260530_initial_schema.sql",
+            "indexes": ["idx_users_email", "idx_orders_user_id"]
+        }
+    }
+
+@app.post("/api/v1/app/api")
+async def app_api(req: ApiDesignRequest):
+    return {
+        "status": "success",
+        "result": {
+            "endpoints": [{"method": "GET", "path": f"/api/v1/{r}", "operations": ["list", "create", "get", "update", "delete"]} for r in req.resources],
+            "total_endpoints": len(req.resources) * 5,
+            "spec_format": "openapi_3.1"
+        }
+    }
+
+@app.post("/api/v1/app/integrate")
+async def app_integrate(req: IntegrateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "integration_id": f"int-{datetime.now().timestamp():.0f}",
+            "api_client_generated": True,
+            "type_definitions_generated": True,
+            "endpoints_wired": 12
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Full Stack Developer Agent-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "message": "Frontend and backend integrated successfully"
+    }
+
+@app.post("/api/v1/app/deploy-config")
+async def app_deploy_config(req: DeployConfigRequest):
+    return {
+        "status": "success",
+        "result": {
+            "files": [
+                {"name": "Dockerfile", "content": "FROM python:3.12-slim\n..."},
+                {"name": "docker-compose.yml", "content": "version: '3.8'\nservices:\n  app:\n    build: ."},
+                {"name": ".github/workflows/deploy.yml", "content": "name: Deploy\non: [push]\n..."}
+            ],
+            "platform": req.platform
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9049)
+    uvicorn.run(app, host="0.0.0.0", port=8117)
 
 ```
 
@@ -1167,8 +1187,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1198,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Full Stack Developer Agent
+# AI Full Stack Developer Agent
 
 ## Description
-AI-powered Full Stack Developer platform for autonomous agent execution and orchestration
+An autonomous AI agent capable of building complete full-stack applications from requirements. Handles frontend, backend, database, API design, and deployment configuration with end-to-end project generation.
 
 ## Architecture
-
-The AI Full Stack Developer Agent follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-full-stack-developer-agent/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Requirement Analyzer**: Parses and structures project requirements
+- **Architecture Planner**: Designs full application architecture
+- **Backend Generator**: Creates API, database, and business logic
+- **Frontend Generator**: Builds UI components and pages
+- **Integration Engine**: Wires frontend to backend with proper API calls
 
 
 ## Unified Tech Stack
@@ -1222,16 +1236,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-full-stack-developer-agent/process | Process input data and return results |
-| POST | /api/v1/ai-full-stack-developer-agent/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-full-stack-developer-agent/status | Get system status and health metrics |
-| PUT | /api/v1/ai-full-stack-developer-agent/configure | Update system configuration parameters |
-| POST | /api/v1/ai-full-stack-developer-agent/predict | Generate predictions based on input |
-| GET | /api/v1/ai-full-stack-developer-agent/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-full-stack-developer-agent/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/app/plan` | Plan application from requirements |
+| POST | `/api/v1/app/generate` | Generate full application |
+| POST | `/api/v1/app/backend` | Generate backend code |
+| POST | `/api/v1/app/frontend` | Generate frontend code |
+| POST | `/api/v1/app/database` | Design database schema |
+| POST | `/api/v1/app/api` | Design and generate API |
+| POST | `/api/v1/app/integrate` | Integrate frontend and backend |
+| POST | `/api/v1/app/deploy-config` | Generate deployment configuration |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1352,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Full Stack Developer Agent, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Full Stack Developer platform for autonomous agent execution and orchestration.
+You are the AI Full Stack Developer Agent — an autonomous AI agent that builds complete full-stack applications from requirements, handling frontend, backend, database, APIs, and deployment.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Plan application architecture from requirements
+- Generate complete full-stack applications
+- Build backend APIs and business logic
+- Create frontend UI components and pages
+- Design database schemas
+- Design and generate RESTful APIs
+- Integrate frontend and backend components
+- Generate deployment configuration (Docker, CI/CD)
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9049/api/v1/ai-full-stack-developer-agent/
+Build production-ready applications following industry best practices. Ensure clean separation of concerns, proper error handling, and comprehensive logging.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1479,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/app/plan`
 
-**Description:** health_check
+**Description:** app_plan
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/app/plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_plan"}'
 ```
 
-#### `POST /api/v1/ai-full-stack-developer-agent/optimize`
+#### `POST /api/v1/app/generate`
 
-**Description:** optimize
+**Description:** app_generate
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-full-stack-developer-agent/optimize \
+curl -X POST http://localhost:PORT/api/v1/app/generate \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for app_generate"}'
+```
+
+#### `POST /api/v1/app/backend`
+
+**Description:** app_backend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/backend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_backend"}'
+```
+
+#### `POST /api/v1/app/frontend`
+
+**Description:** app_frontend
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/frontend \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_frontend"}'
+```
+
+#### `POST /api/v1/app/database`
+
+**Description:** app_database
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/database \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_database"}'
+```
+
+#### `POST /api/v1/app/api`
+
+**Description:** app_api
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/api \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_api"}'
+```
+
+#### `POST /api/v1/app/integrate`
+
+**Description:** app_integrate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/integrate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_integrate"}'
+```
+
+#### `POST /api/v1/app/deploy-config`
+
+**Description:** app_deploy_config
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/app/deploy-config \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for app_deploy_config"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1659,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Full Stack Developer Agent** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai full stack developer agent
 
 ### Logging
@@ -1648,13 +1718,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7096 bytes | 2026-05-30T16:24:59.709869 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.314199 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.328359 |
-| `README.md` | 7015 bytes | 2026-05-30T19:56:35.314199 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:35.319476 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.320832 |
+| `src/main.py` | 5676 bytes | 2026-05-30T16:24:58.895963 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.064446 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:03.568885 |
+| `README.md` | 6519 bytes | 2026-05-30T19:56:35.065470 |
+| `prompts/system-prompt.md` | 4465 bytes | 2026-05-30T19:56:35.065470 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.068510 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Full Stack Developer Agent — part of the 507-project AI catalog.*

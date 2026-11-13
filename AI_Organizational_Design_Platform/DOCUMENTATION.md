@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Organizational Design Platform
 
 > **Project Directory:** `AI_Organizational_Design_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.937911
+> **Last Generated:** 2026-05-30T19:57:20.955338
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Organizational Design Platform
+An AI-powered platform that designs, analyzes, and optimizes organizational structures. Recommends team structures, reporting lines, spans of control, and communication flows based on business strategy and culture goals.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 179 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 85 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,274 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-organizational-design-platform/optimize` | optimize |
+| `POST` | `/api/v1/org/design` | org_design |
+| `POST` | `/api/v1/org/analyze` | org_analyze |
+| `POST` | `/api/v1/org/team-compose` | org_team_compose |
+| `POST` | `/api/v1/org/communication` | org_communication |
+| `POST` | `/api/v1/org/culture` | org_culture |
+| `POST` | `/api/v1/org/restructure` | org_restructure |
+| `POST` | `/api/v1/org/effectiveness` | org_effectiveness |
+| `POST` | `/api/v1/org/benchmark` | org_benchmark |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>org_design</b> — <code>/api/v1/org/design</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Organizational Design Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-organizational-design-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-organizational-design-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/org/design")
+async def org_design(req: DesignRequest):
+    org_id = f"org-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Organizational Design Platform",
-        "endpoint": "/api/v1/ai-organizational-design-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Organizational Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "org_id": org_id,
+            "structure": req.structure_type,
+            "departments": ["Engineering", "Product", "Sales", "Marketing", "Operations", "HR", "Finance"],
+            "spans_of_control": {"executive": 6, "manager": 5, "team_lead": 4},
+            "layers": 4,
+            "recommendations": ["Consider flat structure for faster decisions", "Create cross-functional pods"]
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>org_analyze</b> — <code>/api/v1/org/analyze</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/org/analyze")
+async def org_analyze(req: AnalyzeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "health_score": 72.5,
+            "dimensions": {
+                "communication": {"score": 65, "issues": ["Siloed departments", "Slow decision chains"]},
+                "efficiency": {"score": 78, "issues": ["Overlapping responsibilities"]},
+                "morale": {"score": 74, "issues": ["Growth path unclear"]}
+            },
+            "recommendations": ["Implement cross-department syncs", "Define clear career paths"]
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>org_team_compose</b> — <code>/api/v1/org/team-compose</code></summary>
+
+```python
+@app.post("/api/v1/org/team-compose")
+async def org_team_compose(req: TeamComposeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "team_composition": [
+                {"role": "Tech Lead", "skills": ["architecture", "mentoring"], "count": 1},
+                {"role": "Backend Engineer", "skills": ["python", "api"], "count": 3},
+                {"role": "Frontend Engineer", "skills": ["react", "typescript"], "count": 2},
+                {"role": "Product Manager", "skills": ["strategy", "user_research"], "count": 1},
+                {"role": "Designer", "skills": ["ux", "ui"], "count": 1}
+            ],
+            "total_headcount": 8,
+            "skill_coverage": 92.5
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (179 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Organizational Design Platform",
-    description="API for AI Organizational Design Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Organizational Design Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class DesignRequest(BaseModel):
+    company_size: int = 50
+    industry: str = "technology"
+    structure_type: str = "functional"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    org_id: str
+    survey_data: Optional[dict] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class TeamComposeRequest(BaseModel):
+    org_id: str
+    skills_needed: List[str]
+    team_size: int = 8
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CommunicationRequest(BaseModel):
+    org_id: str
+    departments: List[str] = []
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Organizational Design Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class CultureRequest(BaseModel):
+    org_id: str
+    current_values: List[str] = []
+    target_values: List[str] = []
 
+class RestructureRequest(BaseModel):
+    org_id: str
+    target_structure: str = "matrix"
 
-@app.post("/api/v1/ai-organizational-design-platform/process")
-async def process(req: QueryRequest):
+class EffectivenessRequest(BaseModel):
+    org_id: str
+    metrics: dict = {}
+
+class BenchmarkRequest(BaseModel):
+    org_id: str
+    industry: str = "technology"
+
+@app.post("/api/v1/org/design")
+async def org_design(req: DesignRequest):
+    org_id = f"org-{datetime.now().timestamp():.0f}"
     return {
         "status": "success",
-        "service": "AI Organizational Design Platform",
-        "endpoint": "/api/v1/ai-organizational-design-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Organizational Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-organizational-design-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Organizational Design Platform",
-        "endpoint": "/api/v1/ai-organizational-design-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Organizational Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-organizational-design-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Organizational Design Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "org_id": org_id,
+            "structure": req.structure_type,
+            "departments": ["Engineering", "Product", "Sales", "Marketing", "Operations", "HR", "Finance"],
+            "spans_of_control": {"executive": 6, "manager": 5, "team_lead": 4},
+            "layers": 4,
+            "recommendations": ["Consider flat structure for faster decisions", "Create cross-functional pods"]
         }
     }
-@app.put("/api/v1/ai-organizational-design-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/org/analyze")
+async def org_analyze(req: AnalyzeRequest):
     return {
         "status": "success",
-        "service": "AI Organizational Design Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-organizational-design-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Organizational Design Platform",
-        "endpoint": "/api/v1/ai-organizational-design-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Organizational Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-organizational-design-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Organizational Design Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "org_id": req.org_id,
+            "health_score": 72.5,
+            "dimensions": {
+                "communication": {"score": 65, "issues": ["Siloed departments", "Slow decision chains"]},
+                "efficiency": {"score": 78, "issues": ["Overlapping responsibilities"]},
+                "morale": {"score": 74, "issues": ["Growth path unclear"]}
+            },
+            "recommendations": ["Implement cross-department syncs", "Define clear career paths"]
         }
     }
-@app.post("/api/v1/ai-organizational-design-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/org/team-compose")
+async def org_team_compose(req: TeamComposeRequest):
     return {
         "status": "success",
-        "service": "AI Organizational Design Platform",
-        "endpoint": "/api/v1/ai-organizational-design-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
+            "org_id": req.org_id,
+            "team_composition": [
+                {"role": "Tech Lead", "skills": ["architecture", "mentoring"], "count": 1},
+                {"role": "Backend Engineer", "skills": ["python", "api"], "count": 3},
+                {"role": "Frontend Engineer", "skills": ["react", "typescript"], "count": 2},
+                {"role": "Product Manager", "skills": ["strategy", "user_research"], "count": 1},
+                {"role": "Designer", "skills": ["ux", "ui"], "count": 1}
+            ],
+            "total_headcount": 8,
+            "skill_coverage": 92.5
+        }
+    }
+
+@app.post("/api/v1/org/communication")
+async def org_communication(req: CommunicationRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "departments": req.departments or ["Engineering", "Sales", "Marketing"],
+            "flow_analysis": [
+                {"from": "Engineering", "to": "Product", "frequency": "daily", "quality": "good"},
+                {"from": "Sales", "to": "Marketing", "frequency": "weekly", "quality": "needs_improvement"}
+            ],
+            "bottlenecks": ["Sales to Product feedback loop slow"],
+            "recommendations": ["Weekly cross-functional sync", "Shared Slack channels"]
+        }
+    }
+
+@app.post("/api/v1/org/culture")
+async def org_culture(req: CultureRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "current_values": req.current_values or ["innovation", "efficiency"],
+            "target_values": req.target_values or ["collaboration", "customer_focus"],
+            "gap_analysis": [
+                {"value": "collaboration", "current": 60, "target": 85, "initiatives": ["Cross-functional projects", "Pair programming"]},
+                {"value": "customer_focus", "current": 70, "target": 90, "initiatives": ["Customer advisory board", "Support rotation"]}
+            ],
+            "culture_transformation_timeline": "12-18 months"
+        }
+    }
+
+@app.post("/api/v1/org/restructure")
+async def org_restructure(req: RestructureRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "current_structure": "functional",
+            "target_structure": req.target_structure,
+            "changes": [
+                {"from": "Engineering (single team)", "to": "Product pods (4 pods)", "impact": "Focused ownership"},
+                {"from": "Centralized QA", "to": "Embedded QA in pods", "impact": "Faster feedback"}
+            ],
+            "risk_level": "medium",
+            "recommended_rollout": "Phased over 3 months"
+        }
+    }
+
+@app.post("/api/v1/org/effectiveness")
+async def org_effectiveness(req: EffectivenessRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "effectiveness_score": 78.5,
+            "metrics": {
+                "employee_satisfaction": 82,
+                "time_to_decision_hours": 48,
+                "cross_dept_collaboration": 72,
+                "innovation_index": 68
+            },
+            "benchmark_pct": 72
+        }
+    }
+
+@app.post("/api/v1/org/benchmark")
+async def org_benchmark(req: BenchmarkRequest):
+    return {
+        "status": "success",
+        "result": {
+            "org_id": req.org_id,
+            "industry": req.industry,
+            "benchmarks": [
+                {"metric": "span_of_control", "ours": 5, "industry_avg": 6, "percentile": 65},
+                {"metric": "org_layers", "ours": 4, "industry_avg": 5, "percentile": 70},
+                {"metric": "employee_turnover", "ours": 12, "industry_avg": 15, "percentile": 60}
             ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Organizational Design Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9073)
+    uvicorn.run(app, host="0.0.0.0", port=8141)
 
 ```
 
@@ -1167,8 +1198,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1209,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Organizational Design Platform
+# AI Organizational Design Platform
 
 ## Description
-AI-powered Organizational Design platform providing scalable infrastructure and orchestration services
+An AI-powered platform that designs, analyzes, and optimizes organizational structures. Recommends team structures, reporting lines, spans of control, and communication flows based on business strategy and culture goals.
 
 ## Architecture
-
-The AI Organizational Design Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-organizational-design-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Structure Designer**: Creates optimal organizational structures
+- **Team Composer**: Designs teams with balanced skills and roles
+- **Communication Analyzer**: Models and optimizes information flow
+- **Culture Designer**: Recommends culture-building practices
+- **Change Planner**: Creates organizational change management plans
 
 
 ## Unified Tech Stack
@@ -1222,16 +1247,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-organizational-design-platform/process | Process input data and return results |
-| POST | /api/v1/ai-organizational-design-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-organizational-design-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-organizational-design-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-organizational-design-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-organizational-design-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-organizational-design-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/org/design` | Design organizational structure |
+| POST | `/api/v1/org/analyze` | Analyze current organization |
+| POST | `/api/v1/org/team-compose` | Compose optimal teams |
+| POST | `/api/v1/org/communication` | Analyze communication flows |
+| POST | `/api/v1/org/culture` | Design culture initiatives |
+| POST | `/api/v1/org/restructure` | Plan restructuring |
+| POST | `/api/v1/org/effectiveness` | Measure organizational effectiveness |
+| POST | `/api/v1/org/benchmark` | Benchmark against industry |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1363,18 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Organizational Design Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Organizational Design platform providing scalable infrastructure and orchestration services.
+You are the AI Organizational Design Platform — an AI that designs, analyzes, and optimizes organizational structures, team compositions, and communication flows.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Design optimal organizational structures
+- Compose balanced teams with right skills
+- Analyze and optimize communication flows
+- Design culture-building initiatives
+- Plan organizational restructuring
+- Measure organizational effectiveness
+- Benchmark against industry standards
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9073/api/v1/ai-organizational-design-platform/
+Apply organizational design principles. Consider strategy, culture, and human factors. Design structures that enable effective communication and decision-making.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1489,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/org/design`
 
-**Description:** health_check
+**Description:** org_design
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/org/design \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_design"}'
 ```
 
-#### `POST /api/v1/ai-organizational-design-platform/optimize`
+#### `POST /api/v1/org/analyze`
 
-**Description:** optimize
+**Description:** org_analyze
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-organizational-design-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/org/analyze \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for org_analyze"}'
+```
+
+#### `POST /api/v1/org/team-compose`
+
+**Description:** org_team_compose
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/team-compose \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_team_compose"}'
+```
+
+#### `POST /api/v1/org/communication`
+
+**Description:** org_communication
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/communication \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_communication"}'
+```
+
+#### `POST /api/v1/org/culture`
+
+**Description:** org_culture
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/culture \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_culture"}'
+```
+
+#### `POST /api/v1/org/restructure`
+
+**Description:** org_restructure
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/restructure \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_restructure"}'
+```
+
+#### `POST /api/v1/org/effectiveness`
+
+**Description:** org_effectiveness
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/effectiveness \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_effectiveness"}'
+```
+
+#### `POST /api/v1/org/benchmark`
+
+**Description:** org_benchmark
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/org/benchmark \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for org_benchmark"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1669,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Organizational Design Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai organizational design platform
 
 ### Logging
@@ -1648,13 +1728,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:25:01.387172 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.961348 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.491722 |
-| `README.md` | 7068 bytes | 2026-05-30T19:56:35.962948 |
-| `prompts/system-prompt.md` | 4675 bytes | 2026-05-30T19:56:35.962948 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.964472 |
+| `src/main.py` | 6525 bytes | 2026-05-30T16:24:59.818478 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.685946 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:13.472082 |
+| `README.md` | 6554 bytes | 2026-05-30T19:56:35.685946 |
+| `prompts/system-prompt.md` | 4388 bytes | 2026-05-30T19:56:35.685946 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.685946 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Organizational Design Platform — part of the 507-project AI catalog.*

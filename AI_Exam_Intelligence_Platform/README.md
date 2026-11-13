@@ -1,19 +1,14 @@
-﻿# AI Exam Intelligence Platform
+# AI Exam Intelligence Platform
 
 ## Description
-AI-powered Exam platform providing scalable infrastructure and orchestration services
+Comprehensive exam management and intelligence platform that generates, administers, and analyzes assessments. Uses AI for question generation, plagiarism detection, and performance analytics.
 
 ## Architecture
-
-The AI Exam Intelligence Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-exam-intelligence-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Frontend**: React + secure browser
+- **Backend**: FastAPI
+- **AI**: Question generation + NLP analysis
+- **Database**: PostgreSQL + Elasticsearch
+- **Security**: Proctoring integration, anti-cheat
 
 
 ## Unified Tech Stack
@@ -43,14 +38,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-exam-intelligence-platform/process | Process input data and return results |
-| POST | /api/v1/ai-exam-intelligence-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-exam-intelligence-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-exam-intelligence-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-exam-intelligence-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-exam-intelligence-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-exam-intelligence-platform/optimize | Optimize system resources and parameters |
-
+| POST | /api/v1/exam/generate | Generate exam questions |
+| POST | /api/v1/exam/submit | Submit exam answers |
+| GET | /api/v1/exam/result | Get exam results |
+| POST | /api/v1/exam/analyze | Analyze exam performance |
+| GET | /api/v1/exam/plagiarism | Check plagiarism |
+| POST | /api/v1/exam/schedule | Schedule exam |
+| GET | /api/v1/exam/statistics | Get exam statistics |
+| POST | /api/v1/exam/review | Review exam answers |
 
 ## Real-Time AI Integration
 

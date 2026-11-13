@@ -32,6 +32,7 @@
 | Technology | Functionality |
 |-----------|---------------|
 | LangGraph | Stateful multi-step agent workflows |
+| Java | Enterprise services and API gateway |
 | React | UI component library |
 | ChromaDB | Lightweight vector database |
 | Qdrant | Vector similarity search |
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: code_generate, process_request, code_optimize, code_refactor, code_explain, code_convert, code_review, test_generate, test_process_request_valid_input, test_process_request_empty_input, code_template
 
 **domain_routes.py**: generate_code, analyze_performance, detect_bugs, migrate_legacy, monitor_system, list_features
 

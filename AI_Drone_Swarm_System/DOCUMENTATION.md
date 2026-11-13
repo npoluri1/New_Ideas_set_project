@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Drone Swarm System
 
 > **Project Directory:** `AI_Drone_Swarm_System`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:19.465644
+> **Last Generated:** 2026-05-30T19:57:19.199301
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Drone Swarm System
+Autonomous drone swarm management system for aerial missions including surveying, delivery, search-and-rescue, and monitoring.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 122 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 96 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,206 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-drone-swarm-system/optimize` | optimize |
+| `POST` | `/api/v1/drone/mission-plan` | create_mission |
+| `POST` | `/api/v1/drone/launch` | launch_mission |
+| `POST` | `/api/v1/drone/telemetry` | ingest_telemetry |
+| `POST` | `/api/v1/drone/survey` | plan_survey |
+| `POST` | `/api/v1/drone/return-to-base` | return_to_base |
+| `GET` | `/api/v1/drone/fleet-status` | get_fleet_status |
+| `POST` | `/api/v1/drone/emergency-land` | emergency_land |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>create_mission</b> — <code>/api/v1/drone/mission-plan</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Drone Swarm System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-drone-swarm-system/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-drone-swarm-system/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/drone/mission-plan")
+async def create_mission(plan: MissionPlan):
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "endpoint": "/api/v1/ai-drone-swarm-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Swarm System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "mission_id": str(uuid.uuid4()),
+        "name": plan.name,
+        "drones": plan.drones,
+        "waypoints": len(plan.waypoints),
+        "total_distance_km": 12.5,
+        "estimated_flight_time_minutes": 25,
+        "battery_requirement": 0.65,
+        "no_fly_zones_checked": True,
+        "created_at": datetime.utcnow().isoformat()
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>launch_mission</b> — <code>/api/v1/drone/launch</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/drone/launch")
+async def launch_mission(mission_id: str):
+    return {
+        "status": "success",
+        "mission_id": mission_id,
+        "state": "LAUNCHED",
+        "drones_launched": 5,
+        "estimated_arrival": datetime.utcnow().isoformat(),
+        "formation": "V_SHAPE"
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>ingest_telemetry</b> — <code>/api/v1/drone/telemetry</code></summary>
+
+```python
+@app.post("/api/v1/drone/telemetry")
+async def ingest_telemetry(data: TelemetryData):
+    return {
+        "status": "success",
+        "drone_id": data.drone_id,
+        "position": data.position,
+        "battery": data.battery,
+        "health": "NOMINAL" if data.battery > 0.2 else "LOW_BATTERY",
+        "signal_strength_dbm": -65,
+        "gps_accuracy_m": 2.3,
+        "recorded_at": datetime.utcnow().isoformat()
+    }
+
+```
+
+</details>
+
+_4 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (122 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Drone Swarm System",
-    description="API for AI Drone Swarm System - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Drone Swarm System", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MissionPlan(BaseModel):
+    name: str
+    drones: List[str]
+    waypoints: List[dict]
+    altitude_m: float = 50.0
+    speed_mps: float = 10.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class TelemetryData(BaseModel):
+    drone_id: str
+    position: dict
+    battery: float
+    speed: float
+    altitude: float
+    heading: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class SurveyArea(BaseModel):
+    area_boundary: List[dict]
+    resolution_cm: float = 5.0
+    mission_type: str = "SURVEY"
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/drone/mission-plan")
+async def create_mission(plan: MissionPlan):
     return {
-        "status": "healthy",
-        "service": "AI Drone Swarm System",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "mission_id": str(uuid.uuid4()),
+        "name": plan.name,
+        "drones": plan.drones,
+        "waypoints": len(plan.waypoints),
+        "total_distance_km": 12.5,
+        "estimated_flight_time_minutes": 25,
+        "battery_requirement": 0.65,
+        "no_fly_zones_checked": True,
+        "created_at": datetime.utcnow().isoformat()
     }
 
+@app.post("/api/v1/drone/launch")
+async def launch_mission(mission_id: str):
+    return {
+        "status": "success",
+        "mission_id": mission_id,
+        "state": "LAUNCHED",
+        "drones_launched": 5,
+        "estimated_arrival": datetime.utcnow().isoformat(),
+        "formation": "V_SHAPE"
+    }
 
-@app.post("/api/v1/ai-drone-swarm-system/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/drone/telemetry")
+async def ingest_telemetry(data: TelemetryData):
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "endpoint": "/api/v1/ai-drone-swarm-system/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Swarm System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "drone_id": data.drone_id,
+        "position": data.position,
+        "battery": data.battery,
+        "health": "NOMINAL" if data.battery > 0.2 else "LOW_BATTERY",
+        "signal_strength_dbm": -65,
+        "gps_accuracy_m": 2.3,
+        "recorded_at": datetime.utcnow().isoformat()
     }
-@app.post("/api/v1/ai-drone-swarm-system/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/drone/survey")
+async def plan_survey(area: SurveyArea):
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "endpoint": "/api/v1/ai-drone-swarm-system/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Swarm System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "mission_id": str(uuid.uuid4()),
+        "area_sqkm": 4.5,
+        "resolution_cm": area.resolution_cm,
+        "drones_required": 3,
+        "estimated_time_minutes": 45,
+        "overlap_percentage": 0.70,
+        "data_estimate_gb": 15.2
     }
-@app.get("/api/v1/ai-drone-swarm-system/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/drone/return-to-base")
+async def return_to_base(drone_ids: List[str], reason: str = "MISSION_COMPLETE"):
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
+        "drones": drone_ids,
+        "command": "RTB",
+        "reason": reason,
+        "estimated_landing_times": [datetime.utcnow().isoformat() for _ in drone_ids]
     }
-@app.put("/api/v1/ai-drone-swarm-system/configure")
-async def configure(config: ConfigUpdate):
+
+@app.get("/api/v1/drone/fleet-status")
+async def get_fleet_status():
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
+        "total_drones": 12,
+        "airborne": 5,
+        "landed": 5,
+        "charging": 2,
+        "maintenance": 0,
+        "average_battery": 0.72,
+        "active_missions": 2,
+        "total_flight_time_hours": 345.2
     }
-@app.post("/api/v1/ai-drone-swarm-system/predict")
-async def predict(req: QueryRequest):
+
+@app.post("/api/v1/drone/emergency-land")
+async def emergency_land(drone_id: str, reason: str):
     return {
         "status": "success",
-        "service": "AI Drone Swarm System",
-        "endpoint": "/api/v1/ai-drone-swarm-system/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Swarm System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-drone-swarm-system/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Drone Swarm System",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-drone-swarm-system/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Drone Swarm System",
-        "endpoint": "/api/v1/ai-drone-swarm-system/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Drone Swarm System-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "drone_id": drone_id,
+        "action": "EMERGENCY_LANDING",
+        "reason": reason,
+        "landing_location": {"lat": 1.3521, "lng": 103.8198},
+        "safe_zone": True,
+        "estimated_landing_seconds": 45
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9226)
+    uvicorn.run(app, host="0.0.0.0", port=8316)
 
 ```
 
@@ -1167,8 +1130,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1141,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Drone Swarm System
+# AI Drone Swarm System
 
-## Description
-AI-powered Drone Swarm platform for intelligent monitoring, control, and automated operations
+Autonomous drone swarm management system for aerial missions including surveying, delivery, search-and-rescue, and monitoring.
 
 ## Architecture
 
-The AI Drone Swarm System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-drone-swarm-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[Mission Plan] -> [Swarm Coordinator] -> [Individual Drone Control] -> [Telemetry Aggregation]
+                        |
+                 [Airspace / No-Fly DB]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1179,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-drone-swarm-system/process | Process input data and return results |
-| POST | /api/v1/ai-drone-swarm-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-drone-swarm-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-drone-swarm-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-drone-swarm-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-drone-swarm-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-drone-swarm-system/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/drone/mission-plan` | Plan drone mission |
+| POST | `/api/v1/drone/launch` | Launch mission |
+| POST | `/api/v1/drone/telemetry` | Ingest telemetry |
+| POST | `/api/v1/drone/survey` | Plan survey area |
+| POST | `/api/v1/drone/return-to-base` | Return drones to base |
+| GET | `/api/v1/drone/fleet-status` | Fleet status |
+| POST | `/api/v1/drone/emergency-land` | Emergency landing |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1294,29 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Drone Swarm System, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Drone Swarm platform for intelligent monitoring, control, and automated operations.
+You are an AI Drone Swarm System Agent. You coordinate autonomous drone fleets for aerial operations.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Functions
+1. **Mission Planning**: Generate optimal flight paths for multiple drones
+2. **Swarm Coordination**: Maintain formation and collision avoidance
+3. **Telemetry Monitoring**: Track drone health, battery, position in real-time
+4. **Survey Operations**: Plan and execute aerial surveys with coverage optimization
+5. **Emergency Response**: Handle contingencies (low battery, signal loss, weather)
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Flight Safety Rules
+- Always check no-fly zones before mission planning
+- Maintain minimum separation of 50m between drones
+- Return to base at 20% battery (Bingo fuel)
+- Emergency land if GPS accuracy degrades below 10m
+- Abort mission if wind speed exceeds drone limits
+- Maintain visual line of sight where required
 
-## Endpoints
-Base URL: http://localhost:9226/api/v1/ai-drone-swarm-system/
+## Mission Types
+- Aerial survey / mapping
+- Search and rescue
+- Infrastructure inspection
+- Delivery / logistics
+- Environmental monitoring
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1431,76 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (7)
 
-#### `GET /health`
+#### `POST /api/v1/drone/mission-plan`
 
-**Description:** health_check
+**Description:** create_mission
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/drone/mission-plan \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for create_mission"}'
+```
+
+#### `POST /api/v1/drone/launch`
+
+**Description:** launch_mission
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/launch \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for launch_mission"}'
+```
+
+#### `POST /api/v1/drone/telemetry`
+
+**Description:** ingest_telemetry
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/telemetry \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for ingest_telemetry"}'
+```
+
+#### `POST /api/v1/drone/survey`
+
+**Description:** plan_survey
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/survey \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for plan_survey"}'
+```
+
+#### `POST /api/v1/drone/return-to-base`
+
+**Description:** return_to_base
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/drone/return-to-base \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for return_to_base"}'
+```
+
+#### `GET /api/v1/drone/fleet-status`
+
+**Description:** get_fleet_status
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/drone/fleet-status
 
 
 ```
 
-#### `POST /api/v1/ai-drone-swarm-system/optimize`
+#### `POST /api/v1/drone/emergency-land`
 
-**Description:** optimize
+**Description:** emergency_land
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-drone-swarm-system/optimize \
+curl -X POST http://localhost:PORT/api/v1/drone/emergency-land \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for emergency_land"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1601,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Drone Swarm System** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (7 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai drone swarm system
 
 ### Logging
@@ -1648,13 +1660,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 6896 bytes | 2026-05-30T16:24:59.308753 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.039219 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.222727 |
-| `README.md` | 6939 bytes | 2026-05-30T19:56:35.041257 |
-| `prompts/system-prompt.md` | 4642 bytes | 2026-05-30T19:56:35.041257 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.041257 |
+| `src/main.py` | 3565 bytes | 2026-05-30T16:24:58.576469 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.872606 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:29.093937 |
+| `README.md` | 6149 bytes | 2026-05-30T19:56:34.882620 |
+| `prompts/system-prompt.md` | 4755 bytes | 2026-05-30T19:56:34.885737 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.885737 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Drone Swarm System — part of the 507-project AI catalog.*

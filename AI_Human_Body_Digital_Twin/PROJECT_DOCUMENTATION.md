@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: create_twin, update_twin, heart_simulation, lung_simulation, predict_health, test_treatment, health_monitoring, twin_health_report
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

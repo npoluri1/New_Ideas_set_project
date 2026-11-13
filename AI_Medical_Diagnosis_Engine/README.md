@@ -1,19 +1,14 @@
-﻿# AI Medical Diagnosis Engine
+# AI Medical Diagnosis Engine
 
 ## Description
-AI-powered Medical Diagnis platform for advanced reasoning, computation, and decision intelligence
+Advanced AI-powered medical diagnosis support system using deep learning, medical imaging analysis, and clinical decision support to assist healthcare providers in accurate diagnosis.
 
 ## Architecture
-
-The AI Medical Diagnosis Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-medical-diagnosis-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Image Diagnostic**: CNN/Transformer models for X-ray, CT, MRI, pathology
+- **Clinical Decision Support**: Rule-based + ML differential diagnosis
+- **Lab Analyzer**: Automated interpretation of lab results
+- **Risk Calculator**: Disease-specific risk assessment tools
+- **EHR Integration**: HL7/FHIR connection to health records
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-medical-diagnosis-engine/process | Process input data and return results |
-| POST | /api/v1/ai-medical-diagnosis-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-medical-diagnosis-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-medical-diagnosis-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-medical-diagnosis-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-medical-diagnosis-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-medical-diagnosis-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/diagnosis/image` | POST | Analyze medical image |
+| `/api/v1/diagnosis/clinical` | POST | Get clinical diagnosis |
+| `/api/v1/diagnosis/lab` | POST | Interpret lab results |
+| `/api/v1/diagnosis/risk` | POST | Calculate disease risk |
+| `/api/v1/diagnosis/differential` | POST | Generate differential diagnoses |
+| `/api/v1/diagnosis/prognosis` | POST | Predict disease progression |
+| `/api/v1/diagnosis/improv` | GET | Monitor diagnostic accuracy |
+| `/api/v1/diagnosis/report` | GET | Generate diagnosis report |
 
 ## Real-Time AI Integration
 

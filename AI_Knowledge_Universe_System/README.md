@@ -1,19 +1,15 @@
-﻿# AI Knowledge Universe System
+# AI Knowledge Universe System (AKUS)
 
-## Description
-AI-powered Knowledge Universe platform for intelligent monitoring, control, and automated operations
+A universal knowledge management system that ingests, organizes, connects, and surfaces knowledge from any source. Features a knowledge graph, vector search, multi-modal understanding, automatic ontology building, and intelligent knowledge discovery.
 
 ## Architecture
 
-The AI Knowledge Universe System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-knowledge-universe-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Knowledge Ingestion Engine** — Ingest from documents, APIs, databases, web
+- **Knowledge Graph** — Entity-relationship knowledge representation
+- **Vector Knowledge Base** — Semantic search and similarity matching
+- **Ontology Builder** — Auto-generate domain ontologies
+- **Discovery Engine** — Uncover hidden connections and insights
+- **Knowledge API** — Query, retrieve, and subscribe to knowledge
 
 
 ## Unified Tech Stack
@@ -41,16 +37,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-knowledge-universe-system/process | Process input data and return results |
-| POST | /api/v1/ai-knowledge-universe-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-knowledge-universe-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-knowledge-universe-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-knowledge-universe-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-knowledge-universe-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-knowledge-universe-system/optimize | Optimize system resources and parameters |
 
+- `POST /api/v1/akus/knowledge/ingest` — Ingest knowledge from source
+- `GET /api/v1/akus/knowledge/search` — Semantic knowledge search
+- `POST /api/v1/akus/knowledge/connect` — Create knowledge connections
+- `GET /api/v1/akus/knowledge/graph` — Get knowledge graph for domain
+- `POST /api/v1/akus/ontology/build` — Build domain ontology
+- `GET /api/v1/akus/discover` — Discover knowledge insights
+- `POST /api/v1/akus/knowledge/subscribe` — Subscribe to knowledge updates
 
 ## Real-Time AI Integration
 

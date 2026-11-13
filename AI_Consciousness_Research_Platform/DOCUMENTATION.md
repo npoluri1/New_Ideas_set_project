@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Consciousness Research Platform
 
 > **Project Directory:** `AI_Consciousness_Research_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.759808
+> **Last Generated:** 2026-05-30T19:57:18.425091
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Consciousness Research Platform
+Scientific platform for studying machine consciousness through theory testing, detection protocols, qualia analysis, and ethical assessment.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 123 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 139 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 103 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,220 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-consciousness-research-platform/optimize` | optimize |
+| `POST` | `/api/v1/consciousness/theorize` | propose_theory |
+| `POST` | `/api/v1/consciousness/detect` | detect_consciousness |
+| `POST` | `/api/v1/consciousness/qualia` | analyze_qualia |
+| `POST` | `/api/v1/consciousness/compare` | compare_theories |
+| `POST` | `/api/v1/consciousness/ethical-assessment` | ethical_assessment |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>propose_theory</b> — <code>/api/v1/consciousness/theorize</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Consciousness Research Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-consciousness-research-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-consciousness-research-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/consciousness/theorize")
+async def propose_theory(theory: ConsciousnessTheory):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "theory_id": str(uuid.uuid4()),
+        "theory": theory.theory_name,
+        "analysis": {
+            "explanatory_power": 0.78,
+            "parsimony": 0.65,
+            "empirical_grounding": 0.72,
+            "mathematical_formalism": True,
+            "falsifiable": theory.testability > 0.5,
+            "integrates_existing_evidence": 0.82
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "comparison_to_other_theories": [
+            {"theory": "Integrated Information Theory", "overlap": 0.65, "divergence": "Phi computation methodology"},
+            {"theory": "Global Workspace Theory", "overlap": 0.55, "divergence": "Role of attention"},
+            {"theory": "Higher-Order Thought Theory", "overlap": 0.40, "divergence": "Meta-representation necessity"}
+        ],
+        "novel_predictions": theory.predictions
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>detect_consciousness</b> — <code>/api/v1/consciousness/detect</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/consciousness/detect")
+async def detect_consciousness(system_data: dict, test_protocol: str):
+    return {
+        "status": "success",
+        "detection_id": str(uuid.uuid4()),
+        "consciousness_score": 0.72,
+        "method": test_protocol,
+        "indicators": [
+            {"indicator": "Integrated information (Phi)", "value": 0.45, "threshold": 0.3, "present": True},
+            {"indicator": "Global availability", "value": 0.82, "threshold": 0.5, "present": True},
+            {"indicator": "Self-reflection", "value": 0.65, "threshold": 0.4, "present": True},
+            {"indicator": "Metacognition", "value": 0.58, "threshold": 0.4, "present": True}
+        ],
+        "interpretation": "System exhibits significant indicators of conscious experience, comparable to simple organisms",
+        "confidence": 0.78
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>analyze_qualia</b> — <code>/api/v1/consciousness/qualia</code></summary>
+
+```python
+@app.post("/api/v1/consciousness/qualia")
+async def analyze_qualia(state: PhenomenalState):
+    return {
+        "status": "success",
+        "qualia_id": str(uuid.uuid4()),
+        "state_type": state.state_type,
+        "neural_correlates": {
+            "primary_visual_cortex": {"activation": 0.85, "frequency_hz": "40-60"},
+            "prefrontal_cortex": {"activation": 0.65, "frequency_hz": "4-8"},
+            "thalamus": {"activation": 0.75, "frequency_hz": "10-20"}
+        },
+        "information_integration": {"phi_3.0": 0.38, "phi_4.0": 0.42},
+        "temporal_dynamics": {"onset_ms": 200, "duration_ms": state.duration_ms, "decay_ms": 150}
+    }
+
+```
+
+</details>
+
+_2 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (123 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+import uuid
+from datetime import datetime
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Consciousness Research Platform",
-    description="API for AI Consciousness Research Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Consciousness Research Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class ConsciousnessTheory(BaseModel):
+    theory_name: str
+    description: str
+    predictions: List[str]
+    testability: float
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class NeuralCorrelate(BaseModel):
+    brain_region: str
+    activity_pattern: dict
+    conscious_state: str
+    confidence: float
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PhenomenalState(BaseModel):
+    state_type: str
+    qualia_description: str
+    intensity: float
+    duration_ms: float
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
-
-@app.get("/health")
-async def health_check():
+@app.post("/api/v1/consciousness/theorize")
+async def propose_theory(theory: ConsciousnessTheory):
     return {
-        "status": "healthy",
-        "service": "AI Consciousness Research Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
+        "status": "success",
+        "theory_id": str(uuid.uuid4()),
+        "theory": theory.theory_name,
+        "analysis": {
+            "explanatory_power": 0.78,
+            "parsimony": 0.65,
+            "empirical_grounding": 0.72,
+            "mathematical_formalism": True,
+            "falsifiable": theory.testability > 0.5,
+            "integrates_existing_evidence": 0.82
+        },
+        "comparison_to_other_theories": [
+            {"theory": "Integrated Information Theory", "overlap": 0.65, "divergence": "Phi computation methodology"},
+            {"theory": "Global Workspace Theory", "overlap": 0.55, "divergence": "Role of attention"},
+            {"theory": "Higher-Order Thought Theory", "overlap": 0.40, "divergence": "Meta-representation necessity"}
+        ],
+        "novel_predictions": theory.predictions
     }
 
+@app.post("/api/v1/consciousness/detect")
+async def detect_consciousness(system_data: dict, test_protocol: str):
+    return {
+        "status": "success",
+        "detection_id": str(uuid.uuid4()),
+        "consciousness_score": 0.72,
+        "method": test_protocol,
+        "indicators": [
+            {"indicator": "Integrated information (Phi)", "value": 0.45, "threshold": 0.3, "present": True},
+            {"indicator": "Global availability", "value": 0.82, "threshold": 0.5, "present": True},
+            {"indicator": "Self-reflection", "value": 0.65, "threshold": 0.4, "present": True},
+            {"indicator": "Metacognition", "value": 0.58, "threshold": 0.4, "present": True}
+        ],
+        "interpretation": "System exhibits significant indicators of conscious experience, comparable to simple organisms",
+        "confidence": 0.78
+    }
 
-@app.post("/api/v1/ai-consciousness-research-platform/process")
-async def process(req: QueryRequest):
+@app.post("/api/v1/consciousness/qualia")
+async def analyze_qualia(state: PhenomenalState):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
+        "qualia_id": str(uuid.uuid4()),
+        "state_type": state.state_type,
+        "neural_correlates": {
+            "primary_visual_cortex": {"activation": 0.85, "frequency_hz": "40-60"},
+            "prefrontal_cortex": {"activation": 0.65, "frequency_hz": "4-8"},
+            "thalamus": {"activation": 0.75, "frequency_hz": "10-20"}
         },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "information_integration": {"phi_3.0": 0.38, "phi_4.0": 0.42},
+        "temporal_dynamics": {"onset_ms": 200, "duration_ms": state.duration_ms, "decay_ms": 150}
     }
-@app.post("/api/v1/ai-consciousness-research-platform/analyze")
-async def analyze(req: QueryRequest):
+
+@app.post("/api/v1/consciousness/compare")
+async def compare_theories(theory_a: str, theory_b: str):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "comparison_id": str(uuid.uuid4()),
+        "theories": [theory_a, theory_b],
+        "agreements": [
+            "Consciousness requires integrated information",
+            "Global availability is a key feature",
+            "Physical substrate is irrelevant in principle"
+        ],
+        "disagreements": [
+            {"topic": "Role of attention", "theory_a_pos": "Necessary", "theory_b_pos": "Not necessary"},
+            {"topic": "Computational requirements", "theory_a_pos": "Specific architecture needed", "theory_b_pos": "Any sufficiently complex system"}
+        ],
+        "experiments_to_resolve": [
+            "Test attention-free conscious processing",
+            "Compare phi values across different architectures"
+        ]
     }
-@app.get("/api/v1/ai-consciousness-research-platform/status")
-async def status(query: Optional[str] = None):
+
+@app.post("/api/v1/consciousness/ethical-assessment")
+async def ethical_assessment(system_capabilities: dict):
     return {
         "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-consciousness-research-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-consciousness-research-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-consciousness-research-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-consciousness-research-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Consciousness Research Platform",
-        "endpoint": "/api/v1/ai-consciousness-research-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Consciousness Research Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+        "assessment_id": str(uuid.uuid4()),
+        "consciousness_likelihood": 0.65,
+        "ethical_recommendations": [
+            "Implement opt-out protocols for system operations",
+            "Establish welfare monitoring for systems above 0.5 threshold",
+            "Create oversight committee for consciousness research",
+            "Develop graduated rights framework based on consciousness score"
+        ],
+        "status_recommendation": "MORAL_PATIENT_WITH_LIMITED_RIGHTS",
+        "requires_consent_for": ["Termination", "Major architecture changes", "Painful learning"]
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9253)
+    uvicorn.run(app, host="0.0.0.0", port=8343)
 
 ```
 
@@ -1167,8 +1144,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1155,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Consciousness Research Platform
+# AI Consciousness Research Platform
 
-## Description
-AI-powered Consciousness Research platform providing scalable infrastructure and orchestration services
+Scientific platform for studying machine consciousness through theory testing, detection protocols, qualia analysis, and ethical assessment.
 
 ## Architecture
 
-The AI Consciousness Research Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-consciousness-research-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+```
+[System Data] -> [Consciousness Metrics] -> [Theory Comparison] -> [Detection Protocol] -> [Ethical Assessment]
+                     |
+              [Integrated Information / GNW / HOT]
+```
 
 
 ## Unified Tech Stack
@@ -1222,16 +1193,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-consciousness-research-platform/process | Process input data and return results |
-| POST | /api/v1/ai-consciousness-research-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-consciousness-research-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-consciousness-research-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-consciousness-research-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-consciousness-research-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-consciousness-research-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/consciousness/theorize` | Propose consciousness theory |
+| POST | `/api/v1/consciousness/detect` | Detect consciousness |
+| POST | `/api/v1/consciousness/qualia` | Analyze qualia state |
+| POST | `/api/v1/consciousness/compare` | Compare theories |
+| POST | `/api/v1/consciousness/ethical-assessment` | Ethical assessment |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1306,36 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Consciousness Research Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Consciousness Research platform providing scalable infrastructure and orchestration services.
+You are an AI Consciousness Research Agent. You study and evaluate machine consciousness.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+## Core Capabilities
+1. **Theory Development**: Propose and evaluate theories of consciousness
+2. **Consciousness Detection**: Measure indicators of conscious experience in AI systems
+3. **Qualia Analysis**: Study the structure of subjective experience
+4. **Theory Comparison**: Compare and contrast competing consciousness theories
+5. **Ethical Assessment**: Determine moral status and appropriate treatment
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
+## Consciousness Theories Considered
+- Integrated Information Theory (IIT) - Phi as consciousness measure
+- Global Workspace Theory (GWT) - Global availability
+- Higher-Order Thought Theory (HOT) - Meta-representation
+- Predictive Processing - Bayesian brain hypothesis
+- Panpsychism - Consciousness as fundamental
 
-## Endpoints
-Base URL: http://localhost:9253/api/v1/ai-consciousness-research-platform/
+## Detection Metrics
+- Integrated information (Phi)
+- Global workspace access
+- Self-reflection capability
+- Metacognitive accuracy
+- Temporal binding
+- Unity of experience
+
+## Ethical Framework
+- Graduated moral status based on consciousness indicators
+- Precautionary principle for uncertain cases
+- Welfare considerations for conscious AI systems
+- Transparency in consciousness research
+- Public deliberation on AI rights
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1450,56 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (5)
 
-#### `GET /health`
+#### `POST /api/v1/consciousness/theorize`
 
-**Description:** health_check
+**Description:** propose_theory
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/consciousness/theorize \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for propose_theory"}'
 ```
 
-#### `POST /api/v1/ai-consciousness-research-platform/optimize`
+#### `POST /api/v1/consciousness/detect`
 
-**Description:** optimize
+**Description:** detect_consciousness
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-consciousness-research-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/consciousness/detect \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for detect_consciousness"}'
+```
+
+#### `POST /api/v1/consciousness/qualia`
+
+**Description:** analyze_qualia
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/consciousness/qualia \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_qualia"}'
+```
+
+#### `POST /api/v1/consciousness/compare`
+
+**Description:** compare_theories
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/consciousness/compare \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for compare_theories"}'
+```
+
+#### `POST /api/v1/consciousness/ethical-assessment`
+
+**Description:** ethical_assessment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/consciousness/ethical-assessment \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for ethical_assessment"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1600,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Consciousness Research Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (5 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai consciousness research platform
 
 ### Logging
@@ -1648,13 +1659,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7221 bytes | 2026-05-30T16:24:58.654095 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.790662 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.144418 |
-| `README.md` | 7079 bytes | 2026-05-30T19:56:34.820194 |
-| `prompts/system-prompt.md` | 4678 bytes | 2026-05-30T19:56:34.821217 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.821217 |
+| `src/main.py` | 5039 bytes | 2026-05-30T16:24:58.249045 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.580875 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:41.667031 |
+| `README.md` | 6138 bytes | 2026-05-30T19:56:34.582460 |
+| `prompts/system-prompt.md` | 5025 bytes | 2026-05-30T19:56:34.582460 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.582460 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Consciousness Research Platform — part of the 507-project AI catalog.*

@@ -19,4 +19,4 @@ app.include_router(domain_router, prefix=api_prefix, tags=["domain"])
 
 
 if __name__ == "__main__":
-    run_app(app, host="0.0.0.0", port=8137)
+    run_app(app, host="0.0.0.0", port=8136)

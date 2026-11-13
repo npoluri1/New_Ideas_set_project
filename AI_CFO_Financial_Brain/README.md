@@ -1,19 +1,14 @@
-﻿# AI CFO Financial Brain
+# AI CFO Financial Brain
 
 ## Description
-AI-powered CFO Financial platform for advanced reasoning, computation, and decision intelligence
+An AI-powered financial management system that handles budgeting, forecasting, cash flow analysis, financial reporting, and strategic financial planning. Acts as a virtual CFO for data-driven financial decisions.
 
 ## Architecture
-
-The AI CFO Financial Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-cfo-financial-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Budget Manager**: Automated budget creation, tracking, and variance analysis
+- **Forecasting Engine**: ML-based revenue and expense forecasting
+- **Cash Flow Analyzer**: Real-time cash flow monitoring and prediction
+- **Financial Reporter**: Generates financial statements and reports
+- **Strategic Planner**: Long-term financial planning and scenario modeling
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-cfo-financial-brain/process | Process input data and return results |
-| POST | /api/v1/ai-cfo-financial-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-cfo-financial-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-cfo-financial-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-cfo-financial-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-cfo-financial-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-cfo-financial-brain/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/cfo/budget` | Create or analyze budget |
+| POST | `/api/v1/cfo/forecast` | Generate financial forecast |
+| POST | `/api/v1/cfo/cashflow` | Analyze cash flow |
+| POST | `/api/v1/cfo/financial-statement` | Generate financial statements |
+| POST | `/api/v1/cfo/scenario` | Run financial scenarios |
+| POST | `/api/v1/cfo/variance` | Analyze budget variance |
+| POST | `/api/v1/cfo/unit-economics` | Calculate unit economics |
+| POST | `/api/v1/cfo/valuation` | Estimate company valuation |
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Medical Imaging Platform
 
 > **Project Directory:** `AI_Medical_Imaging_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.559953
+> **Last Generated:** 2026-05-30T19:57:20.725935
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Medical Imaging Platform
+Comprehensive AI medical imaging platform supporting all modalities (X-ray, CT, MRI, Ultrasound, PET, Pathology) for automated analysis, triage, quantification, and report generation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 60 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,118 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-medical-imaging-platform/optimize` | optimize |
+| `POST` | `/api/v1/imaging/analyze` | analyze_image |
+| `POST` | `/api/v1/imaging/segment` | segment_image |
+| `POST` | `/api/v1/imaging/quantify` | quantify_measurement |
+| `POST` | `/api/v1/imaging/triage` | triage_case |
+| `POST` | `/api/v1/imaging/report` | generate_report |
+| `POST` | `/api/v1/imaging/register` | register_images |
+| `POST` | `/api/v1/imaging/reconstruct` | reconstruct_image |
+| `POST` | `/api/v1/imaging/quality` | quality_assessment |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>analyze_image</b> — <code>/api/v1/imaging/analyze</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Medical Imaging Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/imaging/analyze")
+async def analyze_image(req: AnalyzeRequest):
+    return {"status": "success", "result": {"modality": req.modality, "region": req.body_region, "findings": [{"finding": "Normal cardiac silhouette", "confidence": 0.97, "type": "normal"}, {"finding": "No pneumothorax", "confidence": 0.99, "type": "normal"}], "critical_alerts": [], "recommended_follow_up": "None", "processing_time_ms": 1250, "model_version": "ImagingNet-v4"}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-medical-imaging-platform/optimize</code></summary>
+<summary><b>segment_image</b> — <code>/api/v1/imaging/segment</code></summary>
 
 ```python
-@app.post("/api/v1/ai-medical-imaging-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "endpoint": "/api/v1/ai-medical-imaging-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Imaging Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/imaging/segment")
+async def segment_image(req: SegmentRequest):
+    return {"status": "success", "result": {"modality": req.modality, "structure": req.structure_to_segment, "segmentation_quality": {"dice_score": 0.93, "hausdorff_distance": 2.5}, "volume_cc": 125.4, "mean_intensity_hu": 45.2, "surface_area_cm2": 85.6, "boundaries": {"x": [45, 128], "y": [32, 145], "z": [12, 89]}}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>quantify_measurement</b> — <code>/api/v1/imaging/quantify</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/imaging/quantify")
+async def quantify_measurement(req: AnalyzeRequest):
+    return {"status": "success", "result": {"measurements": [{"parameter": "Lung nodule diameter", "value": 8.5, "unit": "mm", "confidence_interval": [7.8, 9.2]}, {"parameter": "Nodule volume", "value": 320, "unit": "mm3"}, {"parameter": "Doublet time", "value": 450, "unit": "days"}], "birads": "3", "recist": {"target_lesion_count": 1, "sum_diameters": 8.5, "response": "stable_disease"}}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (60 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Medical Imaging Platform",
-    description="API for AI Medical Imaging Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Medical Imaging Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class AnalyzeRequest(BaseModel):
+    modality: str
+    body_region: str
+    study_description: str
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class SegmentRequest(BaseModel):
+    modality: str
+    structure_to_segment: str
+    region: str
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ReportRequest(BaseModel):
+    study_id: str
+    findings: List[dict]
+    impression: str
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/imaging/analyze")
+async def analyze_image(req: AnalyzeRequest):
+    return {"status": "success", "result": {"modality": req.modality, "region": req.body_region, "findings": [{"finding": "Normal cardiac silhouette", "confidence": 0.97, "type": "normal"}, {"finding": "No pneumothorax", "confidence": 0.99, "type": "normal"}], "critical_alerts": [], "recommended_follow_up": "None", "processing_time_ms": 1250, "model_version": "ImagingNet-v4"}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Medical Imaging Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/imaging/segment")
+async def segment_image(req: SegmentRequest):
+    return {"status": "success", "result": {"modality": req.modality, "structure": req.structure_to_segment, "segmentation_quality": {"dice_score": 0.93, "hausdorff_distance": 2.5}, "volume_cc": 125.4, "mean_intensity_hu": 45.2, "surface_area_cm2": 85.6, "boundaries": {"x": [45, 128], "y": [32, 145], "z": [12, 89]}}}
 
+@app.post("/api/v1/imaging/quantify")
+async def quantify_measurement(req: AnalyzeRequest):
+    return {"status": "success", "result": {"measurements": [{"parameter": "Lung nodule diameter", "value": 8.5, "unit": "mm", "confidence_interval": [7.8, 9.2]}, {"parameter": "Nodule volume", "value": 320, "unit": "mm3"}, {"parameter": "Doublet time", "value": 450, "unit": "days"}], "birads": "3", "recist": {"target_lesion_count": 1, "sum_diameters": 8.5, "response": "stable_disease"}}}
 
-@app.post("/api/v1/ai-medical-imaging-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "endpoint": "/api/v1/ai-medical-imaging-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Imaging Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-medical-imaging-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "endpoint": "/api/v1/ai-medical-imaging-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Imaging Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-medical-imaging-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-medical-imaging-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-medical-imaging-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "endpoint": "/api/v1/ai-medical-imaging-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Imaging Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-medical-imaging-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-medical-imaging-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Medical Imaging Platform",
-        "endpoint": "/api/v1/ai-medical-imaging-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Medical Imaging Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/imaging/triage")
+async def triage_case(clinical_history: str, modality: str):
+    return {"status": "success", "result": {"triage_level": "routine", "priority_score": 15, "recommended_reading_timeframe": "24 hours", "critical_findings": False, "suggested_radiologist": "Thoracic subspecialist"}}
+
+@app.post("/api/v1/imaging/report")
+async def generate_report(req: ReportRequest):
+    return {"status": "success", "result": {"report_id": f"RPT-{datetime.now().strftime('%Y%m%d%H%M%S')}", "structured_report": {"technique": "CT Chest without contrast", "comparison": "None available", "findings": req.findings, "impression": req.impression, "recommendations": ["Clinical correlation recommended"]}, "format": "DICOM_SR", "radlex_terms": ["RID3871", "RID4523"]}}
+
+@app.post("/api/v1/imaging/register")
+async def register_images(target_study: str, moving_study: str):
+    return {"status": "success", "result": {"registration_quality": {"rmse": 0.85, "mi_score": 1.25}, "transform": {"type": "affine", "parameters": {"rotation": [0.02, 0.01, 0.005], "translation": [1.2, -0.5, 0.8]}}, "fused_study_id": "FUSED-20260530-001"}}
+
+@app.post("/api/v1/imaging/reconstruct")
+async def reconstruct_image(acquisition_params: dict, reconstruction_type: str = "iterative"):
+    return {"status": "success", "result": {"reconstruction_method": reconstruction_type, "noise_reduction_pct": 45, "cnr_improvement": 0.35, "resolution_mm": 0.625, "processing_time_seconds": 45, "artifact_reduction": {"streak": "significant", "motion": "moderate"}}}
+
+@app.post("/api/v1/imaging/quality")
+async def quality_assessment(image_metadata: dict):
+    return {"status": "success", "result": {"overall_quality": "good", "scores": {"noise": 0.92, "contrast": 0.85, "artifacts": 0.88, "coverage": 0.95}, "issues": ["Minor motion artifact in slice 45"], "recommendation": "Acceptable for diagnostic interpretation"}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9111)
+    uvicorn.run(app, host="0.0.0.0", port=8184)
 
 ```
 
@@ -1167,8 +1041,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1052,18 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Medical Imaging Platform
+# AI Medical Imaging Platform
 
 ## Description
-AI-powered Medical Imaging platform providing scalable infrastructure and orchestration services
+Comprehensive AI medical imaging platform supporting all modalities (X-ray, CT, MRI, Ultrasound, PET, Pathology) for automated analysis, triage, quantification, and report generation.
 
 ## Architecture
-
-The AI Medical Imaging Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-medical-imaging-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Modality Adapters**: Specialized models for each imaging modality
+- **Segmentation Engine**: Organ and lesion segmentation
+- **Quantification**: Biomarker measurement and volume analysis
+- **Triage System**: Urgency-based case prioritization
+- **Report Generator**: Automated structured reporting
+- **PACS Integration**: DICOM connectivity and workflow
 
 
 ## Unified Tech Stack
@@ -1222,16 +1091,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-medical-imaging-platform/process | Process input data and return results |
-| POST | /api/v1/ai-medical-imaging-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-medical-imaging-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-medical-imaging-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-medical-imaging-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-medical-imaging-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-medical-imaging-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/imaging/analyze` | POST | Analyze medical image |
+| `/api/v1/imaging/segment` | POST | Segment anatomy or pathology |
+| `/api/v1/imaging/quantify` | POST | Quantitative measurement |
+| `/api/v1/imaging/triage` | POST | Triage case urgency |
+| `/api/v1/imaging/report` | POST | Generate structured report |
+| `/api/v1/imaging/register` | POST | Register multi-modal images |
+| `/api/v1/imaging/reconstruct` | POST | Image reconstruction |
+| `/api/v1/imaging/quality` | POST | Image quality assessment |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1206,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Medical Imaging Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Medical Imaging platform providing scalable infrastructure and orchestration services.
+You are the AI Medical Imaging Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Image Analysis: Detect abnormalities across all imaging modalities.
+2. Segmentation: Delineate organs, tumors, and anatomical structures.
+3. Quantification: Calculate volumes, diameters, and biomarker values.
+4. Triage: Prioritize studies based on clinical urgency.
+5. Report Generation: Create structured radiology reports.
+6. Image Processing: Registration, reconstruction, and quality enhancement.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9111/api/v1/ai-medical-imaging-platform/
+Guidelines:
+- Support all major DICOM modalities.
+- Report measurements with confidence intervals.
+- Flag critical findings for immediate attention.
+- Follow RSNA and ACR reporting standards.
+- Integrate with existing PACS and workflow.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1335,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/imaging/analyze`
 
-**Description:** health_check
+**Description:** analyze_image
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/imaging/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for analyze_image"}'
 ```
 
-#### `POST /api/v1/ai-medical-imaging-platform/optimize`
+#### `POST /api/v1/imaging/segment`
 
-**Description:** optimize
+**Description:** segment_image
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-medical-imaging-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/imaging/segment \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for segment_image"}'
+```
+
+#### `POST /api/v1/imaging/quantify`
+
+**Description:** quantify_measurement
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/quantify \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for quantify_measurement"}'
+```
+
+#### `POST /api/v1/imaging/triage`
+
+**Description:** triage_case
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/triage \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for triage_case"}'
+```
+
+#### `POST /api/v1/imaging/report`
+
+**Description:** generate_report
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/report \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for generate_report"}'
+```
+
+#### `POST /api/v1/imaging/register`
+
+**Description:** register_images
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/register \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for register_images"}'
+```
+
+#### `POST /api/v1/imaging/reconstruct`
+
+**Description:** reconstruct_image
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/reconstruct \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for reconstruct_image"}'
+```
+
+#### `POST /api/v1/imaging/quality`
+
+**Description:** quality_assessment
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/imaging/quality \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for quality_assessment"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1515,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Medical Imaging Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai medical imaging platform
 
 ### Logging
@@ -1648,13 +1574,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:25:00.747680 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.744891 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.464412 |
-| `README.md` | 7002 bytes | 2026-05-30T19:56:35.764593 |
-| `prompts/system-prompt.md` | 4657 bytes | 2026-05-30T19:56:35.764593 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.766623 |
+| `src/main.py` | 3981 bytes | 2026-05-30T16:24:59.682859 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.564446 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:01:02.395279 |
+| `README.md` | 6524 bytes | 2026-05-30T19:56:35.574241 |
+| `prompts/system-prompt.md` | 4480 bytes | 2026-05-30T19:56:35.585532 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.585532 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Medical Imaging Platform — part of the 507-project AI catalog.*

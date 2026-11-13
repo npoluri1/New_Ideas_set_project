@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: screen_entity, monitor_transaction, cdd_assessment, generate_sar, get_aml_alerts, get_aml_reports, get_case, regulatory_filing
 
 **domain_routes.py**: detect_threat, analyze_malware, monitor_network, assess_vulnerability, respond_incident, list_features
 

@@ -1,19 +1,14 @@
-﻿# AI Biotechnology Discovery Engine
+# AI Biotechnology Discovery Engine
 
 ## Description
-AI-powered Biotechnology Discovery platform for advanced reasoning, computation, and decision intelligence
+AI-powered biotechnology discovery platform for enzyme engineering, protein design, metabolic pathway optimization, synthetic biology, and biomanufacturing process development.
 
 ## Architecture
-
-The AI Biotechnology Discovery Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-biotechnology-discovery-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Protein Engineer**: AI-driven protein design and directed evolution
+- **Enzyme Designer**: Enzyme activity and substrate specificity optimization
+- **Pathway Modeler**: Metabolic pathway design and flux analysis
+- **Synthetic Biology**: Genetic circuit design and optimization
+- **Biomanufacturing**: Fermentation and downstream process optimization
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-biotechnology-discovery-engine/process | Process input data and return results |
-| POST | /api/v1/ai-biotechnology-discovery-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-biotechnology-discovery-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-biotechnology-discovery-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-biotechnology-discovery-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-biotechnology-discovery-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-biotechnology-discovery-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/biotech/enzyme-design` | POST | Design novel enzyme |
+| `/api/v1/biotech/protein-design` | POST | Design protein sequence |
+| `/api/v1/biotech/pathway` | POST | Optimize metabolic pathway |
+| `/api/v1/biotech/genetic-circuit` | POST | Design genetic circuit |
+| `/api/v1/biotech/fermentation` | POST | Optimize fermentation process |
+| `/api/v1/biotech/evolution` | POST | Directed evolution simulation |
+| `/api/v1/biotech/characterize` | POST | Characterize bioproduct |
+| `/api/v1/biotech/report` | GET | Generate discovery report |
 
 ## Real-Time AI Integration
 

@@ -1,19 +1,14 @@
-﻿# AI Documentation Generator
+# AI Documentation Generator
 
 ## Description
-AI-powered Documentation Generator platform for automated creation, assembly, and rapid generation
+An AI-powered documentation platform that automatically generates comprehensive documentation from code, APIs, and system designs. Produces READMEs, API docs, architectural docs, user guides, and changelogs.
 
 ## Architecture
-
-The AI Documentation Generator follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-documentation-generator/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Code Documenter**: Generates inline and API documentation from source
+- **API Doc Builder**: Creates OpenAPI and reference documentation
+- **Architecture Doc Writer**: Produces architectural documentation
+- **User Guide Creator**: Generates end-user documentation
+- **Changelog Generator**: Auto-creates changelogs from git history
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-documentation-generator/process | Process input data and return results |
-| POST | /api/v1/ai-documentation-generator/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-documentation-generator/status | Get system status and health metrics |
-| PUT | /api/v1/ai-documentation-generator/configure | Update system configuration parameters |
-| POST | /api/v1/ai-documentation-generator/predict | Generate predictions based on input |
-| GET | /api/v1/ai-documentation-generator/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-documentation-generator/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/docs/code` | Generate code documentation |
+| POST | `/api/v1/docs/api` | Generate API documentation |
+| POST | `/api/v1/docs/architecture` | Generate architecture docs |
+| POST | `/api/v1/docs/user-guide` | Generate user guide |
+| POST | `/api/v1/docs/changelog` | Generate changelog |
+| POST | `/api/v1/docs/readme` | Generate README |
+| POST | `/api/v1/docs/update` | Update existing documentation |
+| POST | `/api/v1/docs/translate` | Translate documentation |
 
 ## Real-Time AI Integration
 

@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: generate_innovation, generate_patent, combine_technologies, predict_innovation_trend, evaluate_innovation
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

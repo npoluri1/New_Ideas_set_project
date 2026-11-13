@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: coo_process_analyze, coo_process_optimize, coo_resource_allocate, coo_supply_chain, coo_quality_metrics, coo_efficiency_score, coo_bottleneck, coo_capacity_plan
 
 **domain_routes.py**: process, analyze, predict, optimize, status, list_features
 

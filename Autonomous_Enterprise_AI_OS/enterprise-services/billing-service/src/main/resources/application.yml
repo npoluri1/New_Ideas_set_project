@@ -1,0 +1,12 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: billing-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aios_billing
+    username: aios
+    password: aiospass
+  jpa:
+    hibernate:
+      ddl-auto: update

@@ -1,19 +1,15 @@
-﻿# AI Medical Imaging Platform
+# AI Medical Imaging Platform
 
 ## Description
-AI-powered Medical Imaging platform providing scalable infrastructure and orchestration services
+Comprehensive AI medical imaging platform supporting all modalities (X-ray, CT, MRI, Ultrasound, PET, Pathology) for automated analysis, triage, quantification, and report generation.
 
 ## Architecture
-
-The AI Medical Imaging Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-medical-imaging-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Modality Adapters**: Specialized models for each imaging modality
+- **Segmentation Engine**: Organ and lesion segmentation
+- **Quantification**: Biomarker measurement and volume analysis
+- **Triage System**: Urgency-based case prioritization
+- **Report Generator**: Automated structured reporting
+- **PACS Integration**: DICOM connectivity and workflow
 
 
 ## Unified Tech Stack
@@ -41,16 +37,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-medical-imaging-platform/process | Process input data and return results |
-| POST | /api/v1/ai-medical-imaging-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-medical-imaging-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-medical-imaging-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-medical-imaging-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-medical-imaging-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-medical-imaging-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/imaging/analyze` | POST | Analyze medical image |
+| `/api/v1/imaging/segment` | POST | Segment anatomy or pathology |
+| `/api/v1/imaging/quantify` | POST | Quantitative measurement |
+| `/api/v1/imaging/triage` | POST | Triage case urgency |
+| `/api/v1/imaging/report` | POST | Generate structured report |
+| `/api/v1/imaging/register` | POST | Register multi-modal images |
+| `/api/v1/imaging/reconstruct` | POST | Image reconstruction |
+| `/api/v1/imaging/quality` | POST | Image quality assessment |
 
 ## Real-Time AI Integration
 

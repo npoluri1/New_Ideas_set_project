@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 ### Key Functions
 
-**src/main.py**: health_check, process, analyze, status, configure, predict, report, optimize
+**src/main.py**: hazard_analysis, exposure_analysis, estimate_losses, get_alerts, climate_risk, historical_data, run_scenario, disaster_report
 
 **domain_routes.py**: predict_weather, monitor_environment, model_climate, assess_disaster, optimize_waste, list_features
 

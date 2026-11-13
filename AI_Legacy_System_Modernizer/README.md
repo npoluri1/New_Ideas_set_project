@@ -1,19 +1,14 @@
-﻿# AI Legacy System Modernizer
+# AI Legacy System Modernizer
 
 ## Description
-AI-powered Legacy Modernizer platform for enterprise digital transformation and intelligent automation
+An AI-powered platform that analyzes, plans, and executes legacy system modernization. Reads legacy code, understands business logic, and generates modern architecture and code while preserving functional behavior.
 
 ## Architecture
-
-The AI Legacy System Modernizer follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-legacy-system-modernizer/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Code Analyzer**: Reverse-engineers legacy code to extract business logic
+- **Modernization Planner**: Creates incremental migration roadmap
+- **Code Transformer**: Converts legacy code to modern frameworks
+- **Test Harness**: Generates equivalence tests to verify behavior preservation
+- **Migration Tracker**: Tracks modernization progress and coverage
 
 
 ## Unified Tech Stack
@@ -41,16 +36,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-legacy-system-modernizer/process | Process input data and return results |
-| POST | /api/v1/ai-legacy-system-modernizer/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-legacy-system-modernizer/status | Get system status and health metrics |
-| PUT | /api/v1/ai-legacy-system-modernizer/configure | Update system configuration parameters |
-| POST | /api/v1/ai-legacy-system-modernizer/predict | Generate predictions based on input |
-| GET | /api/v1/ai-legacy-system-modernizer/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-legacy-system-modernizer/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/modernize/analyze` | Analyze legacy codebase |
+| POST | `/api/v1/modernize/plan` | Create modernization plan |
+| POST | `/api/v1/modernize/transform` | Transform legacy code |
+| POST | `/api/v1/modernize/test` | Generate equivalence tests |
+| POST | `/api/v1/modernize/validate` | Validate transformed code |
+| POST | `/api/v1/modernize/progress` | Get modernization progress |
+| POST | `/api/v1/modernize/risk-assess` | Assess migration risks |
+| POST | `/api/v1/modernize/dependencies` | Map legacy dependencies |
 
 ## Real-Time AI Integration
 

@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Biological Simulation Platform
 
 > **Project Directory:** `AI_Biological_Simulation_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:16.986240
+> **Last Generated:** 2026-05-30T19:57:16.913361
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Biological Simulation Platform
+Multi-scale biological simulation platform combining molecular dynamics, cellular modeling, tissue simulation, and whole-body systems biology using AI-accelerated physics simulations.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 61 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,119 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-biological-simulation-platform/optimize` | optimize |
+| `POST` | `/api/v1/biosim/molecular` | molecular_dynamics |
+| `POST` | `/api/v1/biosim/cellular` | cellular_simulation |
+| `POST` | `/api/v1/biosim/tissue` | tissue_simulation |
+| `POST` | `/api/v1/biosim/pathway` | pathway_simulation |
+| `POST` | `/api/v1/biosim/pharmacokinetics` | pkpd_simulation |
+| `POST` | `/api/v1/biosim/disease` | simulate_disease |
+| `POST` | `/api/v1/biosim/intervention` | simulate_intervention |
+| `GET` | `/api/v1/biosim/report` | simulation_report |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>molecular_dynamics</b> — <code>/api/v1/biosim/molecular</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Biological Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biosim/molecular")
+async def molecular_dynamics(req: MolecularRequest):
+    return {"status": "success", "result": {"simulation_id": f"MD-{datetime.now().strftime('%Y%m%d%H%M%S')}", "protein": req.protein_pdb[:20] + "...", "simulation_time_ns": req.simulation_time_ns, "rmsd_trajectory": {"avg": 2.1, "final": 1.8, "equilibrated": True}, "energy_profile": {"total_energy": -185000, "potential": -210000, "kinetic": 25000}, "binding_free_energy": -9.5 if req.ligand_smiles else None, "key_interactions": [{"residue": "ASP102", "distance_avg": 2.8}]}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-biological-simulation-platform/optimize</code></summary>
+<summary><b>cellular_simulation</b> — <code>/api/v1/biosim/cellular</code></summary>
 
 ```python
-@app.post("/api/v1/ai-biological-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "endpoint": "/api/v1/ai-biological-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biological Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biosim/cellular")
+async def cellular_simulation(req: CellularRequest):
+    return {"status": "success", "result": {"simulation_id": f"CELL-{datetime.now().strftime('%Y%m%d%H%M%S')}", "cell_type": req.cell_type, "population_dynamics": {"initial": 1000, "final": 8500, "doubling_time_hours": 18.5}, "signaling_activity": {"pathway": "MAPK", "activation_level": 0.72}, "apoptosis_rate": 0.02, "differentiation_pct": 0.15}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>tissue_simulation</b> — <code>/api/v1/biosim/tissue</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/biosim/tissue")
+async def tissue_simulation(tissue_type: str, mechanical_properties: dict):
+    return {"status": "success", "result": {"tissue_type": tissue_type, "mechanical_response": {"stress_strain": [{"strain": 0.05, "stress_kpa": 12.5}, {"strain": 0.10, "stress_kpa": 28.3}], "elastic_modulus_kpa": 250}, "growth_remodeling": {"volumetric_growth": 1.02, "collagen_density": 0.35}, "perfusion": {"blood_flow_ml_min": 45, "oxygenation": 0.92}}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (61 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Biological Simulation Platform",
-    description="API for AI Biological Simulation Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Biological Simulation Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class MolecularRequest(BaseModel):
+    protein_pdb: str
+    ligand_smiles: Optional[str] = None
+    simulation_time_ns: float = 100.0
+    temperature_k: float = 310.0
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CellularRequest(BaseModel):
+    cell_type: str
+    simulation_time_hours: float = 48.0
+    initial_conditions: dict
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class PathwayRequest(BaseModel):
+    pathway_name: str
+    initial_concentrations: dict
+    simulation_time_minutes: float = 60.0
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+@app.post("/api/v1/biosim/molecular")
+async def molecular_dynamics(req: MolecularRequest):
+    return {"status": "success", "result": {"simulation_id": f"MD-{datetime.now().strftime('%Y%m%d%H%M%S')}", "protein": req.protein_pdb[:20] + "...", "simulation_time_ns": req.simulation_time_ns, "rmsd_trajectory": {"avg": 2.1, "final": 1.8, "equilibrated": True}, "energy_profile": {"total_energy": -185000, "potential": -210000, "kinetic": 25000}, "binding_free_energy": -9.5 if req.ligand_smiles else None, "key_interactions": [{"residue": "ASP102", "distance_avg": 2.8}]}}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Biological Simulation Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biosim/cellular")
+async def cellular_simulation(req: CellularRequest):
+    return {"status": "success", "result": {"simulation_id": f"CELL-{datetime.now().strftime('%Y%m%d%H%M%S')}", "cell_type": req.cell_type, "population_dynamics": {"initial": 1000, "final": 8500, "doubling_time_hours": 18.5}, "signaling_activity": {"pathway": "MAPK", "activation_level": 0.72}, "apoptosis_rate": 0.02, "differentiation_pct": 0.15}}
 
+@app.post("/api/v1/biosim/tissue")
+async def tissue_simulation(tissue_type: str, mechanical_properties: dict):
+    return {"status": "success", "result": {"tissue_type": tissue_type, "mechanical_response": {"stress_strain": [{"strain": 0.05, "stress_kpa": 12.5}, {"strain": 0.10, "stress_kpa": 28.3}], "elastic_modulus_kpa": 250}, "growth_remodeling": {"volumetric_growth": 1.02, "collagen_density": 0.35}, "perfusion": {"blood_flow_ml_min": 45, "oxygenation": 0.92}}}
 
-@app.post("/api/v1/ai-biological-simulation-platform/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "endpoint": "/api/v1/ai-biological-simulation-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biological Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-biological-simulation-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "endpoint": "/api/v1/ai-biological-simulation-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biological Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-biological-simulation-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-biological-simulation-platform/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-biological-simulation-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "endpoint": "/api/v1/ai-biological-simulation-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biological Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-biological-simulation-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-biological-simulation-platform/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Biological Simulation Platform",
-        "endpoint": "/api/v1/ai-biological-simulation-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Biological Simulation Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/biosim/pathway")
+async def pathway_simulation(req: PathwayRequest):
+    return {"status": "success", "result": {"pathway": req.pathway_name, "simulation_results": {"steady_state": {k: round(v * 0.8, 2) for k, v in req.initial_concentrations.items()}, "oscillations_detected": False, "bifurcation_analysis": [{"parameter": "ATP", "critical_value": 0.5}]}}}
+
+@app.post("/api/v1/biosim/pharmacokinetics")
+async def pkpd_simulation(drug_dose_mg: float, compartment_model: str = "two_compartment"):
+    return {"status": "success", "result": {"drug": "Simulated Compound", "dose_mg": drug_dose_mg, "pk_parameters": {"cmax": 125, "tmax_hours": 2.5, "half_life_hours": 6.8, "auc_inf": 2450, "volume_distribution_l": 35}, "pd_response": {"ec50": 50, "emax": 0.95, "effect_time_course": [{"time": 1, "effect": 0.45}, {"time": 4, "effect": 0.82}, {"time": 12, "effect": 0.35}]}}}
+
+@app.post("/api/v1/biosim/disease")
+async def simulate_disease(disease_type: str, patient_parameters: dict):
+    return {"status": "success", "result": {"disease": disease_type, "progression_model": {"time_to_progression_months": 18, "severity_trajectory": [{"month": 0, "severity": 0.1}, {"month": 12, "severity": 0.45}, {"month": 24, "severity": 0.75}], "biomarker_trend": "rising"}, "complication_risk": 0.25}}
+
+@app.post("/api/v1/biosim/intervention")
+async def simulate_intervention(intervention_type: str, parameters: dict):
+    return {"status": "success", "result": {"intervention": intervention_type, "projected_outcomes": {"treated": {"progression_free_months": 24, "response_rate": 0.65}, "control": {"progression_free_months": 12, "response_rate": 0.20}}, "number_needed_to_treat": 3.5, "hazard_ratio": 0.55}}
+
+@app.get("/api/v1/biosim/report")
+async def simulation_report(simulation_id: str):
+    return {"status": "success", "result": {"simulation_id": simulation_id, "generated_at": datetime.now().isoformat(), "type": "biological_simulation", "parameters": {"model": "Multi-scale tissue model", "scale": "cellular", "duration_simulated": "48 hours"}, "key_findings": ["Tissue growth within normal parameters", "Signaling pathway activation confirmed"], "data_availability": "https://example.com/sim-data/"}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9114)
+    uvicorn.run(app, host="0.0.0.0", port=8187)
 
 ```
 
@@ -1167,8 +1042,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1053,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Biological Simulation Platform
+# AI Biological Simulation Platform
 
 ## Description
-AI-powered Biological platform providing scalable infrastructure and orchestration services
+Multi-scale biological simulation platform combining molecular dynamics, cellular modeling, tissue simulation, and whole-body systems biology using AI-accelerated physics simulations.
 
 ## Architecture
-
-The AI Biological Simulation Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-biological-simulation-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Molecular Dynamics**: GPU-accelerated MD simulations
+- **Cellular Model**: Agent-based cell behavior simulation
+- **Tissue Simulator**: Multi-cellular tissue modeling
+- **Systems Biology**: Whole-body pathway and network modeling
+- **AI Accelerator**: ML surrogates for expensive simulations
 
 
 ## Unified Tech Stack
@@ -1222,16 +1091,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-biological-simulation-platform/process | Process input data and return results |
-| POST | /api/v1/ai-biological-simulation-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-biological-simulation-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-biological-simulation-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-biological-simulation-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-biological-simulation-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-biological-simulation-platform/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/biosim/molecular` | POST | Run molecular dynamics |
+| `/api/v1/biosim/cellular` | POST | Simulate cellular behavior |
+| `/api/v1/biosim/tissue` | POST | Simulate tissue mechanics |
+| `/api/v1/biosim/pathway` | POST | Simulate biological pathway |
+| `/api/v1/biosim/pharmacokinetics` | POST | PK/PD simulation |
+| `/api/v1/biosim/disease` | POST | Simulate disease progression |
+| `/api/v1/biosim/intervention` | POST | Simulate intervention effects |
+| `/api/v1/biosim/report` | GET | Generate simulation report |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1206,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Biological Simulation Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Biological platform providing scalable infrastructure and orchestration services.
+You are the AI Biological Simulation Platform agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Molecular Simulation: Run and analyze molecular dynamics simulations.
+2. Cellular Modeling: Simulate cell behavior, division, and signaling.
+3. Tissue Mechanics: Model tissue growth, remodeling, and mechanics.
+4. Pathway Analysis: Simulate biochemical pathway dynamics.
+5. PK/PD Modeling: Predict drug absorption, distribution, and effects.
+6. Disease Modeling: Simulate disease onset, progression, and intervention.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9114/api/v1/ai-biological-simulation-platform/
+Guidelines:
+- Use experimentally validated parameters where available.
+- Report confidence bounds based on parameter uncertainty.
+- Support multi-scale coupling between models.
+- Provide visualization-ready output formats.
+- Enable parameter sweeping and sensitivity analysis.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1335,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/biosim/molecular`
 
-**Description:** health_check
+**Description:** molecular_dynamics
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/biosim/molecular \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for molecular_dynamics"}'
 ```
 
-#### `POST /api/v1/ai-biological-simulation-platform/optimize`
+#### `POST /api/v1/biosim/cellular`
 
-**Description:** optimize
+**Description:** cellular_simulation
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-biological-simulation-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/biosim/cellular \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for cellular_simulation"}'
+```
+
+#### `POST /api/v1/biosim/tissue`
+
+**Description:** tissue_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biosim/tissue \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for tissue_simulation"}'
+```
+
+#### `POST /api/v1/biosim/pathway`
+
+**Description:** pathway_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biosim/pathway \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for pathway_simulation"}'
+```
+
+#### `POST /api/v1/biosim/pharmacokinetics`
+
+**Description:** pkpd_simulation
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biosim/pharmacokinetics \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for pkpd_simulation"}'
+```
+
+#### `POST /api/v1/biosim/disease`
+
+**Description:** simulate_disease
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biosim/disease \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_disease"}'
+```
+
+#### `POST /api/v1/biosim/intervention`
+
+**Description:** simulate_intervention
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/biosim/intervention \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for simulate_intervention"}'
+```
+
+#### `GET /api/v1/biosim/report`
+
+**Description:** simulation_report
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/biosim/report
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1515,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Biological Simulation Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai biological simulation platform
 
 ### Logging
@@ -1648,13 +1574,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7196 bytes | 2026-05-30T16:24:58.030533 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.314360 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.030793 |
-| `README.md` | 7057 bytes | 2026-05-30T19:56:34.332500 |
-| `prompts/system-prompt.md` | 4664 bytes | 2026-05-30T19:56:34.332500 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.332500 |
+| `src/main.py` | 4557 bytes | 2026-05-30T16:24:57.714464 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.082244 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T15:01:53.464322 |
+| `README.md` | 6480 bytes | 2026-05-30T19:56:34.110194 |
+| `prompts/system-prompt.md` | 4542 bytes | 2026-05-30T19:56:34.114524 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.114524 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Biological Simulation Platform — part of the 507-project AI catalog.*

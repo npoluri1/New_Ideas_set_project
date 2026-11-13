@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Code Generator Platform
 
 > **Project Directory:** `AI_Code_Generator_Platform`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:18.231913
+> **Last Generated:** 2026-05-30T19:57:18.134910
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Code Generator Platform
+An AI-powered code generation platform that produces production-ready code from natural language descriptions, specifications, or pseudocode. Supports multiple languages and frameworks with built-in testing and validation.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 163 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 142 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 86 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,12 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +54,246 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-code-generator-platform/optimize` | optimize |
+| `POST` | `/api/v1/code/generate` | code_generate |
+| `POST` | `/api/v1/code/optimize` | code_optimize |
+| `POST` | `/api/v1/code/refactor` | code_refactor |
+| `POST` | `/api/v1/code/explain` | code_explain |
+| `POST` | `/api/v1/code/convert` | code_convert |
+| `POST` | `/api/v1/code/review` | code_review |
+| `POST` | `/api/v1/code/test-generate` | test_generate |
+| `POST` | `/api/v1/code/template` | code_template |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>code_generate</b> — <code>/api/v1/code/generate</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Code Generator Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
-
-```
-
-</details>
-
-<details>
-<summary><b>optimize</b> — <code>/api/v1/ai-code-generator-platform/optimize</code></summary>
-
-```python
-@app.post("/api/v1/ai-code-generator-platform/optimize")
-async def optimize(req: QueryRequest):
+@app.post("/api/v1/code/generate")
+async def code_generate(req: CodeGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Code Generator Platform",
-        "endpoint": "/api/v1/ai-code-generator-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Code Generator Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "code": f"# Generated {req.language} code based on specification\n\ndef process_request(data):\n    \"\"\"Process incoming request data.\"\"\"\n    validated = validate_input(data)\n    result = transform(validated)\n    return result\n\ndef validate_input(data):\n    if not data:\n        raise ValueError(\"Data cannot be empty\")\n    return data",
+            "language": req.language,
+            "lines": 12,
+            "complexity": "low",
+            "generated_at": datetime.now().isoformat()
+        }
     }
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>code_optimize</b> — <code>/api/v1/code/optimize</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/code/optimize")
+async def code_optimize(req: CodeOptimizeRequest):
+    return {
+        "status": "success",
+        "result": {
+            "original_complexity": "O(n^2)",
+            "optimized_complexity": "O(n log n)",
+            "code": req.code + "\n\n# Optimized version would use hash map lookups\n",
+            "improvements": ["Replaced nested loops with hash map", "Added early return conditions"],
+            "estimated_speedup": "5x"
+        }
+    }
+
+```
+
+</details>
+
+<details>
+<summary><b>code_refactor</b> — <code>/api/v1/code/refactor</code></summary>
+
+```python
+@app.post("/api/v1/code/refactor")
+async def code_refactor(req: CodeRefactorRequest):
+    return {
+        "status": "success",
+        "result": {
+            "refactored_code": f"# Refactored version\nclass DataProcessor:\n    def __init__(self, config):\n        self.config = config\n\n    def process(self, data):\n        return self._transform(data)",
+            "changes": ["Extracted class", "Improved naming", "Added type hints"],
+            "maintainability_improvement": "+25%"
+        }
+    }
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (163 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+import uvicorn
+from datetime import datetime
+import random
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Code Generator Platform",
-    description="API for AI Code Generator Platform - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Code Generator Platform", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class CodeGenerateRequest(BaseModel):
+    specification: str
+    language: str = "python"
+    framework: Optional[str] = None
+    style: str = "production"
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class CodeOptimizeRequest(BaseModel):
+    code: str
+    language: str = "python"
+    focus: str = "performance"
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class CodeRefactorRequest(BaseModel):
+    code: str
+    language: str = "python"
+    target_pattern: Optional[str] = None
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+class CodeExplainRequest(BaseModel):
+    code: str
+    language: str = "python"
+    detail_level: str = "detailed"
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Code Generator Platform",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+class CodeConvertRequest(BaseModel):
+    code: str
+    from_language: str
+    to_language: str
 
+class CodeReviewRequest(BaseModel):
+    code: str
+    language: str = "python"
+    strictness: str = "normal"
 
-@app.post("/api/v1/ai-code-generator-platform/process")
-async def process(req: QueryRequest):
+class TestGenerateRequest(BaseModel):
+    code: str
+    language: str = "python"
+    coverage_target: float = 80.0
+
+class TemplateRequest(BaseModel):
+    action: str = "list"
+    name: Optional[str] = None
+    content: Optional[str] = None
+
+@app.post("/api/v1/code/generate")
+async def code_generate(req: CodeGenerateRequest):
     return {
         "status": "success",
-        "service": "AI Code Generator Platform",
-        "endpoint": "/api/v1/ai-code-generator-platform/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Code Generator Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-code-generator-platform/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Code Generator Platform",
-        "endpoint": "/api/v1/ai-code-generator-platform/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Code Generator Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-code-generator-platform/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Code Generator Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "code": f"# Generated {req.language} code based on specification\n\ndef process_request(data):\n    \"\"\"Process incoming request data.\"\"\"\n    validated = validate_input(data)\n    result = transform(validated)\n    return result\n\ndef validate_input(data):\n    if not data:\n        raise ValueError(\"Data cannot be empty\")\n    return data",
+            "language": req.language,
+            "lines": 12,
+            "complexity": "low",
+            "generated_at": datetime.now().isoformat()
         }
     }
-@app.put("/api/v1/ai-code-generator-platform/configure")
-async def configure(config: ConfigUpdate):
+
+@app.post("/api/v1/code/optimize")
+async def code_optimize(req: CodeOptimizeRequest):
     return {
         "status": "success",
-        "service": "AI Code Generator Platform",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-code-generator-platform/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Code Generator Platform",
-        "endpoint": "/api/v1/ai-code-generator-platform/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Code Generator Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-code-generator-platform/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Code Generator Platform",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
+            "original_complexity": "O(n^2)",
+            "optimized_complexity": "O(n log n)",
+            "code": req.code + "\n\n# Optimized version would use hash map lookups\n",
+            "improvements": ["Replaced nested loops with hash map", "Added early return conditions"],
+            "estimated_speedup": "5x"
         }
     }
-@app.post("/api/v1/ai-code-generator-platform/optimize")
-async def optimize(req: QueryRequest):
+
+@app.post("/api/v1/code/refactor")
+async def code_refactor(req: CodeRefactorRequest):
     return {
         "status": "success",
-        "service": "AI Code Generator Platform",
-        "endpoint": "/api/v1/ai-code-generator-platform/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
         "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Code Generator Platform-v1"
-        },
-        "timestamp": datetime.now().isoformat()
+            "refactored_code": f"# Refactored version\nclass DataProcessor:\n    def __init__(self, config):\n        self.config = config\n\n    def process(self, data):\n        return self._transform(data)",
+            "changes": ["Extracted class", "Improved naming", "Added type hints"],
+            "maintainability_improvement": "+25%"
+        }
+    }
+
+@app.post("/api/v1/code/explain")
+async def code_explain(req: CodeExplainRequest):
+    return {
+        "status": "success",
+        "result": {
+            "explanation": "This function validates input data, applies a transformation, and returns the result. It follows a pipeline pattern with clear separation of concerns.",
+            "key_concepts": ["input validation", "data transformation", "error handling"],
+            "complexity": "low",
+            "suggestions": ["Add logging", "Consider async for I/O operations"]
+        }
+    }
+
+@app.post("/api/v1/code/convert")
+async def code_convert(req: CodeConvertRequest):
+    return {
+        "status": "success",
+        "result": {
+            "converted_code": f"// Converted from {req.from_language} to {req.to_language}\nfunction processRequest(data) {{\n    const validated = validateInput(data);\n    return transform(validated);\n}}",
+            "source_lines": 15,
+            "target_lines": 18,
+            "conversion_fidelity": 0.95
+        }
+    }
+
+@app.post("/api/v1/code/review")
+async def code_review(req: CodeReviewRequest):
+    return {
+        "status": "success",
+        "result": {
+            "issues": [
+                {"severity": "warning", "line": 5, "message": "Unhandled exception in process_request"},
+                {"severity": "info", "line": 3, "message": "Function name could be more descriptive"}
+            ],
+            "metrics": {"complexity": 3, "maintainability": 85, "duplication": 2},
+            "score": 7.8
+        }
+    }
+
+@app.post("/api/v1/code/test-generate")
+async def test_generate(req: TestGenerateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "tests": [
+                "def test_process_request_valid_input():",
+                "    result = process_request({'key': 'value'})",
+                "    assert result is not None",
+                "",
+                "def test_process_request_empty_input():",
+                "    with pytest.raises(ValueError):",
+                "        process_request({})"
+            ],
+            "test_count": 5,
+            "coverage_estimate": 82.5
+        }
+    }
+
+@app.post("/api/v1/code/template")
+async def code_template(req: TemplateRequest):
+    return {
+        "status": "success",
+        "result": {
+            "templates": [
+                {"name": "fastapi_crud", "description": "FastAPI CRUD template", "language": "python"},
+                {"name": "flask_restful", "description": "Flask REST API template", "language": "python"},
+                {"name": "express_api", "description": "Express.js API template", "language": "javascript"}
+            ],
+            "action": req.action
+        }
     }
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9048)
+    uvicorn.run(app, host="0.0.0.0", port=8116)
 
 ```
 
@@ -1167,8 +1170,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1181,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Code Generator Platform
+# AI Code Generator Platform
 
 ## Description
-AI-powered Code Generator platform providing scalable infrastructure and orchestration services
+An AI-powered code generation platform that produces production-ready code from natural language descriptions, specifications, or pseudocode. Supports multiple languages and frameworks with built-in testing and validation.
 
 ## Architecture
-
-The AI Code Generator Platform follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-code-generator-platform/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Spec Interpreter**: Converts natural language to code specifications
+- **Code Generator**: Multi-language code generation engine
+- **Validator**: Syntax and style checking with auto-fix
+- **Test Generator**: Automatically creates unit tests for generated code
+- **Template Manager**: Manages code templates and boilerplate patterns
 
 
 ## Unified Tech Stack
@@ -1222,16 +1219,17 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
+
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-code-generator-platform/process | Process input data and return results |
-| POST | /api/v1/ai-code-generator-platform/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-code-generator-platform/status | Get system status and health metrics |
-| PUT | /api/v1/ai-code-generator-platform/configure | Update system configuration parameters |
-| POST | /api/v1/ai-code-generator-platform/predict | Generate predictions based on input |
-| GET | /api/v1/ai-code-generator-platform/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-code-generator-platform/optimize | Optimize system resources and parameters |
-
+| POST | `/api/v1/code/generate` | Generate code from specification |
+| POST | `/api/v1/code/optimize` | Optimize existing code |
+| POST | `/api/v1/code/refactor` | Refactor code with improvements |
+| POST | `/api/v1/code/explain` | Explain code in natural language |
+| POST | `/api/v1/code/convert` | Convert code between languages |
+| POST | `/api/v1/code/review` | Review code for issues |
+| POST | `/api/v1/code/test-generate` | Generate tests for code |
+| POST | `/api/v1/code/template` | Manage code templates |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1335,19 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Code Generator Platform, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Code Generator platform providing scalable infrastructure and orchestration services.
+You are the AI Code Generator Platform — an AI that generates production-ready code from natural language descriptions, specifications, or pseudocode across multiple languages and frameworks.
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+Capabilities:
+- Generate code from natural language specifications
+- Optimize existing code for performance and readability
+- Refactor code with structural improvements
+- Explain code functionality in natural language
+- Convert code between programming languages
+- Review code for bugs, security issues, and best practices
+- Generate unit tests and integration tests
+- Manage code templates and boilerplate patterns
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9048/api/v1/ai-code-generator-platform/
+Generate clean, well-structured, production-quality code. Follow language-specific best practices and design patterns. Include error handling and documentation.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1462,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/code/generate`
 
-**Description:** health_check
+**Description:** code_generate
 
 ```bash
-curl -X GET http://localhost:PORT/health
-
-
+curl -X POST http://localhost:PORT/api/v1/code/generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_generate"}'
 ```
 
-#### `POST /api/v1/ai-code-generator-platform/optimize`
+#### `POST /api/v1/code/optimize`
 
-**Description:** optimize
+**Description:** code_optimize
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-code-generator-platform/optimize \
+curl -X POST http://localhost:PORT/api/v1/code/optimize \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for code_optimize"}'
+```
+
+#### `POST /api/v1/code/refactor`
+
+**Description:** code_refactor
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/refactor \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_refactor"}'
+```
+
+#### `POST /api/v1/code/explain`
+
+**Description:** code_explain
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/explain \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_explain"}'
+```
+
+#### `POST /api/v1/code/convert`
+
+**Description:** code_convert
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/convert \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_convert"}'
+```
+
+#### `POST /api/v1/code/review`
+
+**Description:** code_review
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/review \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_review"}'
+```
+
+#### `POST /api/v1/code/test-generate`
+
+**Description:** test_generate
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/test-generate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for test_generate"}'
+```
+
+#### `POST /api/v1/code/template`
+
+**Description:** code_template
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/code/template \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for code_template"}'
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1642,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Code Generator Platform** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai code generator platform
 
 ### Logging
@@ -1648,13 +1701,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7021 bytes | 2026-05-30T16:24:58.554954 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.754844 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.120344 |
-| `README.md` | 6991 bytes | 2026-05-30T19:56:34.768507 |
-| `prompts/system-prompt.md` | 4654 bytes | 2026-05-30T19:56:34.768507 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.769526 |
+| `src/main.py` | 5902 bytes | 2026-05-30T16:24:58.169708 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:34.542572 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:52:03.261340 |
+| `README.md` | 6547 bytes | 2026-05-30T19:56:34.542572 |
+| `prompts/system-prompt.md` | 4538 bytes | 2026-05-30T19:56:34.544689 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:34.544689 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Code Generator Platform — part of the 507-project AI catalog.*

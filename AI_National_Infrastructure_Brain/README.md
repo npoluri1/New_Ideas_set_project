@@ -1,19 +1,15 @@
-﻿# AI National Infrastructure Brain
+# AI National Infrastructure Brain
 
 ## Description
-AI-powered National platform for advanced reasoning, computation, and decision intelligence
+Centralized AI system for monitoring and optimizing Singapore's national infrastructure including roads, public transport, water, power, and telecommunications. Provides predictive maintenance and real-time anomaly detection.
 
 ## Architecture
-
-The AI National Infrastructure Brain follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-national-infrastructure-brain/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **IoT Layer**: Sensors across infrastructure
+- **Backend**: FastAPI event-driven
+- **AI**: Predictive models + anomaly detection
+- **Database**: Time-series + PostgreSQL
+- **Messaging**: Solace PubSub+
+- **Dashboard**: Grafana + custom React
 
 
 ## Unified Tech Stack
@@ -43,14 +39,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | /api/v1/ai-national-infrastructure-brain/process | Process input data and return results |
-| POST | /api/v1/ai-national-infrastructure-brain/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-national-infrastructure-brain/status | Get system status and health metrics |
-| PUT | /api/v1/ai-national-infrastructure-brain/configure | Update system configuration parameters |
-| POST | /api/v1/ai-national-infrastructure-brain/predict | Generate predictions based on input |
-| GET | /api/v1/ai-national-infrastructure-brain/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-national-infrastructure-brain/optimize | Optimize system resources and parameters |
-
+| GET | /api/v1/infrastructure/health | Get infrastructure health |
+| POST | /api/v1/infrastructure/predict | Predict infrastructure failures |
+| GET | /api/v1/infrastructure/anomalies | Get anomaly alerts |
+| POST | /api/v1/infrastructure/maintenance | Schedule maintenance |
+| GET | /api/v1/infrastructure/status | Get real-time status |
+| POST | /api/v1/infrastructure/simulate | Simulate failure scenarios |
+| GET | /api/v1/infrastructure/reports | Generate infrastructure reports |
+| POST | /api/v1/infrastructure/optimize | Optimize resource allocation |
 
 ## Real-Time AI Integration
 

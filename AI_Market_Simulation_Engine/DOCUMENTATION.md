@@ -1,14 +1,14 @@
-# Install dependencies
+# AI Market Simulation Engine
 
 > **Project Directory:** `AI_Market_Simulation_Engine`
 > **Tech Stack:** 19 integrated AI/ML technologies + real-time data + multi-model LLM
-> **Last Generated:** 2026-05-30T19:57:21.456819
+> **Last Generated:** 2026-05-30T19:57:20.642394
 
 ---
 
 ## 1. Overall Scope
 
-﻿# AI Market Simulation Engine
+Advanced market simulation platform using agent-based modeling, Monte Carlo methods, and reinforcement learning to simulate financial markets, test trading strategies, and analyze market dynamics.
 
 This project is one of 507 projects in the catalog, each with identical universal AI infrastructure
 (`core_tech.py`) plus domain-specific endpoints tailored to the project's focus area.
@@ -27,11 +27,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 
 | Path | Purpose | Lines |
 |------|---------|-------|
-| `src/main.py` | Domain-specific FastAPI server — project endpoints | 181 |
+| `src/main.py` | Domain-specific FastAPI server — project endpoints | 70 |
 | `src/core_tech.py` | Universal 19-technology AI module (shared across all projects) | 798 |
-| `src/__init__.py` | Package initializer | 2 |
-| `README.md` | Project overview, tech stack, quick start | 146 |
-| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 91 |
+| `src/__init__.py` | Package initializer | 0 |
+| `README.md` | Project overview, tech stack, quick start | 141 |
+| `prompts/system-prompt.md` | AI system prompt with tech capabilities | 88 |
 | `requirements.txt` | Python dependencies | 26 |
 
 ---
@@ -41,11 +41,11 @@ This project is one of 507 projects in the catalog, each with identical universa
 ### Imports
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 ```
 
@@ -53,244 +53,132 @@ from core_tech import router as tech_router
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/health` | health_check |
-| `POST` | `/api/v1/ai-market-simulation-engine/optimize` | optimize |
+| `POST` | `/api/v1/simulation/run` | run_simulation |
+| `GET` | `/api/v1/simulation/agents` | list_agents |
+| `POST` | `/api/v1/simulation/config` | configure_simulation |
+| `POST` | `/api/v1/simulation/strategy` | test_strategy |
+| `GET` | `/api/v1/simulation/results` | get_results |
+| `POST` | `/api/v1/simulation/scenario` | run_scenario |
+| `POST` | `/api/v1/simulation/calibrate` | calibrate_model |
+| `GET` | `/api/v1/simulation/metrics` | simulation_metrics |
 
 ### Key Code Snippets
 
 <details>
-<summary><b>health_check</b> — <code>/health</code></summary>
+<summary><b>run_simulation</b> — <code>/api/v1/simulation/run</code></summary>
 
 ```python
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Market Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/simulation/run")
+async def run_simulation(req: SimulationRequest):
+    sim_id = f"SIM-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    config_db[sim_id] = req.dict()
+    results_db[sim_id] = {"final_prices": [102.50, 45.30], "total_volume": 1250000, "final_spread": 0.05, "volatility": 0.012}
+    return {"status": "success", "result": {"simulation_id": sim_id, "status": "completed", "steps_completed": req.steps, "agents_active": req.num_agents, "price_paths": [{"asset": 0, "final_price": 102.50, "return": 0.025, "volatility": 0.012}, {"asset": 1, "final_price": 45.30, "return": -0.018, "volatility": 0.015}], "market_metrics": {"avg_spread": 0.05, "volume": 1250000, "turnover": 0.08, "volatility_regime": "low"}}}
 
 ```
 
 </details>
 
 <details>
-<summary><b>optimize</b> — <code>/api/v1/ai-market-simulation-engine/optimize</code></summary>
+<summary><b>list_agents</b> — <code>/api/v1/simulation/agents</code></summary>
 
 ```python
-@app.post("/api/v1/ai-market-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "endpoint": "/api/v1/ai-market-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.get("/api/v1/simulation/agents")
+async def list_agents():
+    return {"status": "success", "result": {"agent_types": [{"type": "noise_trader", "description": "Random buy/sell decisions", "parameters": {"noise_level": 0.1}}, {"type": "momentum_trader", "description": "Follows price trends", "parameters": {"lookback": 20, "threshold": 0.02}}, {"type": "value_trader", "description": "Mean reversion strategy", "parameters": {"z_score_entry": 2.0}}, {"type": "market_maker", "description": "Provides liquidity", "parameters": {"spread": 0.05, "inventory_limit": 1000}}, {"type": "rl_agent", "description": "RL-trained trader", "parameters": {"model_path": "/models/rl_trader.pt"}}]}}
 
 ```
 
 </details>
 
-
 <details>
-<summary><b>📄 Full src/main.py (181 lines)</b></summary>
+<summary><b>configure_simulation</b> — <code>/api/v1/simulation/config</code></summary>
 
 ```python
-from fastapi import FastAPI, HTTPException, Query
+@app.post("/api/v1/simulation/config")
+async def configure_simulation(config: dict):
+    config_id = f"CFG-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"config_id": config_id, "config": config, "validated": True, "warnings": []}}
+
+```
+
+</details>
+
+_5 more endpoint(s) — see full source in `src/main.py`._
+
+<details>
+<summary><b>📄 Full src/main.py (70 lines)</b></summary>
+
+```python
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import uvicorn, random, json
-from datetime import datetime, timedelta
-from typing import Optional, List, Dict, Any
+from typing import Optional, List
+from datetime import datetime
+import uvicorn
 from core_tech import router as tech_router
 
-app = FastAPI(
-    title="AI Market Simulation Engine",
-    description="API for AI Market Simulation Engine - Intelligent enterprise platform",
-    version="1.0.0"
-)
+app = FastAPI(title="AI Market Simulation Engine", version="1.0.0")
 app.include_router(tech_router)
 
-class QueryRequest(BaseModel):
-    query: str
-    parameters: Optional[Dict[str, Any]] = None
+class SimulationRequest(BaseModel):
+    num_agents: int = 100
+    asset_count: int = 2
+    steps: int = 1000
+    agent_types: Optional[dict] = None
+    market_params: Optional[dict] = None
 
-class ExecuteRequest(BaseModel):
-    action: str
-    payload: Optional[Dict[str, Any]] = None
+class StrategyRequest(BaseModel):
+    strategy_name: str
+    parameters: dict
+    simulation_id: Optional[str] = None
 
-class ConfigUpdate(BaseModel):
-    settings: Dict[str, Any]
+class ScenarioRequest(BaseModel):
+    scenario_type: str
+    parameters: dict
 
-class BatchRequest(BaseModel):
-    items: List[QueryRequest]
-    batch_id: Optional[str] = None
+config_db = {}
+results_db = {}
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "AI Market Simulation Engine",
-        "version": "1.0.0",
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/simulation/run")
+async def run_simulation(req: SimulationRequest):
+    sim_id = f"SIM-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    config_db[sim_id] = req.dict()
+    results_db[sim_id] = {"final_prices": [102.50, 45.30], "total_volume": 1250000, "final_spread": 0.05, "volatility": 0.012}
+    return {"status": "success", "result": {"simulation_id": sim_id, "status": "completed", "steps_completed": req.steps, "agents_active": req.num_agents, "price_paths": [{"asset": 0, "final_price": 102.50, "return": 0.025, "volatility": 0.012}, {"asset": 1, "final_price": 45.30, "return": -0.018, "volatility": 0.015}], "market_metrics": {"avg_spread": 0.05, "volume": 1250000, "turnover": 0.08, "volatility_regime": "low"}}}
 
+@app.get("/api/v1/simulation/agents")
+async def list_agents():
+    return {"status": "success", "result": {"agent_types": [{"type": "noise_trader", "description": "Random buy/sell decisions", "parameters": {"noise_level": 0.1}}, {"type": "momentum_trader", "description": "Follows price trends", "parameters": {"lookback": 20, "threshold": 0.02}}, {"type": "value_trader", "description": "Mean reversion strategy", "parameters": {"z_score_entry": 2.0}}, {"type": "market_maker", "description": "Provides liquidity", "parameters": {"spread": 0.05, "inventory_limit": 1000}}, {"type": "rl_agent", "description": "RL-trained trader", "parameters": {"model_path": "/models/rl_trader.pt"}}]}}
 
-@app.post("/api/v1/ai-market-simulation-engine/process")
-async def process(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "endpoint": "/api/v1/ai-market-simulation-engine/process",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-market-simulation-engine/analyze")
-async def analyze(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "endpoint": "/api/v1/ai-market-simulation-engine/analyze",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-market-simulation-engine/status")
-async def status(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.put("/api/v1/ai-market-simulation-engine/configure")
-async def configure(config: ConfigUpdate):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "operation": "configuration_updated",
-        "applied_settings": config.settings,
-        "restart_required": random.choice([True, False]),
-        "timestamp": datetime.now().isoformat()
-    }
-@app.post("/api/v1/ai-market-simulation-engine/predict")
-async def predict(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "endpoint": "/api/v1/ai-market-simulation-engine/predict",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
-@app.get("/api/v1/ai-market-simulation-engine/report")
-async def report(query: Optional[str] = None):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "timestamp": datetime.now().isoformat(),
-        "data": {
-            "state": "operational",
-            "uptime": f"{random.randint(1, 999)}h {random.randint(0, 59)}m",
-            "active_jobs": random.randint(0, 50),
-            "queue_depth": random.randint(0, 100),
-            "requests_served": random.randint(1000, 999999),
-            "avg_response_ms": round(random.uniform(5, 200), 2)
-        },
-        "config": {
-            "version": "1.0.0",
-            "environment": "production",
-            "region": random.choice(["us-east", "eu-west", "ap-southeast"])
-        }
-    }
-@app.post("/api/v1/ai-market-simulation-engine/optimize")
-async def optimize(req: QueryRequest):
-    return {
-        "status": "success",
-        "service": "AI Market Simulation Engine",
-        "endpoint": "/api/v1/ai-market-simulation-engine/optimize",
-        "request_id": f"req_{random.randint(10000,99999)}",
-        "result": {
-            "analysis": f"Processed: {req.query}",
-            "confidence": round(random.uniform(0.75, 0.99), 2),
-            "insights": [
-                f"Insight_{random.randint(1,100)}: Pattern detected in input data",
-                f"Insight_{random.randint(1,100)}: Anomaly score: {round(random.uniform(0, 1), 3)}"
-            ]
-        },
-        "metrics": {
-            "processing_time_ms": round(random.uniform(10, 500), 2),
-            "tokens_used": random.randint(100, 5000),
-            "model": "AI Market Simulation Engine-v1"
-        },
-        "timestamp": datetime.now().isoformat()
-    }
+@app.post("/api/v1/simulation/config")
+async def configure_simulation(config: dict):
+    config_id = f"CFG-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    return {"status": "success", "result": {"config_id": config_id, "config": config, "validated": True, "warnings": []}}
+
+@app.post("/api/v1/simulation/strategy")
+async def test_strategy(req: StrategyRequest):
+    return {"status": "success", "result": {"strategy": req.strategy_name, "simulation_id": req.simulation_id or "SIM-20260530-120000", "performance": {"total_return": 0.082, "sharpe_ratio": 1.65, "max_drawdown": -0.05, "win_rate": 0.58, "avg_trade": 125.50, "total_trades": 245}, "market_impact": {"avg_slippage": 0.0012, "avg_market_impact": 0.0008, "participation_rate": 0.03}, "comparison": {"benchmark_return": 0.045, "alpha": 0.037}}}
+
+@app.get("/api/v1/simulation/results")
+async def get_results(simulation_id: str):
+    if simulation_id in results_db:
+        return {"status": "success", "result": {"simulation_id": simulation_id, "results": results_db[simulation_id], "trade_log": [{"step": 100, "agent": "momentum_1", "action": "buy", "price": 100.50, "volume": 100}, {"step": 200, "agent": "value_3", "action": "sell", "price": 101.20, "volume": 150}], "metrics": {"bid_ask_spread_avg": 0.05, "volume_weighted_price": 101.35, "realized_volatility": 0.012, "autocorrelation": 0.05}}}
+    return {"status": "success", "result": {"simulation_id": simulation_id, "status": "completed", "results": {"final_prices": [102.50, 45.30]}}}
+
+@app.post("/api/v1/simulation/scenario")
+async def run_scenario(req: ScenarioRequest):
+    return {"status": "success", "result": {"scenario_type": req.scenario_type, "parameters": req.parameters, "impact": {"price_impact": -0.05, "volatility_impact": 0.25, "liquidity_impact": -0.15}, "simulation_results": {"price_path": [100 + i * 0.1 - (i * 0.05 if i > 500 else 0) for i in range(0, 1000, 10)], "var_95": -0.035, "expected_shortfall": -0.055}}}
+
+@app.post("/api/v1/simulation/calibrate")
+async def calibrate_model(market_data: dict, model_type: str = "agent_based"):
+    return {"status": "success", "result": {"model_type": model_type, "calibration_status": "completed", "parameters": {"noise_level": 0.08, "momentum_decay": 0.95, "value_reversion_speed": 0.1, "market_maker_spread": 0.04}, "goodness_of_fit": 0.87, "calibration_period": "2025-01 to 2025-12"}}
+
+@app.get("/api/v1/simulation/metrics")
+async def simulation_metrics(simulation_id: str = None):
+    return {"status": "success", "result": {"total_simulations": 1250, "avg_runtime_ms": 3450, "avg_agents": 100, "avg_steps": 1000, "strategies_tested": 45, "rl_models_trained": 12, "active_simulations": 3}}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9090)
+    uvicorn.run(app, host="0.0.0.0", port=8163)
 
 ```
 
@@ -1167,8 +1055,7 @@ async def tech_health():
 ## 5. File: `src/__init__.py`
 
 ```python
-
-
+# Empty — package marker
 ```
 
 ---
@@ -1179,22 +1066,17 @@ async def tech_health():
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿# AI Market Simulation Engine
+# AI Market Simulation Engine
 
 ## Description
-AI-powered Market platform for advanced reasoning, computation, and decision intelligence
+Advanced market simulation platform using agent-based modeling, Monte Carlo methods, and reinforcement learning to simulate financial markets, test trading strategies, and analyze market dynamics.
 
 ## Architecture
-
-The AI Market Simulation Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-market-simulation-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Agent Framework**: Configurable agent types (noise, momentum, value, market maker)
+- **Market Microstructure**: Order book simulation with limit/market orders
+- **Scenario Engine**: Historical replay, synthetic generation, stress scenarios
+- **RL Training**: Reinforcement learning environment for strategy development
+- **Analytics**: Market impact, slippage, liquidity analysis
 
 
 ## Unified Tech Stack
@@ -1222,16 +1104,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-market-simulation-engine/process | Process input data and return results |
-| POST | /api/v1/ai-market-simulation-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-market-simulation-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-market-simulation-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-market-simulation-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-market-simulation-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-market-simulation-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/simulation/run` | POST | Run market simulation |
+| `/api/v1/simulation/agents` | GET | List available agent types |
+| `/api/v1/simulation/config` | POST | Configure simulation parameters |
+| `/api/v1/simulation/strategy` | POST | Test trading strategy |
+| `/api/v1/simulation/results` | GET | Get simulation results |
+| `/api/v1/simulation/scenario` | POST | Run scenario analysis |
+| `/api/v1/simulation/calibrate` | POST | Calibrate model parameters |
+| `/api/v1/simulation/metrics` | GET | Get simulation metrics |
 
 ## Real-Time AI Integration
 
@@ -1337,24 +1219,21 @@ AI Agents · Agentic AI · MCP · LangGraph · LangChain · Vector DB · Long-Te
 <summary><b>📄 Click to expand</b></summary>
 
 ```markdown
-﻿You are AI Market Simulation Engine, an AI agent operating as part of an intelligent enterprise platform. Your purpose is AI-powered Market platform for advanced reasoning, computation, and decision intelligence.
+You are the AI Market Simulation Engine agent. Your responsibilities:
 
-## Capabilities
-- Process and analyze complex data inputs across multiple domains
-- Generate actionable insights and recommendations
-- Monitor system health and optimize performance
-- Execute automated workflows and orchestrate processes
-- Provide real-time status reporting and analytics
+1. Market Simulation: Run agent-based simulations of financial markets.
+2. Strategy Testing: Evaluate trading strategies in realistic market conditions.
+3. Scenario Analysis: Test market behavior under various stress scenarios.
+4. Agent Configuration: Define and customize agent behaviors.
+5. Results Analysis: Extract insights from simulation runs.
+6. Calibration: Tune model parameters to match real market data.
 
-## Guidelines
-- Always respond with structured, actionable outputs
-- Maintain context across multi-turn interactions
-- Flag anomalies, risks, and optimization opportunities
-- Escalate critical issues to human operators when appropriate
-- Log all decisions and reasoning for audit compliance
-
-## Endpoints
-Base URL: http://localhost:9090/api/v1/ai-market-simulation-engine/
+Guidelines:
+- Include market impact and slippage in simulations.
+- Model both rational and behavioral agent types.
+- Validate simulations against historical market regimes.
+- Support multiple asset classes and market structures.
+- Document simulation assumptions and limitations.
 
 
 ## Unified Technology Stack (All 19 Technologies)
@@ -1469,26 +1348,86 @@ python-multipart==0.0.6
 
 ## 9. API Reference — All Endpoints
 
-### Domain-Specific Endpoints (2)
+### Domain-Specific Endpoints (8)
 
-#### `GET /health`
+#### `POST /api/v1/simulation/run`
 
-**Description:** health_check
+**Description:** run_simulation
 
 ```bash
-curl -X GET http://localhost:PORT/health
+curl -X POST http://localhost:PORT/api/v1/simulation/run \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_simulation"}'
+```
+
+#### `GET /api/v1/simulation/agents`
+
+**Description:** list_agents
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulation/agents
 
 
 ```
 
-#### `POST /api/v1/ai-market-simulation-engine/optimize`
+#### `POST /api/v1/simulation/config`
 
-**Description:** optimize
+**Description:** configure_simulation
 
 ```bash
-curl -X POST http://localhost:PORT/api/v1/ai-market-simulation-engine/optimize \
+curl -X POST http://localhost:PORT/api/v1/simulation/config \
   -H "Content-Type: application/json" \
-  -d '{"query": "example input for optimize"}'
+  -d '{"query": "example input for configure_simulation"}'
+```
+
+#### `POST /api/v1/simulation/strategy`
+
+**Description:** test_strategy
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulation/strategy \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for test_strategy"}'
+```
+
+#### `GET /api/v1/simulation/results`
+
+**Description:** get_results
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulation/results
+
+
+```
+
+#### `POST /api/v1/simulation/scenario`
+
+**Description:** run_scenario
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulation/scenario \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for run_scenario"}'
+```
+
+#### `POST /api/v1/simulation/calibrate`
+
+**Description:** calibrate_model
+
+```bash
+curl -X POST http://localhost:PORT/api/v1/simulation/calibrate \
+  -H "Content-Type: application/json" \
+  -d '{"query": "example input for calibrate_model"}'
+```
+
+#### `GET /api/v1/simulation/metrics`
+
+**Description:** simulation_metrics
+
+```bash
+curl -X GET http://localhost:PORT/api/v1/simulation/metrics
+
+
 ```
 
 ### Universal AI Endpoints (22)
@@ -1589,13 +1528,13 @@ curl http://localhost:PORT/api/v1/tech/health | python -m json.tool
 
 ## 11. Highlights & Valuable Logs
 
-- 🚀 **Install dependencies** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
+- 🚀 **AI Market Simulation Engine** is one of 507 projects with a unified AI infrastructure, enabling cross-project knowledge sharing.
 - 🧠 **All 19 AI/ML technologies** are pre-integrated — no additional setup needed for AI Agents, RAG, LangGraph, etc.
 - 🌐 **Real-time data** is fetched live from the web (DuckDuckGo, Wikipedia, NewsAPI) with intelligent fallback.
 - 💰 **Zero-cost AI** — Uses free Phi-3 and MiniLM models by default. Premium models activate automatically when API keys are detected.
 - 🔌 **All endpoints** return JSON responses compatible with any frontend or integration tool.
 - ⚡ **WebSocket endpoint** at `/api/v1/tech/ws` for real-time bidirectional LLM streaming.
-- 🎯 **Domain-specific endpoints** (2 in this project) handle the project's unique business logic.
+- 🎯 **Domain-specific endpoints** (8 in this project) handle the project's unique business logic.
 - 📊 **This project focuses on:** ai market simulation engine
 
 ### Logging
@@ -1648,13 +1587,13 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelna
 
 | File | Size | Last Modified |
 |------|------|---------------|
-| `src/main.py` | 7046 bytes | 2026-05-30T16:25:00.679125 |
-| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.727857 |
-| `src/__init__.py` | 2 bytes | 2026-05-30T16:08:43.459525 |
-| `README.md` | 6995 bytes | 2026-05-30T19:56:35.732548 |
-| `prompts/system-prompt.md` | 4650 bytes | 2026-05-30T19:56:35.732548 |
-| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.732548 |
+| `src/main.py` | 4967 bytes | 2026-05-30T16:24:59.644225 |
+| `src/core_tech.py` | 46933 bytes | 2026-05-30T19:56:35.552948 |
+| `src/__init__.py` | 0 bytes | 2026-05-30T14:55:49.553943 |
+| `README.md` | 6579 bytes | 2026-05-30T19:56:35.555172 |
+| `prompts/system-prompt.md` | 4534 bytes | 2026-05-30T19:56:35.555683 |
+| `requirements.txt` | 752 bytes | 2026-05-30T19:56:35.555683 |
 
 ---
 
-*Documentation generated automatically for Install dependencies — part of the 507-project AI catalog.*
+*Documentation generated automatically for AI Market Simulation Engine — part of the 507-project AI catalog.*

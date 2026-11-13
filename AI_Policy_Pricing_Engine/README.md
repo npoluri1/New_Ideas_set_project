@@ -1,19 +1,14 @@
-﻿# AI Policy Pricing Engine
+# AI Policy Pricing Engine
 
 ## Description
-AI-powered Policy Pricing platform for advanced reasoning, computation, and decision intelligence
+Dynamic insurance policy pricing engine using granular risk segmentation, real-time market analysis, and ML-based price optimization to determine optimal premiums across all insurance lines.
 
 ## Architecture
-
-The AI Policy Pricing Engine follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-policy-pricing-engine/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- **Pricing Models**: GLM, GBM, Neural Network pricing models
+- **Risk Segmentation**: Micro-segmentation using hundreds of risk variables
+- **Elasticity Model**: Price-demand elasticity optimization
+- **Competitor Analysis**: Market-based pricing intelligence
+- **Regulatory Module**: Rate filing and compliance automation
 
 
 ## Unified Tech Stack
@@ -41,16 +36,16 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-policy-pricing-engine/process | Process input data and return results |
-| POST | /api/v1/ai-policy-pricing-engine/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-policy-pricing-engine/status | Get system status and health metrics |
-| PUT | /api/v1/ai-policy-pricing-engine/configure | Update system configuration parameters |
-| POST | /api/v1/ai-policy-pricing-engine/predict | Generate predictions based on input |
-| GET | /api/v1/ai-policy-pricing-engine/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-policy-pricing-engine/optimize | Optimize system resources and parameters |
-
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/pricing/quote` | POST | Generate insurance quote |
+| `/api/v1/pricing/optimize` | POST | Optimize pricing parameters |
+| `/api/v1/pricing/segments` | GET | Get pricing segments |
+| `/api/v1/pricing/elasticity` | POST | Calculate price elasticity |
+| `/api/v1/pricing/competitor` | GET | Get competitor pricing |
+| `/api/v1/pricing/factors` | GET | Get rating factors |
+| `/api/v1/pricing/history` | GET | Get pricing history |
+| `/api/v1/pricing/regulatory` | POST | Validate regulatory compliance |
 
 ## Real-Time AI Integration
 

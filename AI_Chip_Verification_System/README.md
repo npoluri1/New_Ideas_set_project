@@ -1,19 +1,13 @@
-﻿# AI Chip Verification System
+# AI Chip Verification System
 
 ## Description
-AI-powered Chip Verification platform for intelligent monitoring, control, and automated operations
+AI-powered verification platform for functional verification, formal verification, and coverage closure of digital designs.
 
 ## Architecture
-
-The AI Chip Verification System follows a layered microservices architecture:
-
-1. **API Gateway Layer** - Routes requests through /api/v1/ai-chip-verification-system/* endpoints with authentication, rate limiting, and request validation
-2. **Orchestration Layer** - Manages workflow execution, state coordination, and inter-service communication
-3. **Processing Layer** - Core intelligence engine for data analysis, pattern recognition, and decision-making
-4. **Storage Layer** - Persistent storage for configuration, historical data, and generated artifacts
-5. **Monitoring Layer** - Real-time telemetry collection, health checks, and performance metrics
-
-Components communicate via asynchronous message passing with event-driven triggers for automated workflows.
+- Backend: FastAPI + Celery
+- AI Models: SAT solver optimization, coverage prediction
+- Integration: UVM, SystemVerilog, formal tools
+- Storage: PostgreSQL + test case repository
 
 
 ## Unified Tech Stack
@@ -41,16 +35,14 @@ Components communicate via asynchronous message passing with event-driven trigge
 | Multi-Agent Systems | Agent communication | Collaborative solving |
 
 ## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/ai-chip-verification-system/process | Process input data and return results |
-| POST | /api/v1/ai-chip-verification-system/analyze | Analyze data and generate insights |
-| GET | /api/v1/ai-chip-verification-system/status | Get system status and health metrics |
-| PUT | /api/v1/ai-chip-verification-system/configure | Update system configuration parameters |
-| POST | /api/v1/ai-chip-verification-system/predict | Generate predictions based on input |
-| GET | /api/v1/ai-chip-verification-system/report | Generate comprehensive summary report |
-| POST | /api/v1/ai-chip-verification-system/optimize | Optimize system resources and parameters |
-
+- `POST /api/v1/verify/run` - Start verification test run
+- `GET /api/v1/verify/status/{run_id}` - Get verification status
+- `POST /api/v1/verify/test` - Generate test cases
+- `GET /api/v1/verify/coverage` - Get coverage report
+- `POST /api/v1/verify/formal` - Run formal verification
+- `POST /api/v1/verify/regression` - Run regression suite
+- `GET /api/v1/verify/bugs` - List detected bugs
+- `POST /api/v1/verify/cover-points` - Define cover points
 
 ## Real-Time AI Integration
 
